@@ -15,6 +15,9 @@
     "github": "Toda mudança está no <link>GitHub</link>, onde o OnKey é código aberto."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Um Afinador para praticar notas soltas, e uma linha mais limpa e estável para a sua voz."
+    },
     "0-3-1": {
       "note": "Envie feedback de dentro do OnKey, e letras que ficam no tempo mesmo quando foram sincronizadas para outra versão da música."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Afinador",
+      "summary": "Uma nova página Afinador: cante ou cantarole qualquer nota, sem nenhuma música tocando, e veja que nota é e o quanto você está fora. A ideia veio do feedback de uma pessoa que canta.",
+      "p1": "Mostra o nome da nota, quantos cents você está acima ou abaixo, e a sua afinação nos últimos segundos",
+      "p2": "Clique em uma nota para ouvi-la e tentar acertá-la, ou clique em Me dê uma nota",
+      "p3": "Pratique padrões: cinco notas subindo e descendo, um arpejo e um salto de oitava, cada nota sustentada na sua vez, com quantas você acertou e o quanto ficou fora em cada uma",
+      "p4": "Escolha por quanto tempo cada nota é sustentada, de 1 a 5 segundos",
+      "p5": "Dica: tente de olhos fechados"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Uma linha mais limpa para a sua voz",
+      "summary": "A linha que mostra o seu canto em uma música aprendida está mais estável e limpa, então ela mostra a sua voz, e não os erros do detector de afinação.",
+      "p1": "Uma nota sustentada não se quebra mais em pedaços: as falhas caíram mais ou menos pela metade",
+      "p2": "Sumiram os pedacinhos soltos de linha causados por ruído de fundo",
+      "p3": "Notas graves que às vezes eram desenhadas uma quinta acima, e marcadas em vermelho mesmo quando você cantava certo, agora ficam na nota",
+      "p4": "A linha é desenhada como uma curva suave, e a bolinha é a ponta dela; em um salto rápido entre notas, ela some e reaparece onde você chega",
+      "p5": "No Relaxado, a linha se assenta na nota quando você está perto. No Firme e no Pro, ela é desenhada exatamente onde está a sua voz, então nunca parece certa quando a pontuação diz que você está um pouco fora. Cada nível em Ajustes diz qual é o caso",
+      "p6": "Sua pontuação em uma música é calculada exatamente como antes"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Um medidor do microfone quando não há notas",
+      "summary": "Enquanto uma música é aprendida na primeira vez que toca, e em um take às cegas, não há notas para acompanhar. A linha branca que seguia a sua afinação ali sumiu, e um pequeno medidor mostra que o OnKey está ouvindo você.",
+      "p1": "Ele se mexe conforme o volume da sua voz, cantando, cantarolando ou falando",
+      "p2": "Na primeira vez que a música toca, ele fica no card Aprendendo esta música; em um take às cegas, logo embaixo da pista",
+      "p3": "A nota que você está cantando continua acendendo no teclado"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Notas só ficam vermelhas quando você canta fora",
+      "summary": "A barra de uma nota ficava vermelha sempre que você cantava uma parte dela, mas não o bastante para deixá-la verde, mesmo que tudo o que você cantou estivesse na nota. Uma nota bem cantada que você terminava cedo, ou em que quem canta na gravação parava antes, ficava vermelha.",
+      "p1": "Agora, vermelho quer dizer que você ficou fora da nota por pelo menos um quarto dela",
+      "p2": "O verde só pede a parte da nota que quem canta na gravação realmente canta",
+      "p3": "Suas pontuações não mudam: o que muda é a cor das barras"
+    },
+    "music-turned-right-down": {
+      "title": "Música com o volume bem baixo",
+      "summary": "Com o app de música em volume muito baixo, o OnKey não conseguia separar a música da sua voz e não pontuava o take. Com fones Bluetooth a música nunca chega ao microfone, então isso não era necessário.",
+      "p1": "Com fones Bluetooth, um take com a música bem baixinha é pontuado como sempre",
+      "p2": "Com alto-falantes ou fones com fio o aviso continua aparecendo, e agora dá para fechá-lo"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "A letra certa para um single",
+      "summary": "Quando um single recém-lançado ainda não estava na biblioteca de letras, o OnKey podia mostrar a música de outro artista com o mesmo título.",
+      "p1": "Para um single, a letra agora precisa ser do mesmo artista. Se nenhuma for encontrada, o OnKey diz que a música não tem letra, e Procurar de novo a encontra assim que for adicionada"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Pequenas correções",
+      "summary": "Coisas que estavam um pouco fora do lugar, agora no lugar.",
+      "p1": "O cancelamento de eco fica sempre ligado, e o botão dele saiu da página Cantar. Desligado, ele deixava o OnKey confundir a música dos seus alto-falantes com a sua voz",
+      "p2": "Em francês, tailandês, vietnamita e chinês, as descrições dos níveis de pontuação em Ajustes davam a margem errada para o crédito total"
+    },
     "send-feedback": {
       "title": "Enviar feedback",
       "summary": "Conte ao Daniel, que faz o OnKey, como está indo: um polegar para cima ou para baixo e algumas palavras, enviados de dentro do app.",

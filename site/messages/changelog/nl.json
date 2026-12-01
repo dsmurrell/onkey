@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Een Tuner om losse noten te oefenen, en een schonere, rustigere lijn voor je stem."
+    },
     "0-3-1": {
       "note": "Stuur feedback vanuit OnKey, en songteksten die meelopen met de zang, ook als hun timing voor een andere versie van het nummer is gemaakt."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Tuner",
+      "summary": "Een nieuwe pagina Tuner: zing of neurie een noot, zonder dat er een nummer speelt, en zie welke noot het is en hoe ver je ernaast zit. Het idee kwam uit de feedback van een zanger.",
+      "p1": "Je ziet de naam van de noot, hoeveel cent je te hoog of te laag zit, en je toonhoogte over de laatste paar seconden",
+      "p2": "Klik op een noot om hem te horen en erop te mikken, of druk op ‘Geef me een noot’",
+      "p3": "Doe oefeningen: vijf noten omhoog en terug, een arpeggio en een octaafsprong, waarbij je elke noot om de beurt aanhoudt, met hoeveel je er raakte en hoe ver je er bij elke naast zat",
+      "p4": "Kies hoe lang je elke noot aanhoudt, van 1 tot 5 seconden",
+      "p5": "Tip: probeer het met je ogen dicht"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Een schonere lijn voor je stem",
+      "summary": "De lijn die je zang toont bij een geleerd nummer is rustiger en schoner, zodat hij je stem laat zien en niet de fouten van de toonhoogtemeting.",
+      "p1": "Een aangehouden noot valt niet meer in stukjes uiteen: er zijn ongeveer half zoveel gaten",
+      "p2": "Losse spikkels lijn door achtergrondgeluid zijn weg",
+      "p3": "Lage noten die soms een kwint te hoog werden getekend, en rood werden terwijl je ze goed zong, liggen nu op de noot",
+      "p4": "De lijn wordt als een vloeiende kromme getekend, met het bolletje als voorste punt; bij een snelle sprong tussen noten vervaagt hij en verschijnt hij weer waar je uitkomt",
+      "p5": "Op Ontspannen blijft de lijn op de noot liggen als je er dichtbij zit. Op Stabiel en Pro wordt hij precies getekend waar je stem is, zodat hij er nooit goed uitziet terwijl de score zegt dat je er net naast zit. Bij elk niveau in Instellingen staat welke van de twee",
+      "p6": "Je score voor een nummer wordt net zo berekend als voorheen"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Een microfoonmeter als er geen noten zijn",
+      "summary": "Terwijl OnKey een nummer leert bij de eerste keer afspelen, en in een blinde take, zijn er geen noten om tegen te zingen. De witte lijn die daar je toonhoogte volgde is weg, en een kleine meter laat zien dat OnKey je hoort.",
+      "p1": "Hij beweegt mee met hoe hard je klinkt, of je nu zingt, neuriet of praat",
+      "p2": "Bij een eerste keer afspelen staat hij op de kaart Dit nummer wordt geleerd; in een blinde take net onder de notenbaan",
+      "p3": "De noot die je zingt licht nog steeds op het klavier op"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Noten worden alleen rood als je ernaast zingt",
+      "summary": "Het balkje van een noot werd rood zodra je er een stuk van zong, maar niet genoeg om het groen te maken, ook als alles wat je zong op de noot zat. Een goed gezongen noot die je vroeg afbrak, of waar de zanger eerder stopte, werd rood.",
+      "p1": "Rood betekent nu dat je minstens een kwart van de noot ernaast zat",
+      "p2": "Groen vraagt alleen het deel van de noot dat de zanger echt zingt",
+      "p3": "Je scores blijven gelijk: het gaat om de kleur van de balkjes"
+    },
+    "music-turned-right-down": {
+      "title": "Muziek heel zacht gezet",
+      "summary": "Als de muziekapp heel zacht stond, kon OnKey het nummer niet van je stem scheiden en kreeg de take geen score. Met een Bluetooth-koptelefoon bereikt het nummer de microfoon nooit, dus dat was niet nodig.",
+      "p1": "Met een Bluetooth-koptelefoon wordt een take met de muziek heel zacht gewoon gescoord",
+      "p2": "Via speakers of een koptelefoon met snoer verschijnt de melding nog steeds, en die kun je nu sluiten"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "De juiste songtekst voor een single",
+      "summary": "Als een pas uitgebrachte single nog niet in de songtekstbibliotheek stond, kon OnKey een nummer van een andere artiest met dezelfde titel tonen.",
+      "p1": "Bij een single moet de songtekst nu van dezelfde artiest zijn. Wordt er geen gevonden, dan zegt OnKey dat het nummer geen songtekst heeft, en ‘Zoek opnieuw’ vindt hem zodra hij is toegevoegd"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Echo-onderdrukking staat altijd aan, en de schakelaar is weg van de pagina Zingen. Stond die uit, dan kon OnKey het nummer uit je speakers voor je stem aanzien",
+      "p2": "In het Frans, Thai, Vietnamees en Chinees gaven de beschrijvingen van de scoreniveaus in Instellingen de verkeerde marge voor volle punten"
+    },
     "send-feedback": {
       "title": "Stuur feedback",
       "summary": "Laat Daniel, die OnKey maakt, weten hoe het gaat: een duim omhoog of omlaag en een paar woorden, verstuurd vanuit de app.",

@@ -1,8 +1,8 @@
 "use client";
 // The singing lane: target note bars scrolling towards a fixed "now" line, the singer's actual pitch as a faint
-// line, and your pitch as a bright line coloured by how close you are. Each bar is judged whole, by the
-// scoring's rule: green once you've held it within a semitone for half its length, red if you sang it but
-// didn't, grey if you didn't sing it.
+// line, and your pitch as a bright line coloured by how close you are. Each bar is judged whole: green once
+// you've held it within a semitone for half of what the singer sings of it, red if you were off it for a quarter
+// of it, grey otherwise (not sung, or sung right but too little): lib/line.ts barVerdict.
 // Drawn on a canvas every animation frame straight from the live store (no React re-renders per frame).
 // A learned song shows its whole range, fixed for the song. A first play (no notes yet) shows one octave that
 // wraps: every pitch is drawn at its note, whatever its octave, so the lane never pans; what goes off the bottom
@@ -14,6 +14,7 @@ import { ACCENT, INK, NOTICE } from "@/lib/colors";
 import { BLACK_KEYS, centreAt, COLORS, credit, creditAt, fold, grade, LEVELS, NOTE_NAMES, noteName, smoothed } from "@/lib/music";
 import { drawRibbon, grain, paletteFor, ribbonLive } from "@/components/Ribbon";
 import { guide, pitchAlpha } from "@/lib/guideFade";
+import { ballCalm, barVerdict, hideStray, singable, softSnap } from "@/lib/line";
 import { getLocale, t, useT } from "@/lib/i18n";
 
 export const KEYS_W = 54;     // keyboard strip on the left
@@ -26,24 +27,27 @@ const SECONDS_ACROSS = 9;     // how much of the song fits across the lane
 // per bar: frames judged so far, how many within a semitone, how many sung. Your pitch arrives a little after
 // the moment it belongs to, so a frame is only final (cached) once it's 0.4 s old; newer ones are re-judged
 // every time
-type Judged = { upto: number; ok: number; sung: number; cr: number };
+// (n: frames judged; can: those where the singer is singing, their line there within 80 ms: lib/line.ts barVerdict)
+type Judged = { upto: number; ok: number; sung: number; cr: number; n: number; can: number };
 let judgedFor: unknown = null;
 let judged = new Map<string, Judged>();
 const SETTLE = 40;
 function judgeFrame(f: number) {
+  let can = 0;
+  for (let d = -8; d <= 8 && !can; d += 2) if (!Number.isNaN(live.singerAt(f + d))) can = 1;
   const u = live.youAt(f);
-  if (Number.isNaN(u)) return [0, 0, 0];
+  if (Number.isNaN(u)) return [0, 0, 0, can];
   const e = errAt(f, u);
-  return [Math.abs(e) <= 100 ? 1 : 0, 1, Number.isNaN(e) ? 0 : credit(e)];
+  return [Math.abs(e) <= 100 ? 1 : 0, 1, Number.isNaN(e) ? 0 : credit(e), can];
 }
 function judge(s: number, e: number, upTo: number): Judged {
   if (judgedFor !== live.song?.cacheBars) { judgedFor = live.song?.cacheBars; judged = new Map(); }
   const key = `${Math.round(s)}:${Math.round(e)}`;
   let j = judged.get(key);
-  if (!j) { j = { upto: Math.round(s) + 8, ok: 0, sung: 0, cr: 0 }; judged.set(key, j); }   // its first 80 ms (the scoop up) don't count
-  for (; j.upto < Math.min(e, upTo - SETTLE); j.upto++) { const [o, v, c] = judgeFrame(j.upto); j.ok += o; j.sung += v; j.cr += c; }
+  if (!j) { j = { upto: Math.round(s) + 8, ok: 0, sung: 0, cr: 0, n: 0, can: 0 }; judged.set(key, j); }   // its first 80 ms (the scoop up) don't count
+  for (; j.upto < Math.min(e, upTo - SETTLE); j.upto++) { const [o, v, c, k] = judgeFrame(j.upto); j.ok += o; j.sung += v; j.cr += c; j.n++; j.can += k; }
   const out = { ...j };
-  for (let f = j.upto; f < Math.min(e, upTo); f++) { const [o, v, c] = judgeFrame(f); out.ok += o; out.sung += v; out.cr += c; }
+  for (let f = j.upto; f < Math.min(e, upTo); f++) { const [o, v, c, k] = judgeFrame(f); out.ok += o; out.sung += v; out.cr += c; out.n++; out.can += k; }
   return out;
 }
 
@@ -111,7 +115,8 @@ export function recentVerdict(now: number, within = 60): "hit" | "miss" | null {
   for (const [s, e] of live.bars()) if (e <= now && e > now - within && (!best || e > best[1])) best = [s, e];
   if (!best) return null;
   const [s, e] = best, len = Math.max(1, e - (s + 8)), j = judge(s, e, now);
-  return j.ok / len >= 0.5 ? "hit" : j.sung / len >= 0.25 ? "miss" : null;
+  const v = barVerdict(j, len, true);
+  return v === "hit" ? "hit" : v === "missed" ? "miss" : null;
 }
 
 function errAt(f: number, u: number) {
@@ -202,7 +207,8 @@ export default function Lane() {
       if (fp.v.size > 6000) for (const k of fp.v.keys()) { if (k < newest - 3000) fp.v.delete(k); else break; }
     };
     // the "you" ball: where it is, where it's gliding from/to and since when, how loud and what colour
-    const ball = { y: 0, r: 3.5, a: 0, from: 0, to: 0, t0: 0, level: 8, col: INK[100] as string, seen: -1e9, on: false, okAt: -1e9, fade: 1 };
+    // (speed: how fast it's moving, semitones a second; calm: how solid that leaves it; lastT: when it last moved)
+    const ball = { y: 0, r: 3.5, a: 0, level: 8, col: INK[100] as string, seen: -1e9, on: false, okAt: -1e9, fade: 1, speed: 0, calm: 1, lastT: 0 };
     // first play: where the wrapped octave starts, set once per take from your first phrase
     const wrap = { song: null as unknown, lo: WRAP_DEFAULT, set: false, scanned: -1, sung: new Array(12).fill(0), n: 0 };
     const resize = () => {
@@ -226,7 +232,7 @@ export default function Lane() {
     const signature = (perf: number) => {
       const s = live.song, v = live.viz;
       return !s ? `-|${cv.width}x${cv.height}`
-        : `${s.version}|${live.now(perf).toFixed(1)}|${live.usr.length}|${v.length ? v[v.length - 1].f : 0}|${live.showNotes()}|${live.blind}|${guide.level}|`
+        : `${s.version}|${live.now(perf).toFixed(1)}|${live.usr.length}|${v.length ? v[v.length - 1].f : 0}|${live.showNotes()}|${live.blind}|${guide.level}|${live.scoring}|`
           + `${s.cache ? 1 : 0}|${s.cacheBars.length}|${s.track.art}|${live.songOffset}|${cv.width}x${cv.height}|${motion.matches}|${live.lowPower}|${live.draw30}|${getLocale()}`;
     };
     const tick = (perfNow: number) => {
@@ -364,13 +370,14 @@ export default function Lane() {
         if (active) target = m;
         const past = e <= now;
         const yy = y(m) - h / 2, r = Math.min(h / 2, 7);
-        // judged whole: hit once held for half its length; at its end, missed if sung, untouched if not
+        // judged whole (lib/line.ts barVerdict): hit once held for half of what could be sung of it; at its end,
+        // missed if you were off it for a quarter of it, untouched otherwise
         const len = Math.max(1, e - (s + 8));
         const j = s < now ? judge(s, e, now - 3) : null;
-        const hit = !!j && j.ok / len >= 0.5;
-        const missed = !!j && past && !hit && j.sung / len >= 0.25;
+        const verdict = j ? barVerdict(j, len, past) : null;
+        const hit = verdict === "hit", missed = verdict === "missed";
         // glow: while you hold it, brighter the more you're on it; for a moment after a hit, fading
-        const nail = j ? j.cr / len : 0;
+        const nail = j ? Math.min(1, j.cr / singable(j, len)) : 0;
         // (a few soft rings, not a canvas shadow: a shadow blur is redrawn pixel by pixel every frame, the costliest
         // thing on the lane while a song plays)
         if (active) halo(g, (gg, d) => pill(gg, x0 - d, yy - d, x1 - x0 + 2 * d, h + 2 * d, r + d), hit || hitting ? COLORS.good : ACCENT[400], 10 + 14 * Math.min(1, nail * 1.6));
@@ -484,6 +491,12 @@ export default function Lane() {
         }
         i = j;
       }
+      // The line under a note follows the scoring level (Settings says so beside each level). Relaxed: it settles
+      // on the bar when you're close (lib/line.ts softSnap), the easy read. Steady and Pro: exactly where your voice
+      // is, since there the settled line could sit on the bar 30 cents off, outside Pro's 25 for full credit, and say
+      // "perfect" where the score doesn't. Drawing only: the score never sees this.
+      const exact = live.scoring !== "relaxed";
+      if (show) hideStray(pts);       // no stray bits: a lone piece under 80 ms is noise far more often than a note
       let anchor = (lo + hi) / 2, prevF = -1e9;
       if (!show) firstPlayFold(now);
       // first play: the pitch tracker sometimes reports a note an octave off for a moment; within a phrase, a
@@ -498,7 +511,9 @@ export default function Lane() {
           const e = errAt(f, u), bm = barAt(f);
           const sv = Number.isNaN(bm) ? singerIn8va(f) : bm;
           if (!Number.isNaN(sv)) anchor = sv;
-          pm = !Number.isNaN(bm) && Math.abs(e) <= 50 ? bm : anchor + fold(100 * (u - anchor)) / 100;
+          // under a note: on its bar when you're close, pulled gradually away as you drift (lib/line.ts softSnap)
+          // (at Steady and Pro: your real pitch, in the bar's octave, with nothing done to it)
+          pm = !Number.isNaN(bm) && !Number.isNaN(e) ? (exact ? bm + fold(100 * (u - bm)) / 100 : bm + softSnap(e) / 100) : anchor + fold(100 * (u - anchor)) / 100;
           col = COLORS[grade(e)];
           a = pitchAlpha(fade, e);
         } else {
@@ -522,10 +537,13 @@ export default function Lane() {
         prevF = f;
         drawn.push({ f, x: xOf(f), y: y(pm), col, a });
       }
-      // one path per run of the same colour, so joints don't double up; older parts fade. Over the ribbon, a
-      // dark under-stroke first, so the line stays crisp on the light
+      const joined = (k: number) => drawn[k].f - drawn[k - 1].f <= 4 && Math.abs(drawn[k].y - drawn[k - 1].y) < 3 * rowH && !across(drawn[k - 1].y, drawn[k].y);
+      // one path per run of the same colour, so joints don't double up; older parts fade.
+      // With no notes shown (a first play, a blind take, finding the place) there is no line: it had nothing to be
+      // compared with and cut across the ribbon. That you're heard is the mic meter's to say (MicMeter.tsx), and
+      // your note is still lit on the keys.
       g.lineCap = "round"; g.lineJoin = "round";
-      for (const under of ribbon && !show ? [true, false] : [false]) {
+      for (const under of show ? [false] : []) {
       g.lineWidth = under ? 6.5 : 3.5;
       let i = 0;
       while (i < drawn.length) {
@@ -539,7 +557,9 @@ export default function Lane() {
           g.beginPath(); g.moveTo(drawn[i].x, drawn[i].y);
           for (let k = i + 1; k <= last; k++) {
             if (drawn[k].f - drawn[k - 1].f > 4 || Math.abs(drawn[k].y - drawn[k - 1].y) >= 3 * rowH || across(drawn[k - 1].y, drawn[k].y)) break;
-            g.lineTo(drawn[k].x, drawn[k].y);
+            // curved: through the midpoints, each point the bend's control, so corners are rounded off
+            if (show && k < last && joined(k + 1)) g.quadraticCurveTo(drawn[k].x, drawn[k].y, (drawn[k].x + drawn[k + 1].x) / 2, (drawn[k].y + drawn[k + 1].y) / 2);
+            else g.lineTo(drawn[k].x, drawn[k].y);
           }
           g.stroke();
         }
@@ -600,27 +620,38 @@ export default function Lane() {
         const v = vals.length ? vals[vals.length >> 1] : youNowRaw;
         const bmNow = barAt(youF);
         const sv = Number.isNaN(bmNow) ? singerIn8va(youF) : bmNow, anc = Number.isNaN(sv) ? anchor : sv;
-        const pm = !show ? v : !Number.isNaN(bmNow) && hitting ? bmNow : anc + fold(100 * (v - anc)) / 100;
+        // (under a note, where the line is: on the bar when you're close, pulled away gradually as you drift)
+        const pm = !show ? v : !Number.isNaN(bmNow) && !Number.isNaN(errNow) ? bmNow + softSnap(errNow) / 100 : anc + fold(100 * (v - anc)) / 100;
         youRow = Math.round(pm);
-        const ty = y(pm);
-        if (ball.a < 0.03 || live.frozenPerf != null) { ball.from = ball.to = ty; ball.t0 = perf; }
-        else if (across(ball.to, ty)) { ball.from = ball.to = ty; ball.t0 = perf; }       // over the wrap: no glide across the lane
-        else if (Math.abs(ty - ball.to) > 0.5) { ball.from = ball.y; ball.to = ty; ball.t0 = perf; }
         if (live.level != null) ball.level = live.level;
-        ball.col = show ? COLORS[grade(errNow)] : INK[100];
-        ball.fade = show ? pitchAlpha(fade, errNow) : 1;
-        ball.seen = perf;
       }
       {
-        const heard = perf - ball.seen < 250;
-        const k = Math.max(0, Math.min(1, (perf - ball.t0) / 150));
-        ball.y = ball.from + (ball.to - ball.from) * (0.5 - 0.5 * Math.cos(Math.PI * k));
+        // The ball is the line's leading end: where the line's newest point is (so the two never disagree: the same
+        // smoothing, the same pull to the bar, no stray bits), in its colour, following it with a short ease. While
+        // it moves fast up or down it fades out, and fades back in where your voice settles (lib/line.ts ballCalm):
+        // a leap between notes used to be a ball darting across the lane.
+        const tip = drawn.length ? drawn[drawn.length - 1] : null;
+        const heard = !!tip && tip.a > 0 && now - tip.f <= 12;        // the line reaches to within 0.12 s of now
+        const dt = Math.max(0.001, Math.min(0.1, (perfNow - ball.lastT) / 1000));
+        ball.lastT = perfNow;
+        if (heard) {
+          const ty = tip!.y, was = ball.y;
+          if (ball.a < 0.03 || live.frozenPerf != null) { ball.y = ty; ball.speed = 0; }
+          else if (across(ball.y, ty)) { ball.y = ty; ball.speed = 60; }          // over the lane's wrap: out, and in again there
+          else ball.y += (ty - ball.y) * (1 - Math.exp(-dt / 0.045));
+          const moved = Math.abs(ball.y - was) / rowH / dt;                       // semitones a second
+          if (ball.a >= 0.03 && live.frozenPerf == null && !across(was, ty)) ball.speed += (moved - ball.speed) * (1 - Math.exp(-dt / 0.08));
+          ball.col = tip!.col; ball.fade = tip!.a; ball.seen = perf;
+        } else ball.speed += (0 - ball.speed) * (1 - Math.exp(-dt / 0.08));
+        const calm = ballCalm(ball.speed);
+        ball.calm += (calm - ball.calm) * (calm < ball.calm ? 0.4 : 0.14);        // out quickly, in gently
         ball.r += ((3.5 + 4.5 * Math.max(0, Math.min(1, ball.level / 18))) - ball.r) * 0.15;
         ball.a += ((heard ? 0.6 * ball.fade : 0) - ball.a) * (heard ? 0.35 : 0.15);
-        if (ball.a > 0.02) {
-          g.globalAlpha = ball.a;
+        const alpha = ball.a * ball.calm;
+        if (alpha > 0.02 && show) {             // (no ball either with no notes shown: see the line above)
+          g.globalAlpha = alpha;
           halo(g, (gg, d) => { gg.beginPath(); gg.arc(nowX, ball.y, ball.r + d, 0, Math.PI * 2); }, ball.col, 10);
-          g.globalAlpha = ball.a; g.fillStyle = ball.col;
+          g.globalAlpha = alpha; g.fillStyle = ball.col;
           g.beginPath(); g.arc(nowX, ball.y, ball.r, 0, Math.PI * 2); g.fill();
           g.globalAlpha = 1;
         }

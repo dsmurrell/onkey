@@ -1,5 +1,45 @@
 {
   "de": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "5aba5411f9a5ef0b",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "62ffeee788621922",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "e9a3eac2da6a2902",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "5a4070dc50987034",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "a321d63a88263c02",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "1c0535d1b06b9dc2",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "dbfdede72181c99c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "9bbacbc4250ed25b",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "ff0567d928f3ce5f",
@@ -38,6 +78,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "6e00601ed7e78d21",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "53675ef95d772b15",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "064223503d478191",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "00d44b6a4fb2322a",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "ead76d2501aaebb7",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "802a00464f9412f8",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -233,6 +298,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "afe8de4958bda4e2",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "4ce555b90d1b9f6e",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "7228fa5e3598ea92",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "0acb0d1fb3ca1cfe",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "ca5f28ef71dfb256",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "23e63cc975b5e131",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "30c2b6c830d51a0b",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "555bc6178b872f2e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "080652396c508164",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "429b0f72c9660706",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -490,6 +600,26 @@
       "out": "25f4b78a88f9ec3d",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "757743bf0b9970ae",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "9ab7eab79c7ec435",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "67f5457209816d0e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "25f4b78a88f9ec3d",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c4ab456661f8c529",
@@ -553,6 +683,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "be20587bba26041d",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "20e87580727c7f62",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "4ae4d5851463d2d9",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "fa693cf0c8d690a4",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "75ccd126d6432af9",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "87bfa0aaedfbe311",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "4dcd96c5a790e12a",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "6388d042811ac02b",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "57a6aad112f05fc6",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "0adbcd65f0d4aa88",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "d026a2f69301e45f",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -679,9 +859,54 @@
       "en": "62e93b62553d9e3c",
       "out": "7d4fc3198781e966",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "cecf654c68f2254e",
+      "human": false
     }
   },
   "es": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "4e5fa12f05af7233",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "961cfeb324efc8d5",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "29e94c65131f5c9c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "9eccd737fcc642db",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "548c75d4c31e7bd6",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "4cc94f64d1e8ea4d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "0d076c185019a16a",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "9d4054e7a5503dd0",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "0ef3f64058b68d5b",
@@ -720,6 +945,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "08ac275cfebdf8a2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "28e27e8831dc398a",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "9e301bb85e0324cb",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "214685794e21e282",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "ec130302be4b114f",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "b0795511be367cd2",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -915,6 +1165,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc373594ce55aa8e",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "386e387b92e1e148",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "c91338a4f3430e3d",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "e9ecadd2f859db7b",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "fad068017ee6a9a4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "79566595f8be458b",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "a1281e833cff21c1",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "78d45f314f26c327",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "70e08f957bfa9d21",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "dab6b2b2bf14cdfc",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -1172,6 +1467,26 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "2751890f7d314865",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "fb605f39b4f34434",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -1235,6 +1550,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a8445f41d293d357",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "11472434921fe377",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "5d31254eac810cd7",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "0a256f21262222ab",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "7a0a1adbf3ae1c4d",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "1925d31e7700c2a7",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "69db3dcdce677493",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "4386c1e6bb58f49f",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "17615b33cf1f7966",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "4bcb109468cdac19",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "627bbdaf4798d357",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -1361,9 +1726,54 @@
       "en": "62e93b62553d9e3c",
       "out": "7599bbe0ec0272d5",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "3c55cabeabe5a3b4",
+      "human": false
     }
   },
   "es-ES": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "4e5fa12f05af7233",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "79e441d438335e6d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "29e94c65131f5c9c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "9eccd737fcc642db",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "548c75d4c31e7bd6",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "4cc94f64d1e8ea4d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "0d076c185019a16a",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "9d4054e7a5503dd0",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "7f01d4e39d43d439",
@@ -1402,6 +1812,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "08ac275cfebdf8a2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "190d085724de8ba2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "9e301bb85e0324cb",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "214685794e21e282",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "ec130302be4b114f",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "b0795511be367cd2",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -1597,6 +2032,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc373594ce55aa8e",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "386e387b92e1e148",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "c91338a4f3430e3d",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "e9ecadd2f859db7b",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "fad068017ee6a9a4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "e896601cb7bb3ac5",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "a1281e833cff21c1",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "78d45f314f26c327",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "70e08f957bfa9d21",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "dab6b2b2bf14cdfc",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -1854,6 +2334,26 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "2751890f7d314865",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "fb605f39b4f34434",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -1917,6 +2417,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a8445f41d293d357",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "cb825c94ad00fedc",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "7115e31df0b7cb5c",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "9cf64b716f6433cf",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "7a0a1adbf3ae1c4d",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "a383035989ab1c72",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "0228be9b919eeb44",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "4386c1e6bb58f49f",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "17615b33cf1f7966",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "4bcb109468cdac19",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "627bbdaf4798d357",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -2043,9 +2593,54 @@
       "en": "62e93b62553d9e3c",
       "out": "7599bbe0ec0272d5",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "3c55cabeabe5a3b4",
+      "human": false
     }
   },
   "fr": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "2476b3d62bac7937",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "81cee2e57fbfb22a",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "15a8b0c87ef81a47",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "f4cff1741e96b375",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "f546c16110414d65",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "62f23b9734ad6abc",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "a54463fc41a84d11",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "6f69c6a56c004660",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "20c8e339398f3429",
@@ -2084,6 +2679,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "4ca604c0f35e225b",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "774a1b58e0e8cb87",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "46ad8642342a284e",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "63a98aa68952b5b4",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "5e64f39096e96d19",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "292b07e444a7974c",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -2279,6 +2899,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "0d7f71476a059bb8",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "c1fd18a281fec1f8",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "221ee704cd7e0649",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "07518eac4c7ea753",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "b38c6b0625997136",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "76c053b272323658",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "15a9dee135c2c621",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "9a4046eb0e712d6e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "ca82ae9345e4ee2a",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "cabf38098ea182ec",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -2536,6 +3201,26 @@
       "out": "5c4d6a5b2a9bc5d4",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "c8de31fb117dc834",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "5bdad6e0d5449efd",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "23cfd198dea5b954",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c4d6a5b2a9bc5d4",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "bc662187dc8eaf8a",
@@ -2599,6 +3284,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "3b0156a2a21f9ff4",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "8393efc2790424f5",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "c7219eb531127cac",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "82cf2ed3b48932a4",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "1f4f7c05ca9e109f",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "f6bb54d6e02a47e6",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "4d9d2bfa29c19676",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "ac30511a94a4489c",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "74bd485e493e9579",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "9f32b6f62ba2ec7b",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "df1cf9f3b367fd5a",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -2725,9 +3460,54 @@
       "en": "62e93b62553d9e3c",
       "out": "7cf9d9d919e50525",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "5d7659a583cb1f84",
+      "human": false
     }
   },
   "hi": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "97ccd70c46baafcf",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "46c8b1e4fba7653d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "cb5593abbf571477",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "56465cfaa10052c8",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "8c42302b2868a693",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "4c7a1da59b9e5ca1",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "5f7199ba8043878f",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "57519fe53e813701",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "f8da0d3a89388a29",
@@ -2766,6 +3546,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "c7bb12a90d7d0992",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "9c212559a06c0759",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "52f7995503f31e02",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "75af19d6b17f3f05",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "7134ee076a18c491",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "f4a531a9e3dd2dc9",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -2961,6 +3766,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "c37ee998e15a8ed2",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "7301d2bd97d01cf1",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "32f99153a12eaf86",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "499378f937af2033",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "3f1fe586bb701990",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "7365f8e845f43790",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "58c0e42148614581",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "9259398cfa698f49",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "0237b4b50f93aee0",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "cf7494d0a1093eb9",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -3218,6 +4068,26 @@
       "out": "b3e000d6ed4208fc",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "a43f9f281c53a11d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "39323ea527f8d043",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "054377c7e6a613d5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b3e000d6ed4208fc",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "04f71b87472fcff9",
@@ -3281,6 +4151,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "735c0e2305523404",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "f749ad730846f606",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "51cf487c4ea58a12",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "17b18e696db4b2e3",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "2c662bba465007df",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "60205e6bb6de2dc9",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "8b52535f4f7c4e46",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "29657881f95d046e",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "36fa769864db358a",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "8b12ed3b1303dccb",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "0365335824bc1f5a",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -3407,9 +4327,54 @@
       "en": "62e93b62553d9e3c",
       "out": "f66d1c6e31630a94",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "326428d26c4ae38d",
+      "human": false
     }
   },
   "id": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "1332300549013d3c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "1090d7fbb8b5875f",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "0b298cd6a15afd40",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "b9ce73500b209f9d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "8fbf0b61c69c61a1",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "6d55c365f63863b2",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "605b031ae7b6bd47",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "63a82918b038b3a0",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "c0f9c88f4b8cbb5c",
@@ -3448,6 +4413,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "480f03817d675dd7",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "bfb0d0b16e7c6cca",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "b093ec649ad86550",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "fe45db662fcaddb7",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "d25d48ed1bf322ec",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "2f4ca2f23e0035a6",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -3643,6 +4633,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ab16ca72b9e71c1a",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "2a951792f6f82016",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "78438506828a3667",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "58beaa8a142bfdb3",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "e535b458d4b7c9d9",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "46ce91e3a4604afd",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "9496fa7abccf1795",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "237634a3f8fab593",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "8edbf42d7d4ed20a",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "d87ef0fce25db16b",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -3900,6 +4935,26 @@
       "out": "16777a4aebb85e9f",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "04cde8c234389766",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "ce7f9094cbe463ac",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "54bd006382d4fd6d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "16777a4aebb85e9f",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "d7f2cb5d326110bd",
@@ -3963,6 +5018,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "431ea554360f73cb",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "4fb4e4edd6f6d352",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "953567155bfc890f",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "9f70c3b4fd00ef54",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "235720706df58423",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "3704a2b31b209617",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "cc746c0cb324e677",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "fb5026524793ddc9",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "2964f62af7ed760d",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "23f909a16d3cc550",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "fc1d2038a62c0e92",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -4089,9 +5194,54 @@
       "en": "62e93b62553d9e3c",
       "out": "edaf1a2ec952f538",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "3f651666da53af69",
+      "human": false
     }
   },
   "it": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "e44cf72552147bf4",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "e51e71b82d6970d6",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "ce999f0c94445900",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "4b4a4d7febb3e351",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "9f63429ecba84180",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "40a6b2d3e989917c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "cbaff330761339fb",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "10044904e1bed2a5",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "1b735e8eaa806321",
@@ -4130,6 +5280,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "d7d87d9d9e95bd1d",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "c907c29f92974b11",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "0d4308b38080cf36",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "a501a2372f786d2c",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "e8000d17cf3cc9a1",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "07d47c147eed52d2",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -4325,6 +5500,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "14f933d76c63735a",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "a7f0aa8056470b65",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "da0852bb03e056d3",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "5dd81658845edf1f",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "d39669851fec034d",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "9edba8489fba1713",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "e29fed2e5196d5c1",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "a17e25195099a9ca",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "ec28f1ce5d0e73e5",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "b0cadb6656c8c404",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -4582,6 +5802,26 @@
       "out": "5c54033dbc67a0a9",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "ee43bfcec5ff90b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "ac519ddef3659073",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "aafd729c3a8f94b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c54033dbc67a0a9",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "1e79bbe808fbfc7e",
@@ -4645,6 +5885,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "76cf8c16ad9db89b",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "bd76eb1313bdad72",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "daa23ba96a446cff",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "b2498dd2e6ac35f3",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "0b72a5d590be5d0b",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "41e532c4ad2d4016",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "b465d00ccdf1d0b3",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "6a9a184601b1d097",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "21ac225b5209401c",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "6413c2476d86a63a",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "bb9c4880029d2ab0",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -4771,9 +6061,54 @@
       "en": "62e93b62553d9e3c",
       "out": "c01a56e196ee988a",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "e51467e8e2376865",
+      "human": false
     }
   },
   "ja": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "90ee927387928d8a",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "7d19eba67971d932",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "da92a24b27a33ac9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "64e6ced162da714c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "394c44821faad65e",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "1018ecac51d559f4",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "33b36dcd29c0731c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "2c27fc95a01be187",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "7d93eca58ab214f8",
@@ -4812,6 +6147,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "d6188c1846ebb640",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "0e45d327f3247745",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "82933b9b55519bb3",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "43aa932197f8fd16",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "0785fdc007d79b82",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "d4c73ac5915bef22",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -5007,6 +6367,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "b78cabc9072904e6",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "3324035e235f0672",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "4afc950eb5a4524e",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "87e9547c526c0e1c",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "b17df115e55ee030",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "15921c0b6589aff7",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "e0ef22eef1dac7e2",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "77f53aec69325bfa",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "68f2f7d5e20ee080",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "d1c1fb008e8e3958",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -5264,6 +6669,26 @@
       "out": "f8c4f8af9e49f074",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "8e8766517fa70f7b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "7f25f05fe2f2cb69",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "8006cd07a0b3b676",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "f8c4f8af9e49f074",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c465f44565a194e9",
@@ -5327,6 +6752,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "4f3e203ec61f83b5",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "20e8dfd05f7dbd8c",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "ee1320c9dac3e95d",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "13038542c4c815a9",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "eca9997e7eb27340",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "f6132b1144f0f4d4",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "b114b0efc8ca6d95",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "64721ad537ede678",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "43b731d35da6d2a0",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "892c1f595502098c",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "51f9a64e381f1709",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -5453,9 +6928,54 @@
       "en": "62e93b62553d9e3c",
       "out": "76e27f433df0d23a",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "06e31f08b4626443",
+      "human": false
     }
   },
   "ko": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "86550cbdad07b3b4",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "462b11675dcfbc1c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "65aeadb18c5927fd",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "b2d342e2420c8763",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "9b044945170de8e0",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "5525bb0e765fbfb4",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "126538f3c9ea94f9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "12866407a29a67c4",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "27101b923da4dae8",
@@ -5494,6 +7014,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "7ddda45a0fba8262",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "4ea51551345533ac",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "ea50513c18a827a3",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "b359b0473eec8fa2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "ce8fa49f5ab45f04",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "c9a8e323202070a8",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -5689,6 +7234,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a0814e6008ed2677",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "83809e815f95b714",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "372abc306e4b0ae7",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "40ef46df3e6a9aaf",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "9458abd14e5f01cf",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "bfef30a56d44adab",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "ca07155373d4b3fb",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "b16b71314fd6005c",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "71f443a702afef4c",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "5483e416e0d89350",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -5946,6 +7536,26 @@
       "out": "9ed688f7229d1a26",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "542d7f12d34dc44d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "4c18fda12abb7921",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "74e4c4ea8d1ec8c5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "9ed688f7229d1a26",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "17c291fe1fb0dc63",
@@ -6009,6 +7619,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "b4709dc6ce7a6ed7",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "0ccd5b593326fc51",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "896a76efd0ae3547",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "f9884684d6cd0e77",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "5f0b88f8d1d90605",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "8787cb68a518a668",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "e418d5314c47261f",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "8600ebea27f65a64",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "7cd9a06287a2a1ca",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "7605b2a7a08eeee3",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "7d5318efd0ba553c",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -6135,9 +7795,54 @@
       "en": "62e93b62553d9e3c",
       "out": "40b730e21f85c755",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "17827723aa8c746a",
+      "human": false
     }
   },
   "nl": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "473b0e0222f9149d",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "c763995ceeba2a4c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "f5def5df9c0db204",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "52b53b8e467a6cf7",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "bd343911fc391ad8",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "5ea0c0e99d877107",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "b0bb3a392454a463",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "2792cce4a3ef6a33",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "2443eadb443deb00",
@@ -6176,6 +7881,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "fd4431846cb6d398",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "81478886b2090370",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "2543b2f1eb6a43c2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "dcf50adff87da8c4",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "409e78593eed07c8",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "7ea13dafd063ac82",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -6371,6 +8101,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "0afa2a38b7b457d3",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "1848dc497d49b48e",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "35cb411ed49f74af",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "02fe673e1fd49653",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "2b444498d9a6c47e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "6a51507941ec34a3",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "56f4ce4a6aafc4a2",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "e0de999bf3256d46",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "7feb6c3c9093e0f4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "f0f39b92c805e8f8",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -6628,6 +8403,26 @@
       "out": "3a509f36912951f3",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "2ced04b9b2e0710e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "3055e7642c0ce8c8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "98bf55ea352f176a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "3a509f36912951f3",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "01c7407fe00d0a23",
@@ -6691,6 +8486,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "ddb8dd700825133b",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "76b639fe3f85c6c5",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "56020cdb87bd1334",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "7e93d3cb29f00b85",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "f31c09e166a41910",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "b9e0a1108ec04632",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "98c4c3a3f3d8ae9e",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "90f07b31e64245f4",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "a0ea3fb126f6fa93",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "08b5dc2d362a2b6a",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "fc1d2038a62c0e92",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -6817,9 +8662,54 @@
       "en": "62e93b62553d9e3c",
       "out": "fabe7b38a19b4432",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "a7778236eb1a2554",
+      "human": false
     }
   },
   "pl": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "ae10acbbac7dd121",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "d4e7952a82fdf7e9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "3a89f5eef7938977",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "271ef2d095b6ee09",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "32b81558005cb4ab",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "d1a9f1d2663030d9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "2413656f9a0b149f",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "1dd331515ca3d12d",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "ffc6a5ae6bdc10aa",
@@ -6858,6 +8748,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "6790f1074f530132",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "b73a53476e2bf3a6",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "b741140e76d4808b",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "e32bcb6c0d99e273",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "dabbf51bdd8b1862",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "acba546f26b8a151",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -7053,6 +8968,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a896d009b4157983",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "a55dd47a3ed0db22",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "5e09b744c5328eac",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "1705c4cfa942d98d",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "41c491f66075ba87",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "8b1bf902de12233e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "1221a1bd3f6e0e1d",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "549562a3cc9042a4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "8b64ca9e314fd09d",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "6b3661e6f46dea1f",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -7310,6 +9270,26 @@
       "out": "448504b6d7a0a33a",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "e7ea0698b404a506",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "a6f4b73dc359ab97",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "e45e69247c6f3fe1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "448504b6d7a0a33a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6c75a9e552d8d86",
@@ -7373,6 +9353,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "2cac768ad96e400e",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "b3419385d29e9418",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "bba9a5b0a3d19983",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "d9cc9dceb880b265",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "2de79bc0c1f5772b",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "5bd23f78b9c374ba",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "361d87b039dcbb44",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "29d0a2f58cf7a891",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "267e1b8b49e2981b",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "0c2345d0513acdf9",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "5f353412d5f022f4",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -7499,9 +9529,54 @@
       "en": "62e93b62553d9e3c",
       "out": "3b0bedeba828d157",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "5649da5961737fd8",
+      "human": false
     }
   },
   "pt": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "e70e7dfac994e867",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "0d8e3dd54999c086",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "7b45911cafcec84c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "832b78de708a9dd2",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "8fef1845851498ed",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "4b856344471e6ca9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "7a054d57e471928e",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "f75b90a00ec416cf",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "3f72c175438b1712",
@@ -7540,6 +9615,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "e503eba6360e0923",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "8fc7ad02dc9a0be5",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "07e0353d006cce2b",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "5ad431e44ac00a5c",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "6aaeddeca1b7aa43",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "7e3afe4f95125074",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -7735,6 +9835,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ac772e2cae84937b",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "d996e55a744e03ad",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "f4d7b86decf26d3c",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "7868e077ca885958",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "68233cf2e4bf19d1",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "91361e2d46b335e8",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "e64945947da2c24a",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "d27134c408fb038b",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "91545f9d10dfc9c5",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "65ee09f3ca740682",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -7992,6 +10137,26 @@
       "out": "97283c96b8b491e6",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "78a9e87176d127e0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "ad98a790a378c6bf",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "4b847d6f27ea21d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "97283c96b8b491e6",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "b73c15f72ece4341",
@@ -8055,6 +10220,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "440edd5dab527c0f",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "ce8d08a87b9ee5ca",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "83fca072516f32d9",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "e86dd7dcd770d60e",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "ab60eb27ed3a1603",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "41370b191ae6b5c2",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "88494112689b3b72",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "55eeb4c55c44972c",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "0ea97f7c09d0a31a",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "a9270080588fcff8",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "627bbdaf4798d357",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -8181,9 +10396,54 @@
       "en": "62e93b62553d9e3c",
       "out": "5f97cfa2d56add11",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "dadf859cbe8e4efc",
+      "human": false
     }
   },
   "ru": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "696582b838baf4ad",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "135fb07d8edd0132",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "f7ac06eb757588df",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "02bf7495161c1e58",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "2bd5d1954a58b2bb",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "10f18c9806a2fa4a",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "85ac635ee49ab6ee",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "40ae2ed03626ae81",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "f525b15211b822e2",
@@ -8222,6 +10482,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "3ab2e753dd467d2f",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "703582b9fc6afca8",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "fafe0b33e0638759",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "373daf06367cd81b",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "23481cdd834a0560",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "a7067d410fcd3cb0",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -8417,6 +10702,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a167e3d56ec21f6e",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "ad55a84a173406c2",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "4c1147019be23f46",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "6d3eef4c6bc068d9",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "acf3d8b61f370638",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "5a6d315f06345c8d",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "6ef739e89970c274",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "35fb4df84e86bd68",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "2964f73b30ec01af",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "7c50a20c647488dd",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -8674,6 +11004,26 @@
       "out": "b1d643fabcb0ee47",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "cd1d78927cc75e83",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "8ca7ece35517560a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "21e8c8c5abdc39d1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d643fabcb0ee47",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "a7aecde614fb0b19",
@@ -8737,6 +11087,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a004d7334bafa48b",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "993abbdd2008ed22",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "cc3e6ee2d25a08ff",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "f6aa695cc86cdf5a",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "58c4fce1ab5999fb",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "2061cdd8d8eabb78",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "6fff635c906e586a",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "52dc366a2a2095cb",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "c625bcf33ac6e9fa",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "7d1054bf6bc78726",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "846583b3aad428fa",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -8863,9 +11263,54 @@
       "en": "62e93b62553d9e3c",
       "out": "e664a969c0899c9a",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "1c1c733b081dcade",
+      "human": false
     }
   },
   "th": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "cd9bf699dc04536b",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "c1241dd3b88d2052",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "7bfd825539dee621",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "f2ef84774af854d6",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "aaa08e0c7476a216",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "b3664c007d93a5c3",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "df27b3e3e26e6dcd",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "8dcfaaf6540f2fd6",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "36c0c2924ce7bf47",
@@ -8904,6 +11349,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "bc591b2f547e55cb",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "39ab45d608c116c4",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "d40e4b3ff8645a1d",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "7cb65f2d93bbcfea",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "7fad2709a88fac8a",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "bfe201de93d3ee7a",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -9099,6 +11569,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "12960614e4f037ac",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "22ad08f61ddcedab",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "8d048b03dd9b5400",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "9f659edd9571931e",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "356617ea14bdbcda",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "ee1f3173a459ee73",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "4901c43ebbc78213",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "cc51507efc0453b4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "d2f7790d06b63a5c",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "5302c1051be5c40a",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -9356,6 +11871,26 @@
       "out": "b14405dbf4424520",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "7b1161b7509c4c66",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "0fee58e950c7df8c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "092bf2a777fa0c3e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b14405dbf4424520",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "830d9579cf41e637",
@@ -9419,6 +11954,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "c528d30341ec14a7",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "4830d33da352d3ac",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "33dcec09db9c6673",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "10016529dd148bfc",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "ff9dbefe2357ca67",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "6801c75c67ed6487",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "e484ee38842998a1",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "de96f81bd025fb34",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "9647a2d187463b88",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "8ade6b3c27f49156",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "d9c0c0523bb6e7db",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -9545,9 +12130,54 @@
       "en": "62e93b62553d9e3c",
       "out": "f00a3cff970f2e45",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "fc5e7a0bb22a32ef",
+      "human": false
     }
   },
   "tr": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "fd50df1dc6e0b7ae",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "a07ba9451ee8c542",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "9406937f04494d2b",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "1e1811458278cd33",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "3a36d45cf6cb72f3",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "6140aea3ca2b6903",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "8759d3d1dbdba527",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "050383cbd926c593",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "ec7de5471db7adb2",
@@ -9586,6 +12216,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "14eb2a9208c4dae2",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "762f5db86c058c35",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "068b03f4adfdb268",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "474a4eb9ca2e7fab",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "59cd0e20a29a4dce",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "a46e2be06148b224",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -9781,6 +12436,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc555f6c0137426b",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "4a1d284750488049",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "c84bc96fbaf4abfb",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "43eef4d1acd77665",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "696d7c4839d0c304",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "219170f21480d701",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "2e50abf831b959c4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "a6f5d10e4ca3efc4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "8b622eb1b6664e06",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "f68697f7aaec9d77",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -10038,6 +12738,26 @@
       "out": "6de6932cad860f0b",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "ec231f2698489ffa",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "dbae7ea8322fa4d3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "3265d82fc668b82d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "6de6932cad860f0b",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "f25ebbc2a2f0fe3f",
@@ -10101,6 +12821,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "9a99b80ffe4588a6",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "c26e2e587a709a89",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "daef785ad0d3648b",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "d7d156068f583a09",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "76096f2047ed3212",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "eb33a6e5c57ea350",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "5bff134c50a9e79e",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "bd2dd49c35ed0f54",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "34a034b2512c0576",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "63e93301b1403458",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "ad3f098ef6203898",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -10227,9 +12997,54 @@
       "en": "62e93b62553d9e3c",
       "out": "f0ebf567ffdc2acc",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "56ebdd2ca40e31cf",
+      "human": false
     }
   },
   "vi": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "43f8496e431196a5",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "59479c7e565dfef5",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "e5f2c05d4d41e243",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "5dbabd008def88b5",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "5b7ae47c37d685d9",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "3bf33b34b6bf5096",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "744a6e307cd7c411",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "4aa76ed3d47f23ac",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "d145200ff139b664",
@@ -10268,6 +13083,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "3fbdd5577059029d",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "3861456ffa56173f",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "b8ff86cf2fb3409b",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "dd401e3bbd71f8aa",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "358e0ef7d6d3a6f4",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "e7c1b5641fd7882b",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -10463,6 +13303,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "da75ad664e11ed6d",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "67c295595093b0d8",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "3fd170c566c54322",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "21784f00319b7240",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "a2dc009a96444e4e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "87981ffa41091192",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "2bf23f297d322b8b",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "3594b2309474996f",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "4b812aeaa6ac1d0e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "8e46e488809a75b5",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -10720,6 +13605,26 @@
       "out": "34c2dc0fc1abb65a",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "05bd0cd9a0eaa44f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "a7c631c115df5787",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "f2afcef5312a54d8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "34c2dc0fc1abb65a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "6c2ebf974cbc1602",
@@ -10783,6 +13688,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "77466cf7cca59eb3",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "04806c4bb495872a",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "3f5405d8fd24a874",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "318a846df6228cfa",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "81524397ac72c7bb",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "07e4836a9381d65b",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "90e8b189a903502b",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "a1b9426df3824c82",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "bb3f370d92e7e5e1",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "d39112c6e30d1fd2",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "e7baf7f1ea520779",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -10909,9 +13864,54 @@
       "en": "62e93b62553d9e3c",
       "out": "8d9abd0363b3d14d",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "b1e62948c607d208",
+      "human": false
     }
   },
   "zh-Hans": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "3bbd768073b11e76",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "4e4041e53dc071bd",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "3d2f222b73c31eb6",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "b6cd0d3efa8415c0",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "72ecee6eda17f890",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "c659a0063229ddd0",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "004a02e8b7004eae",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "8281dbdafd8ca261",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "bd4f024df0439f3a",
@@ -10950,6 +13950,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "068feb4376d09a47",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "3bb78af21bc3b916",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "63e2b629da88932f",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "4de29360b255ad6c",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "e5a01a186898cc14",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "11928a67dca306a4",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -11145,6 +14170,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ab9c866327a76d1f",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "465693883d93aa52",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "602c808610406686",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "2cb9bb56d18855a2",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "654a8e159ebe1fd4",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "f387c1dd347a3cf2",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "7740bd0e2fcf1e85",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "55cf8b8b7b192145",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "00e2250d556c19e5",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "aece9c32accd40f3",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -11402,6 +14472,26 @@
       "out": "b1d5b344958a9876",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "1250749ea61f3ae0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "33863fde3895ef8c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "00725dbcacc746ef",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d5b344958a9876",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6cc7d918da643d5",
@@ -11465,6 +14555,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "58119294c1fb684e",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "8c224e7c58c41ce8",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "3a0e5d771a9aefff",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "88e06284c9f2b522",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "4e7834a5b2098170",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "d651a7ca2e849649",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "81651d309e0e0940",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "c80876368b12a292",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "6f5d7e872800a4be",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "d43355d6bbdbcffa",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "3ea42413583117ae",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -11591,9 +14731,54 @@
       "en": "62e93b62553d9e3c",
       "out": "095bb764f517b114",
       "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "498ace6f10509730",
+      "human": false
     }
   },
   "zh-Hant": {
+    "entries.a-cleaner-line-for-your-voice.p1": {
+      "en": "7db889046074ce14",
+      "out": "47ba1ad58d8a6015",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p2": {
+      "en": "b046fc60dd8ef4ff",
+      "out": "fb2665993b6e2feb",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p3": {
+      "en": "128404f9a7e0dadf",
+      "out": "8932dc2465b9633c",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p4": {
+      "en": "116cbd5234cf28cf",
+      "out": "ffb41db79d4ab955",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p5": {
+      "en": "3e7fc36dedb661c6",
+      "out": "2739d76c8c038b38",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.p6": {
+      "en": "ad07f27fe28d38bd",
+      "out": "7c912859237badca",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.summary": {
+      "en": "9d31819987f0abb1",
+      "out": "7f296d1023340573",
+      "human": false
+    },
+    "entries.a-cleaner-line-for-your-voice.title": {
+      "en": "e7ac26b5a63576c2",
+      "out": "502df7c13b4e678e",
+      "human": false
+    },
     "entries.a-clearer-settings-page.p1": {
       "en": "9aca5273ae7fc745",
       "out": "e20ab09374e1cb43",
@@ -11632,6 +14817,31 @@
     "entries.a-loopback-input-is-never-your-microphone.title": {
       "en": "2f414191094f45d4",
       "out": "bad33ad0dd296a43",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p1": {
+      "en": "d8391f6360beace3",
+      "out": "022135787f4c2b88",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p2": {
+      "en": "46c2d9185f7ee8e2",
+      "out": "816a7d4878caf856",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.p3": {
+      "en": "2d0a79de2a7171ed",
+      "out": "0c56b2fc83009e20",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.summary": {
+      "en": "f08ef9e9b790fc88",
+      "out": "8478337abf2550b0",
+      "human": false
+    },
+    "entries.a-mic-meter-when-there-are-no-notes.title": {
+      "en": "9a2f6b6fa26d9df1",
+      "out": "ff2d2419a560d9c3",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -11827,6 +15037,51 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "1a0611c266acbb20",
+      "human": false
+    },
+    "entries.music-turned-right-down.p1": {
+      "en": "0985d766539866b8",
+      "out": "d240edb06dd2ce7c",
+      "human": false
+    },
+    "entries.music-turned-right-down.p2": {
+      "en": "ee8bc1333409130d",
+      "out": "5c7560f08bb4b135",
+      "human": false
+    },
+    "entries.music-turned-right-down.summary": {
+      "en": "a1c96e8efbb2ff1e",
+      "out": "3c3d91282599972b",
+      "human": false
+    },
+    "entries.music-turned-right-down.title": {
+      "en": "a3078485aaa299e5",
+      "out": "b3bf9165d1d0282e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p1": {
+      "en": "9a4104db90e8300d",
+      "out": "c197ec838d7fabad",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p2": {
+      "en": "f14f8e8c4a55af08",
+      "out": "a361f0a23da312de",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.p3": {
+      "en": "3339ff846a27c580",
+      "out": "7254026aec82cdab",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.summary": {
+      "en": "bc2bb70caa30c37b",
+      "out": "c817dce6b702d78e",
+      "human": false
+    },
+    "entries.notes-go-red-only-when-you-sing-them-off.title": {
+      "en": "3fd37078dcdc4474",
+      "out": "ae865699ea808081",
       "human": false
     },
     "entries.onkey-in-your-language.p1": {
@@ -12084,6 +15339,26 @@
       "out": "0ba896daafff466c",
       "human": false
     },
+    "entries.small-fixes-0-3-2.p1": {
+      "en": "916a9680713b5c4c",
+      "out": "c13a9bd26e807402",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.p2": {
+      "en": "3e1dcb26ffe3e3f9",
+      "out": "7c93d42ab7db0f67",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "186abb4a30758c04",
+      "human": false
+    },
+    "entries.small-fixes-0-3-2.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "0ba896daafff466c",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "081297cc0abcf450",
@@ -12147,6 +15422,56 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "516d3944a756edfa",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.p1": {
+      "en": "bb371a7b62ee8a07",
+      "out": "295d2e4395b1466d",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.summary": {
+      "en": "db73efd226e5c09c",
+      "out": "21d64a5e6d8c1bbd",
+      "human": false
+    },
+    "entries.the-right-lyrics-for-a-single.title": {
+      "en": "172e1161b4b5724a",
+      "out": "686833b201270590",
+      "human": false
+    },
+    "entries.tuner.p1": {
+      "en": "d64116782c31b478",
+      "out": "fcd91eddf733145e",
+      "human": false
+    },
+    "entries.tuner.p2": {
+      "en": "90987d345d2ec111",
+      "out": "032626509892d470",
+      "human": false
+    },
+    "entries.tuner.p3": {
+      "en": "14afd5ab7eef8cf9",
+      "out": "5da7cd3d24bb59d8",
+      "human": false
+    },
+    "entries.tuner.p4": {
+      "en": "6d537c81830cbce1",
+      "out": "32d82b5c4d96e6e0",
+      "human": false
+    },
+    "entries.tuner.p5": {
+      "en": "fb52459e87bf1397",
+      "out": "dc9aa90728aad3d3",
+      "human": false
+    },
+    "entries.tuner.summary": {
+      "en": "fe5ca830309d052e",
+      "out": "ba73728dd89fc018",
+      "human": false
+    },
+    "entries.tuner.title": {
+      "en": "fc1d2038a62c0e92",
+      "out": "dcf50a34639cd6a0",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -12272,6 +15597,11 @@
     "releases.0-3-1.note": {
       "en": "62e93b62553d9e3c",
       "out": "26a9e7b281a06ea4",
+      "human": false
+    },
+    "releases.0-3-2.note": {
+      "en": "6185bcb1141a76aa",
+      "out": "f588753e3e2d1806",
       "human": false
     }
   }

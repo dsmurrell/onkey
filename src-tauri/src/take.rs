@@ -394,7 +394,7 @@ impl Take {
         self.quiet_at.resize(newest - k, true);
         self.quiet_at.extend(std::iter::repeat(self.music_quiet).take(k));
         // (music too quiet to tell from what the mic hears: no live line)
-        let shown = self.live.push(&fs);
+        let shown = self.live.push(&fs, self.speakers);
         let music_quiet = self.music_quiet;
         self.usr.extend(shown.into_iter().map(|v| if music_quiet { f32::NAN } else { v }));
         self.usr_done = newest;
@@ -868,6 +868,11 @@ impl Take {
         let mut ev = json!({"type": "update", "version": version, "tap_now": self.seconds() / FRAME_S, "heard": self.heard,
             "song_offset": self.song_offset, "lag": self.lag, "score": score.map(|s| s.round()), "blind": self.blind,
             "aligned": self.aligned, "locking": self.locking()});
+        // how loud the mic is now, in dB over the room's background, whatever the sound (the mic meter shown
+        // while there are no notes: sung, spoken or shouted, it moves)
+        if let Some(db) = self.live.loudness_db() {
+            ev["mic"] = json!((db * 10.0).round() / 10.0);
+        }
         // how loud you are now, in dB over the room's background (only while you're heard singing)
         if self.usr.last().is_some_and(|v| !v.is_nan()) {
             if let Some(&r) = self.live.rms_hist.last() {
@@ -968,7 +973,46 @@ pub struct LivePitch {
     n: usize,
     /// the last frame's pure tone (MIDI or NaN)
     tone: f32,
+    /// the line's last frame: its pitch (MIDI) and which frame it was (counted as `n`), for keeping a note going
+    line: Option<(f32, usize)>,
+    /// how many frames in a row have been put back down from an overtone (see OVERTONES)
+    slips: usize,
 }
+
+/// Keeping a note going. CREPE-tiny dips under 0.45 for a frame or three in the middle of a held note, mostly
+/// with the right pitch (on 20 recorded takes, 79% of the gaps inside sung notes were frames it was 0.25-0.45 sure
+/// of), and each dip was a break in the line: 39 a minute of singing. So a frame it is only fairly sure of is
+/// shown too when it carries on from the line: within KEEP_SEMIS of the line's last frame, at most KEEP_FRAMES
+/// back. How loud that frame must be depends on whether the song can reach the mic: over Bluetooth headphones it
+/// can't, so the noise gate is enough; with wired output or speakers what the echo canceller leaves of the song
+/// is unsure frames too, but quiet ones, so there the frame must be CAREFUL_OVER times the gate (at 4x, music
+/// alone draws no more line than before; at 1x it drew half as much again).
+/// Measured by lab/bench/live-line (README there; sweep.py's "split" is this rule): breaks 39 -> 19 a minute on
+/// headphones, 65 -> 45 over speakers, the right-note share and the line with nobody singing unchanged.
+const KEEP_CONF: f32 = 0.25;
+const KEEP_SEMIS: f32 = 2.0;
+const KEEP_FRAMES: usize = 5;
+const CAREFUL_OVER: f32 = 4.0;
+
+/// How sure the model must be of the frame a line begins on (a line begins when its last frame is more than
+/// KEEP_FRAMES back); once going, 0.45 as before. Most stray bits of line (a few frames on their own, far from
+/// any note) begin on a frame it was 0.45-0.6 sure of: at 0.6 they went from 1.3 to 0.1 a minute on headphones,
+/// and music alone over speakers drew 17% of a line where it drew 24%, for breaks 19 -> 22 a minute; past 0.6
+/// the breaks rise fast and the stray bits don't fall further (lab/bench/live-line/sweep.py, 19 Nov 2026).
+const START_CONF: f32 = 0.6;
+
+/// Overtone slips. On a low note CREPE-tiny sometimes takes the 3rd overtone for the note (an octave and a fifth
+/// up: +19 semitones), less often the 5th (+28) or 6th (+31): the bottom of a low voice is weak in a laptop's mic,
+/// and a frame holds only five cycles of an E2. The lane forgives whole octaves, so what was left was a line a
+/// fifth off, drawn red, on a note sung right: 3.1% of frames below A2 on 20 recorded takes, 0.8% with this.
+/// A frame that lands one of these intervals (within SLIP_TOL) above the line's last frame is the same note
+/// misheard, and is put back down by that interval. For at most SLIP_FRAMES in a row: nobody leaps an octave and
+/// a fifth and back within a hundredth of a second, but someone might leap there and stay, and then it's theirs.
+/// Only a slip in the middle of a line is caught: a note misheard from its first frame has nothing to be compared
+/// with. Whole octaves are left alone (the lane and the scoring fold them anyway).
+const OVERTONES: [f32; 3] = [19.0, 28.0, 31.0];
+const SLIP_TOL: f32 = 0.7;
+const SLIP_FRAMES: usize = 15;
 
 impl LivePitch {
     /// Frames judged so far.
@@ -981,25 +1025,62 @@ impl LivePitch {
         (3.0 * dsp::percentile(&self.rms_hist, 5.0)).clamp(0.002, 0.015)
     }
 
-    /// The next frames, in order: the pitch shown for each (NaN: none).
-    pub fn push(&mut self, fs: &[crate::pitch::Frame]) -> Vec<f32> {
+    /// How loud the mic is now, in dB over the noise gate: the loudest of the last 0.1 s (a frame alone can fall
+    /// in the dip between two syllables). None before any frame.
+    pub fn loudness_db(&self) -> Option<f32> {
+        let recent = &self.rms_hist[self.rms_hist.len().saturating_sub(10)..];
+        let peak = recent.iter().copied().fold(f32::NAN, f32::max);
+        if peak.is_nan() { return None; }
+        Some(20.0 * (peak / self.floor()).max(1e-6).log10())
+    }
+
+    /// The next frames, in order: the pitch shown for each (NaN: none). `careful`: the song can reach the mic
+    /// (wired output or speakers: Take::speakers), so a note is kept going only through loud frames (KEEP_CONF).
+    pub fn push(&mut self, fs: &[crate::pitch::Frame], careful: bool) -> Vec<f32> {
         self.rms_hist.extend(fs.iter().map(|f| f.rms));
         if self.rms_hist.len() > 3000 {
             let cut = self.rms_hist.len() - 3000;
             self.rms_hist.drain(..cut);
         }
         let floor = self.floor();
+        let first = self.n;
         self.n += fs.len();
-        fs.iter().map(|f| {
+        let keep_over = floor * if careful { CAREFUL_OVER } else { 1.0 };
+        fs.iter().enumerate().map(|(k, f)| {
+            let i = first + k;
             let t1 = std::mem::replace(&mut self.tone, f.tone);
             // 28-96: E1 to C7, any voice
-            if f.confidence >= 0.45 && f.rms >= floor && (28.0..=96.0).contains(&f.midi) {
-                return f.midi;
+            let voice = (28.0..=96.0).contains(&f.midi);
+            let going = self.line.is_some_and(|(_, at)| i - at <= KEEP_FRAMES);
+            // an overtone of the line's note: the note itself (see OVERTONES)
+            let mut midi = f.midi;
+            let mut slip = false;
+            if let (true, Some((last, _))) = (going && voice && f.confidence >= KEEP_CONF && self.slips < SLIP_FRAMES, self.line) {
+                if let Some(h) = OVERTONES.iter().find(|h| (f.midi - last - **h).abs() <= SLIP_TOL) {
+                    midi -= h;
+                    slip = true;
+                }
             }
-            // a pure tone held steady (two frames in a row within 30 cents): the room's background spreads over the
-            // whole spectrum, so a tone holding half the energy is well above it even when quieter than the gate
-            let steady = (f.tone - t1).abs() <= 0.3;
-            if steady && f.rms >= 0.002 && f.tone <= 96.0 { f.tone } else { f32::NAN }
+            let shown = if f.confidence >= (if going { 0.45 } else { START_CONF }) && f.rms >= floor && voice {
+                midi
+            } else {
+                // a pure tone held steady (two frames in a row within 30 cents): the room's background spreads over
+                // the whole spectrum, so a tone holding half the energy is well above it even when quieter than the gate
+                let steady = (f.tone - t1).abs() <= 0.3;
+                if steady && f.rms >= 0.002 && f.tone <= 96.0 {
+                    f.tone
+                } else if f.confidence >= KEEP_CONF && f.rms >= keep_over && voice
+                    && self.line.is_some_and(|(m, at)| i - at <= KEEP_FRAMES && (midi - m).abs() <= KEEP_SEMIS) {
+                    midi        // the note going on (see KEEP_CONF)
+                } else {
+                    f32::NAN
+                }
+            };
+            if !shown.is_nan() {
+                self.line = Some((shown, i));
+                self.slips = if slip { self.slips + 1 } else { 0 };
+            }
+            shown
         }).collect()
     }
 }

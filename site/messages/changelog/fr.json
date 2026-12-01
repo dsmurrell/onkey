@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Un Accordeur pour travailler des notes seules, et une ligne plus nette et plus stable pour votre voix."
+    },
     "0-3-1": {
       "note": "Envoyez un avis depuis OnKey, et des paroles qui restent calées même quand leur synchronisation a été faite pour une autre version de la chanson."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Accordeur",
+      "summary": "Une nouvelle page Accordeur : chantez ou fredonnez n’importe quelle note, sans chanson en cours, et voyez de quelle note il s’agit et de combien vous êtes à côté. L’idée vient de l’avis d’une personne qui chante.",
+      "p1": "Il affiche le nom de la note, de combien de cents vous êtes trop haut ou trop bas, et la hauteur de votre voix sur les dernières secondes",
+      "p2": "Cliquez sur une note pour l’entendre et la viser, ou appuyez sur Donnez-moi une note",
+      "p3": "Entraînez-vous avec des exercices : cinq notes en montant puis en redescendant, un arpège et un saut d’octave, chaque note tenue à son tour, avec le nombre de notes réussies et l’écart de chacune",
+      "p4": "Choisissez combien de temps chaque note est tenue, de 1 à 5 secondes",
+      "p5": "Astuce : essayez les yeux fermés"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Une ligne plus nette pour votre voix",
+      "summary": "La ligne qui montre votre chant sur une chanson apprise est plus stable et plus nette : elle montre votre voix, et non les erreurs du détecteur de hauteur.",
+      "p1": "Une note tenue ne se morcelle plus : il y a environ deux fois moins de trous",
+      "p2": "Les petits bouts de ligne isolés dus au bruit de fond ont disparu",
+      "p3": "Les notes graves qui étaient parfois tracées une quinte trop haut, et marquées en rouge alors que vous les chantiez juste, se placent maintenant sur la note",
+      "p4": "La ligne est tracée en courbe lisse, et la bille en est l’extrémité avant ; lors d’un saut rapide entre deux notes, elle s’efface puis réapparaît là où vous arrivez",
+      "p5": "En Souple, la ligne se pose sur la note quand vous en êtes proche. En Soutenu et en Pro, elle est tracée exactement là où se trouve votre voix : elle n’a donc jamais l’air juste quand le score vous dit un peu à côté. Chaque niveau l’indique dans les Réglages",
+      "p6": "Votre score pour une chanson est calculé exactement comme avant"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Un indicateur de micro quand il n’y a pas de notes",
+      "summary": "Pendant qu’une chanson est apprise à sa première lecture, et dans une prise à l’aveugle, il n’y a pas de notes sur lesquelles chanter. La ligne blanche qui y suivait la hauteur de votre voix a disparu, et un petit indicateur montre qu’OnKey vous entend.",
+      "p1": "Il bouge selon le volume de votre voix, que vous chantiez, fredonniez ou parliez",
+      "p2": "À la première lecture, il est sur la carte Apprentissage de cette chanson ; dans une prise à l’aveugle, juste sous le couloir",
+      "p3": "La note que vous chantez s’allume toujours sur le clavier"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Les notes ne passent au rouge que si vous les chantez à côté",
+      "summary": "La barre d’une note passait au rouge dès que vous en chantiez une partie, mais pas assez pour la rendre verte, même si tout ce que vous chantiez était sur la note. Une note bien chantée que vous terminiez trop tôt, ou que l’interprète arrêtait avant vous, devenait rouge.",
+      "p1": "Le rouge veut maintenant dire que vous étiez à côté de la note pendant au moins un quart de sa durée",
+      "p2": "Le vert ne demande que la partie de la note que l’interprète chante vraiment",
+      "p3": "Vos scores ne changent pas : il s’agit de la couleur des barres"
+    },
+    "music-turned-right-down": {
+      "title": "Musique baissée presque à zéro",
+      "summary": "Quand le volume de l’app de musique était très bas, OnKey ne pouvait pas séparer la chanson de votre voix et ne notait pas la prise. Avec des écouteurs Bluetooth, la chanson n’atteint jamais le micro, ce n’était donc pas nécessaire.",
+      "p1": "Avec des écouteurs Bluetooth, une prise avec la musique baissée presque à zéro est notée comme d’habitude",
+      "p2": "Sur enceintes ou avec des écouteurs filaires, le message s’affiche toujours, et vous pouvez maintenant le fermer"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Les bonnes paroles pour un single",
+      "summary": "Quand un single tout juste sorti n’était pas encore dans la bibliothèque de paroles, OnKey pouvait afficher la chanson d’un autre artiste portant le même titre.",
+      "p1": "Pour un single, les paroles doivent maintenant être du même artiste. Si aucune n’est trouvée, OnKey indique que la chanson n’a pas de paroles, et Chercher à nouveau les trouve dès qu’elles sont ajoutées"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Petites corrections",
+      "summary": "Des choses qui n’étaient pas tout à fait justes, maintenant au point.",
+      "p1": "La suppression de l’écho est toujours active, et son interrupteur a disparu de la page Chanter. Désactivée, elle laissait OnKey prendre la chanson venant de vos enceintes pour votre voix",
+      "p2": "En français, thaï, vietnamien et chinois, les descriptions des niveaux de notation dans les Réglages donnaient la mauvaise marge pour le plein crédit"
+    },
     "send-feedback": {
       "title": "Envoyer un avis",
       "summary": "Dites à Daniel, qui crée OnKey, comment ça se passe : un pouce levé ou baissé et quelques mots, envoyés depuis l’app.",

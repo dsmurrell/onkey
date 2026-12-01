@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { inApp } from "@/lib/session";
+import { inApp, setEchoCancel } from "@/lib/session";
 
 /** Development tools: shown only in a development build started by `./run` (ONKEY_DEV_TOOLS), never in a release.
  *  Each is marked in purple (dashed, "dev") so it's never mistaken for the app itself. */
@@ -57,3 +57,20 @@ export function DevCopy({ label, text }: { label: string; text: () => string | n
   );
 }
 
+
+/** Development tool: echo cancelling off, to test with the song itself playing from speakers (its singer stands in
+ *  for you). For anyone singing it is always on: off, the app takes the song for your voice (on recorded takes,
+ *  music alone drew a pitch line a third of the time). It was a switch on the Sing page until 20 Nov 2026. The
+ *  engine starts every launch with it on (lib.rs: Shared.echo_cancel), so it can't be left off by accident.
+ *  `on`: the engine's status (undefined until it has said). */
+export function DevEchoCancel({ on }: { on: boolean | undefined }) {
+  const dev = useDevTools();
+  if (!dev || on == null) return null;
+  return (
+    <button onClick={() => setEchoCancel(!on)} title="Development tool (not in releases): off, the song from speakers is heard as your voice"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-dashed border-fuchsia-400/70 bg-fuchsia-500/10 px-2.5 py-1 text-xs text-fuchsia-200 transition hover:bg-fuchsia-500/20">
+      <span className="rounded bg-fuchsia-500/30 px-1 text-[10px] font-semibold uppercase tracking-wide text-fuchsia-100">dev</span>
+      Echo cancel {on ? "on" : "off"}
+    </button>
+  );
+}

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { TIMING_CHECK_VERIFIED } from "@/components/TimingCheck";
-import { dismissTimingHint, finishTake, setListeningPaused, learnOf, learnPct, live, playTrack, setBlind, setEchoCancel, skipToSinging, control, type Take, usePlaying, useSession } from "@/lib/session";
+import { DevEchoCancel } from "@/components/Dev";
+import { dismissTimingHint, finishTake, setListeningPaused, learnOf, learnPct, live, playTrack, setBlind, skipToSinging, control, type Take, usePlaying, useSession } from "@/lib/session";
 import { typing } from "@/lib/keys";
 import { clock, fold } from "@/lib/music";
 import { FADE_LEVELS, guide, onGuideLevel } from "@/lib/guideFade";
@@ -433,16 +434,8 @@ export function SingSwitches() {
           {t("live.switches.showNotes")}
         </button>
       )}
-      {status.echo_cancel != null && (
-        <button onClick={() => setEchoCancel(!status.echo_cancel)}
-                title={t("live.switches.echoTitle")}
-                className={`flex items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs transition hover:bg-white/6 ${status.echo_cancel ? "text-ink-300" : "text-ink-100"}`}>
-          <span className={`relative h-4 w-7 rounded-full transition ${status.echo_cancel ? "bg-accent-500" : "bg-ink-500"}`}>
-            <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white transition-all ${status.echo_cancel ? "left-3.5" : "left-0.5"}`} />
-          </span>
-          {t("live.switches.echo")}
-        </button>
-      )}
+      {/* (echo cancelling is always on for singers; switching it off is a development tool: Dev.tsx DevEchoCancel) */}
+      <DevEchoCancel on={status.echo_cancel} />
       {song?.mode === "sing" && <DancerToggle />}
     </div>
   );

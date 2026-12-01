@@ -296,7 +296,11 @@ fn alike(a: &str, b: &str) -> f64 {
 /// The search hit (with synced lyrics) that best matches the artist, title and length: the title must match
 /// well and the length be within `max_off` s. For a video (`album` None) the artist only ranks: a channel can be
 /// named anything. For a record, a hit by another artist must at least belong to the record's album (a cast
-/// recording filed under the show), else it's another song that shares the title.
+/// recording filed under the show), else it's another song that shares the title. A single's album is named
+/// after the song, so there the album proves nothing (every other single with that title has an album of that
+/// name too) and the artist must match: "UNREQUITED" by one artist was given the Korean lyrics of another's
+/// "Unrequited", a single of nearly the same length. Over the 480 songs looked up on one Mac this took away three
+/// songs' lyrics, all three another song's.
 pub fn best_match(hits: &[serde_json::Value], artist: &str, title: &str, duration: f64, max_off: f64,
                   album: Option<&str>) -> Option<usize> {
     hits.iter().enumerate().filter(|(_, h)| h["syncedLyrics"].is_string()).filter_map(|(i, h)| {
@@ -308,7 +312,8 @@ pub fn best_match(hits: &[serde_json::Value], artist: &str, title: &str, duratio
         let by = alike(h["artistName"].as_str().unwrap_or(""), artist);
         // (a track with no artist, e.g. a file in Music, can't be checked this way)
         if let Some(album) = album.filter(|_| !words(artist).is_empty()) {
-            let of_album = ["artistName", "albumName"].iter().any(|k| alike(h[*k].as_str().unwrap_or(""), album) >= 0.5);
+            let single = alike(album, title) >= 0.75;
+            let of_album = !single && ["artistName", "albumName"].iter().any(|k| alike(h[*k].as_str().unwrap_or(""), album) >= 0.5);
             if by < 0.5 && !of_album {
                 return None;
             }
@@ -650,6 +655,15 @@ mod tests {
         let mut h = hit("Kaito Band", "Lantern Song", 226.0);
         h["albumName"] = json!("Neon Nights");
         assert_eq!(best_match(&[h.clone()], "Ada Wren", "Lantern Song", 228.0, 12.0, Some("The Very Best Of")), None);
+        // a single (its album named after the song): another artist's single with the same title and nearly the
+        // same length is another song, though its album has that name too
+        let mut other = hit("Swai", "Unrequited", 225.0);
+        other["albumName"] = json!("Unrequited");
+        assert_eq!(best_match(&[other.clone()], "mwahlay", "UNREQUITED", 222.6, 12.0, Some("UNREQUITED")), None);
+        // ... and the single's own entry, among them, is found
+        let mut own = hit("mwahlay", "UNREQUITED", 223.0);
+        own["albumName"] = json!("UNREQUITED");
+        assert_eq!(best_match(&[other, own], "mwahlay", "UNREQUITED", 222.6, 12.0, Some("UNREQUITED")), Some(1));
         // a track with no artist or album (a file in Music): the title and length decide
         assert_eq!(best_match(&[h], "", "Lantern Song", 228.0, 12.0, Some("")), Some(0));
         // "- From ..." in the hit's title still matches

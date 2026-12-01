@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Stroik do ćwiczenia pojedynczych dźwięków oraz czystsza, stabilniejsza linia Twojego głosu."
+    },
     "0-3-1": {
       "note": "Opinie wysyłane prosto z aplikacji OnKey i teksty, które trzymają tempo, nawet gdy ich czasy przygotowano dla innej wersji piosenki."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Stroik",
+      "summary": "Nowa strona Stroik: zaśpiewaj lub zanuć dowolny dźwięk, bez grającej piosenki, i zobacz, jaki to dźwięk i jak daleko od niego jesteś. Pomysł wziął się z opinii jednej ze śpiewających osób.",
+      "p1": "Pokazuje nazwę dźwięku, o ile centów jesteś za wysoko lub za nisko, oraz wysokość Twojego głosu z ostatnich kilku sekund",
+      "p2": "Kliknij nutę, żeby ją usłyszeć i w nią celować, albo naciśnij „Daj mi dźwięk”",
+      "p3": "Rób ćwiczenia: pięć nut w górę i z powrotem, arpeggio i skok o oktawę; każdą nutę trzymasz po kolei i widzisz, ile nut trafionych i jak daleko było od każdej",
+      "p4": "Wybierz, jak długo trzymasz każdą nutę: od 1 do 5 sekund",
+      "p5": "Wskazówka: spróbuj z zamkniętymi oczami"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Czystsza linia Twojego głosu",
+      "summary": "Linia, która pokazuje Twój śpiew w nauczonej piosence, jest stabilniejsza i czystsza, więc pokazuje Twój głos, a nie błędy śledzenia wysokości dźwięku.",
+      "p1": "Trzymana nuta nie rozpada się już na kawałki: przerw jest mniej więcej o połowę mniej",
+      "p2": "Zniknęły przypadkowe okruchy linii od hałasu w tle",
+      "p3": "Niskie nuty, które czasem były rysowane o kwintę za wysoko i oznaczane na czerwono mimo czystego śpiewu, teraz leżą na nucie",
+      "p4": "Linia jest rysowana jako gładka krzywa, a kulka to jej czoło; przy szybkim skoku między nutami linia wygasa i pojawia się z powrotem tam, gdzie lądujesz",
+      "p5": "Na poziomie Łagodny linia układa się na nucie, gdy jesteś blisko. Na poziomach Pewny i Pro jest rysowana dokładnie tam, gdzie jest Twój głos, więc nigdy nie wygląda dobrze, gdy wynik mówi, że jesteś trochę obok. Opis każdego poziomu w Ustawieniach mówi, jak jest",
+      "p6": "Wynik za piosenkę jest liczony tak samo jak wcześniej"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Wskaźnik mikrofonu, gdy nie ma nut",
+      "summary": "Gdy OnKey uczy się piosenki przy pierwszym odtworzeniu oraz w podejściu na ślepo, nie ma nut, do których można śpiewać. Biała linia, która podążała tam za wysokością Twojego głosu, zniknęła, a mały wskaźnik pokazuje, że OnKey Cię słyszy.",
+      "p1": "Porusza się zależnie od głośności – czy śpiewasz, nucisz, czy mówisz",
+      "p2": "Przy pierwszym odtworzeniu jest na karcie Uczy się tej piosenki, a w podejściu na ślepo tuż pod torem",
+      "p3": "Nuta, którą śpiewasz, nadal podświetla się na klawiaturze"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Nuty robią się czerwone tylko przy śpiewie obok",
+      "summary": "Pasek nuty robił się czerwony zawsze, gdy zaśpiewany fragment nuty nie wystarczał, żeby pasek był zielony, nawet jeśli cały ten śpiew był na nucie. Dobrze zaśpiewana nuta zakończona przez Ciebie za wcześnie albo taka, w której wokalista przestał śpiewać pierwszy, robiła się czerwona.",
+      "p1": "Czerwony oznacza teraz, że przez co najmniej ćwierć nuty śpiew był obok niej",
+      "p2": "Zielony wymaga tylko tej części nuty, którą wokalista naprawdę śpiewa",
+      "p3": "Wyniki się nie zmieniają: chodzi o kolor pasków"
+    },
+    "music-turned-right-down": {
+      "title": "Mocno ściszona muzyka",
+      "summary": "Gdy aplikacja muzyczna była bardzo mocno ściszona, OnKey nie mógł oddzielić piosenki od Twojego głosu i nie oceniał podejścia. W słuchawkach Bluetooth piosenka nigdy nie trafia do mikrofonu, więc nie było to potrzebne.",
+      "p1": "W słuchawkach Bluetooth podejście z mocno ściszoną muzyką jest oceniane jak zwykle",
+      "p2": "Przy głośnikach lub słuchawkach przewodowych komunikat nadal się pojawia i można go teraz zamknąć"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Właściwy tekst do singla",
+      "summary": "Gdy świeżo wydanego singla nie było jeszcze w bibliotece tekstów, OnKey mógł pokazać piosenkę innego wykonawcy o tym samym tytule.",
+      "p1": "Dla singla tekst musi teraz pochodzić od tego samego wykonawcy. Jeśli takiego nie ma, OnKey mówi, że piosenka nie ma tekstu, a „Szukaj ponownie” znajdzie go, gdy zostanie dodany"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Usuwanie echa jest zawsze włączone, a jego przełącznik zniknął ze strony Śpiewaj. Po wyłączeniu OnKey mógł wziąć piosenkę z głośników za Twój głos",
+      "p2": "Po francusku, tajsku, wietnamsku i chińsku opisy poziomów oceniania w Ustawieniach podawały błędny margines na pełne punkty"
+    },
     "send-feedback": {
       "title": "Wyślij opinię",
       "summary": "Powiedz Danielowi, który tworzy OnKey, jak Ci się sprawdza: kciuk w górę lub w dół i kilka słów, wysłane prosto z aplikacji.",

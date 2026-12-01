@@ -113,6 +113,10 @@ class Live {
   songOffset: number | null = null;
   /** how loud you are (dB over the room's background) in the latest update; null when you're not heard */
   level: number | null = null;
+  /** how loud the mic is (dB over the room's background) in the latest update, whatever the sound, and when that
+   *  update came (the mic meter: components/MicMeter.tsx) */
+  mic: number | null = null;
+  micAt = 0;
   levelAt = 0;      // as shown: glides to the engine's value (offTarget) on small corrections
   private offTarget: number | null = null;
   private offPerf = 0;
@@ -208,6 +212,7 @@ class Live {
         if (this.offTarget == null || this.songOffset == null || Math.abs(this.offTarget - this.songOffset) > 4) this.songOffset = this.offTarget;
         this.lag = ev.lag;
         this.level = ev.level ?? null; this.levelAt = perf; this.score = ev.score;
+        this.mic = ev.mic ?? null; this.micAt = perf;
         if (ev.heard != null && ev.heard !== this.song.heard) this.song = { ...this.song, heard: ev.heard };
         this.blind = !!ev.blind; this.aligned = !!ev.aligned; this.place = ev.place ?? "exact";
         if (!!ev.locking !== this.locking) {

@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Trang Dò nốt để luyện từng nốt riêng lẻ và một đường thể hiện giọng bạn sạch hơn, ổn định hơn."
+    },
     "0-3-1": {
       "note": "Gửi góp ý ngay trong OnKey, và lời bài hát vẫn khớp nhịp khi được canh thời gian cho một phiên bản khác của bài."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Dò nốt",
+      "summary": "Trang Dò nốt mới: hát hoặc ngân nga bất kỳ nốt nào, không cần phát bài hát, rồi xem đó là nốt gì và bạn lệch bao nhiêu. Ý tưởng này đến từ góp ý của một người hát.",
+      "p1": "Trang hiện tên nốt, bạn cao hay thấp bao nhiêu cent và cao độ của bạn trong vài giây vừa qua",
+      "p2": "Bấm vào một nốt để nghe và nhắm tới nó, hoặc nhấn Cho tôi một nốt",
+      "p3": "Luyện các chuỗi nốt: năm nốt đi lên rồi quay về, một hợp âm rải và một bước nhảy quãng tám, lần lượt giữ từng nốt, kèm số nốt bạn hát trúng và mức lệch của từng nốt",
+      "p4": "Chọn thời gian giữ mỗi nốt, từ 1 đến 5 giây",
+      "p5": "Mẹo: thử nhắm mắt lại khi hát"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Đường thể hiện giọng bạn sạch hơn",
+      "summary": "Đường thể hiện tiếng hát của bạn trên bài đã học giờ ổn định và sạch hơn, nên nó cho thấy giọng bạn chứ không phải lỗi của bộ dò cao độ.",
+      "p1": "Một nốt ngân dài không còn bị đứt thành nhiều đoạn: số chỗ đứt chỉ còn khoảng một nửa",
+      "p2": "Những đốm đường lạc do tiếng ồn xung quanh đã biến mất",
+      "p3": "Những nốt trầm đôi khi bị vẽ cao hơn một quãng năm và bị đánh dấu đỏ dù bạn hát đúng, giờ nằm đúng trên nốt",
+      "p4": "Đường được vẽ thành một đường cong mượt và quả bóng là đầu dẫn của nó; khi bạn nhảy nhanh giữa các nốt, đường mờ đi rồi hiện lại ở nơi bạn đáp xuống",
+      "p5": "Ở mức Thoải mái, đường bám vào nốt khi bạn hát gần đúng. Ở mức Vững vàng và Chuyên nghiệp, đường được vẽ đúng tại vị trí giọng bạn, nên nó không bao giờ trông như đúng khi điểm cho thấy bạn hơi lệch. Mỗi mức trong Cài đặt đều ghi rõ cách vẽ nào",
+      "p6": "Điểm của bạn cho một bài hát vẫn được tính như trước"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Vạch đo micrô khi không có nốt",
+      "summary": "Khi một bài đang được học ở lần phát đầu và trong lượt hát không gợi ý, không có nốt nào để hát theo. Đường trắng từng bám theo cao độ của bạn ở đó đã được bỏ, thay vào đó một vạch đo nhỏ cho thấy OnKey đang nghe bạn.",
+      "p1": "Nó chuyển động theo độ to của giọng bạn, dù bạn hát, ngân nga hay nói",
+      "p2": "Ở lần phát đầu, nó nằm trên thẻ Đang học bài này; trong lượt hát không gợi ý, nó nằm ngay dưới dải nốt",
+      "p3": "Nốt bạn đang hát vẫn sáng lên trên bàn phím đàn"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Nốt chỉ chuyển đỏ khi bạn hát lệch",
+      "summary": "Thanh của một nốt từng chuyển đỏ mỗi khi bạn hát một phần nốt nhưng chưa đủ để nó chuyển xanh, kể cả khi mọi thứ bạn hát đều đúng nốt. Một nốt hát tốt nhưng bạn kết thúc sớm, hoặc nốt mà ca sĩ ngừng trước, đều chuyển đỏ.",
+      "p1": "Giờ màu đỏ có nghĩa là bạn lệch khỏi nốt trong ít nhất một phần tư độ dài của nó",
+      "p2": "Màu xanh chỉ đòi hỏi phần nốt mà ca sĩ thực sự hát",
+      "p3": "Điểm của bạn không đổi: đây chỉ là màu của các thanh"
+    },
+    "music-turned-right-down": {
+      "title": "Nhạc vặn thật nhỏ",
+      "summary": "Khi ứng dụng nhạc bị vặn rất nhỏ, OnKey không tách được bài hát khỏi giọng bạn và không chấm điểm lượt hát. Với tai nghe Bluetooth, bài hát không bao giờ lọt vào micrô, nên việc đó là không cần thiết.",
+      "p1": "Với tai nghe Bluetooth, lượt hát khi nhạc vặn thật nhỏ vẫn được chấm điểm như thường",
+      "p2": "Khi dùng loa hoặc tai nghe có dây, thông báo vẫn hiện và giờ bạn có thể đóng nó"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Đúng lời cho đĩa đơn",
+      "summary": "Khi một đĩa đơn mới phát hành chưa có trong thư viện lời, OnKey có thể hiện bài của nghệ sĩ khác có cùng tên.",
+      "p1": "Với đĩa đơn, giờ lời phải của đúng nghệ sĩ đó. Nếu không tìm thấy, OnKey báo bài không có lời, còn Tìm lại sẽ tìm ra khi lời được thêm vào"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Sửa lỗi nhỏ",
+      "summary": "Những thứ hơi lệch, giờ đã đúng.",
+      "p1": "Khử tiếng vọng luôn bật và công tắc của nó đã được gỡ khỏi trang Hát. Khi tắt, OnKey có thể nhầm bài hát phát ra từ loa là giọng bạn",
+      "p2": "Trong tiếng Pháp, Thái, Việt và Trung, phần mô tả các mức chấm điểm trong Cài đặt ghi sai khoảng lệch cho phép để được trọn điểm"
+    },
     "send-feedback": {
       "title": "Gửi góp ý",
       "summary": "Cho Daniel, người làm ra OnKey, biết bạn thấy thế nào: một lượt thích hay không thích kèm vài lời, gửi ngay trong ứng dụng.",

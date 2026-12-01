@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Un Accordatore per esercitarti sulle singole note, e una linea più pulita e stabile per la tua voce."
+    },
     "0-3-1": {
       "note": "Invia feedback dall’interno di OnKey, e testi che restano a tempo anche quando sono sincronizzati su un’altra versione del brano."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Accordatore",
+      "summary": "Una nuova pagina Accordatore: canta o canticchia una nota qualsiasi, senza nessun brano in riproduzione, e vedi che nota è e di quanto sei fuori. Nasce dal feedback di una persona che canta.",
+      "p1": "Mostra il nome della nota, di quanti cent sei sopra o sotto, e la tua intonazione negli ultimi secondi",
+      "p2": "Clicca una nota per sentirla e puntare a quella, oppure premi Dammi una nota",
+      "p3": "Esercitati con gli schemi: cinque note su e giù, un arpeggio e un salto d’ottava, ogni nota tenuta a turno, con quante ne hai prese e di quanto era fuori ciascuna",
+      "p4": "Scegli per quanto va tenuta ogni nota, da 1 a 5 secondi",
+      "p5": "Un consiglio: prova a occhi chiusi"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Una linea più pulita per la tua voce",
+      "summary": "La linea che mostra il tuo canto su un brano imparato è più stabile e pulita, così mostra la tua voce e non gli errori del rilevatore dell’intonazione.",
+      "p1": "Una nota tenuta non si spezza più in pezzi: le interruzioni sono circa la metà",
+      "p2": "I frammenti di linea sparsi dovuti al rumore di fondo sono spariti",
+      "p3": "Le note basse che a volte venivano disegnate una quinta troppo in alto, e segnate in rosso anche se le cantavi giuste, ora stanno sulla nota",
+      "p4": "La linea è disegnata come una curva morbida, e la pallina ne è la punta; in un salto rapido tra due note svanisce e riappare dove arrivi",
+      "p5": "In Rilassato la linea si posa sulla nota quando ci sei vicino. In Stabile e Pro è disegnata esattamente dov’è la tua voce, così non sembra mai giusta quando il punteggio dice che sei un po’ fuori. Ogni livello nelle Impostazioni dice quale",
+      "p6": "Il punteggio di un brano si calcola esattamente come prima"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Un indicatore del microfono quando non ci sono note",
+      "summary": "Mentre un brano viene imparato al primo ascolto, e in un’esibizione alla cieca, non ci sono note su cui cantare. La linea bianca che lì seguiva la tua intonazione non c’è più, e un piccolo indicatore mostra che OnKey ti sente.",
+      "p1": "Si muove in base a quanto è forte la tua voce, che tu canti, canticchi o parli",
+      "p2": "Al primo ascolto è sulla scheda Sta imparando questo brano; in un’esibizione alla cieca, subito sotto la corsia",
+      "p3": "La nota che stai cantando si accende ancora sulla tastiera"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Le note diventano rosse solo quando le canti fuori",
+      "summary": "La barra di una nota diventava rossa ogni volta che ne cantavi una parte, ma non abbastanza da farla diventare verde, anche se tutto quello che cantavi era sulla nota. Una nota cantata bene che finivi in anticipo, o in cui l’interprete smetteva per primo, diventava rossa.",
+      "p1": "Ora il rosso significa che per almeno un quarto della nota eri fuori",
+      "p2": "Il verde chiede solo la parte della nota che l’interprete canta davvero",
+      "p3": "I punteggi non cambiano: si tratta del colore delle barre"
+    },
+    "music-turned-right-down": {
+      "title": "Musica a volume bassissimo",
+      "summary": "Con l’app della musica a volume molto basso, OnKey non riusciva a separare il brano dalla tua voce e non dava un punteggio all’esibizione. Con le cuffie Bluetooth il brano non arriva mai al microfono, quindi non serviva.",
+      "p1": "Con le cuffie Bluetooth, un’esibizione con la musica a volume bassissimo riceve il punteggio come al solito",
+      "p2": "Con le casse o le cuffie con filo l’avviso compare ancora, e ora puoi chiuderlo"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Il testo giusto per un singolo",
+      "summary": "Quando un singolo appena uscito non era ancora nella libreria dei testi, OnKey poteva mostrare il brano di un altro artista con lo stesso titolo.",
+      "p1": "Per un singolo, ora il testo deve essere dello stesso artista. Se non se ne trova nessuno, OnKey dice che il brano non ha il testo, e Cerca di nuovo lo trova appena viene aggiunto"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Piccole correzioni",
+      "summary": "Cose che erano un po’ storte, ora a posto.",
+      "p1": "La cancellazione dell’eco è sempre attiva, e il suo interruttore non c’è più nella pagina Canta. Da spenta, lasciava che OnKey scambiasse il brano dalle tue casse per la tua voce",
+      "p2": "In francese, thailandese, vietnamita e cinese, le descrizioni dei livelli di punteggio nelle Impostazioni davano il margine sbagliato per il punteggio pieno"
+    },
     "send-feedback": {
       "title": "Invia feedback",
       "summary": "Racconta a Daniel, che crea OnKey, come va: un pollice su o giù e qualche parola, inviati dall’interno dell’app.",

@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Tek tek nota çalışmak için Akort ve sesiniz için daha temiz, daha kararlı bir çizgi."
+    },
     "0-3-1": {
       "note": "OnKey’in içinden geri bildirim gönderme ve zamanlaması şarkının başka bir sürümüne göre yapılmış olsa da şarkıya ayak uyduran sözler."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Akort",
+      "summary": "Yeni bir Akort sayfası: hiçbir şarkı çalmadan herhangi bir nota söyleyin ya da mırıldanın; hangi nota olduğunu ve ne kadar saptığınızı görün. Bir şarkıcının geri bildiriminden doğdu.",
+      "p1": "Notanın adını, kaç sent tiz ya da pes olduğunuzu ve son birkaç saniyedeki ses perdenizi gösterir",
+      "p2": "Duymak ve hedeflemek için bir notaya tıklayın ya da Bana bir nota ver’e basın",
+      "p3": "Alıştırma yapın: beş nota yukarı ve geri, bir arpej ve bir oktav atlama; her nota sırayla tutulur, kaçını tutturduğunuz ve her birinde ne kadar saptığınız gösterilir",
+      "p4": "Her notanın ne kadar tutulacağını seçin: 1 ile 5 saniye arası",
+      "p5": "İpucu: gözleriniz kapalı deneyin"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Sesiniz için daha temiz bir çizgi",
+      "summary": "Öğrenilmiş bir şarkıda söyleyişinizi gösteren çizgi artık daha kararlı ve daha temiz; böylece perde izleyicinin hatalarını değil, sesinizi gösterir.",
+      "p1": "Tutulan bir nota artık parçalara bölünmüyor: boşlukların sayısı yaklaşık yarıya indi",
+      "p2": "Arka plan gürültüsünden gelen başıboş çizgi kırıntıları gitti",
+      "p3": "Bazen bir beşli aralık fazla tiz çizilen ve doğru söylediğiniz hâlde kırmızı işaretlenen pes notalar artık notanın üzerine oturuyor",
+      "p4": "Çizgi pürüzsüz bir eğri olarak çizilir ve top onun ön ucudur; notalar arasındaki hızlı bir sıçrayışta çizgi solar ve indiğiniz yerde yeniden belirir",
+      "p5": "Rahat’ta, yaklaştığınızda çizgi notaya oturur. Dengeli ve Pro’da tam sesinizin olduğu yere çizilir; böylece puan biraz saptığınızı söylerken çizgi asla doğru görünmez. Ayarlar’daki her düzey hangisi olduğunu söyler",
+      "p6": "Bir şarkıdan aldığınız puan eskisi gibi hesaplanır"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Nota yokken mikrofon göstergesi",
+      "summary": "Bir şarkı ilk çalınışında öğrenilirken ve notasız denemede, eşlik edeceğiniz nota yoktur. Orada ses perdenizi izleyen beyaz çizgi kalktı; küçük bir gösterge OnKey’in sizi duyduğunu gösteriyor.",
+      "p1": "Şarkı söyleseniz de mırıldansanız da konuşsanız da sesinizin yüksekliğine göre hareket eder",
+      "p2": "İlk çalınışta Bu şarkıyı öğreniyor kartında, notasız denemede ise şeridin hemen altında bulunur",
+      "p3": "Söylediğiniz nota klavyede yine yanar"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Notalar yalnızca yanlış söylediğinizde kırmızı olur",
+      "summary": "Bir notanın çubuğu, notanın bir kısmını söyleyip yeşile döndürecek kadarını söylemediğinizde, söylediğiniz her şey notanın üzerinde olsa bile kırmızı oluyordu. İyi söyleyip erken bıraktığınız ya da şarkıcının önce sustuğu bir nota kırmızıya dönüyordu.",
+      "p1": "Kırmızı artık, notanın en az dörtte biri boyunca notadan saptığınız anlamına geliyor",
+      "p2": "Yeşil, notanın yalnızca şarkıcının gerçekten söylediği kısmını ister",
+      "p3": "Puanlarınız değişmedi: değişen, çubukların rengi"
+    },
+    "music-turned-right-down": {
+      "title": "Müzik iyice kısıldığında",
+      "summary": "Müzik uygulamasının sesi çok kısıkken OnKey şarkıyı sesinizden ayıramıyor ve denemeyi puanlamıyordu. Bluetooth kulaklıkta şarkı mikrofona hiç ulaşmaz, yani buna gerek yoktu.",
+      "p1": "Bluetooth kulaklıkta, müzik iyice kısılmışken yapılan bir deneme her zamanki gibi puanlanır",
+      "p2": "Hoparlörde veya kablolu kulaklıkta uyarı yine görünür; artık onu kapatabilirsiniz"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Single için doğru sözler",
+      "summary": "Yeni çıkmış bir single henüz söz kütüphanesinde yokken OnKey, aynı adı taşıyan başka bir sanatçının şarkısını gösterebiliyordu.",
+      "p1": "Bir single için sözlerin artık aynı sanatçıya ait olması gerekiyor. Bulunamazsa OnKey şarkının sözü olmadığını söyler; sözler eklendiğinde Yeniden ara onları bulur"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Küçük düzeltmeler",
+      "summary": "Biraz yanlış olan şeyler, artık yerli yerinde.",
+      "p1": "Yankı engelleme her zaman açık ve düğmesi Söyle sayfasından kalktı. Kapalıyken OnKey, hoparlörünüzden gelen şarkıyı sizin sesiniz sanabiliyordu",
+      "p2": "Fransızca, Tayca, Vietnamca ve Çincede, Ayarlar’daki puanlama düzeyi açıklamaları tam puan için yanlış payı veriyordu"
+    },
     "send-feedback": {
       "title": "Geri bildirim gönder",
       "summary": "OnKey’i yapan Daniel’e işlerin nasıl gittiğini anlatın: yukarı ya da aşağı bir başparmak ve birkaç kelime, uygulamanın içinden gönderilir.",

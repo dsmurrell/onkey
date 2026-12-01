@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.2", date: "2026-12-01" },
   { version: "0.3.1", date: "2026-11-11" },
   { version: "0.3.0", date: "2026-11-02" },
   { version: "0.2.0", date: "2026-10-31" },
@@ -41,6 +42,13 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "tuner", date: "2026-11-12", version: "0.3.2", kind: "new" },
+  { id: "a-cleaner-line-for-your-voice", date: "2026-11-20", version: "0.3.2", kind: "better" },
+  { id: "a-mic-meter-when-there-are-no-notes", date: "2026-11-19", version: "0.3.2", kind: "better" },
+  { id: "notes-go-red-only-when-you-sing-them-off", date: "2026-11-19", version: "0.3.2", kind: "fix" },
+  { id: "music-turned-right-down", date: "2026-11-12", version: "0.3.2", kind: "fix" },
+  { id: "the-right-lyrics-for-a-single", date: "2026-11-20", version: "0.3.2", kind: "fix" },
+  { id: "small-fixes-0-3-2", date: "2026-11-20", version: "0.3.2", kind: "fix" },
   { id: "send-feedback", date: "2026-11-03", version: "0.3.1", kind: "new" },
   { id: "lyrics-timed-for-another-version-of-the-song", date: "2026-11-11", version: "0.3.1", kind: "better" },
   { id: "challenge-links-are-signed", date: "2026-11-11", version: "0.3.1", kind: "better" },

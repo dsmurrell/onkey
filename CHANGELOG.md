@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 · 2026-12-01
+
+A Tuner for practising single notes, and a cleaner, steadier line for your voice.
+
+- Tuner: a new page in the top bar. Sing or hum any note, with no song playing, and see which note it is and how many cents off you are. Click a note to hear it and aim for it, or practise patterns: five notes up and back, an arpeggio and an octave jump.
+- A cleaner line for your voice on a learned song: held notes break up about half as often, stray specks from background noise are gone, and low notes are no longer drawn a fifth too high. At Relaxed the line settles on the note when you're close; at Steady and Pro it's drawn exactly where your voice is. Your score for a song is worked out just as before.
+- A mic meter on a first play and in a blind take, where there are no notes to sing against, in place of the white line that followed your pitch.
+- A note's bar goes red only when you sang it off the note, not when you sang it right but ended early.
+- Fixes: with the music turned right down, a take on Bluetooth headphones is scored as usual (the notice over speakers can now be closed); a single no longer gets another artist's lyrics for a song with the same title; echo cancelling is always on, and its switch is gone; and a few scoring-level descriptions in French, Thai, Vietnamese and Chinese gave the wrong margin for full credit.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.1 · 2026-11-11
 
 Send feedback from inside OnKey, and lyrics that stay in time when their timings were made for another version of the song.

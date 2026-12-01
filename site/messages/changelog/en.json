@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-2": {
+      "note": "A Tuner for practising single notes, and a cleaner, steadier line for your voice."
+    },
     "0-3-1": {
       "note": "Send feedback from inside OnKey, and lyrics that stay in time when their timings were made for another version of the song."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Tuner",
+      "summary": "A new Tuner page: sing or hum any note, with no song playing, and see which note it is and how far off you are. It came from a singer's feedback.",
+      "p1": "It shows the note's name, how many cents sharp or flat you are, and your pitch over the last few seconds",
+      "p2": "Click a note to hear it and aim for it, or press Give me a note",
+      "p3": "Practise patterns: five notes up and back, an arpeggio and an octave jump, each note held in turn, with how many you hit and how far off each was",
+      "p4": "Choose how long each note is held, from 1 to 5 seconds",
+      "p5": "Tip: try it with your eyes closed"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "A cleaner line for your voice",
+      "summary": "The line that shows your singing on a learned song is steadier and cleaner, so it shows your voice and not the pitch tracker's mistakes.",
+      "p1": "A held note no longer breaks up into pieces: there are about half as many gaps",
+      "p2": "Stray specks of line from background noise are gone",
+      "p3": "Low notes that were sometimes drawn a fifth too high, and marked red though you sang them right, now sit on the note",
+      "p4": "The line is drawn as a smooth curve, and the ball is its leading end; in a quick leap between notes it fades out and back in where you land",
+      "p5": "At Relaxed the line settles on the note when you're close. At Steady and Pro it's drawn exactly where your voice is, so it never looks right when the score says you're a little off. Each level in Settings says which",
+      "p6": "Your score for a song is worked out just as before"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "A mic meter when there are no notes",
+      "summary": "While a song is learned on its first play, and in a blind take, there are no notes to sing against. The white line that followed your pitch there is gone, and a small meter shows that OnKey hears you.",
+      "p1": "It moves with how loud you are, whether you sing, hum or talk",
+      "p2": "On a first play it's on the card that says Learning this song; in a blind take it's just under the lane",
+      "p3": "The note you're singing still lights up on the keyboard"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Notes go red only when you sing them off",
+      "summary": "A note's bar went red whenever you sang some of it but not enough to turn it green, even if everything you sang was on the note. A note sung well that you ended early, or where the singer stopped first, turned red.",
+      "p1": "Red now means you were off the note for at least a quarter of it",
+      "p2": "Green asks only for the part of the note the singer actually sings",
+      "p3": "Your scores are unchanged: this is the colour of the bars"
+    },
+    "music-turned-right-down": {
+      "title": "Music turned right down",
+      "summary": "With the music app turned down very low, OnKey couldn't separate the song from your voice and didn't score the take. On Bluetooth headphones the song never reaches the mic, so that wasn't needed.",
+      "p1": "On Bluetooth headphones, a take with the music turned right down is scored as usual",
+      "p2": "Over speakers or wired headphones the notice still shows, and you can now close it"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "The right lyrics for a single",
+      "summary": "When a newly released single wasn't in the lyrics library yet, OnKey could show another artist's song with the same title.",
+      "p1": "For a single, the lyrics must now be by the same artist. If none are found, OnKey says the song has no lyrics, and Look again finds them once they're added"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "Echo cancelling is always on, and its switch is gone from the Sing page. Turned off, it let OnKey take the song from your speakers for your voice",
+      "p2": "In French, Thai, Vietnamese and Chinese, the scoring levels' descriptions in Settings gave the wrong margin for full credit"
+    },
     "send-feedback": {
       "title": "Send feedback",
       "summary": "Tell Daniel, who makes OnKey, how it's going: a thumb up or down and a few words, sent from inside the app.",

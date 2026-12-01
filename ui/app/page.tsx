@@ -12,6 +12,7 @@ import RecentSongs from "@/components/RecentSongs";
 import { offerDemo } from "@/lib/demo";
 import Heart from "@/components/Heart";
 import GuideFade from "@/components/GuideFade";
+import MicMeter from "@/components/MicMeter";
 import { DevCopy, logTime, takeLink } from "@/components/Dev";
 import { SongDevTools } from "@devhooks/hooks";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
@@ -147,6 +148,12 @@ export default function Sing() {
         {song && !ended && <PausedFinish />}
         <GuideFade song={song} blind={blind} ended={!!ended && !paused} />
         {song?.mode === "learn" && <Learning key={song.version} />}
+        {/* a blind take of a learned song has no card: the meter alone, under the lane's "Blind take" line */}
+        {song?.mode === "sing" && blind && !ended && !finding && !start && !paused && (
+          <div className="pointer-events-none absolute top-[46px] right-0 flex justify-center" style={{ left: `calc(${KEYS_W}px + (100% - ${KEYS_W}px) * ${NOW_AT})` }}>
+            <MicMeter className="frost rounded-full px-3 py-1.5" />
+          </div>
+        )}
         {!song && <Waiting start={start} connected={connected} line={line} player={status.player} youtube={!!status.youtube} listening={!!status.listening} paused={!!status.listening_paused} />}
         {!setup && <Notices status={status} song={song} />}
         {!setup && song?.mode === "sing" && !ended && drowned && <SpeakerHint key={song.version} id={song.track.id} />}
@@ -189,6 +196,8 @@ function Learning() {
         <div className="mx-auto mb-2.5 flex w-fit items-center gap-2 rounded-full bg-accent-500/14 px-3 py-1 text-xs font-medium text-accent-300">{dot}{t("sing.learning.badge")}</div>
         <h2 className="text-base font-semibold tracking-tight">{t("sing.learning.title")}</h2>
         <p className="mt-1 text-[12.5px] leading-snug text-ink-200/85">{t("sing.learning.body")}</p>
+        {/* that the mic hears you: there's no pitch line on a first play (Lane.tsx) */}
+        <MicMeter className="mx-auto mt-3" />
         {bar("mt-3 h-1")}
         <div className="mt-2 text-[11.5px] text-ink-300">{t.rich("sing.learning.scoreAfter", { clock: `${clock(time)}${d > 0 ? ` / ${clock(d)}` : ""}`, time: c => <span className="tabular">{c}</span> })}</div>
       </div>
@@ -408,6 +417,9 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
   const [ytClosed, setYtClosed] = useState<string | null>(null);
   // the lyrics-down notice, closed: for that song (another song without its words shows it again)
   const [lyricsClosed, setLyricsClosed] = useState<string | null>(null);
+  // the music-too-quiet notice, closed: until the music is loud enough again (it shows the next time it's too quiet)
+  const [quietClosed, setQuietClosed] = useState(false);
+  useEffect(() => { if (!status.music_quiet) setQuietClosed(false); }, [status.music_quiet]);
   const sounding = status.browser_sounding;
   useEffect(() => { if (status.youtube) setYtOn(false); }, [status.youtube]);
   const learning = !song || song.mode === "learn";
@@ -431,8 +443,8 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
         {win ? t.rich("sing.notices.mic.nonePc", { b, soundInput: pc.soundInput }) : t.rich("sing.notices.mic.noneMac", { b })}
       </Notice>
     ),
-    status.music_quiet && (
-      <Notice key="music-quiet" title={t("sing.notices.musicQuiet.title", { app: appText(t, status.music_quiet.app) })}>
+    status.music_quiet && !quietClosed && (
+      <Notice key="music-quiet" onClose={() => setQuietClosed(true)} title={t("sing.notices.musicQuiet.title", { app: appText(t, status.music_quiet.app) })}>
         {t("sing.notices.musicQuiet.body", { app: appText(t, status.music_quiet.app), at: status.music_quiet.volume != null ? "yes" : "no",
                                              volume: String(status.music_quiet.volume ?? ""), os: win ? "pc" : "mac" })}
       </Notice>

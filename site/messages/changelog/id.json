@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Tuner untuk berlatih not satu per satu, dan garis yang lebih bersih dan stabil untuk suara Anda."
+    },
     "0-3-1": {
       "note": "Kirim masukan dari dalam OnKey, dan lirik yang tetap seirama meski pewaktuannya dibuat untuk versi lain lagu itu."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Tuner",
+      "summary": "Halaman Tuner yang baru: nyanyikan atau senandungkan not apa saja, tanpa lagu diputar, lalu lihat not apa itu dan seberapa jauh Anda meleset. Idenya datang dari masukan seorang penyanyi.",
+      "p1": "Menampilkan nama not, berapa sen Anda terlalu tinggi atau terlalu rendah, dan nada Anda selama beberapa detik terakhir",
+      "p2": "Klik sebuah not untuk mendengarnya dan mengincarnya, atau tekan Beri saya satu not",
+      "p3": "Latih pola: lima not naik lalu kembali, arpeggio dan lompatan oktaf, tiap not ditahan bergiliran, dengan berapa yang tercapai dan seberapa jauh tiap not meleset",
+      "p4": "Pilih berapa lama tiap not ditahan, dari 1 sampai 5 detik",
+      "p5": "Tips: coba dengan mata tertutup"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Garis yang lebih bersih untuk suara Anda",
+      "summary": "Garis yang menampilkan nyanyian Anda pada lagu yang sudah dipelajari kini lebih stabil dan bersih, jadi yang tampil adalah suara Anda, bukan kesalahan pelacak nada.",
+      "p1": "Not yang ditahan tidak lagi terpecah-pecah: celahnya tinggal sekitar separuh",
+      "p2": "Bintik-bintik garis nyasar akibat suara latar sudah hilang",
+      "p3": "Not rendah yang kadang digambar satu kuint terlalu tinggi, dan ditandai merah padahal Anda menyanyikannya dengan benar, kini berada tepat di notnya",
+      "p4": "Garis digambar sebagai kurva yang halus, dan bola adalah ujung depannya; saat melompat cepat dari satu not ke not lain, garis memudar lalu muncul lagi di tempat Anda mendarat",
+      "p5": "Di Santai, garis menempel pada not saat Anda sudah dekat. Di Mantap dan Pro, garis digambar persis di posisi suara Anda, jadi tidak pernah tampak tepat saat skor mengatakan Anda sedikit meleset. Tiap tingkat di Pengaturan menyebutkan yang mana",
+      "p6": "Skor Anda untuk sebuah lagu dihitung sama seperti sebelumnya"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Indikator mikrofon saat tidak ada not",
+      "summary": "Selama lagu dipelajari pada putaran pertamanya, dan dalam take tanpa not, tidak ada not untuk diikuti. Garis putih yang dulu mengikuti nada Anda di sana sudah tidak ada, dan sebuah indikator kecil menunjukkan bahwa OnKey mendengar Anda.",
+      "p1": "Bergerak mengikuti seberapa keras suara Anda, baik saat bernyanyi, bersenandung maupun berbicara",
+      "p2": "Pada putaran pertama, letaknya di kartu Mempelajari lagu ini; dalam take tanpa not, tepat di bawah jalur",
+      "p3": "Not yang sedang Anda nyanyikan tetap menyala di papan tuts"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Not jadi merah hanya jika Anda menyanyikannya meleset",
+      "summary": "Bilah sebuah not dulu menjadi merah setiap kali Anda menyanyikan sebagiannya tetapi belum cukup untuk membuatnya hijau, meski semua yang Anda nyanyikan tepat di not. Not yang dinyanyikan dengan baik tetapi Anda akhiri lebih awal, atau yang penyanyinya berhenti lebih dulu, jadi merah.",
+      "p1": "Merah kini berarti Anda meleset dari not itu selama setidaknya seperempatnya",
+      "p2": "Hijau hanya menuntut bagian not yang benar-benar dinyanyikan penyanyinya",
+      "p3": "Skor Anda tidak berubah: ini soal warna bilah"
+    },
+    "music-turned-right-down": {
+      "title": "Musik yang dikecilkan sampai sangat pelan",
+      "summary": "Saat volume aplikasi musik dikecilkan sampai sangat rendah, OnKey tidak bisa memisahkan lagu dari suara Anda dan tidak menilai take itu. Dengan headphone Bluetooth, lagu tidak pernah sampai ke mikrofon, jadi hal itu tidak diperlukan.",
+      "p1": "Dengan headphone Bluetooth, take dengan musik yang dikecilkan sampai sangat pelan dinilai seperti biasa",
+      "p2": "Dengan speaker atau headphone berkabel, pemberitahuannya tetap muncul, dan kini bisa Anda tutup"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Lirik yang tepat untuk sebuah single",
+      "summary": "Saat single yang baru dirilis belum ada di pustaka lirik, OnKey bisa menampilkan lagu artis lain dengan judul yang sama.",
+      "p1": "Untuk single, liriknya kini harus dari artis yang sama. Jika tidak ditemukan, OnKey mengatakan lagu itu tidak punya lirik, dan Cari lagi akan menemukannya begitu sudah ditambahkan"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Peredam gema selalu aktif, dan sakelarnya sudah tidak ada di halaman Nyanyi. Saat dimatikan, OnKey bisa mengira lagu dari speaker Anda sebagai suara Anda",
+      "p2": "Dalam bahasa Prancis, Thai, Vietnam dan Mandarin, deskripsi tingkat penilaian di Pengaturan menyebut batas yang salah untuk nilai penuh"
+    },
     "send-feedback": {
       "title": "Kirim masukan",
       "summary": "Beri tahu Daniel, pembuat OnKey, bagaimana pengalaman Anda: jempol ke atas atau ke bawah dan beberapa kata, dikirim dari dalam aplikasi.",

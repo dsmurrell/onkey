@@ -359,11 +359,91 @@ mod tests {
         let mut live = crate::take::LivePitch::default();
         let frame = |tone: f32, rms: f32| Frame { midi: 50.0, confidence: 0.2, rms, tone };
         // 30 s of room noise sets the gate at 3x its level (0.015)
-        live.push(&vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000]);
-        let shown = live.push(&[frame(84.0, 0.008), frame(84.1, 0.008), frame(84.2, 0.008), frame(86.0, 0.008), frame(84.0, 0.001)]);
+        live.push(&vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000], false);
+        let shown = live.push(&[frame(84.0, 0.008), frame(84.1, 0.008), frame(84.2, 0.008), frame(86.0, 0.008), frame(84.0, 0.001)], false);
         assert!(shown[0].is_nan());                     // one frame isn't steady yet
         assert_eq!(&shown[1..3], &[84.1, 84.2]);
         assert!(shown[3].is_nan());                     // a jump: not steady
         assert!(shown[4].is_nan());                     // too quiet to be anything
+    }
+
+    #[test]
+    fn a_held_note_is_kept_going_through_frames_crepe_is_only_fairly_sure_of() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];   // gate: 0.015
+        let f = |midi: f32, confidence: f32, rms: f32| Frame { midi, confidence, rms, tone: f32::NAN };
+        let sure = f(60.0, 0.9, 0.1);
+        let run = |careful: bool, fs: &[Frame]| {
+            let mut live = crate::take::LivePitch::default();
+            live.push(&room, careful);
+            live.push(fs, careful)
+        };
+        // a dip in the middle of a note: shown, on headphones and (loud as it is) over speakers
+        for careful in [false, true] {
+            let shown = run(careful, &[sure, f(60.3, 0.3, 0.1), f(60.2, 0.26, 0.1), sure]);
+            assert_eq!(shown, vec![60.0, 60.3, 60.2, 60.0]);
+        }
+        // not with nothing to carry on from, nor when the model has no idea, nor far from the line
+        assert!(run(false, &[f(60.0, 0.3, 0.1)])[0].is_nan());
+        assert!(run(false, &[sure, f(60.0, 0.2, 0.1)])[1].is_nan());
+        assert!(run(false, &[sure, f(62.5, 0.3, 0.1)])[1].is_nan());
+        // weak frames carry on from each other, but only 5 frames (50 ms) past the line's last frame
+        let gap = |n: usize| { let mut v = vec![sure]; v.extend(vec![f(f32::NAN, 0.0, 0.1); n]); v.push(f(60.0, 0.3, 0.1)); v };
+        assert_eq!(*run(false, &gap(4)).last().unwrap(), 60.0);
+        assert!(run(false, &gap(5)).last().unwrap().is_nan());
+        // a quiet one (over the gate, under 4x it): the note going on with headphones; over speakers it could be
+        // what's left of the song, so no
+        let quiet = [sure, f(60.0, 0.3, 0.03)];
+        assert_eq!(run(false, &quiet)[1], 60.0);
+        assert!(run(true, &quiet)[1].is_nan());
+        // under the gate: never
+        assert!(run(false, &[sure, f(60.0, 0.3, 0.01)])[1].is_nan());
+    }
+
+    #[test]
+    fn an_overtone_of_the_note_being_sung_is_put_back_on_the_note() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];
+        let f = |midi: f32| Frame { midi, confidence: 0.9, rms: 0.1, tone: f32::NAN };
+        let run = |fs: &[Frame]| { let mut live = crate::take::LivePitch::default(); live.push(&room, false); live.push(fs, false) };
+        // E2 (40), then the model hears its 3rd overtone (+19) for three frames, its 5th (+28) for one, and E2 again
+        assert_eq!(run(&[f(40.0), f(59.2), f(58.9), f(59.0), f(68.1), f(40.1)]), vec![40.0, 40.2, 39.9, 40.0, 40.1, 40.1]);
+        // a real leap to somewhere else is left alone: an octave (the lane folds it), a fifth, a ninth
+        assert_eq!(run(&[f(40.0), f(52.0), f(47.0), f(54.0)]), vec![40.0, 52.0, 47.0, 54.0]);
+        // not from nothing: a note that begins on the overtone has no line to be compared with
+        assert_eq!(run(&[f(59.0), f(59.0)]), vec![59.0, 59.0]);
+        // a leap of an octave and a fifth that stays: put back for 15 frames (0.15 s), then it's taken as sung
+        let mut stay = vec![f(40.0)]; stay.extend(vec![f(59.0); 20]);
+        let shown = run(&stay);
+        assert!(shown[1..=15].iter().all(|v| *v == 40.0), "{shown:?}");
+        assert!(shown[16..].iter().all(|v| *v == 59.0), "{shown:?}");
+    }
+
+    #[test]
+    fn a_line_begins_only_on_a_frame_crepe_is_sure_of() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];
+        let f = |confidence: f32| Frame { midi: 60.0, confidence, rms: 0.1, tone: f32::NAN };
+        let none = Frame { midi: f32::NAN, confidence: 0.0, rms: 0.1, tone: f32::NAN };
+        let run = |fs: &[Frame]| { let mut live = crate::take::LivePitch::default(); live.push(&room, false); live.push(fs, false) };
+        // a few frames it is 0.5 sure of, on their own: a stray bit, not shown
+        assert!(run(&[f(0.5), f(0.55), f(0.5)]).iter().all(|v| v.is_nan()));
+        // from a frame it is 0.6 sure of, the same frames are the note going on
+        assert_eq!(run(&[f(0.6), f(0.5), f(0.46)]), vec![60.0, 60.0, 60.0]);
+        // after a gap of more than 50 ms, a line has to begin again
+        let mut gap = vec![f(0.9)]; gap.extend(vec![none; 6]); gap.push(f(0.5));
+        assert!(run(&gap).last().unwrap().is_nan());
+    }
+
+    #[test]
+    fn the_mic_meter_is_loudness_over_the_room_whatever_the_pitch() {
+        let mut live = crate::take::LivePitch::default();
+        assert!(live.loudness_db().is_none());          // nothing heard yet
+        let unpitched = |rms: f32| Frame { midi: f32::NAN, confidence: 0.0, rms, tone: f32::NAN };
+        live.push(&vec![unpitched(0.005); 3000], false);       // the room: the gate is 3x it (0.015)
+        assert!(live.loudness_db().unwrap() < 0.0);     // the room alone is under the gate
+        live.push(&vec![unpitched(0.15); 5], false);           // a shout with no pitch: 20 dB over the gate
+        assert!((live.loudness_db().unwrap() - 20.0).abs() < 0.5);
+        live.push(&vec![unpitched(0.005); 5], false);          // a dip between syllables: the last 0.1 s still holds it
+        assert!((live.loudness_db().unwrap() - 20.0).abs() < 0.5);
+        live.push(&vec![unpitched(0.005); 10], false);         // quiet for 0.1 s: back down
+        assert!(live.loudness_db().unwrap() < 0.0);
     }
 }

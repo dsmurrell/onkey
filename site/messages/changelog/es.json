@@ -15,6 +15,9 @@
     "github": "Cada cambio está en <link>GitHub</link>, donde OnKey es de código abierto."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Un Afinador para practicar notas sueltas, y una línea más limpia y estable para tu voz."
+    },
     "0-3-1": {
       "note": "Envía comentarios desde dentro de OnKey, y letras que van a tiempo aunque se hayan sincronizado para otra versión de la canción."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Afinador",
+      "summary": "Una nueva página, Afinador: canta o tararea cualquier nota, sin ninguna canción sonando, y mira qué nota es y cuánto te desvías. Nació de los comentarios de alguien que canta.",
+      "p1": "Muestra el nombre de la nota, cuántos cents estás por encima o por debajo, y tu afinación en los últimos segundos",
+      "p2": "Haz clic en una nota para oírla e intentar darla, o haz clic en Dame una nota",
+      "p3": "Practica patrones: cinco notas hacia arriba y de vuelta, un arpegio y un salto de octava, sosteniendo cada nota por turno, con cuántas diste y cuánto te desviaste en cada una",
+      "p4": "Elige cuánto tiempo se sostiene cada nota, de 1 a 5 segundos",
+      "p5": "Consejo: prueba con los ojos cerrados"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Una línea más limpia para tu voz",
+      "summary": "La línea que muestra cómo cantas en una canción aprendida es más estable y más limpia, así que muestra tu voz y no los errores del detector de afinación.",
+      "p1": "Una nota sostenida ya no se rompe en trozos: hay más o menos la mitad de huecos",
+      "p2": "Desaparecieron los restos sueltos de línea que dejaba el ruido de fondo",
+      "p3": "Las notas graves que a veces se dibujaban una quinta por encima, y se marcaban en rojo aunque las cantaras bien, ahora quedan sobre la nota",
+      "p4": "La línea se dibuja como una curva suave, y la bolita es su punta; en un salto rápido entre notas se desvanece y vuelve a aparecer donde caes",
+      "p5": "En Relajado, la línea se posa en la nota cuando estás cerca. En Firme y Pro se dibuja justo donde está tu voz, así que nunca se ve bien cuando la puntuación dice que te desvías un poco. Cada nivel lo indica en Ajustes",
+      "p6": "Tu puntuación en una canción se calcula igual que antes"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Un medidor de micrófono cuando no hay notas",
+      "summary": "Mientras una canción se aprende en su primera reproducción, y en una toma a ciegas, no hay notas con las que cantar. La línea blanca que ahí seguía tu afinación ya no está, y un pequeño medidor muestra que OnKey te oye.",
+      "p1": "Se mueve según lo fuerte que suenas, ya sea que cantes, tararees o hables",
+      "p2": "En una primera reproducción está en la tarjeta Aprendiendo esta canción; en una toma a ciegas, justo bajo el carril",
+      "p3": "La nota que cantas se sigue iluminando en el teclado"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Las notas solo se ponen rojas si desafinas",
+      "summary": "La barra de una nota se ponía roja siempre que cantabas una parte, pero no lo suficiente para ponerla verde, aunque todo lo que cantaras estuviera en la nota. Una nota bien cantada que terminabas antes, o en la que la voz de la canción paraba primero, se ponía roja.",
+      "p1": "Rojo ahora significa que estuviste fuera de la nota durante al menos un cuarto de ella",
+      "p2": "El verde solo pide la parte de la nota que la voz de la canción canta de verdad",
+      "p3": "Tus puntuaciones no cambian: esto es el color de las barras"
+    },
+    "music-turned-right-down": {
+      "title": "Música con el volumen muy bajo",
+      "summary": "Con la app de música a un volumen muy bajo, OnKey no podía separar la canción de tu voz y no puntuaba la toma. Con auriculares Bluetooth la canción nunca llega al micrófono, así que no hacía falta.",
+      "p1": "Con auriculares Bluetooth, una toma con la música muy baja se puntúa como siempre",
+      "p2": "Con altavoces o auriculares con cable el aviso sigue apareciendo, y ahora puedes cerrarlo"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "La letra correcta para un sencillo",
+      "summary": "Cuando un sencillo recién lanzado todavía no estaba en la biblioteca de letras, OnKey podía mostrar la canción de otro artista con el mismo título.",
+      "p1": "Para un sencillo, la letra ahora tiene que ser del mismo artista. Si no se encuentra ninguna, OnKey dice que la canción no tiene letra, y Buscar de nuevo la encuentra cuando la añadan"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Pequeñas correcciones",
+      "summary": "Cosas que estaban un poco descuadradas, ya en su sitio.",
+      "p1": "La cancelación de eco está siempre activada, y su interruptor ya no está en la página Cantar. Desactivada, dejaba que OnKey confundiera la canción de tus altavoces con tu voz",
+      "p2": "En francés, tailandés, vietnamita y chino, las descripciones de los niveles de puntuación en Ajustes daban un margen equivocado para la puntuación completa"
+    },
     "send-feedback": {
       "title": "Enviar comentarios",
       "summary": "Cuéntale a Daniel, que hace OnKey, qué tal te va: un pulgar arriba o abajo y unas palabras, enviados desde la propia app.",

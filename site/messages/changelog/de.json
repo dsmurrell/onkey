@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-2": {
+      "note": "Ein Stimmgerät zum Üben einzelner Töne, und eine sauberere, ruhigere Linie für deine Stimme."
+    },
     "0-3-1": {
       "note": "Feedback direkt aus OnKey senden, und Songtexte, die im Takt bleiben, wenn ihr Timing für eine andere Version des Songs gemacht wurde."
     },
@@ -30,6 +33,56 @@
     }
   },
   "entries": {
+    "tuner": {
+      "title": "Stimmgerät",
+      "summary": "Eine neue Seite Stimmgerät: Sing oder summ einen beliebigen Ton, ganz ohne Song, und sieh, welche Note es ist und wie weit du daneben liegst. Sie entstand aus dem Feedback von jemandem, der singt.",
+      "p1": "Es zeigt den Namen der Note, wie viele Cent du zu hoch oder zu tief bist, und deine Tonhöhe in den letzten Sekunden",
+      "p2": "Klick auf eine Note, um sie zu hören und anzusteuern, oder drück auf „Gib mir einen Ton“",
+      "p3": "Üb Muster: fünf Töne hinauf und zurück, ein Arpeggio und einen Oktavsprung, jeden Ton der Reihe nach gehalten, dazu, wie viele du getroffen hast und wie weit du bei jedem daneben lagst",
+      "p4": "Wähl, wie lange jeder Ton gehalten wird, von 1 bis 5 Sekunden",
+      "p5": "Tipp: Probier es mit geschlossenen Augen"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Eine sauberere Linie für deine Stimme",
+      "summary": "Die Linie, die deinen Gesang bei einem gelernten Song zeigt, ist ruhiger und sauberer. So zeigt sie deine Stimme und nicht die Fehler der Tonhöhenerkennung.",
+      "p1": "Ein gehaltener Ton zerfällt nicht mehr in Stücke: Es gibt etwa halb so viele Lücken",
+      "p2": "Verstreute Linienreste durch Hintergrundgeräusche sind weg",
+      "p3": "Tiefe Töne, die manchmal eine Quinte zu hoch gezeichnet und rot markiert wurden, obwohl du sie richtig gesungen hast, liegen jetzt auf der Note",
+      "p4": "Die Linie wird als glatte Kurve gezeichnet, und der Ball ist ihr vorderes Ende; bei einem schnellen Sprung zwischen Noten blendet sie aus und dort wieder ein, wo du landest",
+      "p5": "Bei Locker legt sich die Linie auf die Note, wenn du nah dran bist. Bei Solide und Profi wird sie genau dort gezeichnet, wo deine Stimme ist, sodass sie nie richtig aussieht, wenn die Punktzahl sagt, dass du leicht daneben liegst. Bei jeder Stufe in den Einstellungen steht, was gilt",
+      "p6": "Deine Punktzahl für einen Song wird genau wie vorher berechnet"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Eine Mikrofonanzeige, wenn es keine Noten gibt",
+      "summary": "Während ein Song beim ersten Abspielen gelernt wird, und in einem Blind-Take, gibt es keine Noten zum Mitsingen. Die weiße Linie, die dort deiner Tonhöhe folgte, ist weg, und eine kleine Anzeige zeigt, dass OnKey dich hört.",
+      "p1": "Sie bewegt sich mit deiner Lautstärke, egal ob du singst, summst oder sprichst",
+      "p2": "Beim ersten Abspielen ist sie auf der Karte „Dieser Song wird gelernt“, in einem Blind-Take direkt unter der Notenbahn",
+      "p3": "Die Note, die du singst, leuchtet weiterhin auf der Klaviatur auf"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Noten werden nur rot, wenn du sie daneben singst",
+      "summary": "Der Balken einer Note wurde immer dann rot, wenn du einen Teil davon gesungen hast, aber nicht genug, um ihn grün zu machen, selbst wenn alles, was du gesungen hast, auf der Note lag. Eine gut gesungene Note, die du früh beendet hast oder bei der die Gesangsstimme zuerst aufhörte, wurde rot.",
+      "p1": "Rot heißt jetzt, dass du mindestens ein Viertel der Note daneben lagst",
+      "p2": "Grün verlangt nur den Teil der Note, den die Gesangsstimme wirklich singt",
+      "p3": "Deine Punktzahlen bleiben gleich: Hier geht es um die Farbe der Balken"
+    },
+    "music-turned-right-down": {
+      "title": "Musik ganz leise gedreht",
+      "summary": "War die Musik-App sehr leise gedreht, konnte OnKey den Song nicht von deiner Stimme trennen und hat den Take nicht bewertet. Bei Bluetooth-Kopfhörern erreicht der Song das Mikrofon nie, also war das nicht nötig.",
+      "p1": "Mit Bluetooth-Kopfhörern wird ein Take mit ganz leise gedrehter Musik wie gewohnt bewertet",
+      "p2": "Über Lautsprecher oder Kopfhörer mit Kabel erscheint der Hinweis weiterhin, und du kannst ihn jetzt schließen"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Der richtige Text für eine Single",
+      "summary": "War eine neu erschienene Single noch nicht in der Textsammlung, konnte OnKey einen gleichnamigen Song von jemand anderem zeigen.",
+      "p1": "Bei einer Single muss der Text jetzt vom selben Künstler stammen. Wird keiner gefunden, sagt OnKey, dass der Song keinen Text hat, und Noch einmal suchen findet ihn, sobald er hinzugefügt wurde"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Kleine Fixes",
+      "summary": "Dinge, die ein bisschen daneben waren, jetzt richtig.",
+      "p1": "Die Echounterdrückung ist immer an, und ihr Schalter ist von der Seite Singen verschwunden. War sie aus, konnte OnKey den Song aus deinen Lautsprechern für deine Stimme halten",
+      "p2": "Auf Französisch, Thai, Vietnamesisch und Chinesisch nannten die Beschreibungen der Bewertungsstufen in den Einstellungen den falschen Spielraum für volle Punkte"
+    },
     "send-feedback": {
       "title": "Feedback senden",
       "summary": "Sag Daniel, der OnKey macht, wie es läuft: Daumen hoch oder runter und ein paar Worte, direkt aus der App gesendet.",
