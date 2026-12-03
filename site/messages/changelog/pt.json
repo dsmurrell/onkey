@@ -15,6 +15,9 @@
     "github": "Toda mudança está no <link>GitHub</link>, onde o OnKey é código aberto."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Músicas aprendidas alinham mais cedo depois de uma pausa, reiniciar uma música logo no começo funciona, e as músicas não ficam mais presas, aprendidas pela metade."
+    },
     "0-3-2": {
       "note": "Um Afinador para praticar notas soltas, e uma linha mais limpa e estável para a sua voz."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Reiniciar uma música logo no começo recomeça do zero",
+      "summary": "Quando você reiniciava uma música aprendida nos primeiros segundos, o OnKey não percebia: a letra e as notas seguiam de onde estavam enquanto a música começava de novo, e cada clique piorava.",
+      "p1": "Agora, reiniciar com poucos segundos de música recomeça do zero, já alinhada"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Músicas aprendidas alinham mais cedo depois de uma pausa",
+      "summary": "Quando o OnKey ficava um tempo quieto, a primeira música que você tocava podia começar um ou dois segundos adiantada em relação ao som. O OnKey corrigia isso um instante depois e, em seguida, desfazia a própria correção.",
+      "p1": "Agora a correção fica, então a letra e as notas alinham em cerca de um segundo com mais frequência",
+      "p2": "Em algumas músicas, o app de música ainda informa no começo uma posição um pouco adiantada; aí o OnKey alinha pelo próprio som, com alguns segundos de música"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Uma música não fica mais presa, aprendida pela metade",
+      "summary": "Se uma música era parada ou reiniciada cedo na primeira vez que tocava, o OnKey podia guardar só aquele trecho curto. Quando ela tocava de novo e não dava para alinhar com aquele trecho, essa nova vez era deixada de lado por segurança, todas as vezes, e a música continuava como uma primeira vez, sem notas para acompanhar.",
+      "p1": "Agora, quando a música toca por mais tempo, isso substitui um trecho curto demais para cantar, como o Aprender de novo faria. Uma música que você já consegue cantar nunca é substituída assim",
+      "p2": "Uma música que ficou presa agora é aprendida na próxima vez que você tocá-la inteira"
+    },
     "tuner": {
       "title": "Afinador",
       "summary": "Uma nova página Afinador: cante ou cantarole qualquer nota, sem nenhuma música tocando, e veja que nota é e o quanto você está fora. A ideia veio do feedback de uma pessoa que canta.",

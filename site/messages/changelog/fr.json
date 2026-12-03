@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Les chansons apprises se calent plus vite après une pause, relancer une chanson dès le début fonctionne, et les chansons ne restent plus bloquées à moitié apprises."
+    },
     "0-3-2": {
       "note": "Un Accordeur pour travailler des notes seules, et une ligne plus nette et plus stable pour votre voix."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Relancer une chanson dès le début la reprend à zéro",
+      "summary": "Relancer une chanson apprise dans ses premières secondes passait inaperçu : les paroles et les notes continuaient là où elles en étaient alors que la musique recommençait, et chaque appui aggravait les choses.",
+      "p1": "Relancée au bout de quelques secondes, la chanson reprend désormais à zéro, calée tout de suite"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Les chansons apprises se calent plus vite après une pause",
+      "summary": "Quand OnKey était resté au calme un moment, la première chanson que vous lanciez pouvait démarrer une ou deux secondes en avance sur la musique. OnKey corrigeait cela un instant plus tard, puis annulait sa propre correction.",
+      "p1": "La correction est désormais conservée : les paroles et les notes se calent plus souvent en une seconde environ",
+      "p2": "Sur certaines chansons, l’app de musique indique encore au début une position un peu en avance ; OnKey se cale alors sur la musique elle-même, au bout de quelques secondes"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Une chanson ne reste plus bloquée à moitié apprise",
+      "summary": "Si la première lecture d’une chanson était arrêtée ou relancée tôt, OnKey pouvait n’en garder que ce court extrait. Une lecture suivante qui ne pouvait pas être calée sur cet extrait était mise de côté par prudence, à chaque fois : la chanson restait donc une première lecture, sans notes sur lesquelles chanter.",
+      "p1": "Une lecture plus complète remplace désormais un extrait trop court pour être chanté, comme le ferait Réapprendre. Une chanson que vous pouvez déjà chanter n’est jamais remplacée de cette façon",
+      "p2": "Une chanson bloquée est désormais apprise la prochaine fois que vous la lancez jusqu’au bout"
+    },
     "tuner": {
       "title": "Accordeur",
       "summary": "Une nouvelle page Accordeur : chantez ou fredonnez n’importe quelle note, sans chanson en cours, et voyez de quelle note il s’agit et de combien vous êtes à côté. L’idée vient de l’avis d’une personne qui chante.",

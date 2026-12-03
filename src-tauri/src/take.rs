@@ -1181,6 +1181,23 @@ mod tests {
     }
 
     #[test]
+    fn a_place_read_again_from_the_music_app_isnt_undone_by_the_first_check() {
+        // live, 1 Dec, I See Fire: placed at +0.50 s as it started (Spotify's first position, ahead of its sound after
+        // a quiet spell), at -1.28 s a second in (right), and the first check, 3 s in, put the first place back
+        let mut take = take_of(5000);
+        take.song_offset = None;
+        take.push(&vec![0.0; 1440 * 3]);            // 0.03 s
+        take.place(0.53);
+        take.push(&vec![0.0; 44640 * 3]);           // 0.96 s
+        take.place(-0.32);
+        assert!((take.song_offset.unwrap() + 1.28).abs() < 0.001);
+        assert!((take.tracker.as_ref().unwrap().offset().unwrap() + 1.28).abs() < 0.001, "the tracker shows the place read again");
+        // (the check writes back what the tracker shows: take.rs `track`)
+        take.tracker.as_mut().unwrap().observe(&[(3.0, 0.2), (5.0, 0.19)], 3.0);
+        assert!((take.tracker.as_ref().unwrap().offset().unwrap() + 1.28).abs() < 0.001);
+    }
+
+    #[test]
     fn what_is_learned_before_a_jump_keeps_its_place() {
         // the place after a jump moved by 0.2 s (its allowance for landing late); the 10 s before it were heard at
         // the place they had, and are learned there

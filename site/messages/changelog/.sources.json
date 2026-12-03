@@ -105,6 +105,26 @@
       "out": "802a00464f9412f8",
       "human": false
     },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "a00fb2bf4a15d20f",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "85855bd44a047741",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "602d88bfc335790f",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "0e05f5331c2909c0",
+      "human": false
+    },
     "entries.a-tidier-app-page-by-page.p1": {
       "en": "51224889c3c1afb4",
       "out": "275ce1ed535ff88e",
@@ -223,6 +243,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "49c0a3b093ff6a2a",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "bc226576d12fe7ad",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "7ad645cae66ed95a",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "abfe9ef40d19161d",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "0fb1624a7fe5135d",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -478,6 +518,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "acff0d5cced888bf",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "14ca4fdf36f1c12d",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "ac4f62fb4caf9b64",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "fa1df3a62080e651",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -864,6 +919,11 @@
       "en": "6185bcb1141a76aa",
       "out": "cecf654c68f2254e",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "c95914337141114b",
+      "human": false
     }
   },
   "es": {
@@ -970,6 +1030,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "b0795511be367cd2",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "e0fd6a099cebfc8e",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "af704ad2c1edd3e4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "a42e3f0bccb3e076",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "b41787c36d0d4ecd",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -1090,6 +1170,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "90c0bbc1c681da68",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "782718cd55f0d3d0",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "dd959d1132062ebf",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "b2f751975e4b945a",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "d734a5aa0c55848b",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -1345,6 +1445,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "a350ad4034f73b84",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "c0d33f16cb7e4782",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "8f8d475b0deac620",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "bc930b6be2d09fbe",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -1731,6 +1846,11 @@
       "en": "6185bcb1141a76aa",
       "out": "3c55cabeabe5a3b4",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "cc062c2b8fea1590",
+      "human": false
     }
   },
   "es-ES": {
@@ -1837,6 +1957,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "b0795511be367cd2",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "e0fd6a099cebfc8e",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "af704ad2c1edd3e4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "0b4691a07fac96e4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "b41787c36d0d4ecd",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -1957,6 +2097,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "90c0bbc1c681da68",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "782718cd55f0d3d0",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "dd959d1132062ebf",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "3be55f8d29ac84fc",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "d734a5aa0c55848b",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -2212,6 +2372,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "a350ad4034f73b84",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "c0d33f16cb7e4782",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "8f8d475b0deac620",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "bc930b6be2d09fbe",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -2598,6 +2773,11 @@
       "en": "6185bcb1141a76aa",
       "out": "3c55cabeabe5a3b4",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "cc062c2b8fea1590",
+      "human": false
     }
   },
   "fr": {
@@ -2704,6 +2884,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "292b07e444a7974c",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "302f8ecf5f356b08",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "a5d88c15e42f4a41",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "07cbdf88855abf01",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "9491a349061f052d",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -2824,6 +3024,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "3144e449bcb32c16",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "ed0dcc7b371ece95",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "234960b2ee45de30",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "f2443dc9258ddfb8",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "e29e23108c93b753",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -3079,6 +3299,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b72bdb07865aabff",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "29746396f03abe95",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "292dc35bcc1b2849",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "2109eac73685957f",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -3465,6 +3700,11 @@
       "en": "6185bcb1141a76aa",
       "out": "5d7659a583cb1f84",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "2f23e573b8761db0",
+      "human": false
     }
   },
   "hi": {
@@ -3571,6 +3811,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "f4a531a9e3dd2dc9",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "e21a3e2d88fbbee4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "b15422bcd1a9ffc1",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "ac07f1b6ea3574d6",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "aaa5fdc9e39a6a11",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -3691,6 +3951,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "fddfc54df95472e0",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "2fa41ea1ff41b03c",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "727959919260520d",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "3309ee1049a756fa",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "b34db22738b9e303",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -3946,6 +4226,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "cc6243a10889e402",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "858ec751229691ae",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "a1b5d7635c992743",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "516027ba31326fc6",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -4332,6 +4627,11 @@
       "en": "6185bcb1141a76aa",
       "out": "326428d26c4ae38d",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "bfd438ee7271d555",
+      "human": false
     }
   },
   "id": {
@@ -4438,6 +4738,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "2f4ca2f23e0035a6",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "28d0dea5f8e29c22",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "c69030c439c740dc",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "c4f9b9991621807b",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "f6b20ed1c657f916",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -4558,6 +4878,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "2aad1b54a0748f3e",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "abadf57978c050bd",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "d663df6839da70b7",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "524b03295afa7477",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "bb017d711430121d",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -4813,6 +5153,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "74cceffdfde02d78",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "654a695b54146def",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "b35831809c085db2",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "cb7b4484ac61e8ef",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -5199,6 +5554,11 @@
       "en": "6185bcb1141a76aa",
       "out": "3f651666da53af69",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "c3040b5fcfca75c2",
+      "human": false
     }
   },
   "it": {
@@ -5305,6 +5665,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "07d47c147eed52d2",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "eb7039d00438d016",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "730a7cb8ab0fbf0b",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "b7a9e637ca318dff",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "fdb1efa13b302fb5",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -5425,6 +5805,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "a14e8fa58ad3a7c3",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "d29d695bc869ada1",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "7ceb27954a6a832f",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "b124389ac000f89a",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "dfa99f0a5fd919b5",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -5680,6 +6080,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "75691c8ba702d34c",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "e34f700ebcc7895b",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "10913507a8c7a8e9",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "1ba68daac045e8a2",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -6066,6 +6481,11 @@
       "en": "6185bcb1141a76aa",
       "out": "e51467e8e2376865",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "b1e05d442193d294",
+      "human": false
     }
   },
   "ja": {
@@ -6172,6 +6592,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "d4c73ac5915bef22",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "2a1c8e45465f72bd",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "96651591cf69530d",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "04219413c934c16a",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "8d6765311fd3ef60",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -6292,6 +6732,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "d38e808cf4a707bc",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "f7183419d99cf2a8",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "01a70965d2daf68f",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "c38dcf6aac63a484",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "e0623781bbcdf41d",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -6547,6 +7007,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "377352e6e76f873e",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "e1ec7c9ae426658c",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "fbef55e3fd90e72e",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "3ac06964b1689af8",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -6933,6 +7408,11 @@
       "en": "6185bcb1141a76aa",
       "out": "06e31f08b4626443",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "7baf528e131696e2",
+      "human": false
     }
   },
   "ko": {
@@ -7039,6 +7519,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "c9a8e323202070a8",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "ec4099b3d40ac7e4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "2bd0d48438e41481",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "c059521db07d46eb",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "78b96e0b0c3a96c7",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -7159,6 +7659,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "6ac4ab738b68d70e",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "ed4784ece865a0af",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "9467d0a8c46e076c",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "9f55089d78f8c605",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "1eeb105183eb97c8",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -7414,6 +7934,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "aa8737d8eab88a6e",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "86df5c85277aa99b",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "36908da541a3978b",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "55c6bde452fd7ebc",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -7800,6 +8335,11 @@
       "en": "6185bcb1141a76aa",
       "out": "17827723aa8c746a",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "40722111371977ce",
+      "human": false
     }
   },
   "nl": {
@@ -7906,6 +8446,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "7ea13dafd063ac82",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "f86f5daf4055543f",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "d43044d44d60c537",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "75daa31640abfa47",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "9a523dcf78099e79",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -8026,6 +8586,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "eeeee6cbec205934",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "1417aea5f9ac6856",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "68d3c15854a9a07e",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "b054b82c96dc0918",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "b9e00f8c83ce35c1",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -8281,6 +8861,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "79fdb15b447127b9",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "f6560d8e68e13fe2",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "9cbd490ae7238fa2",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "e9039d39810cf102",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -8667,6 +9262,11 @@
       "en": "6185bcb1141a76aa",
       "out": "a7778236eb1a2554",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "0a1ffb274e97de98",
+      "human": false
     }
   },
   "pl": {
@@ -8773,6 +9373,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "acba546f26b8a151",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "e48be1976c375919",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "a873a9ab6ea894d7",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "83f41ffddc3b01c4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "a862115ab7d8c50c",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -8893,6 +9513,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "3643400b5ac9ed86",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "04a17009bcec43ad",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "c42ceca02bce3c42",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "a6818276c5445a64",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "817a9eb69fd1ac4e",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -9148,6 +9788,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "1d5ee90106e4af2a",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "b7340ce8f1cb91db",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "b8d85bf585cad5a1",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "f8cad7d5c32f4df5",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -9534,6 +10189,11 @@
       "en": "6185bcb1141a76aa",
       "out": "5649da5961737fd8",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "76b4d3984a74f219",
+      "human": false
     }
   },
   "pt": {
@@ -9640,6 +10300,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "7e3afe4f95125074",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "d357b1131ea35e55",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "184b9f7b2eec16a2",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "f326cfcc91cdaddf",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "fd5dca1bb8d324af",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -9760,6 +10440,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "36b7e770343c2c54",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "8063e43e69f75464",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "76226661eb697964",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "29ffd6869d0c0efd",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "8338a3be804bed74",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -10015,6 +10715,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "d7bc44abe50069bc",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "fd022cdacc686602",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "7f581c84c57c8d4d",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "dac7718aaebef98a",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -10401,6 +11116,11 @@
       "en": "6185bcb1141a76aa",
       "out": "dadf859cbe8e4efc",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "5b8ea9607ba847df",
+      "human": false
     }
   },
   "ru": {
@@ -10507,6 +11227,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "a7067d410fcd3cb0",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "edc5aa92d5cec779",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "ad1c40728a03b170",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "bc56d9273edf6415",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "3fd959900d944ee2",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -10627,6 +11367,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "0e5dd360a6c801f5",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "bfcf4237462851bd",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "4c1f04e7dbbf1b35",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "aa76b79c95f4ebe9",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "d494f96dc990d9b3",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -10882,6 +11642,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b3b15e243a2c5744",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "4a97839b9500a885",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "88c4323f6b7b1771",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "b1a7441425422f93",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -11268,6 +12043,11 @@
       "en": "6185bcb1141a76aa",
       "out": "1c1c733b081dcade",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "124c0c148e214b6e",
+      "human": false
     }
   },
   "th": {
@@ -11374,6 +12154,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "bfe201de93d3ee7a",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "e37ed5b8426e7e23",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "ae1f562ab8b981ee",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "fc9926479e5d8115",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "f769d6e08168a88a",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -11494,6 +12294,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "9684e451c563ea96",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "585c7652b479b300",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "15e7848a7959d814",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "e16453afa6c23cbc",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "074ace857c0c3d05",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -11749,6 +12569,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "ea23ee35248c0193",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "74ff62a1965fe555",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "68c70ff4e501d679",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "e8a367067599a9ba",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -12135,6 +12970,11 @@
       "en": "6185bcb1141a76aa",
       "out": "fc5e7a0bb22a32ef",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "9b4a04bbfd1100a1",
+      "human": false
     }
   },
   "tr": {
@@ -12241,6 +13081,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "a46e2be06148b224",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "79c98876e2eafb53",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "e690580da03ada1c",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "dae2817a91b900ee",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "af5622aa0849f17f",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -12361,6 +13221,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "0dee0f2e9c07dbda",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "2f8cf66bbb39797b",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "e76c4eb75540c3dc",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "3808b37d3537e9c1",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "0276b25b47e232df",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -12616,6 +13496,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "afb58eca62658b8d",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "03d6b5c95c22c3d9",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "0579027f86c5b87f",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "ebba3a6e70af2e19",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -13002,6 +13897,11 @@
       "en": "6185bcb1141a76aa",
       "out": "56ebdd2ca40e31cf",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "cf8ef9320c608e2a",
+      "human": false
     }
   },
   "vi": {
@@ -13108,6 +14008,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "e7c1b5641fd7882b",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "a59983106bff1302",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "1a434ecd982eaa79",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "93ebc8ac8c7a4ee1",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "93baa7e91ce672e9",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -13228,6 +14148,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "cebc10f72d1289f5",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "36b23a9092eeb90d",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "c92527d5b65bfb57",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "fdeee58154c0e29f",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "c8a58f36f2af7ea5",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -13483,6 +14423,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b0bfba31f4dfea58",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "68427e9bb2262a7d",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "79bd11e3e16c4c65",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "03c4b3043f5f57d3",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -13869,6 +14824,11 @@
       "en": "6185bcb1141a76aa",
       "out": "b1e62948c607d208",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "3e8a1cd38ae84684",
+      "human": false
     }
   },
   "zh-Hans": {
@@ -13975,6 +14935,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "11928a67dca306a4",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "b1e9abeaae7e4dac",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "966773abe4a33daf",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "c87fc8a18693220e",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "31df150d098f137d",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -14095,6 +15075,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "b9fc76f56941a6c6",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "7ed65d7713956b15",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "7587e44e9b38c78c",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "11e94b8adf9741d5",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "78031296d3c1423d",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -14350,6 +15350,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "1a337b6e256a3f94",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "cede949fdd2ad30a",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "7078a63c549d6a59",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "5f7d580370f65393",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -14736,6 +15751,11 @@
       "en": "6185bcb1141a76aa",
       "out": "498ace6f10509730",
       "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "29f047f26810440e",
+      "human": false
     }
   },
   "zh-Hant": {
@@ -14842,6 +15862,26 @@
     "entries.a-mic-meter-when-there-are-no-notes.title": {
       "en": "9a2f6b6fa26d9df1",
       "out": "ff2d2419a560d9c3",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p1": {
+      "en": "9b60e8c67bba4008",
+      "out": "5db776bdf55e58c2",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.p2": {
+      "en": "9bb423483678618a",
+      "out": "3af83118912e2c24",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.summary": {
+      "en": "cd19f697f1db9b2e",
+      "out": "9d9a881a4aab6b6b",
+      "human": false
+    },
+    "entries.a-song-no-longer-gets-stuck-half-learned.title": {
+      "en": "5a809f769ddf1de1",
+      "out": "7fac0226c446abdb",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -14962,6 +16002,26 @@
     "entries.learn-a-song-again.title": {
       "en": "8eabb8ebdd597ac1",
       "out": "637e89fef4d327ee",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p1": {
+      "en": "54e6df280927f64d",
+      "out": "284eead477cf8817",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.p2": {
+      "en": "99dee96a92faa417",
+      "out": "9f1625b75c6e86f7",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.summary": {
+      "en": "835562d881af9c2d",
+      "out": "e006b0b269c8eaea",
+      "human": false
+    },
+    "entries.learned-songs-line-up-sooner-after-a-break.title": {
+      "en": "551d7390c0529827",
+      "out": "050c61e6652470e1",
       "human": false
     },
     "entries.leave-out-what-isn-t-the-melody.summary": {
@@ -15217,6 +16277,21 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "d86ed1841152b963",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.p1": {
+      "en": "e7e2edfa7e4d787c",
+      "out": "143c53dca84d796b",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.summary": {
+      "en": "01c897c466d55de4",
+      "out": "95d11300c4cbf015",
+      "human": false
+    },
+    "entries.restarting-a-song-early-starts-it-afresh.title": {
+      "en": "dbcf9cf126478114",
+      "out": "6d1dbbc9423550ae",
       "human": false
     },
     "entries.scoring-levels-relaxed-steady-and-pro.p1": {
@@ -15602,6 +16677,11 @@
     "releases.0-3-2.note": {
       "en": "6185bcb1141a76aa",
       "out": "f588753e3e2d1806",
+      "human": false
+    },
+    "releases.0-3-3.note": {
+      "en": "2228f750001c988e",
+      "out": "d5075892d2e84c0b",
       "human": false
     }
   }

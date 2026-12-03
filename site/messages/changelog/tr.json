@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Öğrenilmiş şarkılar bir aradan sonra daha çabuk hizalanıyor, şarkıyı erkenden baştan başlatmak işe yarıyor ve şarkılar artık yarı öğrenilmiş olarak takılıp kalmıyor."
+    },
     "0-3-2": {
       "note": "Tek tek nota çalışmak için Akort ve sesiniz için daha temiz, daha kararlı bir çizgi."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Şarkıyı erkenden baştan başlatmak onu sıfırdan başlatıyor",
+      "summary": "Öğrenilmiş bir şarkıyı ilk birkaç saniyesinde baştan başlatmak fark edilmiyordu: müzik yeniden başlarken sözler ve notalar kaldıkları yerden devam ediyor, her basış durumu daha da kötüleştiriyordu.",
+      "p1": "Artık birkaç saniye sonra yapılan bir baştan başlatma şarkıyı sıfırdan başlatıyor ve hemen hizalanıyor"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Öğrenilmiş şarkılar bir aradan sonra daha çabuk hizalanıyor",
+      "summary": "OnKey bir süre sessiz kaldığında, çaldığınız ilk şarkı müziğin bir iki saniye önünde başlayabiliyordu. OnKey bunu bir an sonra düzeltiyor, ardından kendi düzeltmesini geri alıyordu.",
+      "p1": "Düzeltme artık kalıyor; böylece sözler ve notalar daha sık, yaklaşık bir saniye içinde hizalanıyor",
+      "p2": "Bazı şarkılarda müzik uygulaması başta hâlâ biraz ilerideki bir yeri bildiriyor; OnKey o zaman birkaç saniye sonra müziğin kendisine göre hizalanıyor"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Şarkı artık yarı öğrenilmiş olarak takılıp kalmıyor",
+      "summary": "Bir şarkının ilk çalınışı erken durdurulduğunda veya baştan başlatıldığında, OnKey yalnızca o kısa parçayı saklayabiliyordu. O parçayla hizalanamayan sonraki bir çalma, güvenli tarafta kalmak için her seferinde kenara ayrılıyordu; şarkı da eşlik edeceğiniz notalar olmadan ilk çalınış olarak kalıyordu.",
+      "p1": "Artık daha tam bir çalma, söylenemeyecek kadar kısa bir parçanın yerini alıyor; tıpkı Yeniden öğren’in yapacağı gibi. Zaten söyleyebildiğiniz bir şarkı asla bu şekilde değiştirilmez",
+      "p2": "Takılı kalan bir şarkı, onu bir dahaki sefer baştan sona çaldığınızda artık öğrenilir"
+    },
     "tuner": {
       "title": "Akort",
       "summary": "Yeni bir Akort sayfası: hiçbir şarkı çalmadan herhangi bir nota söyleyin ya da mırıldanın; hangi nota olduğunu ve ne kadar saptığınızı görün. Bir şarkıcının geri bildiriminden doğdu.",

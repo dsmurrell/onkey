@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 · 2026-12-03
+
+Learned songs line up sooner after a break, restarting a song early works, and songs no longer get stuck half-learned.
+
+- Restarting a learned song in its first few seconds now starts it afresh, lined up straight away. Before, the restart wasn't noticed and the lyrics and notes ran on ahead of the music.
+- Learned songs line up sooner after a break, when OnKey has been quiet for a while: OnKey corrected a start that was a second or two ahead, then undid its own correction. The correction now stays. On some songs the music app still reports a place a little ahead at first, and OnKey lines up from the music a few seconds in.
+- Fix: if a song's first play was stopped or restarted early, OnKey could keep only that short bit, and set aside every later play that couldn't be lined up with it, so the song never got learned. A fuller play now replaces a bit too short to sing, as Learn again would; a song you can already sing is never replaced this way. A song that's stuck gets learned the next time you play it through.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.2 · 2026-12-01
 
 A Tuner for practising single notes, and a cleaner, steadier line for your voice.

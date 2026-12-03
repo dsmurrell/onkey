@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Geleerde nummers lopen na een pauze sneller gelijk, een nummer vroeg opnieuw starten werkt, en nummers blijven niet meer half geleerd hangen."
+    },
     "0-3-2": {
       "note": "Een Tuner om losse noten te oefenen, en een schonere, rustigere lijn voor je stem."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Een nummer vroeg opnieuw starten begint het helemaal opnieuw",
+      "summary": "Als je een geleerd nummer in de eerste seconden opnieuw startte, merkte OnKey dat niet: de songtekst en noten liepen door vanaf waar ze waren terwijl de muziek opnieuw begon, en elke druk maakte het erger.",
+      "p1": "Start je na een paar seconden opnieuw, dan begint het nummer nu helemaal opnieuw en loopt alles meteen gelijk"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Geleerde nummers lopen sneller gelijk na een pauze",
+      "summary": "Als OnKey een tijdje stil was geweest, kon het eerste nummer dat je afspeelde een seconde of twee voor de muziek uit beginnen. OnKey corrigeerde dat even later en draaide zijn eigen correctie daarna weer terug.",
+      "p1": "De correctie blijft nu staan, zodat de songtekst en noten vaker binnen ongeveer een seconde gelijklopen",
+      "p2": "Bij sommige nummers meldt de muziekapp eerst nog een plek die iets vooruitloopt; OnKey loopt dan na een paar seconden gelijk op basis van de muziek zelf"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Een nummer blijft niet meer half geleerd hangen",
+      "summary": "Als een nummer de eerste keer vroeg werd gestopt of opnieuw gestart, kon OnKey alleen dat korte stukje ervan bewaren. Een latere keer die niet met dat stukje uit te lijnen was, werd elke keer voor de zekerheid opzijgezet. Zo bleef het nummer een eerste keer afspelen, zonder noten om tegen te zingen.",
+      "p1": "Speel je het nummer een keer verder af, dan vervangt dat nu een stukje dat te kort is om te zingen, zoals Leer opnieuw zou doen. Een nummer dat je al kunt zingen, wordt zo nooit vervangen",
+      "p2": "Een nummer dat is blijven hangen, wordt nu geleerd de volgende keer dat je het helemaal afspeelt"
+    },
     "tuner": {
       "title": "Tuner",
       "summary": "Een nieuwe pagina Tuner: zing of neurie een noot, zonder dat er een nummer speelt, en zie welke noot het is en hoe ver je ernaast zit. Het idee kwam uit de feedback van een zanger.",

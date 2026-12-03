@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Learned songs line up sooner after a break, restarting a song early works, and songs no longer get stuck half-learned."
+    },
     "0-3-2": {
       "note": "A Tuner for practising single notes, and a cleaner, steadier line for your voice."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Learned songs line up sooner after a break",
+      "summary": "When OnKey had been quiet for a while, the first song you played could start a second or two ahead of the music. OnKey corrected it a moment later, then undid its own correction.",
+      "p1": "The correction now stays, so the lyrics and notes line up within about a second more often",
+      "p2": "On some songs the music app still reports a place a little ahead at first; OnKey then lines up from the music itself, a few seconds in"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Restarting a song early starts it afresh",
+      "summary": "Restarting a learned song in its first few seconds wasn't noticed: the lyrics and notes carried on from where they were while the music started again, and each press made it worse.",
+      "p1": "A restart a few seconds in now starts the song afresh, lined up straight away"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "A song no longer gets stuck half-learned",
+      "summary": "If a song's first play was stopped or restarted early, OnKey could keep only that short bit of it. A later play that couldn't be lined up with that bit was set aside to be safe, every time, so the song stayed a first play with no notes to sing against.",
+      "p1": "A fuller play now replaces a bit too short to sing, as Learn again would. A song you can already sing is never replaced this way",
+      "p2": "A song that's stuck now gets learned the next time you play it through"
+    },
     "tuner": {
       "title": "Tuner",
       "summary": "A new Tuner page: sing or hum any note, with no song playing, and see which note it is and how far off you are. It came from a singer's feedback.",

@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-3": {
+      "note": "I brani imparati si allineano prima dopo una pausa, riavviare un brano all’inizio funziona, e i brani non restano più bloccati, imparati a metà."
+    },
     "0-3-2": {
       "note": "Un Accordatore per esercitarti sulle singole note, e una linea più pulita e stabile per la tua voce."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Riavviare un brano all’inizio lo fa ripartire da capo",
+      "summary": "Se riavviavi un brano imparato nei primi secondi, OnKey non se ne accorgeva: il testo e le note proseguivano da dov’erano mentre la musica ricominciava, e ogni pressione peggiorava le cose.",
+      "p1": "Ora un riavvio dopo pochi secondi fa ripartire il brano da capo, subito allineato"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "I brani imparati si allineano prima dopo una pausa",
+      "summary": "Quando OnKey era rimasto tranquillo per un po’, il primo brano che riproducevi poteva partire uno o due secondi in anticipo sulla musica. OnKey lo correggeva un attimo dopo, poi annullava la sua stessa correzione.",
+      "p1": "Ora la correzione resta, così il testo e le note si allineano più spesso entro circa un secondo",
+      "p2": "In alcuni brani l’app della musica all’inizio segnala ancora una posizione un po’ in anticipo; OnKey allora si allinea sulla musica stessa, dopo pochi secondi"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Un brano non resta più bloccato, imparato a metà",
+      "summary": "Se il primo ascolto di un brano veniva interrotto o riavviato presto, OnKey poteva tenerne solo quel breve pezzo. Un ascolto successivo che non si riusciva ad allineare a quel pezzo veniva messo da parte per sicurezza, ogni volta, così il brano restava un primo ascolto, senza note su cui cantare.",
+      "p1": "Ora un ascolto più completo sostituisce un pezzo troppo breve per essere cantato, come farebbe Impara di nuovo. Un brano che puoi già cantare non viene mai sostituito in questo modo",
+      "p2": "Un brano bloccato ora viene imparato la prossima volta che lo riproduci per intero"
+    },
     "tuner": {
       "title": "Accordatore",
       "summary": "Una nuova pagina Accordatore: canta o canticchia una nota qualsiasi, senza nessun brano in riproduzione, e vedi che nota è e di quanto sei fuori. Nasce dal feedback di una persona che canta.",

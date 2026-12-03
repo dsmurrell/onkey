@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Bài đã học khớp sớm hơn sau một lúc nghỉ, phát lại từ đầu khi bài vừa bắt đầu đã hoạt động đúng, và bài không còn bị kẹt ở trạng thái học dở."
+    },
     "0-3-2": {
       "note": "Trang Dò nốt để luyện từng nốt riêng lẻ và một đường thể hiện giọng bạn sạch hơn, ổn định hơn."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Phát lại sớm sẽ bắt đầu bài lại từ đầu",
+      "summary": "Trước đây, khi bạn phát lại một bài đã học trong vài giây đầu, OnKey không nhận ra: lời và nốt vẫn chạy tiếp từ chỗ cũ trong khi nhạc bắt đầu lại, và mỗi lần nhấn lại làm tệ hơn.",
+      "p1": "Giờ phát lại sau vài giây sẽ bắt đầu bài lại từ đầu, khớp ngay lập tức"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Bài đã học khớp sớm hơn sau một lúc nghỉ",
+      "summary": "Khi OnKey đã im một lúc, bài đầu tiên bạn phát có thể bắt đầu sớm hơn nhạc một hai giây. OnKey sửa lại ngay sau đó, rồi lại tự bỏ chỗ sửa của mình.",
+      "p1": "Giờ chỗ sửa được giữ lại, nên lời và nốt khớp trong khoảng một giây thường xuyên hơn",
+      "p2": "Ở một số bài, ứng dụng nhạc lúc đầu vẫn báo vị trí hơi sớm; khi đó OnKey khớp theo chính tiếng nhạc, sau vài giây"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Bài hát không còn bị kẹt ở trạng thái học dở",
+      "summary": "Nếu lần phát đầu của một bài bị dừng sớm hoặc bị phát lại từ đầu, OnKey có thể chỉ giữ lại đoạn ngắn đó. Lần phát sau nào không khớp được với đoạn đó đều bị gác lại cho an toàn, lần nào cũng vậy, nên bài vẫn chỉ là lần phát đầu, không có nốt nào để hát theo.",
+      "p1": "Giờ đây, một lần phát đầy đủ hơn sẽ thay cho đoạn quá ngắn không hát được, giống như khi chọn Học lại. Bài bạn đã hát được thì không bao giờ bị thay theo cách này",
+      "p2": "Bài đang bị kẹt giờ sẽ được học vào lần tới bạn phát hết bài"
+    },
     "tuner": {
       "title": "Dò nốt",
       "summary": "Trang Dò nốt mới: hát hoặc ngân nga bất kỳ nốt nào, không cần phát bài hát, rồi xem đó là nốt gì và bạn lệch bao nhiêu. Ý tưởng này đến từ góp ý của một người hát.",

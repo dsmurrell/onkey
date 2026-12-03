@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Gelernte Songs sitzen nach einer Pause schneller, ein früher Neustart eines Songs funktioniert, und Songs bleiben nicht mehr halb gelernt hängen."
+    },
     "0-3-2": {
       "note": "Ein Stimmgerät zum Üben einzelner Töne, und eine sauberere, ruhigere Linie für deine Stimme."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Ein früher Neustart beginnt den Song von vorn",
+      "summary": "Wurde ein gelernter Song in den ersten Sekunden neu gestartet, blieb das unbemerkt: Text und Noten liefen von ihrer Stelle aus weiter, während die Musik von vorn begann, und jeder Druck machte es schlimmer.",
+      "p1": "Ein Neustart nach ein paar Sekunden beginnt den Song jetzt von vorn, und alles sitzt sofort"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Gelernte Songs sitzen nach einer Pause schneller",
+      "summary": "War OnKey eine Weile ruhig gewesen, konnte der erste Song, den du abgespielt hast, ein oder zwei Sekunden vor der Musik starten. OnKey korrigierte das einen Moment später und machte die eigene Korrektur dann wieder rückgängig.",
+      "p1": "Die Korrektur bleibt jetzt, so sitzen Text und Noten öfter innerhalb von etwa einer Sekunde",
+      "p2": "Bei manchen Songs meldet die Musik-App anfangs noch eine Stelle, die etwas voraus ist; OnKey richtet sich dann nach ein paar Sekunden an der Musik selbst aus"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Ein Song bleibt nicht mehr halb gelernt hängen",
+      "summary": "Wurde ein Song beim ersten Abspielen früh gestoppt oder neu gestartet, konnte OnKey nur dieses kurze Stück davon behalten. Ein späteres Abspielen, das sich nicht mit diesem Stück abgleichen ließ, wurde jedes Mal sicherheitshalber beiseitegelegt. So blieb der Song beim ersten Abspielen, ohne Noten zum Mitsingen.",
+      "p1": "Ein vollständigeres Abspielen ersetzt jetzt ein Stück, das zum Singen zu kurz ist, so wie es Neu lernen tun würde. Ein Song, den du schon singen kannst, wird so nie ersetzt",
+      "p2": "Ein Song, der hängt, wird jetzt gelernt, sobald du ihn das nächste Mal ganz durchspielst"
+    },
     "tuner": {
       "title": "Stimmgerät",
       "summary": "Eine neue Seite Stimmgerät: Sing oder summ einen beliebigen Ton, ganz ohne Song, und sieh, welche Note es ist und wie weit du daneben liegst. Sie entstand aus dem Feedback von jemandem, der singt.",

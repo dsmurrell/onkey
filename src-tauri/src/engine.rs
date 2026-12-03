@@ -595,6 +595,24 @@ fn came_to_end(took: &source::Track, s: &source::State, last_pos: f64) -> bool {
     near_end && (s.track.id != took.id || s.position < 1.0)
 }
 
+/// The song under way moved back far enough that a new take starts: `pos` is where the music app (or listening)
+/// says it is now, `last_pos` the furthest it has said so far, `take_s` the sound the take under way has (s).
+/// - back by more than 5 s: you sought back, or it started again (repeat, the restart button);
+/// - or back at its start from a little way in (live, 2 Dec: Matilda restarted 3 s in wasn't a new take, so the take
+///   ran on 3 s ahead of the music, and five more presses in 15 s each left it further ahead). Not in a take's first
+///   two seconds: after a quiet spell the music app's first position runs 1-3 s ahead of its sound and then drops
+///   back, which is the same take, placed again (`placed_pending`).
+/// A small move back mid-song is neither: the take carries on, and the music's fingerprint follows it.
+pub fn moved_back(pos: f64, last_pos: f64, take_s: f64) -> bool {
+    pos < last_pos - 5.0 || (pos < RESTART_NEAR_S && pos < last_pos - RESTART_BACK_S && take_s >= RESTART_AFTER_S)
+}
+
+/// `moved_back`: the song is at its start again when it's this close to 0 (the music app's position as read: up
+/// to a second old, Spotify's ahead of its sound), having gone back at least this far, in a take with this much sound.
+const RESTART_NEAR_S: f64 = 2.0;
+const RESTART_BACK_S: f64 = 1.5;
+const RESTART_AFTER_S: f64 = 2.0;
+
 /// Songs forgotten from the Library, and the newest take then (TAKE_VERSION): a play of one already under way
 /// is still scored and kept in History, but doesn't learn the song back or save its bars (`forgotten_during`).
 static FORGOTTEN: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
@@ -1033,7 +1051,9 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             let mut new_song = cur.as_ref().map_or(true, |c| c.take.track.id != s.track.id);
             // (a take whose place is still settling isn't restarted by it: its place moves with it, below)
             let settling = listening && cur.as_ref().is_some_and(|c| c.take.track.id == s.track.id && !c.take.place_sure && !c.take.exact_place && !c.take.app_guess);
-            if s.position < last_pos - 5.0 && !settling {
+            // (with no take under way, a song you finished early: its restart from a few seconds in counts as well)
+            let back = moved_back(s.position, last_pos, cur.as_ref().map_or(f64::INFINITY, |c| c.take.seconds()));
+            if back && !settling {
                 new_song = true;
             } else if cur.is_none() && finished.as_deref() == Some(s.track.id.as_str()) {
                 new_song = false;                   // the rest of a song you finished early
@@ -1044,7 +1064,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                     end_take(Some(c), &shared, "listening back to a take");
                 }
             }
-            if finished.as_deref().is_some_and(|f| f != s.track.id.as_str()) || s.position < last_pos - 5.0 {
+            if finished.as_deref().is_some_and(|f| f != s.track.id.as_str()) || back {
                 finished = None;
             }
             // a pause doesn't end the take: the silence the app plays while paused is left out (below), so the
@@ -2436,6 +2456,27 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn a_restart_a_few_seconds_in_is_a_new_take() {
+        // (position now, the furthest so far, the take's seconds)
+        assert!(moved_back(0.3, 3.4, 3.0), "restarted 3 s in (live: Matilda, 2 Dec)");
+        assert!(moved_back(0.9, 4.2, 3.6), "read a moment later, Spotify's position ahead of its sound");
+        assert!(moved_back(0.0, 3.0, 3.2), "pressed again 3 s after the last restart");
+        assert!(moved_back(0.2, 4.0, f64::INFINITY), "no take under way: a song finished early, then restarted");
+        assert!(moved_back(0.1, 18.0, 18.0) && moved_back(65.0, 95.0, 90.0), "back more than 5 s, as before");
+    }
+
+    #[test]
+    fn a_wobble_or_a_small_seek_back_is_the_same_take() {
+        assert!(!moved_back(0.1, 0.9, 0.9), "the app's position wobbling near 0 as a track starts");
+        assert!(!moved_back(0.6, 1.4, 5.0), "the same, in a take with sound from before it was named");
+        // after a quiet spell: Spotify's first position 1.7 s ahead of its sound, right a second later
+        assert!(!moved_back(1.6, 3.2, 0.9), "a cold start: the first position ran ahead, the take is placed again");
+        assert!(!moved_back(60.0, 63.0, 60.0), "a small seek back mid-song");
+        assert!(!moved_back(3.0, 6.0, 6.0), "back 3 s, not to the start");
+        assert!(!moved_back(5.0, 5.2, 5.0) && !moved_back(30.0, 30.0, 30.0), "playing on");
+    }
 
     #[test]
     fn a_song_forgotten_during_a_play_isnt_learned_back_from_it() {

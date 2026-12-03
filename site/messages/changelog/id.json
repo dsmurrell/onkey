@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda, memulai ulang lagu di awal kini berfungsi, dan lagu tidak lagi tersangkut setengah dipelajari."
+    },
     "0-3-2": {
       "note": "Tuner untuk berlatih not satu per satu, dan garis yang lebih bersih dan stabil untuk suara Anda."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Memulai ulang lagu di awal memulainya dari nol",
+      "summary": "Memulai ulang lagu yang sudah dipelajari pada beberapa detik pertamanya tidak terdeteksi: lirik dan not terus berjalan dari posisinya sementara musik mulai lagi, dan setiap tekanan memperburuknya.",
+      "p1": "Memulai ulang beberapa detik setelah lagu berjalan kini memulai lagu dari nol, langsung selaras"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda",
+      "summary": "Setelah OnKey diam beberapa lama, lagu pertama yang Anda putar bisa mulai satu atau dua detik lebih dulu dari musiknya. OnKey mengoreksinya sesaat kemudian, lalu membatalkan koreksinya sendiri.",
+      "p1": "Kini koreksi itu bertahan, sehingga lirik dan not lebih sering selaras dalam waktu sekitar satu detik",
+      "p2": "Pada beberapa lagu, aplikasi musik awalnya masih melaporkan posisi yang sedikit lebih maju; OnKey lalu menyelaraskan dari musiknya sendiri, beberapa detik setelah lagu berjalan"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Lagu tidak lagi tersangkut setengah dipelajari",
+      "summary": "Jika putaran pertama sebuah lagu dihentikan atau dimulai ulang lebih awal, OnKey bisa hanya menyimpan potongan pendek itu. Putaran berikutnya yang tidak bisa disejajarkan dengan potongan itu disisihkan demi keamanan, setiap kali, sehingga lagu itu tetap menjadi putaran pertama tanpa not untuk diikuti.",
+      "p1": "Putaran yang lebih lengkap kini menggantikan potongan yang terlalu pendek untuk dinyanyikan, seperti yang dilakukan Pelajari lagi. Lagu yang sudah bisa Anda nyanyikan tidak pernah digantikan dengan cara ini",
+      "p2": "Lagu yang tersangkut kini dipelajari saat berikutnya Anda memutarnya sampai selesai"
+    },
     "tuner": {
       "title": "Tuner",
       "summary": "Halaman Tuner yang baru: nyanyikan atau senandungkan not apa saja, tanpa lagu diputar, lalu lihat not apa itu dan seberapa jauh Anda meleset. Idenya datang dari masukan seorang penyanyi.",

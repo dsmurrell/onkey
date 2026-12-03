@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.3", date: "2026-12-03" },
   { version: "0.3.2", date: "2026-12-01" },
   { version: "0.3.1", date: "2026-11-11" },
   { version: "0.3.0", date: "2026-11-02" },
@@ -42,6 +43,9 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "restarting-a-song-early-starts-it-afresh", date: "2026-12-03", version: "0.3.3", kind: "fix" },
+  { id: "learned-songs-line-up-sooner-after-a-break", date: "2026-12-03", version: "0.3.3", kind: "better" },
+  { id: "a-song-no-longer-gets-stuck-half-learned", date: "2026-12-03", version: "0.3.3", kind: "fix" },
   { id: "tuner", date: "2026-11-12", version: "0.3.2", kind: "new" },
   { id: "a-cleaner-line-for-your-voice", date: "2026-11-20", version: "0.3.2", kind: "better" },
   { id: "a-mic-meter-when-there-are-no-notes", date: "2026-11-19", version: "0.3.2", kind: "better" },

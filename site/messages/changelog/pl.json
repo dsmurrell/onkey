@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie, wczesne puszczenie piosenki od nowa działa, a piosenki nie utykają już w połowie nauki."
+    },
     "0-3-2": {
       "note": "Stroik do ćwiczenia pojedynczych dźwięków oraz czystsza, stabilniejsza linia Twojego głosu."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Piosenka puszczona od nowa na samym początku zaczyna się od zera",
+      "summary": "Gdy nauczona piosenka była puszczana od nowa w pierwszych sekundach, OnKey tego nie zauważał: tekst i nuty szły dalej od miejsca, w którym były, a muzyka zaczynała się od początku, i każde naciśnięcie to pogarszało.",
+      "p1": "Puszczenie piosenki od nowa po kilku sekundach zaczyna ją teraz od zera, od razu zgraną z muzyką"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie",
+      "summary": "Gdy w OnKey przez jakiś czas panował spokój, pierwsza odtwarzana piosenka mogła zacząć się sekundę lub dwie przed muzyką. OnKey poprawiał to chwilę później, a potem cofał własną poprawkę.",
+      "p1": "Poprawka teraz zostaje, więc tekst i nuty częściej zgrywają się z muzyką w ciągu około sekundy",
+      "p2": "Przy niektórych piosenkach aplikacja muzyczna nadal podaje na początku miejsce trochę z przodu; OnKey zgrywa się wtedy z samą muzyką po kilku sekundach"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Piosenka nie utyka już w połowie nauki",
+      "summary": "Jeśli pierwsze odtworzenie piosenki zostało wcześnie zatrzymane lub zaczęte od nowa, OnKey mógł zachować tylko ten krótki fragment. Późniejsze odtworzenie, którego nie dało się dopasować do tego fragmentu, było za każdym razem odkładane na bok dla bezpieczeństwa, więc piosenka zostawała przy pierwszym odtworzeniu, bez nut, do których można śpiewać.",
+      "p1": "Pełniejsze odtworzenie zastępuje teraz fragment zbyt krótki, by go śpiewać, tak jak zrobiłoby to Naucz się jeszcze raz. Piosenka, którą można już śpiewać, nigdy nie jest w ten sposób zastępowana",
+      "p2": "Piosenki, która utknęła, OnKey nauczy się teraz, gdy następnym razem odtworzysz ją w całości"
+    },
     "tuner": {
       "title": "Stroik",
       "summary": "Nowa strona Stroik: zaśpiewaj lub zanuć dowolny dźwięk, bez grającej piosenki, i zobacz, jaki to dźwięk i jak daleko od niego jesteś. Pomysł wziął się z opinii jednej ze śpiewających osób.",

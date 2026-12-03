@@ -43,6 +43,8 @@ pub struct Decision {
 pub struct Tracker {
     cands: Vec<Cand>,
     shown: Option<f64>,
+    /// what's shown is a guess (the music app's, listening's), not a place the music found
+    shown_guessed: bool,
     /// a broad guess (offset, its uncertainty in s) from the music app or listening
     guess: Option<(f64, f64)>,
     /// until this take time, new places are welcome (just after a jump)
@@ -143,13 +145,25 @@ impl Tracker {
     }
 
     /// A broad guess at the place (the music app's position, listening's answer), uncertain by `sigma` s. With
-    /// nothing shown yet, it's shown at once.
+    /// nothing shown yet, it's shown at once. So is a newer guess while what's shown is still the guess before it
+    /// and the music has found nothing there (a take's place is read from the music app again a second in: live,
+    /// after a quiet spell, Spotify's first position was 1-2 s ahead of its sound and the second right, but the
+    /// first stayed shown, and the take went back to it at the first check: 11 takes, each 1-2 s ahead until the
+    /// music put it right 8-11 s in).
     pub fn guess(&mut self, offset: f64, sigma: f64, t: f64) {
         self.guess = Some((offset, sigma.max(0.05)));
-        if self.shown.is_none() {
-            self.open_until = t + OPEN_S;
-            self.opened_at = t;
-            self.show(offset, t, "first guess (music app or listening)", 0.0, 0.0);
+        match self.shown {
+            None => {
+                self.open_until = t + OPEN_S;
+                self.opened_at = t;
+                self.show(offset, t, "first guess (music app or listening)", 0.0, 0.0);
+                self.shown_guessed = true;
+            }
+            Some(s) if self.shown_guessed && (s - offset).abs() > 0.002 && !self.cands.iter().any(|c| (c.offset - s).abs() < SAME_S) => {
+                self.show(offset, t, "the guess, read again (music app or listening)", 0.0, 0.0);
+                self.shown_guessed = true;
+            }
+            Some(_) => {}
         }
     }
 
@@ -167,6 +181,7 @@ impl Tracker {
         if let Some((o, s)) = guess {
             self.guess = Some((o, s.max(0.05)));
             self.show(o, t, "jump: the guess for where it landed", 0.0, 0.0);
+            self.shown_guessed = true;
         }
     }
 
@@ -284,6 +299,7 @@ impl Tracker {
         }
         if (top.offset - shown).abs() < SAME_S {
             // the shown place, refined
+            self.shown_guessed = false;
             if (top.offset - shown).abs() > 0.002 {
                 self.shown = Some(top.offset);
             }
@@ -322,6 +338,7 @@ impl Tracker {
         }
         self.shown = Some(offset);
         self.shown_strong = false;
+        self.shown_guessed = false;     // (a guess's caller says so, after)
     }
 
     /// The current guess (offset), the centre of the search.
@@ -374,6 +391,41 @@ mod tests {
             tr.observe(&[(33.5, 0.75)], 16.0 + k as f64);
         }
         assert!((tr.offset().unwrap() - 33.5).abs() < 0.01, "{:?}", tr.offset());
+    }
+
+    #[test]
+    fn a_guess_read_again_before_the_music_says_is_shown() {
+        // live, 1 Dec, I See Fire after a quiet spell: placed at +0.50 from Spotify's first position, at -1.28 from
+        // its position a second later (right), and back at +0.50 at the first check, 3 s in
+        let mut tr = Tracker::new();
+        tr.guess(0.50, 0.5, 0.03);
+        tr.guess(-1.28, 0.5, 0.96);
+        assert!((tr.offset().unwrap() + 1.28).abs() < 0.001, "{:?}", tr.offset());
+        // the first checks find little (3 s of a quiet intro): the place read again stays
+        tr.observe(&[(-1.3, 0.3), (2.0, 0.27)], 3.0);
+        tr.observe(&[(-1.3, 0.35), (2.0, 0.27)], 3.5);
+        assert!((tr.offset().unwrap() + 1.28).abs() < 0.03, "{:?}", tr.offset());
+        assert!(tr.decisions.iter().any(|d| d.why.starts_with("the guess, read again")));
+    }
+
+    #[test]
+    fn a_guess_never_moves_a_place_the_music_found() {
+        // the music found the place shown: a later guess is only a prior
+        let mut tr = Tracker::new();
+        tr.guess(0.0, 0.5, 0.0);
+        tr.observe(&[(0.02, 0.8)], 3.0);
+        tr.guess(-1.3, 0.5, 3.2);
+        assert!(tr.offset().unwrap().abs() < 0.03, "found at the guess: {:?}", tr.offset());
+        // the music moved it elsewhere
+        let mut tr = Tracker::new();
+        tr.guess(1.7, 0.5, 0.0);
+        tr.observe(&[(0.0, 0.8), (6.0, 0.4)], 5.0);
+        tr.guess(1.2, 0.5, 5.2);
+        assert!(tr.offset().unwrap().abs() < 0.01, "moved by the music: {:?}", tr.offset());
+        // after a jump, the guess for where it landed is a guess again
+        tr.jumped(20.0, Some((30.0, 1.5)));
+        tr.guess(30.4, 0.5, 20.5);
+        assert!((tr.offset().unwrap() - 30.4).abs() < 0.001, "{:?}", tr.offset());
     }
 
     #[test]

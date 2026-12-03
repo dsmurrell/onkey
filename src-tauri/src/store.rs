@@ -279,7 +279,8 @@ impl Store {
     /// partly learned, the new part is first lined up with it by fingerprint (start times can be off).
     /// Returns false when the new part was rejected: it overlaps what's learned but its fingerprint doesn't
     /// confirm where it belongs (merging it would overwrite good data with misplaced notes), or it couldn't be
-    /// written. Load, merge and write happen under the store's write lock, so two takes of the song finishing
+    /// written. One exception: what was learned is too little to sing and this play is fuller, so it replaces it
+    /// as Learn again would (issue #3; a singable copy is never replaced this way). Load, merge and write happen under the store's write lock, so two takes of the song finishing
     /// together are both kept.
     pub fn save_song(&self, track: &Track, midi: Vec<f32>, covered: Vec<bool>, onset: Vec<[f32; FP_BANDS]>) -> bool {
         self.save_song_noted(track, midi, covered, onset, (false, false))
@@ -303,7 +304,7 @@ impl Store {
             return false;
         }
         // learning it again: this play replaces what was learned (only once it learned enough to sing)
-        let again = self.learning_again(&track.id);
+        let mut again = self.learning_again(&track.id);
         if again && !(Learned { midi: midi.clone(), covered: covered.clone(), onset: onset.clone() }).ready(track.duration) {
             if !cfg!(test) {
                 crate::engine::log(&format!("{} - {}: learning it again, but this play heard too little of it to replace what was learned: the next play tries again",
@@ -311,18 +312,51 @@ impl Store {
             }
             return false;
         }
-        let old = if again { None } else { self.load_song(&track.id) };
+        let mut old = if again { None } else { self.load_song(&track.id) };
         let first = !self.song_path(&track.id, "json").exists();
-        if let Some(old) = &old {
-            if !old.onset.is_empty() && !onset.is_empty() {
-                let Some(sh) = fingerprint_shift(&onset, &old.onset, &covered, &old.covered) else { return false };
-                if sh != 0 {
-                    midi = shift(&midi, sh, f32::NAN);
-                    covered = shift(&covered, sh, false);
-                    onset = shift(&onset, sh, [0.0; FP_BANDS]);
+        let mut replace = false;
+        if let Some(had) = &old {
+            if !had.onset.is_empty() && !onset.is_empty() {
+                if let Some(sh) = fingerprint_shift(&onset, &had.onset, &covered, &had.covered) {
+                    if sh != 0 {
+                        midi = shift(&midi, sh, f32::NAN);
+                        covered = shift(&covered, sh, false);
+                        onset = shift(&onset, sh, [0.0; FP_BANDS]);
+                    }
+                } else {
+                    // Not lined up with what was learned before. That is kept only if it's enough to sing: a scrap
+                    // that isn't is replaced by a play that is, as Learn again would. Else every later play was
+                    // rejected the same way and the song stayed a blind first play for good (issue #3: a play
+                    // restarted 21 s in, mostly intro, then a 269 s play thrown away against it, "learned 7%").
+                    // Judged by the song's kept length, not this play's (a longer YouTube video under the song's id
+                    // made a singable copy look short), and never against a copy the Library lists as singable.
+                    // A guessed length or a video's play doesn't replace at all.
+                    let kept = self.song_duration(&track.id).unwrap_or(track.duration).max(1.0);
+                    let listed_ready = self.song_meta(&track.id).is_some_and(|m| m["fraction"].as_f64().unwrap_or(0.0) >= READY_COVERAGE);
+                    let had_f = had.fraction(kept).max(had.fraction(track.duration));
+                    let this_f = covered.iter().filter(|c| **c).count() as f64 * FRAME_S / kept.max(track.duration);
+                    // the fuller one kept, as when two copies of one song are merged (merge_into): this play
+                    // replaces a copy too small to sing when it's singable itself, or covers at least twice as much
+                    // and a third of the song (else plays of 50-69% stayed rejected against a 21 s scrap)
+                    let fuller = this_f >= READY_COVERAGE || (this_f >= 2.0 * had_f && this_f >= 1.0 / 3.0);
+                    if note.0 || note.1 || listed_ready || had_f >= READY_COVERAGE || !fuller {
+                        return false;
+                    }
+                    if !cfg!(test) {
+                        crate::engine::log(&format!("{} - {}: this play couldn't be lined up with the {:.0}% learned before, too little to sing: it replaces it with {:.0}%",
+                                                    track.artist, track.name, 100.0 * had_f, 100.0 * this_f));
+                    }
+                    replace = true;
                 }
             }
         }
+        if replace {
+            // as Learn again: the scrap's notes, and what was made from it (signature, syllable bars, lyric times),
+            // go; this play's are the song's
+            old = None;
+            again = true;
+        }
+        let replaced = replace;
         let merged = match old {
             Some(old) => {
                 let n = old.midi.len().max(midi.len());
@@ -358,6 +392,10 @@ impl Store {
                 let _ = std::fs::remove_file(self.song_path(&track.id, ext));
             }
             crate::lyrics::forget_learned(&track.id);
+            // the scrap's signature was loaded for listening: let listening reload, as asking Learn again does
+            if replaced && !cfg!(test) {
+                crate::listen::songs_changed();
+            }
         }
         {
             let mut track = track.clone();
@@ -2135,6 +2173,51 @@ mod tests {
         // nothing pairs: LRCLIB's timing; nothing at all: none
         assert_eq!(learned_play(&kept, &[unrelated.clone()], None).unwrap().lyrics, unrelated);
         assert!(learned_play(&kept, &[], None).is_none());
+    }
+
+    #[test]
+    fn a_play_that_cant_be_lined_up_replaces_a_scrap_too_small_to_sing_but_never_a_singable_copy() {
+        // issue #3: a play restarted 21 s in (mostly intro) was kept; the next play, 269 s of a 314 s song, didn't
+        // line up with it by fingerprint and was thrown away, and so was every play after: "learned 7%" for good
+        let dir = std::env::temp_dir().join(format!("onkey-scrap-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "spotify:track:scrap".into(), name: "Stolen Dance".into(), artist: "M".into(), duration: 314.0, ..Default::default() };
+        let n = (314.0 / FRAME_S) as usize;
+        // fingerprints that don't line up with each other (two unrelated noises)
+        let noise = |seed: u64| -> Vec<[f32; FP_BANDS]> {
+            let mut x = seed;
+            (0..n).map(|_| std::array::from_fn(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (x >> 40) as f32 / (1u64 << 24) as f32 })).collect()
+        };
+        let upto = |f: usize| (0..n).map(|i| i < f).collect::<Vec<bool>>();
+        assert!(store.save_song(&song, vec![60.0; n], upto(2100), noise(1)));
+        store.save_signature(&song.id, b"sig", 0.0, 21.0);
+        // a play of 25% that doesn't line up: not singable, and under a third of the song: the scrap stays
+        assert!(!store.save_song(&song, vec![61.0; n], upto(n / 4), noise(2)));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 60.0);
+        // 50%: not singable either, but far fuller than the scrap: it replaces it (the fuller one kept)
+        let half: Vec<bool> = (0..n).map(|i| i >= 500 && i < 500 + n / 2).collect();   // overlaps the scrap by 16 s: checked
+        assert!(store.save_song(&song, vec![61.0; n], half, noise(5)));
+        let now = store.load_song(&song.id).unwrap();
+        assert!(!now.covered[0], "replaced, not merged: the scrap's frames are gone");
+        assert!(store.signature(&song.id).is_none(), "what was made from the scrap goes with it");
+        // 269 s that doesn't line up: singable, it replaces the half
+        assert!(store.save_song(&song, vec![62.0; n], upto(26900), noise(3)));
+        let now = store.load_song(&song.id).unwrap();
+        assert_eq!(now.midi[0], 62.0);
+        assert!(now.ready(song.duration));
+        // now a singable copy: a play that doesn't line up is rejected as before, whatever it heard
+        assert!(!store.save_song(&song, vec![63.0; n], vec![true; n], noise(4)));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 62.0);
+        // ... also when the play is longer than the song (a YouTube video under its id), which made the copy look
+        // short against the play's length
+        let video = Track { duration: 600.0, ..song.clone() };
+        let m = (600.0 / FRAME_S) as usize;
+        let mut x = 7u64;
+        let long_noise: Vec<[f32; FP_BANDS]> = (0..m).map(|_| std::array::from_fn(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (x >> 40) as f32 / (1u64 << 24) as f32 })).collect();
+        assert!(!store.save_song(&video, vec![64.0; m], vec![true; m], long_noise));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 62.0);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

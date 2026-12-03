@@ -15,6 +15,9 @@
     "github": "Cada cambio está en <link>GitHub</link>, donde OnKey es de código abierto."
   },
   "releases": {
+    "0-3-3": {
+      "note": "Las canciones aprendidas se alinean antes tras una pausa, reiniciar una canción al principio funciona, y las canciones ya no se quedan atascadas a medio aprender."
+    },
     "0-3-2": {
       "note": "Un Afinador para practicar notas sueltas, y una línea más limpia y estable para tu voz."
     },
@@ -33,6 +36,23 @@
     }
   },
   "entries": {
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Reiniciar una canción al principio la empieza de nuevo",
+      "summary": "Si reiniciabas una canción aprendida en sus primeros segundos, OnKey no lo notaba: la letra y las notas seguían desde donde estaban mientras la música volvía a empezar, y cada clic lo empeoraba.",
+      "p1": "Ahora, reiniciarla a los pocos segundos empieza la canción de nuevo, alineada al instante"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Las canciones aprendidas se alinean antes tras una pausa",
+      "summary": "Cuando OnKey llevaba un rato en calma, la primera canción que reproducías podía empezar uno o dos segundos por delante de la música. OnKey lo corregía un momento después y luego deshacía su propia corrección.",
+      "p1": "Ahora la corrección se mantiene, así que la letra y las notas se alinean en cerca de un segundo más a menudo",
+      "p2": "En algunas canciones la app de música todavía indica al principio una posición un poco adelantada; entonces OnKey se alinea con la propia música, a los pocos segundos"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Una canción ya no se queda atascada a medio aprender",
+      "summary": "Si la primera reproducción de una canción se detenía o se reiniciaba pronto, OnKey podía quedarse solo con ese fragmento corto. Una reproducción posterior que no se podía alinear con ese fragmento se apartaba por seguridad, todas las veces, así que la canción seguía como una primera reproducción, sin notas con las que cantar.",
+      "p1": "Ahora una reproducción más completa reemplaza un fragmento demasiado corto para cantarlo, como haría Volver a aprender. Una canción que ya puedes cantar nunca se reemplaza de esta forma",
+      "p2": "Una canción atascada ahora se aprende la próxima vez que la reproduces entera"
+    },
     "tuner": {
       "title": "Afinador",
       "summary": "Una nueva página, Afinador: canta o tararea cualquier nota, sin ninguna canción sonando, y mira qué nota es y cuánto te desvías. Nació de los comentarios de alguien que canta.",
