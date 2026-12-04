@@ -34,6 +34,10 @@ function compactSize(text: string) {
   return n <= 34 ? "16px" : n <= 44 ? "14.5px" : "13.5px";
 }
 
+/** Words filled from the spread's guess (no syllable bar of their own) in yellow, to tell a guess that's off from a
+ *  bar that's off: only with NEXT_PUBLIC_ONKEY_SHOW_GUESSES=1 given to the build; never in a release. */
+const SHOW_GUESSES = typeof process !== "undefined" && process.env.NEXT_PUBLIC_ONKEY_SHOW_GUESSES === "1";
+
 /** The syllable bars sung in a line (from half a second before its time to the next line's), each with the word it's
  *  in and the share of that word's letters it holds: each bar's syllable is found in the line's letters, in order. */
 function lineSyllables(words: string[], song: NonNullable<typeof live.song>, start: number, end: number) {
@@ -75,7 +79,8 @@ function lineSung(song: NonNullable<typeof live.song>, k: number) {
 }
 
 /** How far each word of the current line has been sung (0..1), from the syllable bars inside the line
- *  (lineSyllables): each fills as its bar plays. */
+ *  (lineSyllables): each fills as its bar plays. `guessed`: the words with no bar of their own, filled from the
+ *  spread (spreadFills). */
 function syllableFills(words: string[], song: NonNullable<typeof live.song>, start: number, end: number, t: number) {
   const fills = words.map(() => 0);
   const got = words.map(() => 0);
@@ -98,7 +103,7 @@ function syllableFills(words: string[], song: NonNullable<typeof live.song>, sta
   const spread = spreadFills(words, start, end, t, song.pace);
   for (let k = 0; k < words.length; k++) fills[k] = Math.min(1, hasBar[k] ? got[k] : k > 0 && fills[k - 1] < 1 ? 0 : spread[k]);
   for (let k = words.length - 2; k >= 0; k--) if (fills[k] === 0 && fills[k + 1] > 0) fills[k] = 1;
-  return fills;
+  return { fills, guessed: hasBar.map(b => !b) };
 }
 
 /** Syllables in a word, roughly (groups of vowels, a silent final e): to space a line's words in time. */
@@ -192,7 +197,8 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // with syllable bars (a learned song), each word fills exactly as its syllables' bars play; without them (a first
   // play, a song learned without them) the words' times are only a guess from the line's, which visibly didn't match
   // the singing, so the current line is shown whole, bright, with no word fill
-  const fills = !cur ? null : song.mode === "sing" && song.barText?.length ? syllableFills(words, song, cur[0], end, time) : null;
+  const sung = !cur ? null : song.mode === "sing" && song.barText?.length ? syllableFills(words, song, cur[0], end, time) : null;
+  const fills = sung?.fills ?? null;
   // an instrumental break (3.5 s or more from the end of this line's singing to the next line, or before the
   // first line): the next line isn't shown early; a countdown says when it comes, and it appears 3 s before
   const wait = next ? next[0] - time : 0;
@@ -232,7 +238,8 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
             <span key={k} className="relative inline-block whitespace-pre">
               <span className="text-ink-500">{w}</span>
               {/* (left-aligned: centred like the line, a lit word sat half a space right of its grey copy) */}
-              <span className="absolute inset-0 overflow-hidden text-left text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
+              <span className={`absolute inset-0 overflow-hidden text-left ${SHOW_GUESSES && sung?.guessed[k] ? "text-yellow-300" : "text-ink-100"}`}
+                    style={{ width: `${fill * 100}%` }}>{w}</span>
               {k < words.length - 1 ? " " : ""}
             </span>
           );
