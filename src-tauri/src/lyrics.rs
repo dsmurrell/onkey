@@ -86,10 +86,8 @@ pub fn fetch_answered(track: &Track) -> Result<Vec<(f64, String)>, Unanswered> {
 }
 
 /// The answer for a track is kept per track: its id and what's asked about it (a video renamed asks again).
-/// ("track2": answers kept before an entry's word-synced lyrics could be used (lrc_of) are made again, from
-/// LRCLIB's own answers kept on this Mac while they're fresh.)
 fn track_key(track: &Track) -> String {
-    format!("track2 {} | {} | {} | {} | {}", track.id, track.artist, track.name, track.album, track.duration.round())
+    format!("track {} | {} | {} | {} | {}", track.id, track.artist, track.name, track.album, track.duration.round())
 }
 
 /// Every synced entry for the song already kept on this Mac, however old (its answer, and what searches for it
@@ -97,11 +95,6 @@ fn track_key(track: &Track) -> String {
 pub fn kept_entries(track: &Track) -> Vec<Vec<(f64, String)>> {
     let title = strip_version(&track.name);
     let mut out: Vec<Vec<(f64, String)>> = cache_get(&track_key(track)).and_then(|e| e.body.as_str().map(parse)).into_iter().collect();
-    // (LRCLIB's exact answer too, each of its forms: a song learned with its line-synced copy, now that its
-    // word-synced one is used, finds the one its times were made for)
-    if let Some(e) = cache_get(&format!("get {}", get_url(track, &title))).filter(|e| e.body.is_object()) {
-        out.extend(lrc_forms(&e.body).iter().map(|s| parse(s)));
-    }
     let urls = [
         format!("https://lrclib.net/api/search?artist_name={}&track_name={}", urlencoding::encode(&track.artist), urlencoding::encode(&title)),
         format!("https://lrclib.net/api/search?q={}", urlencoding::encode(&format!("{} {title}", track.artist))),
@@ -110,7 +103,7 @@ pub fn kept_entries(track: &Track) -> Vec<Vec<(f64, String)>> {
     for url in urls {
         if let Some(serde_json::Value::Array(hits)) = cache_get(&format!("get {url}")).map(|e| e.body) {
             out.extend(hits.iter().filter(|h| alike(h["trackName"].as_str().unwrap_or(""), &title) >= 0.5)
-                .flat_map(lrc_forms).map(|s| parse(&s)));
+                .filter_map(|h| h["syncedLyrics"].as_str().map(parse)));
         }
     }
     out.retain(|l| !l.is_empty());
@@ -153,7 +146,7 @@ pub fn entries(track: &Track) -> Result<Vec<Vec<(f64, String)>>, Unanswered> {
         _ => Vec::new(),
     };
     Ok(hits.iter().filter(|h| alike(h["trackName"].as_str().unwrap_or(""), &title) >= 0.5)
-        .flat_map(lrc_forms).map(|s| parse(&s)).filter(|l| !l.is_empty()).collect())
+        .filter_map(|h| h["syncedLyrics"].as_str().map(parse)).filter(|l| !l.is_empty()).collect())
 }
 
 /// What "Look again" (the window's button under "No lyrics for this song yet") got.
@@ -226,7 +219,7 @@ fn search_urls(track: &Track, title: &str) -> Vec<String> {
 
 fn fetch_from_lrclib(track: &Track) -> Result<Option<String>, Unanswered> {
     let title = strip_version(&track.name);
-    let synced = request(&get_url(track, &title))?.and_then(|v| lrc_of(&v));
+    let synced = request(&get_url(track, &title))?.and_then(|v| v["syncedLyrics"].as_str().map(String::from));
     if synced.is_some() {
         return Ok(synced);
     }
@@ -257,7 +250,7 @@ fn search(track: &Track, title: &str, max_off: f64) -> Result<Option<String>, Un
         }
     }
     match best_match(&hits, &track.artist, title, track.duration, max_off, album) {
-        Some(i) => Ok(lrc_of(&hits[i])),
+        Some(i) => Ok(hits[i]["syncedLyrics"].as_str().map(String::from)),
         // a search that couldn't be asked might have found them: not "none"
         None if unanswered => Err(Unanswered),
         None => Ok(None),
@@ -310,7 +303,7 @@ fn alike(a: &str, b: &str) -> f64 {
 /// songs' lyrics, all three another song's.
 pub fn best_match(hits: &[serde_json::Value], artist: &str, title: &str, duration: f64, max_off: f64,
                   album: Option<&str>) -> Option<usize> {
-    hits.iter().enumerate().filter(|(_, h)| lrc_of(h).is_some()).filter_map(|(i, h)| {
+    hits.iter().enumerate().filter(|(_, h)| h["syncedLyrics"].is_string()).filter_map(|(i, h)| {
         let t = alike(h["trackName"].as_str().unwrap_or(""), title);
         let off = (h["duration"].as_f64().unwrap_or(0.0) - duration).abs();
         if t < 0.75 || (duration > 0.0 && off > max_off) {
@@ -467,7 +460,7 @@ fn fresh(e: &Kept, now: u64) -> bool {
 
 /// Whether a kept answer has synced lyrics in it: LRC text, an entry with some, or a search with such an entry.
 fn found(body: &serde_json::Value) -> bool {
-    let synced = |v: &serde_json::Value| v.is_string() || lrc_of(v).is_some();
+    let synced = |v: &serde_json::Value| v.is_string() || v["syncedLyrics"].is_string();
     match body {
         serde_json::Value::Array(a) => a.iter().any(synced),
         v => synced(v),
@@ -568,7 +561,7 @@ mod tests {
         set_cache_dir(&dir);
         let track = Track { id: "isrc:TEST00000001".into(), name: "Paper Lanterns".into(), artist: "Velvet Harbour".into(),
                             album: "Harbour Lights".into(), duration: 201.0, art: None, link: None };
-        let key = format!("track2 {} | {} | {} | {} | {}", track.id, track.artist, track.name, track.album, 201);
+        let key = format!("track {} | {} | {} | {} | {}", track.id, track.artist, track.name, track.album, 201);
         cache_put(&key, json!("[00:12.50] made-up words\n[00:15.00] more of them"));
         assert_eq!(fetch(&track), vec![(12.5, "made-up words".to_string()), (15.0, "more of them".to_string())]);
         // what's kept for it, however old, with what a search for it found (other songs' hits left out)
@@ -702,109 +695,6 @@ mod tests {
         assert!(!found(&json!([])));
     }
 
-    /// Stolen Dance's LRCLIB entry, cut down: its line-synced copy stops at 3:21 (with a stray line where nobody
-    /// sings), its word-synced copy goes on to the last chorus at 3:30-4:06.
-    fn stolen_dance() -> serde_json::Value {
-        let yaml = r#"version: '1.0'
-metadata:
-  title: Stolen Dance
-  duration_ms: 314000
-lines:
-- text: I want you by my side
-  start_ms: 25500
-  end_ms: 29470
-  words:
-  - text: 'I '
-    start_ms: 25500
-  - text: side
-    start_ms: 27220
-- text: They've stolen from us
-  start_ms: 55110
-  end_ms: 58900
-  words:
-  - text: 'They''ve '
-    start_ms: 55110
-- text: 'Shouldn''t talk about it'
-  start_ms: 189830
-  end_ms: 192390
-- text: And I want you
-  start_ms: 210340
-  end_ms: 212070
-- text: "We can \"bring\" it on the floor"
-  start_ms: 212100
-  end_ms: 214050
-- text: Shouldn't talk about it
-  start_ms: 244520
-  end_ms: 246580
-plain: |-
-  I want you by my side
-"#;
-        json!({"trackName": "Stolen Dance", "artistName": "Milky Chance", "duration": 314.0, "lyricsfile": yaml,
-               "syncedLyrics": "[00:25.04] I want you by my side\n[00:54.77] They have stolen from us\n[03:09.00] Shouldn't talk about it\n[03:16.39] \n[03:20.53] Shouldn't talk about it\n[03:21.13] "})
-    }
-
-    #[test]
-    fn word_synced_lyrics_are_read_with_where_the_singing_stops() {
-        let lines = word_synced_lines(stolen_dance()["lyricsfile"].as_str().unwrap()).unwrap();
-        let s = |v: &str| v.to_string();
-        assert_eq!(lines, vec![
-            (25.5, s("I want you by my side")), (29.47, s("")),           // 26 s to the next line: the singing stops
-            (55.11, s("They've stolen from us")), (58.9, s("")),
-            (189.83, s("Shouldn't talk about it")), (192.39, s("")),     // ('' is a quote)
-            (210.34, s("And I want you")),                                // the next starts 0.03 s after it ends
-            (212.1, s("We can \"bring\" it on the floor")), (214.05, s("")),
-            (244.52, s("Shouldn't talk about it")), (246.58, s("")),     // and after the last
-        ]);
-        // read back as LRC, as the answer is kept (to the centisecond)
-        let back = parse(&to_lrc(&lines));
-        assert_eq!(back.len(), lines.len());
-        assert!(back.iter().zip(&lines).all(|(a, b)| a.1 == b.1 && (a.0 - b.0).abs() < 0.006), "{back:?}");
-    }
-
-    #[test]
-    fn the_word_synced_copy_is_used_when_it_has_more_of_the_song() {
-        let e = stolen_dance();
-        let used = parse(&lrc_of(&e).unwrap());
-        assert_eq!(used.iter().rev().find(|l| !l.1.is_empty()).unwrap(), &(244.52, "Shouldn't talk about it".to_string()));
-        assert!(!used.iter().any(|l| (l.0 - 200.53).abs() < 0.01), "the line-synced copy's stray line isn't there");
-        // the line-synced copy is still found for a song learned with it
-        let forms = lrc_forms(&e);
-        assert_eq!(forms.len(), 2);
-        assert_eq!(forms[1], e["syncedLyrics"].as_str().unwrap());
-        // not 10 s more of the song: the line-synced copy, as before
-        let mut short = e.clone();
-        short["syncedLyrics"] = json!("[00:25.04] I want you by my side\n[01:00.00] a\n[02:00.00] b\n[04:00.00] Shouldn't talk about it");
-        assert_eq!(lrc_of(&short).as_deref(), short["syncedLyrics"].as_str());
-        assert_eq!(lrc_forms(&short).len(), 1);
-        // a word-synced copy that can't be read (a block scalar), or with too few lines: the line-synced copy
-        let mut odd = e.clone();
-        odd["lyricsfile"] = json!(e["lyricsfile"].as_str().unwrap().replace("- text: And I want you", "- text: |-\n    And I want you"));
-        assert_eq!(lrc_of(&odd).as_deref(), e["syncedLyrics"].as_str());
-        let few = json!({"syncedLyrics": "[00:01.00] la", "lyricsfile": "lines:\n- text: la\n  start_ms: 1000\n- text: la la\n  start_ms: 900000\n"});
-        assert_eq!(lrc_of(&few).as_deref(), Some("[00:01.00] la"));
-        // only a word-synced copy: used, and the answer counts as found (kept a month)
-        let mut words_only = e.clone();
-        words_only.as_object_mut().unwrap().remove("syncedLyrics");
-        assert_eq!(lrc_of(&words_only), lrc_of(&e));
-        assert!(found(&words_only));
-        assert!(found(&json!([words_only])));
-        // and a search hit with one is matched like any other
-        assert_eq!(best_match(&[e], "Milky Chance", "Stolen Dance", 313.6, 12.0, Some("Sadnecessary")), Some(0));
-    }
-
-    #[test]
-    fn yaml_scalars() {
-        assert_eq!(scalar("plain words, and: more").as_deref(), Some("plain words, and: more"));
-        assert_eq!(scalar("'It''s'").as_deref(), Some("It's"));
-        assert_eq!(scalar(r#""a \"b\" \\ c""#).as_deref(), Some("a \"b\" \\ c"));
-        // (a \u escape, put together so the source holds the escape, not the letter)
-        assert_eq!(scalar(&["\"caf\\", "u00e9\""].concat()).as_deref(), Some("caf\u{e9}"));
-        assert_eq!(scalar("'unclosed"), None);
-        assert_eq!(scalar(r#""bad \x escape""#), None);
-        assert_eq!(scalar("|-"), None);
-        assert_eq!(scalar(">"), None);
-    }
-
     #[test]
     fn plain_titles() {
         assert_eq!(strip_version("Lantern Song (From \"The Show\")"), "Lantern Song");
@@ -815,128 +705,6 @@ plain: |-
         assert_eq!(strip_version("Glass Weather (Live at the Pier)"), "Glass Weather (Live at the Pier)");
         assert_eq!(strip_version("Oliver!"), "Oliver!");
     }
-}
-
-/// An LRCLIB entry's synced lyrics as LRC text: its line-synced `syncedLyrics`, or its word-synced `lyricsfile` when
-/// that has more of the song. The two are made separately, and a line-synced copy can stop short: Stolen Dance's
-/// ends at 3:21 with a stray "Shouldn't talk about it" where nobody sings, and misses the last two choruses (3:30 to
-/// 4:06) that its word-synced copy has, so no notes were shown after 3:21 and the song was offered to be finished.
-pub fn lrc_of(entry: &serde_json::Value) -> Option<String> {
-    let synced = entry["syncedLyrics"].as_str().filter(|s| !s.trim().is_empty());
-    let words = entry["lyricsfile"].as_str().and_then(word_synced_lines).filter(|l| sung(l).count() >= 4);
-    match (synced, words) {
-        (Some(s), Some(w)) if fuller(&w, &parse(s)) => Some(to_lrc(&w)),
-        (Some(s), _) => Some(s.to_string()),
-        (None, Some(w)) => Some(to_lrc(&w)),
-        (None, None) => None,
-    }
-}
-
-/// Every form of an entry's synced lyrics, the one `lrc_of` gives first: to find the very entry a learned song's
-/// times were made for, which may be its line-synced copy though the word-synced one is used now.
-fn lrc_forms(entry: &serde_json::Value) -> Vec<String> {
-    let mut forms: Vec<String> = lrc_of(entry).into_iter().collect();
-    if let Some(s) = entry["syncedLyrics"].as_str().filter(|s| !s.trim().is_empty()) {
-        if !forms.iter().any(|f| f == s) {
-            forms.push(s.to_string());
-        }
-    }
-    forms
-}
-
-/// The lines with words in them (an LRC line with no words marks where singing stops).
-fn sung(lines: &[(f64, String)]) -> impl Iterator<Item = &(f64, String)> {
-    lines.iter().filter(|l| l.1.chars().any(|c| c.is_alphanumeric()))
-}
-
-/// The word-synced copy has more of the song: its last sung line starts at least 10 s after the line-synced copy's.
-fn fuller(words: &[(f64, String)], synced: &[(f64, String)]) -> bool {
-    let last = |l: &[(f64, String)]| sung(l).map(|l| l.0).fold(f64::NEG_INFINITY, f64::max);
-    last(words) >= last(synced) + 10.0
-}
-
-/// LRC text from lines, as `parse` reads it.
-fn to_lrc(lines: &[(f64, String)]) -> String {
-    lines.iter().map(|(t, s)| format!("[{:02}:{:05.2}] {s}", (t / 60.0).floor() as u64, t % 60.0)).collect::<Vec<_>>().join("\n")
-}
-
-/// [(seconds, line)] from an LRCLIB `lyricsfile` (YAML: `lines:`, each with its `text`, `start_ms` and `end_ms`, and
-/// its words, not used here), with an empty line where a line ends 3 s or more before the next one starts, and
-/// after the last, as line-synced lyrics mark where the singing stops. Only the shape LRCLIB writes is read: a line
-/// whose text isn't a one-line scalar (plain, 'single' or "double" quoted) makes it None, and the line-synced copy
-/// is used.
-fn word_synced_lines(yaml: &str) -> Option<Vec<(f64, String)>> {
-    let mut lines: Vec<(Option<String>, Option<f64>, Option<f64>)> = Vec::new();
-    let mut inside = false;
-    for row in yaml.lines() {
-        if !inside {
-            inside = row.trim_end() == "lines:";
-            continue;
-        }
-        let (key, value) = if let Some(rest) = row.strip_prefix("- ") {
-            lines.push((None, None, None));
-            rest.split_once(':')?
-        } else if let Some(rest) = row.strip_prefix("  ").filter(|r| !r.starts_with(' ') && !r.starts_with('-')) {
-            match rest.split_once(':') {
-                Some(kv) => kv,
-                None => continue,
-            }
-        } else if row.starts_with(' ') || row.trim().is_empty() {
-            continue;                                       // a line's words, or a blank
-        } else {
-            break;                                          // the next top-level key: the lines are done
-        };
-        let line = lines.last_mut()?;
-        match key {
-            "text" => line.0 = Some(scalar(value.trim())?),
-            "start_ms" => line.1 = Some(value.trim().parse::<f64>().ok()? / 1000.0),
-            "end_ms" => line.2 = value.trim().parse::<f64>().ok().map(|v| v / 1000.0),
-            _ => {}
-        }
-    }
-    let lines: Vec<(String, f64, Option<f64>)> = lines.into_iter().map(|(t, s, e)| Some((t?, s?, e))).collect::<Option<_>>()?;
-    let mut out = Vec::new();
-    for (k, (text, start, end)) in lines.iter().enumerate() {
-        out.push((*start, text.trim().to_string()));
-        if let Some(end) = end {
-            if lines.get(k + 1).is_none_or(|next| next.1 - end >= 3.0) {
-                out.push((*end, String::new()));
-            }
-        }
-    }
-    (!out.is_empty()).then_some(out)
-}
-
-/// A one-line YAML scalar: plain, 'single quoted' ('' for '), or "double quoted" (with \\, \", \n, \t and \uXXXX).
-/// Anything else (a block scalar, an unclosed quote, another escape): None.
-fn scalar(v: &str) -> Option<String> {
-    if let Some(inner) = v.strip_prefix('\'') {
-        return Some(inner.strip_suffix('\'')?.replace("''", "'"));
-    }
-    if let Some(inner) = v.strip_prefix('"') {
-        let inner = inner.strip_suffix('"')?;
-        let mut out = String::new();
-        let mut chars = inner.chars();
-        while let Some(c) = chars.next() {
-            if c != '\\' {
-                out.push(c);
-                continue;
-            }
-            match chars.next()? {
-                '\\' => out.push('\\'),
-                '"' => out.push('"'),
-                'n' => out.push('\n'),
-                't' => out.push('\t'),
-                'u' => out.push(char::from_u32(u32::from_str_radix(&chars.by_ref().take(4).collect::<String>(), 16).ok()?)?),
-                _ => return None,
-            }
-        }
-        return Some(out);
-    }
-    if v.starts_with(['|', '>', '&', '*', '!', '[', '{']) {
-        return None;
-    }
-    Some(v.to_string())
 }
 
 /// [(seconds, line)] from LRC text (also used by the lab's library rebuild, given lyrics fetched elsewhere).
