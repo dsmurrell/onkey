@@ -64,6 +64,16 @@ function lineSyllables(words: string[], song: NonNullable<typeof live.song>, sta
   return out;
 }
 
+/** A lyric line's words, as the Lyrics show them. */
+const lineWords = (text: string | undefined) => (text || "♪").split(" ");
+
+/** When line k's own syllables are sung (bar frames): its first's start and its last's end. None without any. */
+function lineSung(song: NonNullable<typeof live.song>, k: number) {
+  const lyr = song.lyrics, start = lyr[k][0], end = lyr[k + 1]?.[0] ?? start + 4;
+  const sy = lineSyllables(lineWords(lyr[k][1]), song, start, end);
+  return sy.length ? { first: Math.min(...sy.map(b => b.s)), last: Math.max(...sy.map(b => b.e)) } : null;
+}
+
 /** How far each word of the current line has been sung (0..1), from the syllable bars inside the line
  *  (lineSyllables): each fills as its bar plays. */
 function syllableFills(words: string[], song: NonNullable<typeof live.song>, start: number, end: number, t: number) {
@@ -147,8 +157,17 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   if (!song) return null;
   const time = live.songTime(perfNow());
   const lyr = song.lyrics;
-  // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing
-  const i = live.lyricIndex(time);
+  // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing.
+  // On a learned song a line still being sung stays until its last syllable is (a second into the next line's time
+  // at most): else a line whose singing runs up to the next one's time was taken away before its last words lit
+  // (Stolen Dance, 2:55: "on the floor" sung after the next line had come). Not once the next line's own first
+  // syllable starts (0.1 s before, as its word lights): a held last note, or one the bars end late, kept the line
+  // while the next was being sung
+  let i = live.lyricIndex(time);
+  if (i > 0 && song.mode === "sing" && song.barText?.length && lyr[i - 1][1].trim() && time < lyr[i][0] + 1) {
+    const before = lineSung(song, i - 1), after = lineSung(song, i);
+    if (before && time * 100 < before.last && !(after && time * 100 + 10 >= after.first)) i--;
+  }
   const cur = i >= 0 ? lyr[i] : null, next = lyr[i + 1];
   if (!lyr.length) {
     // LRCLIB answered and has none: say where lyrics come from, with Look again (not in the mini bar, and not while
@@ -169,7 +188,7 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // (a little dimmer while the music confirms the place: live.lockDim)
   const fade = live.placeFade(perf) * (1 - 0.3 * live.lockDim(perf));
   const end = next ? next[0] : (cur ? cur[0] + 4 : 0);
-  const words = (cur?.[1] || (cur ? "♪" : "")).split(" ");
+  const words = cur ? lineWords(cur[1]) : [""];
   // with syllable bars (a learned song), each word fills exactly as its syllables' bars play; without them (a first
   // play, a song learned without them) the words' times are only a guess from the line's, which visibly didn't match
   // the singing, so the current line is shown whole, bright, with no word fill
