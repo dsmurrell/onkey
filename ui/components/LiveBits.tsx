@@ -34,34 +34,73 @@ function compactSize(text: string) {
   return n <= 34 ? "16px" : n <= 44 ? "14.5px" : "13.5px";
 }
 
-/** How far each word of the current line has been sung (0..1), from the syllable bars inside the line: each
- *  bar's syllable is matched to the line's letters in order, and fills as the bar plays. */
-function syllableFills(words: string[], song: NonNullable<typeof live.song>, start: number, end: number, t: number) {
+/** The syllable bars sung in a line (from half a second before its time to the next line's), each with the word it's
+ *  in and the share of that word's letters it holds: each bar's syllable is found in the line's letters, in order. */
+function lineSyllables(words: string[], song: NonNullable<typeof live.song>, start: number, end: number) {
   // (every letter counts, accented ones too: a Spanish "zón" is three letters, as the bars' letters are)
   const letters = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
   const wl = words.map(w => letters(w).length);
+  const bars = song.cacheBars.map((b, i) => [b[0], b[1], i] as const)
+    .filter(([s]) => s >= (start - 0.5) * 100 && s < end * 100).sort((x, y) => x[0] - y[0]);
+  // the line's letters in a row, the word each is in, and where each word begins
+  const row = words.map(letters).join("");
+  const inWord = words.flatMap((_, k) => Array<number>(wl[k]).fill(k));
+  const from = wl.map((_, k) => wl.slice(0, k).reduce((a, b) => a + b, 0));
+  const out: { w: number; s: number; e: number; part: number }[] = [];
+  let at = 0;
+  for (const [s, e, i] of bars) {
+    const syl = letters(song.barText[i] ?? "");
+    if (!syl) continue;                                       // a run's later notes ("~") belong to the syllable before
+    // each syllable is found in the line, on from the last: counted off letter by letter instead, a word with no bar
+    // of its own (no clear pitch) was given the next word's syllable and the rest of the line ran a word behind, and
+    // the line before's last syllables, sung in the half second before this line's time, were taken as this line's
+    // first. Not in the line, or only further on than a few words with no bars of their own: another line's, left out
+    const p = row.indexOf(syl, at);
+    if (p < 0 || inWord[p] > (inWord[at] ?? words.length) + 3) continue;
+    // a syllable sung before the line's time counts only if it's the word expected next: else it's the line before's
+    // last syllable found again further into this line (a short one like "be" or "on"), which skipped the line's
+    // first words and lit them all at once
+    if (s < start * 100 && inWord[p] !== (inWord[at] ?? -1)) continue;
+    const w = inWord[p];
+    out.push({ w, s, e, part: Math.min(syl.length, from[w] + wl[w] - p) / wl[w] });
+    at = p + syl.length;
+  }
+  return out;
+}
+
+/** A lyric line's words, as the Lyrics show them. */
+const lineWords = (text: string | undefined) => (text || "♪").split(" ");
+
+/** When line k's own syllables are sung (bar frames): its first's start and its last's end. None without any. */
+function lineSung(song: NonNullable<typeof live.song>, k: number) {
+  const lyr = song.lyrics, start = lyr[k][0], end = lyr[k + 1]?.[0] ?? start + 4;
+  const sy = lineSyllables(lineWords(lyr[k][1]), song, start, end);
+  return sy.length ? { first: Math.min(...sy.map(b => b.s)), last: Math.max(...sy.map(b => b.e)) } : null;
+}
+
+/** How far each word of the current line has been sung (0..1), from the syllable bars inside the line
+ *  (lineSyllables): each fills as its bar plays. */
+function syllableFills(words: string[], song: NonNullable<typeof live.song>, start: number, end: number, t: number) {
   const fills = words.map(() => 0);
   const got = words.map(() => 0);
   const hasBar = words.map(() => false);
-  const bars = song.cacheBars.map((b, i) => [b[0], b[1], i] as const)
-    .filter(([s]) => s >= (start - 0.5) * 100 && s < end * 100).sort((x, y) => x[0] - y[0]);
-  let w = 0, used = 0;
+  const lastEnd = words.map(() => -Infinity);
   // a word starts filling 0.1 s before its first syllable is sung (a little early, never late)
   const now = t * 100 + 10;
-  for (const [s, e, i] of bars) {
-    if (!letters(song.barText[i] ?? "")) continue;            // a run's later notes ("~") belong to the syllable before
-    while (w < words.length && (wl[w] === 0 || used >= wl[w])) { w++; used = 0; }
-    if (w >= words.length) break;
-    const n = Math.max(1, letters(song.barText[i] ?? "").length);
-    const part = Math.min(n, wl[w] - used) / wl[w];
+  for (const { w, s, e, part } of lineSyllables(words, song, start, end)) {
     got[w] += part * Math.max(0, Math.min(1, (now - s) / Math.max(1, e - s)));
     hasBar[w] = true;
-    used += n;
+    lastEnd[w] = Math.max(lastEnd[w], e);
   }
+  // a word whose bars have all been sung is sung, though their letters fell short of its own (a syllable given to
+  // the word before or after): else it stayed part-lit to the line's end
+  for (let k = 0; k < words.length; k++) if (hasBar[k] && t * 100 >= lastEnd[k]) got[k] = 1;
   // a word with no bar of its own (no clear pitch, or the bars' words couldn't be given back) fills as the spread
-  // says (see spreadFills), or once the next word has started if that's sooner
+  // says (see spreadFills), or once the next word has started if that's sooner. The spread is only a guess, so it
+  // never runs ahead of the singing: such a word waits for the word before it to fill, else it lit while the words
+  // before it were still being sung, two places lit in one line
   const spread = spreadFills(words, start, end, t, song.pace);
-  for (let k = 0; k < words.length; k++) fills[k] = Math.min(1, hasBar[k] ? got[k] : spread[k]);
+  for (let k = 0; k < words.length; k++) fills[k] = Math.min(1, hasBar[k] ? got[k] : k > 0 && fills[k - 1] < 1 ? 0 : spread[k]);
   for (let k = words.length - 2; k >= 0; k--) if (fills[k] === 0 && fills[k + 1] > 0) fills[k] = 1;
   return fills;
 }
@@ -122,8 +161,17 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   if (!song) return null;
   const time = live.songTime(perfNow());
   const lyr = song.lyrics;
-  // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing
-  const i = live.lyricIndex(time);
+  // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing.
+  // On a learned song a line still being sung stays until its last syllable is (a second into the next line's time
+  // at most): else a line whose singing runs up to the next one's time was taken away before its last words lit
+  // (a line whose last words are sung after the next line's time). Not once the next line's own first
+  // syllable starts (0.1 s before, as its word lights): a held last note, or one the bars end late, kept the line
+  // while the next was being sung
+  let i = live.lyricIndex(time);
+  if (i > 0 && song.mode === "sing" && song.barText?.length && lyr[i - 1][1].trim() && time < lyr[i][0] + 1) {
+    const before = lineSung(song, i - 1), after = lineSung(song, i);
+    if (before && time * 100 < before.last && !(after && time * 100 + 10 >= after.first)) i--;
+  }
   const cur = i >= 0 ? lyr[i] : null, next = lyr[i + 1];
   if (!lyr.length) {
     // LRCLIB answered and has none: say where lyrics come from, with Look again (not in the mini bar, and not while
@@ -144,7 +192,7 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // (a little dimmer while the music confirms the place: live.lockDim)
   const fade = live.placeFade(perf) * (1 - 0.3 * live.lockDim(perf));
   const end = next ? next[0] : (cur ? cur[0] + 4 : 0);
-  const words = (cur?.[1] || (cur ? "♪" : "")).split(" ");
+  const words = cur ? lineWords(cur[1]) : [""];
   // with syllable bars (a learned song), each word fills exactly as its syllables' bars play; without them (a first
   // play, a song learned without them) the words' times are only a guess from the line's, which visibly didn't match
   // the singing, so the current line is shown whole, bright, with no word fill
@@ -187,7 +235,8 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
           return (
             <span key={k} className="relative inline-block whitespace-pre">
               <span className="text-ink-500">{w}</span>
-              <span className="absolute inset-0 overflow-hidden text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
+              {/* (left-aligned: centred like the line, a lit word sat half a space right of its grey copy) */}
+              <span className="absolute inset-0 overflow-hidden text-left text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
               {k < words.length - 1 ? " " : ""}
             </span>
           );
