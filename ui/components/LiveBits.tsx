@@ -57,6 +57,10 @@ function lineSyllables(words: string[], song: NonNullable<typeof live.song>, sta
     // first. Not in the line, or only further on than a few words with no bars of their own: another line's, left out
     const p = row.indexOf(syl, at);
     if (p < 0 || inWord[p] > (inWord[at] ?? words.length) + 3) continue;
+    // a syllable sung before the line's time counts only if it's the word expected next: else it's the line before's
+    // last syllable found again further into this line (a short one like "be" or "on"), which skipped the line's
+    // first words and lit them all at once
+    if (s < start * 100 && inWord[p] !== (inWord[at] ?? -1)) continue;
     const w = inWord[p];
     out.push({ w, s, e, part: Math.min(syl.length, from[w] + wl[w] - p) / wl[w] });
     at = p + syl.length;
@@ -160,7 +164,7 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing.
   // On a learned song a line still being sung stays until its last syllable is (a second into the next line's time
   // at most): else a line whose singing runs up to the next one's time was taken away before its last words lit
-  // (Stolen Dance, 2:55: "on the floor" sung after the next line had come). Not once the next line's own first
+  // (a line whose last words are sung after the next line's time). Not once the next line's own first
   // syllable starts (0.1 s before, as its word lights): a held last note, or one the bars end late, kept the line
   // while the next was being sung
   let i = live.lyricIndex(time);
