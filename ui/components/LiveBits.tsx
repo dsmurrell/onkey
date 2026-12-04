@@ -212,7 +212,8 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
           return (
             <span key={k} className="relative inline-block whitespace-pre">
               <span className="text-ink-500">{w}</span>
-              <span className="absolute inset-0 overflow-hidden text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
+              {/* (left-aligned: centred like the line, a lit word sat half a space right of its grey copy) */}
+              <span className="absolute inset-0 overflow-hidden text-left text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
               {k < words.length - 1 ? " " : ""}
             </span>
           );
