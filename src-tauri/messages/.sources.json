@@ -1,8 +1,8 @@
 {
   "de": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "65b0324ae89d674c",
+      "en": "8b2a55a242299c80",
+      "out": "74fbddc007c90adc",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -153,8 +153,8 @@
   },
   "es": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "337e2fe106a9a984",
+      "en": "8b2a55a242299c80",
+      "out": "18af555b36cb323c",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -305,8 +305,8 @@
   },
   "es-ES": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "337e2fe106a9a984",
+      "en": "8b2a55a242299c80",
+      "out": "db893979b746a490",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -457,8 +457,8 @@
   },
   "fr": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "ca12a19bc8de97b7",
+      "en": "8b2a55a242299c80",
+      "out": "e8b6ce459a2fa7bc",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -609,8 +609,8 @@
   },
   "hi": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "a7aa7e8f7d131a7e",
+      "en": "8b2a55a242299c80",
+      "out": "3047e0d724e52b8a",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -761,8 +761,8 @@
   },
   "id": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "fb3aac1129b2bb05",
+      "en": "8b2a55a242299c80",
+      "out": "d9c6cebd35e59d1b",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -913,8 +913,8 @@
   },
   "it": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "81a3cd08de78a780",
+      "en": "8b2a55a242299c80",
+      "out": "aad42bbc0f78165b",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1065,8 +1065,8 @@
   },
   "ja": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "01acc4ca8b0f9293",
+      "en": "8b2a55a242299c80",
+      "out": "deb608a8765cbf8e",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1217,8 +1217,8 @@
   },
   "ko": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "8fee67c7a1ca7327",
+      "en": "8b2a55a242299c80",
+      "out": "9c3bb85e307176db",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1369,8 +1369,8 @@
   },
   "nl": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "ac0115c25a15f765",
+      "en": "8b2a55a242299c80",
+      "out": "21cde5682f66a533",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1521,8 +1521,8 @@
   },
   "pl": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "59238ddecde84346",
+      "en": "8b2a55a242299c80",
+      "out": "5d844c9773011126",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1673,8 +1673,8 @@
   },
   "pt": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "0b98503d8869f5af",
+      "en": "8b2a55a242299c80",
+      "out": "a7793704e9293a18",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1825,8 +1825,8 @@
   },
   "ru": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "cc623b07e91e1f27",
+      "en": "8b2a55a242299c80",
+      "out": "2cd4a281978cf7e2",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -1977,8 +1977,8 @@
   },
   "th": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "24258534917ff608",
+      "en": "8b2a55a242299c80",
+      "out": "14542c47db83287c",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -2129,8 +2129,8 @@
   },
   "tr": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "7f69c35befa4011f",
+      "en": "8b2a55a242299c80",
+      "out": "e90a8999cf37e1b7",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -2281,8 +2281,8 @@
   },
   "vi": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "d601c41a3398f9fd",
+      "en": "8b2a55a242299c80",
+      "out": "54b83c28e31c24db",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -2433,8 +2433,8 @@
   },
   "zh-Hans": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "23b92d81e2055a44",
+      "en": "8b2a55a242299c80",
+      "out": "8a55de8d074b56c8",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {
@@ -2585,8 +2585,8 @@
   },
   "zh-Hant": {
     "infoPlist.NSAppleEventsUsageDescription": {
-      "en": "8157cc648db47022",
-      "out": "7450daa1e15f2422",
+      "en": "8b2a55a242299c80",
+      "out": "807abefb152ef166",
       "human": false
     },
     "infoPlist.NSAudioCaptureUsageDescription": {

@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Setelah Anda menyanyikan sebuah lagu sampai habis, OnKey menjeda lagu berikutnya dan menampilkan skor Anda serta apa yang bisa dinyanyikan berikutnya. Pustaka menampilkan lagu mana yang sedang dipelajari."
+    },
     "0-3-3": {
       "note": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda, memulai ulang lagu di awal kini berfungsi, dan lagu tidak lagi tersangkut setengah dipelajari."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Memulai ulang lagu di awal memulainya dari nol",
-      "summary": "Memulai ulang lagu yang sudah dipelajari pada beberapa detik pertamanya tidak terdeteksi: lirik dan not terus berjalan dari posisinya sementara musik mulai lagi, dan setiap tekanan memperburuknya.",
-      "p1": "Memulai ulang beberapa detik setelah lagu berjalan kini memulai lagu dari nol, langsung selaras"
+    "what-to-sing-next": {
+      "title": "Apa yang dinyanyikan berikutnya",
+      "summary": "Selama ini, saat sebuah lagu berakhir, aplikasi musik Anda langsung lanjut ke lagu berikutnya, dan itulah yang Anda nyanyikan berikutnya. Kini, setelah lagu yang sudah dipelajari dan Anda nyanyikan diputar sampai habis, OnKey menjeda lagu berikutnya di awal dan halaman Nyanyi menampilkan skor Anda serta pilihan berikutnya.",
+      "p1": "Di bawah skor Anda: skor terbaik Anda di lagu itu dan skor terakhir kali, misalnya “terbaik 58 · terakhir kali 45”. Skor terbaik baru berwarna hijau dan bertuliskan “terbaik baru”",
+      "p2": "Nyanyikan lagi: sekali lagi dari awal, selagi masih segar (tekan R). Di situ tertulis posisi take ini, misalnya “Kali ini 36 · terbaik Anda 58” atau “Skor terbaik Anda sejauh ini”, disertai garis skor lagu itu begitu ada dua skor",
+      "p3": "Lagu yang dituju aplikasi musik Anda, menunggu di awal: tekan Spasi untuk memutarnya. Lagu yang sudah dipelajari tampil dengan alasan untuk menyanyikannya, seperti lagu-lagu pustaka di bawahnya. Kalau OnKey belum mempelajarinya, ikut bernyanyi selagi OnKey mempelajarinya",
+      "p4": "Dari pustaka Anda: hingga tiga lagu yang sudah dipelajari, masing-masing dengan alasannya, misalnya “Terakhir kali skor Anda 62”, “Belum dinyanyikan selama 2 minggu”, “Sudah dipelajari, belum dinyanyikan” atau “Salah satu favorit Anda” (tekan 1, 2 atau 3)",
+      "p5": "Esc menutup kartu. Dalam mode mini, lagu yang menunggu tampil dalam satu baris dengan tombol putar",
+      "p6": "Kartu ini hanya muncul setelah lagu yang sudah dipelajari, yang Anda nyanyikan dan diputar sampai habis. Putaran pertama tetap berlanjut ke lagu berikutnya, jadi playlist tetap dipelajari tanpa terputus; begitu juga lagu yang tidak Anda nyanyikan, lagu yang Anda lewati, dan lagu yang disetel berulang",
+      "p7": "Lagu berikutnya dijeda di Spotify dan Apple Music saat OnKey mengontrolnya. Di YouTube, video berikutnya seharusnya ikut dijeda. Saat OnKey hanya mendengarkan, lagu berikutnya tidak dijeda: lagu terus diputar, dan kartu biasanya hilang begitu OnKey mengenalinya",
+      "p8": "Selama jendela OnKey disembunyikan, diminimalkan atau tertutup jendela lain, kartu tidak muncul: musik berlanjut ke lagu berikutnya, tanpa dijeda dan tanpa dikecilkan",
+      "p9": "Jika crossfade aktif di Spotify, kartu tidak muncul: lagu berikutnya mulai sebelum lagu ini berakhir, dan OnKey tidak akan memotong lagu yang masih Anda nyanyikan",
+      "p10": "Jika Anda menjeda lagu yang sedang Anda nyanyikan lalu menekan Selesai sekarang, kartu juga muncul dan menawarkan untuk memutar lagu berikutnya dari aplikasi musik Anda",
+      "p11": "Agar musik terus berjalan seperti sebelumnya, pilih Pengaturan → “Di akhir lagu yang Anda nyanyikan” → “Terus putar”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Lagu berikutnya tak lagi terdengar sekilas",
+      "summary": "Menjeda lagu berikutnya butuh sesaat, sehingga not-not pertamanya bisa terdengar sebelum jeda berlaku. Untuk Spotify dan Apple Music, OnKey kini mengecilkan volume aplikasi musik itu sendiri selama setengah detik terakhir lagu yang Anda nyanyikan.",
+      "p1": "Volume dikembalikan dalam langkah yang sama yang menjeda lagu berikutnya di awal",
+      "p2": "Yang diubah adalah volume aplikasi musik, bukan volume Mac Anda, dan hanya terjadi saat kartu akan muncul",
+      "p3": "Jika lagu berikutnya tidak muncul, atau Anda menjeda, mundur, atau keluar dari OnKey, volume dikembalikan saat itu juga. Jika OnKey ditutup dalam setengah detik itu, volume dikembalikan saat OnKey dibuka lagi, kecuali Anda sudah mengubahnya sejak itu",
+      "p4": "Tidak untuk YouTube: volumenya tidak diubah, jadi awal video berikutnya bisa terdengar"
+    },
+    "learning-now-in-the-library": {
+      "title": "Sedang dipelajari di Pustaka",
+      "summary": "Lagu yang sedang dipelajari selama ini berada di antara kartu Pustaka, di mana pun urutan menempatkannya, sehingga dengan urutan selain Terbaru, dengan filter atau pencarian, Anda tidak bisa melihat apa yang sedang dipelajari. Kini lagu-lagu itu punya baris sendiri, “Sedang dipelajari”, di atas kartu.",
+      "p1": "Baris ini tampil apa pun urutan, filter dan pencariannya. Jika lagunya lebih banyak daripada yang muat dalam satu baris, “+N lainnya” menunjukkan jumlahnya",
+      "p2": "Satu bilah progres untuk tiap lagu: terisi saat lagu diputar untuk pertama kali, terus bertambah selagi OnKey mengolah lagu itu sesudahnya, dan tidak pernah mundur",
+      "p3": "Ikon kecil menunjukkan apa yang sedang terjadi pada lagu: bilah yang bergerak mengikuti musik selagi OnKey mendengarnya diputar, dan roda gigi yang berputar pelan selagi OnKey mengolahnya",
+      "p4": "Menu ⋯ menghentikan pembelajaran. Begitu sebuah lagu selesai dipelajari, lagu itu bergabung dengan kartu di bawah"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Take yang dimulai ulang di awal tidak disimpan",
+      "summary": "Dulu, memulai ulang lagu setelah beberapa baris membuat bagian yang sudah Anda nyanyikan dinilai dan masuk ke Riwayat, sebagai skor rendah untuk lagu yang tidak pernah Anda niatkan untuk diselesaikan.",
+      "p1": "Lagu yang sudah dipelajari dimulai ulang sebelum separuhnya diputar: take itu tidak dinilai dan tidak masuk ke Riwayat",
+      "p2": "Mulai dari separuh lagu, take dinilai dan disimpan, seperti sebelumnya",
+      "p3": "Putaran pertama yang dimulai ulang di awal: OnKey tetap belajar dari yang didengarnya, dan tidak ada take yang disimpan"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Baris lirik berikutnya lebih besar",
+      "summary": "Di halaman Nyanyi, baris setelah baris yang sedang dinyanyikan kini lebih besar, di tengah-tengah antara ukuran lamanya dan baris yang Anda nyanyikan, sehingga lebih mudah membaca ke depan."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Kata-kata lirik menyala tepat waktu",
+      "summary": "Pada beberapa lagu yang sudah dipelajari, kata-kata dalam satu baris menyala terlambat, di dua tempat sekaligus, atau semuanya bersamaan. Kini setiap kata menyala mengikuti suku katanya sendiri saat dinyanyikan, pada jauh lebih banyak lagu.",
+      "p1": "Sebuah baris tetap tampil sampai kata terakhirnya dinyanyikan, bukan diganti sebelum kata-kata terakhirnya menyala",
+      "p2": "Kata yang menyala berada persis di atas salinan abu-abunya; dulu posisinya sedikit ke kanan, sehingga kata yang sudah menyala penuh tampak ganda",
+      "p3": "Dari 358 lagu yang sudah dipelajari, kata yang menyala dalam 0,3 detik sejak dinyanyikan naik dari 86% menjadi 97%",
+      "p4": "Terima kasih kepada altShiftDev, yang menemukan penyebabnya dan mengirimkan perbaikannya"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Mulai ulang memutar dari awal",
+      "summary": "Menekan mulai ulang di OnKey saat lagu dijeda mengembalikan Spotify ke 0:00 tetapi membiarkannya tetap dijeda, dan OnKey terus menampilkan take yang dijeda itu, lalu menilainya semenit kemudian.",
+      "p1": "Mulai ulang kini kembali ke awal lagu dan memutarnya, baik lagu sedang diputar maupun dijeda, di Spotify, Apple Music dan YouTube",
+      "p2": "Jika Anda kembali ke awal di aplikasi musik dan membiarkannya dijeda, take langsung berakhir, bukan semenit kemudian"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Dua salinan lagu tidak lagi saling bertukar",
+      "summary": "Saat rekaman yang sama ada dua kali di pustaka Anda, misalnya sebuah lagu dan versi editnya, OnKey bisa berpindah dari satu salinan ke salinan lain lalu kembali lagi di tengah lagu, dan setiap kali itu mengakhiri take Anda. Ini bisa terjadi baik saat OnKey mengontrol aplikasi musik Anda maupun hanya mendengarkan.",
+      "p1": "OnKey kini tetap memakai salinan yang dipakainya sejak awal sampai lagunya berganti"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda",
       "summary": "Setelah OnKey diam beberapa lama, lagu pertama yang Anda putar bisa mulai satu atau dua detik lebih dulu dari musiknya. OnKey mengoreksinya sesaat kemudian, lalu membatalkan koreksinya sendiri.",
       "p1": "Kini koreksi itu bertahan, sehingga lirik dan not lebih sering selaras dalam waktu sekitar satu detik",
       "p2": "Pada beberapa lagu, aplikasi musik awalnya masih melaporkan posisi yang sedikit lebih maju; OnKey lalu menyelaraskan dari musiknya sendiri, beberapa detik setelah lagu berjalan"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Memulai ulang lagu di awal memulainya dari nol",
+      "summary": "Memulai ulang lagu yang sudah dipelajari pada beberapa detik pertamanya tidak terdeteksi: lirik dan not terus berjalan dari posisinya sementara musik mulai lagi, dan setiap tekanan memperburuknya.",
+      "p1": "Memulai ulang beberapa detik setelah lagu berjalan kini memulai lagu dari nol, langsung selaras"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Lagu tidak lagi tersangkut setengah dipelajari",

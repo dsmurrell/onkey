@@ -105,14 +105,31 @@ impl Source {
         }
     }
 
-    /// "restart", "next", "previous", "playpause", "pause" or "play".
+    /// "restart", "next", "previous", "playpause", "pause", "play" or "pause_at_start". Restart is from the top and
+    /// playing, also when the song was paused. "pause_at_start" is the end card's (endcard.rs): the song the app just
+    /// moved on to is paused and put back to its start.
     pub fn control(self, action: &str) {
         // logged: a song that pauses or restarts by itself then shows whether OnKey asked for it
         crate::engine::log(&format!("asked {} to {action}", self.name()));
         // listening knows OnKey moved the song itself (it may make no gap to hear)
+        // (a song playing after this is one you started: endcard.rs)
+        if matches!(action, "play" | "playpause" | "restart" | "next_play" | "previous_play") {
+            crate::endcard::play_asked();
+        }
         match action {
-            "restart" => crate::listen::moved(Some(0.0)),
-            "next" | "previous" => crate::listen::moved(None),
+            "restart" => {
+                crate::listen::moved(Some(0.0));
+                // (the take under way ends as restarted wherever the app says the song is just after: engine.rs)
+                crate::engine::restart_asked();
+            }
+            "next" | "previous" | "next_play" | "previous_play" => {
+                crate::listen::moved(None);
+                // (the song changes because you asked: no end card for the one before, endcard.rs)
+                crate::endcard::move_asked();
+            }
+            // (another song now, hardly begun and going back to its start: named afresh when it plays, and what was
+            // heard of it just now is no take's lead-in)
+            "pause_at_start" => crate::listen::moved(None),
             _ => {}
         }
         match self {
@@ -311,6 +328,8 @@ pub fn play_track(id: &str) -> bool {
     if app != Source::Demo {
         crate::demo::stop();
     }
+    // (the song changes because you asked: no end card for the one before, endcard.rs)
+    crate::endcard::move_asked();
     if app == Source::Other {
         return false;                               // a song only ever heard: nothing to tell to play it
     }

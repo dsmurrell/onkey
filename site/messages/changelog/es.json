@@ -15,6 +15,9 @@
     "github": "Cada cambio está en <link>GitHub</link>, donde OnKey es de código abierto."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Cuando cantas una canción hasta el final, OnKey pausa la siguiente y te muestra tu puntuación y qué cantar después. La Biblioteca muestra qué canciones se están aprendiendo."
+    },
     "0-3-3": {
       "note": "Las canciones aprendidas se alinean antes tras una pausa, reiniciar una canción al principio funciona, y las canciones ya no se quedan atascadas a medio aprender."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Reiniciar una canción al principio la empieza de nuevo",
-      "summary": "Si reiniciabas una canción aprendida en sus primeros segundos, OnKey no lo notaba: la letra y las notas seguían desde donde estaban mientras la música volvía a empezar, y cada clic lo empeoraba.",
-      "p1": "Ahora, reiniciarla a los pocos segundos empieza la canción de nuevo, alineada al instante"
+    "what-to-sing-next": {
+      "title": "Qué cantar después",
+      "summary": "Hasta ahora, cuando una canción terminaba, tu app de música pasaba directo a la siguiente, y eso era lo que cantabas después. Ahora, cuando una canción aprendida que cantaste suena hasta el final, OnKey pausa la siguiente al principio y la página Cantar muestra tu puntuación y qué sigue.",
+      "p1": "Debajo de tu puntuación: tu mejor puntuación en la canción y la de la última vez, como “mejor 58 · la última vez 45”. Un nuevo récord sale en verde y dice “nuevo récord”",
+      "p2": "Cantarla otra vez: una vez más desde el principio, ahora que la tienes fresca (toca R). Dice cómo queda esta toma, como “Esta vez 36 · tu mejor 58” o “Tu mejor puntuación hasta ahora”, con la línea de puntuaciones de la canción cuando ya tiene dos",
+      "p3": "La canción a la que pasó tu app de música, esperando al principio: toca Espacio para reproducirla. Una canción aprendida viene con un motivo para cantarla, como las canciones de la biblioteca de abajo. Si OnKey todavía no la aprendió, canta mientras la aprende",
+      "p4": "De tu biblioteca: hasta tres canciones aprendidas, cada una con un motivo, como “La última vez sacaste 62”, “Sin cantarla desde hace 2 semanas”, “Aprendida, aún sin cantar” o “Una de tus favoritas” (toca 1, 2 o 3)",
+      "p5": "Esc cierra la tarjeta. En el modo mini, la canción que espera aparece en una línea con un botón de reproducir",
+      "p6": "Solo aparece después de una canción aprendida que cantaste y que sonó hasta el final. Las primeras reproducciones siguen con la canción siguiente, así que una playlist se sigue aprendiendo de corrido, y lo mismo pasa con las canciones que no cantaste, las que saltaste y una canción puesta en repetición",
+      "p7": "La canción siguiente se pausa en Spotify y Apple Music cuando OnKey los controla. En YouTube, el video siguiente también debería pausarse. Cuando OnKey solo escucha, la canción siguiente no se pausa: sigue sonando, y la tarjeta suele irse cuando OnKey reconoce la canción",
+      "p8": "Mientras la ventana de OnKey está oculta, minimizada o tapada no hay tarjeta: la música sigue con la canción siguiente, sin pausarse y sin bajar de volumen",
+      "p9": "Con el crossfade activado en Spotify no hay tarjeta: la canción siguiente empieza antes de que esta termine, y OnKey no corta una canción que todavía estás cantando",
+      "p10": "Si pausas una canción que estabas cantando y haces clic en Terminar, la tarjeta también aparece, y te ofrece reproducir la canción siguiente de tu app de música",
+      "p11": "Para que la música siga como antes, elige Ajustes → “Al terminar una canción que cantaste” → “Seguir reproduciendo”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Ni un instante de la canción siguiente",
+      "summary": "Pausar la canción siguiente lleva un momento, así que sus primeras notas podían oírse antes de que llegara la pausa. En Spotify y Apple Music, OnKey ahora baja el volumen de la propia app de música durante el último medio segundo de la canción que cantaste.",
+      "p1": "El volumen vuelve a como estaba en el mismo paso que pausa la canción siguiente al principio",
+      "p2": "Es el volumen de la app de música, no el de tu Mac, y solo pasa cuando la tarjeta está por aparecer",
+      "p3": "Si la canción siguiente no aparece, o si pausas, retrocedes o sales de OnKey, el volumen vuelve a como estaba en ese momento. Si OnKey se cerró en ese medio segundo, vuelve la próxima vez que se abra OnKey, a menos que lo hayas cambiado desde entonces",
+      "p4": "No en YouTube: su volumen no se cambia, así que el principio del video siguiente puede oírse"
+    },
+    "learning-now-in-the-library": {
+      "title": "Aprendiendo ahora en la Biblioteca",
+      "summary": "Las canciones que se estaban aprendiendo quedaban entre las tarjetas de la Biblioteca, donde las pusiera el orden, así que con cualquier orden que no fuera Recientes, con un filtro o con una búsqueda no veías qué se estaba aprendiendo. Ahora tienen su propia fila, “Aprendiendo ahora”, encima de las tarjetas.",
+      "p1": "Aparece sea cual sea el orden, los filtros y la búsqueda. Cuando hay más canciones de las que caben en una fila, “+N más” dice cuántas",
+      "p2": "Una barra de progreso por canción: se llena mientras la canción suena por primera vez, sigue avanzando mientras OnKey trabaja en la canción después, y nunca retrocede",
+      "p3": "Un ícono pequeño dice qué está haciendo la canción: barras que se mueven con la música mientras OnKey la oye sonar, y un engranaje que gira despacio mientras OnKey trabaja en ella",
+      "p4": "El menú ⋯ detiene el aprendizaje. Cuando una canción queda aprendida, pasa a las tarjetas de abajo"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Una toma reiniciada pronto no se guarda",
+      "summary": "Antes, reiniciar una canción a las pocas líneas puntuaba el trozo que habías cantado y lo ponía en el Historial, como una puntuación baja en una canción que nunca pensaste terminar.",
+      "p1": "Una canción aprendida reiniciada antes de que haya sonado la mitad: esa toma no se puntúa ni va al Historial",
+      "p2": "A partir de la mitad, la toma se puntúa y se guarda, como antes",
+      "p3": "Una primera reproducción reiniciada pronto: OnKey igual aprende de lo que oyó, y no se guarda ninguna toma"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "La siguiente línea de la letra es más grande",
+      "summary": "En la página Cantar, la línea que sigue a la que se está cantando ahora es más grande, a medio camino entre su tamaño anterior y el de la línea que estás cantando, así que es más fácil leer por adelantado."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Las palabras de la letra se iluminan a tiempo",
+      "summary": "En algunas canciones aprendidas, las palabras de una línea se iluminaban tarde, en dos sitios a la vez o todas juntas. Ahora cada palabra se ilumina a partir de sus propias sílabas a medida que se cantan, en muchas más canciones.",
+      "p1": "Una línea se queda en pantalla hasta que se cantó su última palabra, en vez de ser reemplazada antes de que se iluminaran sus últimas palabras",
+      "p2": "Una palabra iluminada queda exactamente sobre su copia gris; antes quedaba un poco a la derecha, así que las palabras totalmente iluminadas se veían dobles",
+      "p3": "En 358 canciones aprendidas, las palabras que se iluminan a menos de 0.3 segundos de cantarse pasaron del 86 % al 97 %",
+      "p4": "Gracias a altShiftDev, que encontró la causa y envió la corrección"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Reiniciar reproduce desde el principio",
+      "summary": "Reiniciar en OnKey con la canción en pausa devolvía Spotify a 0:00 pero lo dejaba en pausa, y OnKey seguía mostrando la toma en pausa y la puntuaba un minuto después.",
+      "p1": "Ahora reiniciar va al principio de la canción y la reproduce, estuviera sonando o en pausa, en Spotify, Apple Music y YouTube",
+      "p2": "Si vuelves al principio en tu app de música y la dejas en pausa, la toma termina enseguida en vez de un minuto después"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Dos copias de una canción ya no se alternan",
+      "summary": "Cuando la misma grabación está dos veces en tu biblioteca, por ejemplo una canción y una versión editada de ella, OnKey podía saltar de una copia a la otra y volver a mitad de canción, y cada vez terminaba tu toma. Podía pasar tanto si OnKey controla tu app de música como si solo escucha.",
+      "p1": "Ahora OnKey se queda con la copia con la que empezó hasta que cambia la canción"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Las canciones aprendidas se alinean antes tras una pausa",
       "summary": "Cuando OnKey llevaba un rato en calma, la primera canción que reproducías podía empezar uno o dos segundos por delante de la música. OnKey lo corregía un momento después y luego deshacía su propia corrección.",
       "p1": "Ahora la corrección se mantiene, así que la letra y las notas se alinean en cerca de un segundo más a menudo",
       "p2": "En algunas canciones la app de música todavía indica al principio una posición un poco adelantada; entonces OnKey se alinea con la propia música, a los pocos segundos"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Reiniciar una canción al principio la empieza de nuevo",
+      "summary": "Si reiniciabas una canción aprendida en sus primeros segundos, OnKey no lo notaba: la letra y las notas seguían desde donde estaban mientras la música volvía a empezar, y cada clic lo empeoraba.",
+      "p1": "Ahora, reiniciarla a los pocos segundos empieza la canción de nuevo, alineada al instante"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Una canción ya no se queda atascada a medio aprender",

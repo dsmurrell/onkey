@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "OnKey의 제어 허용",
-      "introMac": "기본으로 켜져 있어요. OnKey가 무엇이 어디까지 재생되는지(정확하고 즉각적인 위치) 읽고, 노래를 재생·일시정지·탐색·시작할 수 있어요. 그 외에는 아무것도 안 해요. macOS가 앱마다 한 번씩 물어요.",
+      "introMac": "기본으로 켜져 있어요. OnKey가 무엇이 어디까지 재생되는지(정확하고 즉각적인 위치) 읽고, 노래를 재생·일시정지·탐색·시작하고, 부른 노래가 끝날 때 Spotify나 Apple Music을 잠깐 음소거할 수 있어요. 그 외에는 아무것도 안 해요. macOS가 앱마다 한 번씩 물어요.",
       "introPc": "기본으로 켜져 있어요. OnKey가 무엇이 어디까지 재생되는지 읽고, 노래를 재생·일시정지·탐색·시작할 수 있어요. 그 외에는 아무것도 안 해요.",
       "introAsking": "OnKey는 Spotify와 Apple Music에 직접 물어서 따라가므로, 이미 제어하고 있어요.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "무료 커뮤니티 가사 데이터베이스 LRCLIB에서 가져와요.",
         "more": "끄면 OnKey가 LRCLIB에 아무것도 묻지 않고, 음표만 보며 노래해요. 음정 가이드와 점수는 평소처럼 돼요."
       }
+    },
+    "endOfSong": {
+      "title": "부른 노래가 끝났을 때",
+      "pause": "일시정지하고 다음 추천 보기",
+      "keep": "계속 재생",
+      "pauseAbout": "음악 앱이 다음 노래로 넘어가면 OnKey가 그 노래를 처음에서 일시정지하고, 점수와 다음에 부를 노래를 보여 줘요. 따라 부르지 않은 노래와 첫 재생은 평소처럼 계속 재생돼요.",
+      "keepAbout": "다음 노래가 음악 앱에서처럼 바로 재생돼요."
     },
     "voice": {
       "title": "목소리",
@@ -799,7 +806,7 @@
       "title": "OnKey가 Spotify와 Apple Music을 따라가게 하기",
       "recommended": "추천",
       "why": "첫 순간부터 가사와 음표가 제자리에 있고, OnKey가 대신 노래를 재생하고 다시 시작할 수 있어요.",
-      "scope": "무엇이 어디까지 재생되는지 읽고, 재생·일시정지·탐색을 할 수 있어요. 그 외에는 아무것도 안 해요. macOS가 앱마다 한 번씩 물어요.",
+      "scope": "무엇이 어디까지 재생되는지 읽고, 재생·일시정지·탐색을 하고, 부른 노래가 끝날 때 앱을 잠깐 음소거할 수 있어요. 그 외에는 아무것도 안 해요. macOS가 앱마다 한 번씩 물어요.",
       "waitingMac": "macOS를 기다리는 중이에요. Spotify나 Apple Music에 대해 묻고 있다면(질문 창이 이 창 뒤에 열릴 수 있어요) 답해 주세요. 질문이 없나요? 계속 진행해요. 거기서 노래를 처음 재생할 때 macOS가 물어요.",
       "noAnswer": "macOS가 아직 답을 받지 못했어요. 질문 창이 보이면 답해 주세요. 아니면 거기서 노래를 처음 재생할 때 물어요.",
       "listenOnly": "듣기만",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count}곡 일부만 익힘",
     "shownLearned": "{count}곡 익힘",
     "partlyNote": "OnKey가 일부만 들은 노래예요. 하나를 끝까지 재생하면 익히기를 마치고 전체로 옮겨 가요.",
+    "learningNow": {
+      "title": "지금 익히는 중",
+      "more": "+{count}곡 더"
+    },
     "noFavourites": "노래의 ♥를 누르면 여기에 모여요.",
     "none": {
       "partly": "일부만 익힌 노래가 없어요. 모든 노래가 준비됐어요.",
@@ -1434,6 +1445,44 @@
     "singNamed": "{name} 부르기",
     "starting": "시작 중…",
     "sing": "노래"
+  },
+  "endCard": {
+    "title": "다음은 뭘 할까요?",
+    "again": {
+      "sub": "기억이 생생할 때 처음부터 한 번 더 불러요.",
+      "standing": "이번 {score}점 · 최고 {best}점",
+      "best": "지금까지 최고 점수예요",
+      "first": "이 곡의 첫 점수예요"
+    },
+    "score": {
+      "best": "최고 {score}",
+      "last": "지난번 {score}",
+      "newBest": "최고 기록"
+    },
+    "discover": {
+      "title": "새로운 노래 만나기",
+      "sub": "OnKey가 아직 모르는 노래예요. OnKey가 익히는 동안 따라 부르면, 다음에는 모든 음표가 미리 보여요.",
+      "button": "재생",
+      "playing": "재생 중이에요. 따라 불러요"
+    },
+    "upNext": {
+      "title": "다음 노래",
+      "sub": "익혔어요. 음표가 준비됐어요."
+    },
+    "skip": {
+      "sub": "{app}에서 다음에 나오는 노래를 들어 봐요. OnKey가 아직 모르는 노래라면, 익히는 동안 따라 불러요.",
+      "button": "{app}에서 다음 노래 재생"
+    },
+    "library": {
+      "title": "보관함에서",
+      "practise": "지난번 점수는 {score}점이에요",
+      "days": "{count, plural, other {{count}일}} 동안 안 불렀어요",
+      "weeks": "{count, plural, other {{count}주}} 동안 안 불렀어요",
+      "months": "{count, plural, other {{count}개월}} 동안 안 불렀어요",
+      "never": "익혔지만 아직 안 불렀어요",
+      "favourite": "즐겨찾는 노래",
+      "none": "OnKey가 노래를 더 익히면 다음에 부를 노래 추천이 여기에 나타나요."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {선: 최근 {avg}번 재생의 평균 · 점: 각 재생} other {선: 최근 테이크 {avg}개의 평균 · 점: 각 테이크}}",

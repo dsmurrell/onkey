@@ -164,7 +164,7 @@
       "audio": "<strong>Gravação do áudio do sistema</strong>",
       "audioWhy": "Para ouvir o app de música, de modo que o OnKey aprenda a melodia e mantenha as notas no tempo. O macOS chama isso de gravação, mas o OnKey analisa o som enquanto ele toca e nunca o salva.",
       "control": "<strong>Controlar o Spotify e o Música</strong> (pedido na configuração)",
-      "controlWhy": "Para ler o que está tocando e em que ponto, e para tocar, pausar e avançar em “Cantar de novo” e ao pular. A configuração pede ao macOS por cada app que estiver aberto. Um app fechado pede na primeira vez que você toca uma música nele. Escolha “Só ouvir” e o OnKey nunca envia nada ao Spotify ou ao Música, e acompanha a música pelo som.",
+      "controlWhy": "Para ler o que está tocando e em que ponto, para tocar, pausar e avançar em “Cantar de novo” e ao pular, e para silenciar o app por um instante no fim de uma música que você cantou, assim você não ouve a próxima começar. A configuração pede ao macOS por cada app que estiver aberto. Um app fechado pede na primeira vez que você toca uma música nele. Escolha “Só ouvir” e o OnKey nunca envia nada ao Spotify ou ao Música, e acompanha a música pelo som.",
       "browser": "<strong>Controlar o seu navegador</strong> (opcional, para o YouTube)",
       "browserWhy": "Só se você ativar o YouTube, em Ajustes ou na página Cantar: para ler o tempo e o título da aba do YouTube, e tocar, pausar e avançar nela.",
       "after": "Músicas que você já cantou são reconhecidas no seu Mac; as novas, pelo Shazam. Se negou uma permissão sem querer, vá em <strong>Ajustes do Sistema → Privacidade e Segurança</strong>, encontre a seção e ative o OnKey."
@@ -209,7 +209,7 @@
       "q": "Quais permissões ele pede?",
       "mic": "<strong>Microfone</strong>: para ouvir você cantar.",
       "audio": "<strong>Gravação do áudio do sistema</strong>: para ouvir o app de música ou o navegador que está tocando. O macOS chama isso de gravação, mas o OnKey analisa o som enquanto ele toca e não o salva.",
-      "control": "<strong>Controle do Spotify e do Música</strong> (pedido na configuração): para ler o que está tocando e em que ponto, e para tocar, pausar e avançar em “Cantar de novo”. Escolha “Só ouvir” na configuração, ou desative os apps em “Deixar o OnKey controlar” nos Ajustes, e o OnKey nunca envia nada a eles.",
+      "control": "<strong>Controle do Spotify e do Música</strong> (pedido na configuração): para ler o que está tocando e em que ponto, para tocar, pausar e avançar em “Cantar de novo”, e para silenciar o app por um instante no fim de uma música que você cantou. Escolha “Só ouvir” na configuração, ou desative os apps em “Deixar o OnKey controlar” nos Ajustes, e o OnKey nunca envia nada a eles.",
       "browser": "<strong>Controle do seu navegador</strong> (só se você ativar o YouTube): o mesmo, para uma aba do YouTube."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Serviços de streaming",
         "noMusic": "O OnKey não fornece, transmite nem baixa música. O seu próprio app de música toca, e o OnKey ouve pela permissão de captura de áudio do macOS. Ele não usa o SDK nem a API para desenvolvedores de nenhum serviço de streaming, e não mexe nos arquivos, na memória nem na criptografia de nenhum app.",
-        "control": "Por padrão, ele acompanha o Spotify e o Apple Music pela permissão de Automação do macOS (pedida na configuração): lê o que está tocando e em que ponto, e toca, pausa, avança e inicia músicas. Se você ativar “YouTube no seu navegador” em Ajustes (vem desativado), o OnKey também lê e controla a aba do YouTube no Chrome, Brave, Edge ou Safari. Escolha “Só ouvir” na configuração, ou desative os apps em “Deixar o OnKey controlar” nos Ajustes, e o OnKey nunca envia nada a eles.",
+        "control": "Por padrão, ele acompanha o Spotify e o Apple Music pela permissão de Automação do macOS (pedida na configuração): lê o que está tocando e em que ponto, toca, pausa, avança e inicia músicas, e silencia o app por um instante no fim de uma música que você cantou. Se você ativar “YouTube no seu navegador” em Ajustes (vem desativado), o OnKey também lê e controla a aba do YouTube no Chrome, Brave, Edge ou Safari. Escolha “Só ouvir” na configuração, ou desative os apps em “Deixar o OnKey controlar” nos Ajustes, e o OnKey nunca envia nada a eles.",
         "terms": "O OnKey nunca salva nem exporta a música que ouve. Os termos do seu serviço de música continuam valendo para o jeito como você o usa."
       },
       "rights": {

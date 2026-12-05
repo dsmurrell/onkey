@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-4": {
+      "note": "When you've sung a song to its end, OnKey pauses the next one and shows how you did and what to sing next. The Library shows which songs are being learned."
+    },
     "0-3-3": {
       "note": "Learned songs line up sooner after a break, restarting a song early works, and songs no longer get stuck half-learned."
     },
@@ -36,6 +39,67 @@
     }
   },
   "entries": {
+    "what-to-sing-next": {
+      "title": "What to sing next",
+      "summary": "Until now, when a song ended your music app went straight on to the next one, and that was what you sang next. Now, after a learned song you sang plays to its end, OnKey pauses the next song at its start and the Sing page shows your score and what's next.",
+      "p1": "Under your score: your best on the song and your score last time, such as “best 58 · last time 45”. A new best is green and says “new best”",
+      "p2": "Sing it again: once more from the top, while it's fresh (press R). It says how this take stands, such as “This time 36 · your best 58” or “Your best yet”, with the song's score line once it has two scores",
+      "p3": "The song your music app moved on to, waiting at its start: press Space to play it. A learned song comes with a reason to sing it, as the library's songs below do. If OnKey hasn't learned it yet, sing along while it learns it",
+      "p4": "From your library: up to three learned songs, each with a reason, such as “You scored 62 last time”, “Not sung for 2 weeks”, “Learned, not sung yet” or “One of your favourites” (press 1, 2 or 3)",
+      "p5": "Esc closes the card. In mini mode the waiting song shows in a line with a play button",
+      "p6": "It shows only after a learned song that you sang and that played to its end. First plays carry on to the next song, so a playlist is still learned straight through, and so do songs you didn't sing along to, songs you skipped, and a song set to repeat",
+      "p7": "The next song is paused in Spotify and Apple Music when OnKey controls them. In YouTube the next video should be paused too. When OnKey only listens, the next song isn't paused: it plays on, and the card usually goes once OnKey recognises it",
+      "p8": "While OnKey's window is hidden, minimised or covered there is no card: the music plays on to the next song, not paused and not turned down",
+      "p9": "With crossfade on in Spotify there is no card: the next song starts before this one has ended, and OnKey won't cut off a song you're still singing",
+      "p10": "If you pause a song you've been singing and press Finish, the card shows too, and offers to play your music app's next song",
+      "p11": "To have the music carry on as before, choose Settings → “At the end of a song you sang” → “Keep playing”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "No blip of the next song",
+      "summary": "Pausing the next song takes a moment, so its first notes could be heard before the pause landed. For Spotify and Apple Music, OnKey now turns the music app's own volume down for the last half second of the song you sang.",
+      "p1": "The volume is put back in the same step that pauses the next song at its start",
+      "p2": "It's the music app's volume, not your Mac's, and it happens only when the card is about to show",
+      "p3": "If the next song doesn't appear, you pause, seek back or quit OnKey, the volume is put back then. If OnKey was closed in that half second, it's put back the next time OnKey opens, unless you've changed it since",
+      "p4": "Not for YouTube: its volume isn't changed, so the start of the next video may be heard"
+    },
+    "learning-now-in-the-library": {
+      "title": "Learning now in the Library",
+      "summary": "Songs being learned sat among the Library's cards wherever the sort put them, so with any sort but Recent, a filter or a search you couldn't see what was being learned. They now have a row of their own, “Learning now”, above the cards.",
+      "p1": "It shows whatever the sort, the filters and the search. When there are more songs than fit in one row, “+N more” says how many",
+      "p2": "One progress bar for each song: it fills as the song plays for the first time, carries on while OnKey works on the song afterwards, and never goes backwards",
+      "p3": "A small icon says what the song is doing: bars that move with the music while OnKey hears it play, and a slowly turning cog while OnKey works on it",
+      "p4": "The ⋯ menu stops the learning. Once a song is learned, it joins the cards below"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "A take restarted early is not kept",
+      "summary": "Restarting a song a few lines in used to score the bit you had sung and put it in History, as a low score for a song you never meant to finish.",
+      "p1": "A learned song restarted before half of it has played: that take isn't scored and doesn't go in History",
+      "p2": "From halfway on, the take is scored and kept, as before",
+      "p3": "A first play restarted early: OnKey still learns from what it heard, and no take is saved"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "The next lyric line is larger",
+      "summary": "On the Sing page, the line after the one being sung is now larger, halfway between its old size and the line you're singing, so it's easier to read ahead."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Lyric words light up on time",
+      "summary": "On some learned songs the words of a line lit up late, in two places at once, or all together. Each word now lights up from its own syllables as they're sung, on many more songs.",
+      "p1": "A line stays up until its last word has been sung, instead of being replaced before its last words lit",
+      "p2": "A lit word sits exactly on its grey copy; it used to sit a little to the right, so fully lit words looked doubled",
+      "p3": "Across 358 learned songs, words that light up within 0.3 seconds of being sung went from 86% to 97%",
+      "p4": "Thanks to altShiftDev, who found the cause and sent the fix"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Restart plays from the top",
+      "summary": "Pressing restart in OnKey while the song was paused put Spotify back at 0:00 but left it paused, and OnKey kept showing the paused take, then scored it a minute later.",
+      "p1": "Restart now goes to the start of the song and plays, whether it was playing or paused, in Spotify, Apple Music and YouTube",
+      "p2": "If you go back to the start in your music app and leave it paused, the take ends straight away instead of a minute later"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Two copies of a song no longer swap",
+      "summary": "When the same recording is in your library twice, for example a song and an edit of it, OnKey could swap from one copy to the other and back mid-song, ending your take each time. It could happen whether OnKey controls your music app or only listens.",
+      "p1": "OnKey now stays with the copy it started with until the song changes"
+    },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Learned songs line up sooner after a break",
       "summary": "When OnKey had been quiet for a while, the first song you played could start a second or two ahead of the music. OnKey corrected it a moment later, then undid its own correction.",

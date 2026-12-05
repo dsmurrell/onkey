@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey luistert naar je zang om te tonen hoe zuiver je zingt. Je opnamen blijven op je Mac.",
     "NSAudioCaptureUsageDescription": "OnKey luistert naar de muziek die op je Mac speelt om de melodie van de zanger te leren. Het bewaart of verstuurt de muziek nooit. In luistermodus gaat een korte vingerafdruk ervan (niet de audio) naar Shazam van Apple om het nummer te herkennen.",
-    "NSAppleEventsUsageDescription": "OnKey vraagt Spotify, Muziek of je browser (voor YouTube) wat er speelt, en bedient het afspelen als je op afspelen, overslaan of opnieuw beginnen drukt."
+    "NSAppleEventsUsageDescription": "OnKey vraagt Spotify, Muziek of je browser (voor YouTube) wat er speelt, bedient het afspelen als je op afspelen, overslaan of opnieuw beginnen drukt, en dempt Spotify of Muziek heel even aan het einde van een nummer dat je hebt gezongen."
   }
 }

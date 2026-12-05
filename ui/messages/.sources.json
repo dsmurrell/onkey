@@ -185,6 +185,126 @@
       "out": "7eae4953b18d5c1d",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "d19a1f77f779fc04",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "98c9fa228ad6c274",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "a0e991a05d59aed3",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "d01e1f182ccc0799",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "9551b722d7f89171",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "7c7f51ccef947bc9",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "ed9220d77810f5b6",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "dd5e825ef5dce1d1",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "dd3da8ab94994757",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "20557f345b0731ca",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "137abf8244ec0abe",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "b8ad1ae907d33a7c",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "f539e29dc66795e4",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "a71525cdb9001f3b",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "2939ca622f7316f2",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "2399a61146563c6f",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "d82f4d3a8ca6b25d",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "6f088c6e8becd710",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "cbf750270c63d90c",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "0775b3e5cbc6e8cd",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "432d1cc476ae43d1",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "46c57f8620857986",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "6097289c91ea3ede",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "7d75c06611d6bd61",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "2ee41cec8533fcfc",
@@ -1610,6 +1730,16 @@
       "out": "aa1679ab6f38bc73",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "3ec37a63e979ace9",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "c2ee4b297b11bf2c",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "6c2d352161df5809",
@@ -2776,8 +2906,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "022637da0e0e7007",
+      "en": "c33fa194225a0bd3",
+      "out": "ccb607bb731f96bb",
       "human": false
     },
     "settings.control.introPc": {
@@ -2868,6 +2998,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "c227d8377ee9ab5c",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "c4117d28b313a206",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "a1e8b42b75a6d1b0",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "8b3fa42ebfa29a29",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "cda6396ceb3d88ad",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "06a5d24f2ec4d338",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -3371,8 +3526,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "ca2f54a28b76645b",
+      "en": "5deeb4265c60167d",
+      "out": "f011a0c7154f904d",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -5877,6 +6032,126 @@
       "out": "58192cee3ea699a1",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "fcf46577b4aad675",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "b93889a1613aab28",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "15a5c135ca2cf3d4",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "fe9dd3de016e266a",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "8f11bdad4647872f",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "bebb011fd6c8b721",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "21df7c0e63a7a68b",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "2adc0f9b2444541b",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "61632e668447efb7",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "3bd72d3da50c141f",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "2ed437393376b47b",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "a4657bf2f8c17205",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "4c19a4c70ae405af",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "579698fbffb1c0cf",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "6c17f1a1dc385c58",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "a029acbd3ac63499",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "a93be07545669e51",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "56c4fc92850c0a11",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "7f870eb6e1b4391d",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "01c0f958e9d220a0",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "5b541a3fafa90132",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "0834dc32ee5b0ad5",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "1f89795d42782542",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "031c4fc5d36eee0d",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "bb99b5b9743f6e6f",
@@ -7302,6 +7577,16 @@
       "out": "ac0cd5b1eb735d4a",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "7dd6ba8fca9d9949",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "5f911fb6da27992a",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "c9894cf002f90bd0",
@@ -8468,8 +8753,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "3f52b133f9a1048d",
+      "en": "c33fa194225a0bd3",
+      "out": "8cf8927ca068efda",
       "human": false
     },
     "settings.control.introPc": {
@@ -8560,6 +8845,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "1483bba10bb94c62",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "9db713c948b5da93",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "e1a34b8b8d9bb115",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "34603c98c7b5cd29",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "a02b47cbe32322cd",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "cc3f6c288ebaed28",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -9063,8 +9373,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "1db28b8535715f9c",
+      "en": "5deeb4265c60167d",
+      "out": "3220fabe92a9fd69",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -11569,6 +11879,126 @@
       "out": "58192cee3ea699a1",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "fcf46577b4aad675",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "b93889a1613aab28",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "15a5c135ca2cf3d4",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "fe9dd3de016e266a",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "8f11bdad4647872f",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "bebb011fd6c8b721",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "21df7c0e63a7a68b",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "2adc0f9b2444541b",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "61632e668447efb7",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "3bd72d3da50c141f",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "2ed437393376b47b",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "a4657bf2f8c17205",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "4c19a4c70ae405af",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "579698fbffb1c0cf",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "6c17f1a1dc385c58",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "a029acbd3ac63499",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "a93be07545669e51",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "56c4fc92850c0a11",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "7f870eb6e1b4391d",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "01c0f958e9d220a0",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "5b541a3fafa90132",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "64a503e866234d0e",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "1f89795d42782542",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "031c4fc5d36eee0d",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "bb99b5b9743f6e6f",
@@ -12994,6 +13424,16 @@
       "out": "ac0cd5b1eb735d4a",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "7dd6ba8fca9d9949",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "5f911fb6da27992a",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "c9894cf002f90bd0",
@@ -14160,8 +14600,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "3f52b133f9a1048d",
+      "en": "c33fa194225a0bd3",
+      "out": "d103fd1983528e92",
       "human": false
     },
     "settings.control.introPc": {
@@ -14252,6 +14692,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "1483bba10bb94c62",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "9db713c948b5da93",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "e1a34b8b8d9bb115",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "2f0c08599efd0ba5",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "f617f8a41f293eed",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "6f976294ec1221fa",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -14755,8 +15220,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "1db28b8535715f9c",
+      "en": "5deeb4265c60167d",
+      "out": "b0684b2bf25c0e13",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -17261,6 +17726,126 @@
       "out": "d4a086f008118f7e",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "727655705efac9eb",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "96eaac5c348a66b0",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "da95047daceaf2fe",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "f48986da47feefe6",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "2a2585e495818d73",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "ed32826b695e6a15",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "208db632dd354912",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "ce10dfac5cd9d3ac",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "e9c20526e810757a",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "7d9e3e0eb42ac748",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "7e6b821fe1dffb0b",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "615b9c54de95ebc3",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "0a95c977c4a00478",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "fc9665d9ab1bc04e",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "467a2f8d7090d840",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "d5577dc86f6c49c3",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "9f4e08b63e08b233",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "4f5befbf5b10d93b",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "f9d4f2b6b7982ace",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "59a5a7ce08efcae8",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "3d534353ee813e93",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "a53382a512fc7772",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "943b39705577a494",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "7e898e80c3c8340a",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "b9c2bd4444863ea5",
@@ -18686,6 +19271,16 @@
       "out": "56b2afb800c0852f",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "2953fae508e6ce61",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "4981867cc5dc99ec",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "5e5d0216ce0b5b9e",
@@ -19852,8 +20447,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "fe913d121398a6ad",
+      "en": "c33fa194225a0bd3",
+      "out": "aa3c908143af2fdf",
       "human": false
     },
     "settings.control.introPc": {
@@ -19944,6 +20539,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "f3551993ad09590b",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "5b76e630c4fd8c4e",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "5e9be7c37bb85649",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "d123db93a8d744e7",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "3e15e806844e751f",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "859731f04a98aaf6",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -20447,8 +21067,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "91df5ae4878459b6",
+      "en": "5deeb4265c60167d",
+      "out": "d6ade18b41586ed5",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -22953,6 +23573,126 @@
       "out": "5e00c4e22e47bbcb",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "45a36252e5b74268",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "03171c7cc8b32ca4",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "2bd97045a42d5ffe",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "bce3b6b4e101bea9",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "c954c007f84ad51c",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "4435e73db7cfd56f",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "72e563bc70bf9995",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "ffeb7620187908c4",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "3a1a69cceca81c66",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "440726d7833011c9",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "9c7067d35e5b0406",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "011579425da93624",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "63559f8e16a7b1eb",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "2052206a1188692c",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "6c228079cc8105a2",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "6c17a2e1ae6a77fc",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "027706acb557f39e",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "c9a691fb771f3061",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "475e3ff29719188f",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "9a79b75b16ff16e2",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "3595203dc4e865c2",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "f7c041df12a6e1c5",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "997a5319c8d09d83",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "79aabb5689b59c5c",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "b4862e6bf7043f45",
@@ -24378,6 +25118,16 @@
       "out": "e171cd454e3e715b",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "0d552d8b0f7b3a8f",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "e4f391a549e15d5e",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "2510432409080e6b",
@@ -25544,8 +26294,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "bb4c9c825a6a5622",
+      "en": "c33fa194225a0bd3",
+      "out": "e35a2fbfa6c091f2",
       "human": false
     },
     "settings.control.introPc": {
@@ -25636,6 +26386,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "e85069bf76e0a928",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "5f5a155a2518469e",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "e20bb8f9a40ead9e",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "6d5cf0ca33924148",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "5194c06fd061846c",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "1e344523c9ec0a8a",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -26139,8 +26914,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "5d768d6a57520952",
+      "en": "5deeb4265c60167d",
+      "out": "7dce3b3980844da5",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -28645,6 +29420,126 @@
       "out": "5a7c00f5fed3d206",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "8417d7b715a7ff34",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "ed8a2249cc7b8689",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "a1cfb46fcabf3b5b",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "e4fb0e6c9e12aba0",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "32bbd964c6e4a5c3",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "052eaa127c4c0c15",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "2d28e35afe36f775",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "dc4831854a566f78",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "637239480b1888a5",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "a67ed546fba0e376",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "7d1aeb20aa156874",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "1e57727e9691fc6b",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "172f3b3ab8055fb9",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "2b839e1581138c7c",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "54d8f9212b65ceb8",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "0cb20bacfcd87671",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "b3605f0b7c32179b",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "c9c9590ace61c558",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "47235dad1acbb94c",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "208943844712a22c",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "f16ad01736d77cf1",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "afed40793a13d7b1",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "c748e3fb36da1503",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "205753c9c6aceb91",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "7faee15aca40cce4",
@@ -30070,6 +30965,16 @@
       "out": "26efdaffbdced7a9",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "e3764240fb43a166",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "e9c9d85d3a3b758d",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "10725a56892ea5b3",
@@ -31236,8 +32141,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "6c296c83b8f05dd8",
+      "en": "c33fa194225a0bd3",
+      "out": "47d6cadff2cc6f8f",
       "human": false
     },
     "settings.control.introPc": {
@@ -31328,6 +32233,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "88a7c22a0f13bfdd",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "fa426acbca5e6810",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "dbcf6bfaef575bc3",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "5ef671afd48f5ff0",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "f5f6d4a642212b7c",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "d765cd864fae0185",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -31831,8 +32761,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "e0da0b3bf369df65",
+      "en": "5deeb4265c60167d",
+      "out": "7eba83e7a7d239e0",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -34337,6 +35267,126 @@
       "out": "6bb1e0e9e7107413",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "28117b7794169fcd",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "30abfd2de912d4b1",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "06fbe99a1751c26c",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "9691c0282aa6bc03",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "90e105b021fb1bac",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "ecafa4b3d546f2a2",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "45c3376a5c07fa4a",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "341170a4268b95d7",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "72397f3b1c41ae5e",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "3b338f7fcbbce865",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "688150ce2c5442a0",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "f2f5afca729ec5b6",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "598c74503304ef03",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "cb427e92f837dd4d",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "f487ffd0b7268e4b",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "ad0dfa010a35a302",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "e4d6946841276c36",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "758edaf7f2bc2006",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "33a17e52b2b01a31",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "9ec7e9f376fe4c6f",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "157e63f17209a941",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "92cea52b2fbd4a44",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "563895ad5b709d56",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "2e84a974af4d7f39",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "39c728b1ec335a07",
@@ -35762,6 +36812,16 @@
       "out": "e09eaaa636033be7",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "3dbe48497f882c9b",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "ae013c54d42ccce1",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "7efe336bd548c1eb",
@@ -36928,8 +37988,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "49c5f6a0f4f50cfe",
+      "en": "c33fa194225a0bd3",
+      "out": "83d9d699452fda94",
       "human": false
     },
     "settings.control.introPc": {
@@ -37020,6 +38080,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "6a5f525cacc1afd8",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "2ddfbfbdc51d4080",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "dabfbc5acbac3726",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "45a7d31b394fd397",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "ae4f2589dfe97698",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "14a272916c044815",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -37523,8 +38608,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "cfb89ac2a2961a06",
+      "en": "5deeb4265c60167d",
+      "out": "4d05567362c85944",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -40029,6 +41114,126 @@
       "out": "00efd310d7870853",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "3909dd32c143e405",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "8d25881c3a5fc1fe",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "531fbfe82617e91d",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "634b83ab0e9e0dfb",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "a5e8404bd205f328",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "812c743ec2714746",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "258685c40613091d",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "1084b7fc96773ab0",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "5c05e05eda6aed24",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "dec7425475bc014c",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "2aa1dc4c0d5c8876",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "4e328dc238b6df4e",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "647f1432f33f67b1",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "55815923fb013dd3",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "acf4b7b7705344bf",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "de4316f7b97345e8",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "097e7ef19bdabb71",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "dadb65403f0a4d48",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "9f395bc074bb2a81",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "29bc24439fc41b41",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "c6ee3a4325136f55",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "5f99bf7ac78f60e9",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "f9b19d4f0899a557",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "3f3632470ff1cfec",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "62beb5b6163dd58d",
@@ -41454,6 +42659,16 @@
       "out": "e83c80988f2fa42e",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "79c0b3dfec23f5ff",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "9f03a2b0e9428c25",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "e9653dc3edcbc072",
@@ -42620,8 +43835,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "666dac59c922f591",
+      "en": "c33fa194225a0bd3",
+      "out": "2e929a25a7fcba8b",
       "human": false
     },
     "settings.control.introPc": {
@@ -42712,6 +43927,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "d5b3ebcd5c05f9b3",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "167083e3e9e7941f",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "611f335197f8abb3",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "202d3b29719714eb",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "36b169aa9da609ee",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "db47aeabc3f8b3fe",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -43215,8 +44455,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "92787ef06e473711",
+      "en": "5deeb4265c60167d",
+      "out": "402b367a17e74fb7",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -45721,6 +46961,126 @@
       "out": "5b439d62e25b5a1d",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "86f51453326e8909",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "d951be35cf32b74b",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "b153e0ee083128f1",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "1f3c4aa15c59a56d",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "d43a776c5e289f2a",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "374de5956d4eb0bd",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "1015e8c4a2e79ee2",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "d1a08af6237b2a09",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "3a68b6fd8f3d7f23",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "e36d13916cc863ad",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "ba0d9d33629cfa82",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "812d637485272b6b",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "86d511bded31180a",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "44affa581f610ca2",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "a2ededb712d39630",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "a02a95021504d81b",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "efda3c4e667f2018",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "769fdd5ae5ed02a9",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "3575b8af69c57eb4",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "485061222fd8eb7f",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "b1944201d49d3e25",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "2fdc30037a933712",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "f9be04d897e9017f",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "054e44dbb11ad7aa",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "6f6047b4e26e6300",
@@ -47146,6 +48506,16 @@
       "out": "1eda5ca6601d4585",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "387627863951c91f",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "0863259282d46300",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "6139b6c3ed73cd4a",
@@ -48312,8 +49682,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "59bc00a47271b6c8",
+      "en": "c33fa194225a0bd3",
+      "out": "dd860197b9c4be48",
       "human": false
     },
     "settings.control.introPc": {
@@ -48404,6 +49774,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "36e3cebfb5dec9c4",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "9d2ea44e84ecfa67",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "a4b12699f35e682e",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "5c33c234ac983121",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "1e6873f5373254c9",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "085ef1e2e675dc04",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -48907,8 +50302,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "246eb3b2259ad9f5",
+      "en": "5deeb4265c60167d",
+      "out": "2eb03b29c9de27fd",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -51413,6 +52808,126 @@
       "out": "1dd07ae6bd35bd05",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "9144c7e71a8ff1bd",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "f7a09045b3b33260",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "d25941f2e176e9eb",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "2a294674e09c7b72",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "94eab55219825df2",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "c928af39e86718bd",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "61ae00d6007c3b80",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "410b5e0d552eb15c",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "6e38db273dc0fffb",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "1eca445cbb0435b6",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "86d38bf6fc40fa9e",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "47045813ce0cd421",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "d494dea84291ecf1",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "bd44c12b8b2d9e22",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "a78620654102a3bf",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "1ba16e7f1deb3385",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "3248e47746a98c72",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "fb06deb1dec5844a",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "86652226dbe6e4b0",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "53602304a514e297",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "87a674bcca861d6b",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "1e674aeb9697e4e8",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "7c529649a5721a32",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "a83fb67d68fea16a",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "4922fd6ee0597ac6",
@@ -52838,6 +54353,16 @@
       "out": "f876cf8da82c9113",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "3df6bd8ed5ab2adb",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "fd69c7c236020e7e",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "61b373e808a5d17d",
@@ -54004,8 +55529,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "f9829d87ab00d394",
+      "en": "c33fa194225a0bd3",
+      "out": "fde14a17e91ba849",
       "human": false
     },
     "settings.control.introPc": {
@@ -54096,6 +55621,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "09c99977f51b7375",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "8f1d45ad3fd9bd7e",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "d74b298066aee053",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "455d07191782932a",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "ec0a271d343541f0",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "32e88a433b4d7f85",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -54599,8 +56149,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "0e18a48dbddda7d2",
+      "en": "5deeb4265c60167d",
+      "out": "56ca9ebb07699487",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -57105,6 +58655,126 @@
       "out": "bac3475f2e28ccdc",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "18fbc0d61df64ee7",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "7df4392a4531abc4",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "a65ae0b13787a452",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "f9dcec335087ace7",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "aa12be84ecde54e1",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "7113263aa8d00806",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "ea598b330bcb075e",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "5e3e4217914bd275",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "25c7608e05a49b87",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "7330b5541ce9b2fd",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "2b8e54f62e4eedfc",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "de98d0a32a18032e",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "94ca1ad5dd77ae6d",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "b95ac39ebd1c7ac1",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "70c34ed65f47e202",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "963c9049a164d383",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "aa0c558cb501e244",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "5c9a7055518c4b04",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "e6c944fd344ebe48",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "7abb97c76c3c16c1",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "b881f04b25bcfb7d",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "26d5ec5b1deea17c",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "3d22213f3e9e286f",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "2344b19071fe921a",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "707fddf87f16c6f2",
@@ -58530,6 +60200,16 @@
       "out": "46c75620011d75fb",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "e12827bb1fc08d51",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "a1dce386c46aa608",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "ae2d7e6c046a5b00",
@@ -59696,8 +61376,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "85f3fcd304e897b1",
+      "en": "c33fa194225a0bd3",
+      "out": "714bb8cdc964b493",
       "human": false
     },
     "settings.control.introPc": {
@@ -59788,6 +61468,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "f65668d8a0fa0d52",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "bc543fa88cfaa973",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "94a0e68fbb64e099",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "364235029ecdcda7",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "7ac63a87be8893dd",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "5396977771682276",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -60291,8 +61996,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "ae1bb76af45b5437",
+      "en": "5deeb4265c60167d",
+      "out": "5026ae188604f1fb",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -62797,6 +64502,126 @@
       "out": "d2afe17c3403e3b2",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "e4d1605d4d9da7cb",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "9eddab8c0eb78862",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "59cdc1360caa2d3a",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "f8caeb09d8fbd34a",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "6e11a30e8703bef8",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "45f315144aa32a7a",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "aef9824fc82faacc",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "1dbe8633dad1d63d",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "a4882443e058ff7d",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "d78f758b0d17b477",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "3702ba7ba5f044c1",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "5a940d9d887817bb",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "e402af78c60acba0",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "b77f6a37afdfc80f",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "027a5cda38e3f3a2",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "a1c60cf85cf3d0dd",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "5418b350908dfffe",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "57e1470b242e2229",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "fd7efcf1331326bc",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "b86bd29210f280c5",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "7cbd73ca03817b84",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "a2da7224cf184f12",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "0434725d9fc9cb92",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "e60cf337bba721d6",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "526465e86aa1555f",
@@ -64222,6 +66047,16 @@
       "out": "8ac24f30acb246cd",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "177a43f2a35c971d",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "670b47bd3086332f",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "7d2434081ba52265",
@@ -65388,8 +67223,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "ea1cc1216e12f99a",
+      "en": "c33fa194225a0bd3",
+      "out": "f735186b842f081b",
       "human": false
     },
     "settings.control.introPc": {
@@ -65480,6 +67315,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "74c683e9a58c2435",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "6868610d98b94082",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "b5966f27fba8492a",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "34623be122075469",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "d9ced6919e1c592b",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "e1036cedbaa4da22",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -65983,8 +67843,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "39573101bc518c78",
+      "en": "5deeb4265c60167d",
+      "out": "6c95c929689a5c91",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -68489,6 +70349,126 @@
       "out": "6f9f875340955a55",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "eeb60cfe262b27e0",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "5526c794aa03fe61",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "5b5e8714a4f4a7e3",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "70778068773887e1",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "a54eaf37858d1a30",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "bf628754e30eaa88",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "b52bf3abd4d83957",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "9669dd3bf24796e1",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "952a06062ee7be98",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "7a02a4ebd3b35964",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "de25aacd166ff48e",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "41dcf5005d76db7d",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "254144239f07132d",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "fbc1b881d6037511",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "7bc80b7bd9feb6a9",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "8401feb9f705dc6c",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "faa800f09edaa416",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "d4abf13021ee05d6",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "72143d9807cf9a3a",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "9c0857a46c2386d6",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "9db65683a4d1ad89",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "d1a362be81b8ec98",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "70b8f20868e6b449",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "dc9450d2c273120f",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "e29ce8cb7f65f3ac",
@@ -69914,6 +71894,16 @@
       "out": "059f00d199e6eed1",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "9f3df8a8857b56a1",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "2af2e45b82d74e6b",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "be99b13612015a48",
@@ -71080,8 +73070,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "eade39143e8d0e8a",
+      "en": "c33fa194225a0bd3",
+      "out": "f1e38afce8c19c9b",
       "human": false
     },
     "settings.control.introPc": {
@@ -71172,6 +73162,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "6498d180cef77a0b",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "59ab7292ec783ba6",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "f4462bbd0b634012",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "baaefcc7cab76952",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "9d40ad6beb5519a7",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "d7650b9c72bf1f9f",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -71675,8 +73690,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "3ae42d8b36503251",
+      "en": "5deeb4265c60167d",
+      "out": "413b2b2040393665",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -74181,6 +76196,126 @@
       "out": "a26d6d6efef5d455",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "6df4ed8ed4ef2dd9",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "99f0bbbcd25681d4",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "9c717026788e5e25",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "8467fb3e4d83dd40",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "4d8ce8ff178f8b95",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "ca30f7a27de096ca",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "9a906028a0832c78",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "336d1716436efe2f",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "cf6863a6d9016cc5",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "8bfac5c981e016ab",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "edafa9fa67b3c50d",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "740da3d82a0c6dcb",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "26b9faaef1f9e61a",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "2773ef4dbc7f868d",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "fcdaef8be0527303",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "8863981533eeca67",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "d252b750a74b8d0a",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "2b18bc5e012dcec0",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "650ad8ef3d6b299d",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "0c98b09cd5fc24b9",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "9302b2a779e91212",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "43b9cd44a9652ffc",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "d632fb46433463da",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "50250ceca239e1f3",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "a4b9d714a291153c",
@@ -75606,6 +77741,16 @@
       "out": "85002d52bdd88df9",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "76219361b3eb5b49",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "5134106f47a5ccea",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "4c6e6f3bb187780f",
@@ -76772,8 +78917,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "ec9aabee5331c232",
+      "en": "c33fa194225a0bd3",
+      "out": "5b1f9c8c75ae4ec3",
       "human": false
     },
     "settings.control.introPc": {
@@ -76864,6 +79009,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "adf44a92f2ecaa95",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "5edbb8eaf533a27f",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "7247f4f373463535",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "31afaccb7e0bcda9",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "d48da28f24c15037",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "2e5f9a937d2a453d",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -77367,8 +79537,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "46591bb5f57bd3e0",
+      "en": "5deeb4265c60167d",
+      "out": "5bf3d79c51f29301",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -79873,6 +82043,126 @@
       "out": "82ee732a882ab37d",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "e19b7a43e558871f",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "253b7dd983c261d9",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "d817fae5d2cfadea",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "924310abc1478dc2",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "e468b9cd54994a60",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "d523b6ea34d9b26a",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "e264e9bb7ac95566",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "f905b2c946ad0670",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "f123e42415a8fee5",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "299409a2dbc7d69e",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "9dbed32d4b6df308",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "318e62eecee5d1df",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "8e6782091c38ad48",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "1022420f59768291",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "b746ff6d25e44ea6",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "b2047218bd644fc1",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "d495b38df9e8e5d3",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "0d26286fa2e494b7",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "687be4bd46e89e16",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "3c68f7d509b556b8",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "c55e92acaaaf1832",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "2763a1746c278680",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "a6d184d2ff6545b0",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "53a1a38c4b64906f",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "694d725faca64ec0",
@@ -81298,6 +83588,16 @@
       "out": "aabbc1bd5d0dcb46",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "3824f1a2fdca15db",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "9204a1cf70cd3e94",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "f698e9b40f9f0d1c",
@@ -82464,8 +84764,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "5634fc4ba8f22c90",
+      "en": "c33fa194225a0bd3",
+      "out": "e094488aae004f11",
       "human": false
     },
     "settings.control.introPc": {
@@ -82556,6 +84856,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "62afc7f7bf179ec2",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "5cbde95e0ea421f9",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "a2f4754f564e084e",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "9a7ebf89e9480f34",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "d00e8e16824eeab3",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "76b723d5a4047425",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -83059,8 +85384,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "019fa8dec03ddddf",
+      "en": "5deeb4265c60167d",
+      "out": "b72a91b108ed8a67",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -85565,6 +87890,126 @@
       "out": "0490745dc1ea6a7f",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "83849d520c5427d7",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "a15c49d31e39eea3",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "93d35928a3531b74",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "50d4d57b65fb2c3a",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "810721207831365f",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "e84dd432c062db34",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "9efb8f3cb6557d75",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "98057a0743ec50d9",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "61842943f8c2d785",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "692f1ca53c8a8caa",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "911bd358c7c364cc",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "96355e95690f7b34",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "da15a15ac138756a",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "1062640598052a7b",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "fed8ab5ed158d19d",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "7ac180dc83c04e4f",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "ab46e0b13ce97041",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "512871b54013bf80",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "89b80de0ea1105dc",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "9ef2684e464f6683",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "d0c3b5b8c706bf5b",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "de26e848557380e0",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "0547af0bf3104900",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "85f1a63edf5821a7",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "348f7b77e221d39c",
@@ -86990,6 +89435,16 @@
       "out": "9dbfdeb749f01163",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "cf226f9510eeb252",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "f4968457d14d7892",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "57435a5c84449ce3",
@@ -88156,8 +90611,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "a268061f590337c4",
+      "en": "c33fa194225a0bd3",
+      "out": "74efd10dcc048b0c",
       "human": false
     },
     "settings.control.introPc": {
@@ -88248,6 +90703,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "fdae5d928f02bb76",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "7d7223fc2b3e99fc",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "23c130b1b39581fd",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "4e2b36ce9eee12a0",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "4a5bcfdb36b2ca2d",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "40c36efe99c6f579",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -88751,8 +91231,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "d1a4b118079b191b",
+      "en": "5deeb4265c60167d",
+      "out": "6813d94c7b6471ce",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -91257,6 +93737,126 @@
       "out": "366e5b00f15a096f",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "1642fa032e93450d",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "5294d230679b2ef6",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "093df790b03712fa",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "8ee123cff28c2c1b",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "c3396195e91ccdd8",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "e4e0152fdc932ff5",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "5ab1a0a5cbf6dbf5",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "9d3c2da4e5031176",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "15533fa9884d85f8",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "afa3e5d252ce0737",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "1a27ff005e15a839",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "f5ef9586a8c94f08",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "59c0ce554499806c",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "26b103957c1a98d3",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "e407766a8c5cb6c3",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "6642aa0357166449",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "8ed4bd0e043d08a5",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "bea86bd538051061",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "50d221695cc5dec6",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "31217df6cfd194db",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "9b85bb016d2ce800",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "9632e428eaa5cbd6",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "ec140dd1cdc6339d",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "486e42475adb4565",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "f648d9d05b8f174e",
@@ -92682,6 +95282,16 @@
       "out": "9cd540b8380e05b2",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "fe9bab2829a4d355",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "218c0579f4cb3205",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "2f9daa828907b93f",
@@ -93848,8 +96458,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "67e947e35d58eb17",
+      "en": "c33fa194225a0bd3",
+      "out": "dddfaf6a56d3f946",
       "human": false
     },
     "settings.control.introPc": {
@@ -93940,6 +96550,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "d9082498bcaf7d4b",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "11a6c8e68b591c9f",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "a2795d4e0294daaf",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "ea5c0e49101ad704",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "4a73cbbbf4320ee7",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "16ea51e165929034",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -94443,8 +97078,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "3a3cb09b7108041b",
+      "en": "5deeb4265c60167d",
+      "out": "272009f1f7ee1463",
       "human": false
     },
     "setup.musicApps.state.allowed": {
@@ -96949,6 +99584,126 @@
       "out": "9c9c003abf2bd8ab",
       "human": false
     },
+    "endCard.again.best": {
+      "en": "fbc478074f665f59",
+      "out": "1642fa032e93450d",
+      "human": false
+    },
+    "endCard.again.first": {
+      "en": "83f7f00cc14cb443",
+      "out": "28f6bf0c006f4168",
+      "human": false
+    },
+    "endCard.again.standing": {
+      "en": "1ed9aaee67d6d70c",
+      "out": "23418ea7abb719b3",
+      "human": false
+    },
+    "endCard.again.sub": {
+      "en": "b26e0d2ec4441647",
+      "out": "ed0c3bd9b2045cf8",
+      "human": false
+    },
+    "endCard.discover.button": {
+      "en": "890650836e7dcbd1",
+      "out": "c3396195e91ccdd8",
+      "human": false
+    },
+    "endCard.discover.playing": {
+      "en": "1821e5923c44b774",
+      "out": "aceaa1f23b2ab981",
+      "human": false
+    },
+    "endCard.discover.sub": {
+      "en": "dd927d6baf69eadf",
+      "out": "60ab9a670cbb662d",
+      "human": false
+    },
+    "endCard.discover.title": {
+      "en": "8412d55f4707e676",
+      "out": "1636166cb54ccb12",
+      "human": false
+    },
+    "endCard.library.days": {
+      "en": "fb32615e50ce5681",
+      "out": "0ea2381450cdcbd8",
+      "human": false
+    },
+    "endCard.library.favourite": {
+      "en": "debe85e06f998f09",
+      "out": "02d8232c750ae0af",
+      "human": false
+    },
+    "endCard.library.months": {
+      "en": "f4f1daf43c6acdd1",
+      "out": "606292adb313912a",
+      "human": false
+    },
+    "endCard.library.never": {
+      "en": "72194716bc871416",
+      "out": "e18546848144717c",
+      "human": false
+    },
+    "endCard.library.none": {
+      "en": "67bd13fb00bec70a",
+      "out": "1c2f671b6afc9ef0",
+      "human": false
+    },
+    "endCard.library.practise": {
+      "en": "90790d38714dd6f3",
+      "out": "26b103957c1a98d3",
+      "human": false
+    },
+    "endCard.library.title": {
+      "en": "e8f279b001aea70c",
+      "out": "78a0aa4cf33079a1",
+      "human": false
+    },
+    "endCard.library.weeks": {
+      "en": "ba79e818622bbf01",
+      "out": "6d47788b31220bcf",
+      "human": false
+    },
+    "endCard.score.best": {
+      "en": "99c36061561a7d34",
+      "out": "8ed4bd0e043d08a5",
+      "human": false
+    },
+    "endCard.score.last": {
+      "en": "3e1fa9cc593e385f",
+      "out": "bea86bd538051061",
+      "human": false
+    },
+    "endCard.score.newBest": {
+      "en": "49c2f11e901d7e78",
+      "out": "0b16c52803825dc2",
+      "human": false
+    },
+    "endCard.skip.button": {
+      "en": "1c3a49f7c63badb6",
+      "out": "31217df6cfd194db",
+      "human": false
+    },
+    "endCard.skip.sub": {
+      "en": "d1a68ae0d9d26fa5",
+      "out": "c6cdf0bb90011fd3",
+      "human": false
+    },
+    "endCard.title": {
+      "en": "7ad7aa27712dc30e",
+      "out": "755d713e9d0d9d15",
+      "human": false
+    },
+    "endCard.upNext.sub": {
+      "en": "362b75b22829b5f0",
+      "out": "93993e131cb84b6a",
+      "human": false
+    },
+    "endCard.upNext.title": {
+      "en": "e31da5b25f8b7324",
+      "out": "486e42475adb4565",
+      "human": false
+    },
     "engine.app.browser": {
       "en": "02f33b099288f28d",
       "out": "90c7e7f1401b7713",
@@ -98374,6 +101129,16 @@
       "out": "1a7faacf4a494fa4",
       "human": false
     },
+    "library.learningNow.more": {
+      "en": "ecccea94c62457a7",
+      "out": "440a58818556618b",
+      "human": false
+    },
+    "library.learningNow.title": {
+      "en": "aad1be00d6955a81",
+      "out": "54120c3b61486b49",
+      "human": false
+    },
     "library.menu.delete": {
       "en": "e2d0a54968ead24e",
       "out": "3c8f5b363ab3ab0b",
@@ -99540,8 +102305,8 @@
       "human": false
     },
     "settings.control.introMac": {
-      "en": "c0e3e77e1dac76d2",
-      "out": "74ad051a9797325e",
+      "en": "c33fa194225a0bd3",
+      "out": "00635158ca5e0da8",
       "human": false
     },
     "settings.control.introPc": {
@@ -99632,6 +102397,31 @@
     "settings.control.youtube.title": {
       "en": "65d3581ac7e398a0",
       "out": "f93f521c64d8d4ea",
+      "human": false
+    },
+    "settings.endOfSong.keep": {
+      "en": "b0b47d01a0675d28",
+      "out": "d824ba6e5adc7627",
+      "human": false
+    },
+    "settings.endOfSong.keepAbout": {
+      "en": "dc91a7e853b40543",
+      "out": "7fd1eac82f655d00",
+      "human": false
+    },
+    "settings.endOfSong.pause": {
+      "en": "956fdb9453cfe68d",
+      "out": "d91a41b16bd0667f",
+      "human": false
+    },
+    "settings.endOfSong.pauseAbout": {
+      "en": "4ba421ca8c937f6d",
+      "out": "2a8dd0dff7c732a3",
+      "human": false
+    },
+    "settings.endOfSong.title": {
+      "en": "9e038a5552bf2d32",
+      "out": "f63044d2e6101171",
       "human": false
     },
     "settings.language.autoNamed": {
@@ -100135,8 +102925,8 @@
       "human": false
     },
     "setup.musicApps.scope": {
-      "en": "8efac8a51cf20cdb",
-      "out": "4f40f58a5cf2176d",
+      "en": "5deeb4265c60167d",
+      "out": "f7e50408a556b441",
       "human": false
     },
     "setup.musicApps.state.allowed": {

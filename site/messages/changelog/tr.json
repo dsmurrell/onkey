@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Bir şarkıyı sonuna kadar söylediğinizde OnKey sonraki şarkıyı duraklatır, puanınızı ve sırada ne söyleyebileceğinizi gösterir. Arşiv, hangi şarkıların öğrenilmekte olduğunu gösterir."
+    },
     "0-3-3": {
       "note": "Öğrenilmiş şarkılar bir aradan sonra daha çabuk hizalanıyor, şarkıyı erkenden baştan başlatmak işe yarıyor ve şarkılar artık yarı öğrenilmiş olarak takılıp kalmıyor."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Şarkıyı erkenden baştan başlatmak onu sıfırdan başlatıyor",
-      "summary": "Öğrenilmiş bir şarkıyı ilk birkaç saniyesinde baştan başlatmak fark edilmiyordu: müzik yeniden başlarken sözler ve notalar kaldıkları yerden devam ediyor, her basış durumu daha da kötüleştiriyordu.",
-      "p1": "Artık birkaç saniye sonra yapılan bir baştan başlatma şarkıyı sıfırdan başlatıyor ve hemen hizalanıyor"
+    "what-to-sing-next": {
+      "title": "Sırada ne söylenir",
+      "summary": "Şimdiye kadar bir şarkı bittiğinde müzik uygulamanız doğrudan sonrakine geçiyordu ve sırada onu söylüyordunuz. Artık söylediğiniz öğrenilmiş bir şarkı sonuna kadar çaldığında OnKey sonraki şarkıyı başında duraklatıyor, Söyle sayfası da puanınızı ve sırada ne olduğunu gösteriyor.",
+      "p1": "Puanınızın altında: bu şarkıdaki en iyi puanınız ve son seferki puanınız; örneğin “en iyi 58 · son sefer 45”. Yeni bir rekor yeşil görünür ve “yeni rekor” yazar",
+      "p2": "Yeniden söyle: hazır tazeyken baştan bir kez daha (R’ye basın). Bu denemenin nerede durduğunu söyler; örneğin “Bu sefer 36 · en iyiniz 58” veya “Şimdiye kadarki en iyiniz”. Şarkının iki puanı olduğunda puan çizgisi de görünür",
+      "p3": "Müzik uygulamanızın geçtiği şarkı, başında bekliyor: çalmak için Boşluk’a basın. Öğrenilmiş bir şarkı, aşağıdaki arşiv şarkıları gibi, onu söylemek için bir nedenle birlikte gelir. OnKey onu henüz öğrenmediyse, o öğrenirken eşlik edin",
+      "p4": "Arşivinizden: en çok üç öğrenilmiş şarkı, her biri bir nedenle; örneğin “Son sefer 62 puan aldınız”, “2 haftadır söylenmedi”, “Öğrenildi, henüz söylenmedi” veya “Favorilerinizden biri” (1, 2 veya 3’e basın)",
+      "p5": "Esc kartı kapatır. Mini modda bekleyen şarkı, oynat düğmesi olan bir satırda görünür",
+      "p6": "Kart yalnızca, söylediğiniz ve sonuna kadar çalan öğrenilmiş bir şarkıdan sonra görünür. İlk çalınışlar sonraki şarkıyla devam eder; böylece bir çalma listesi yine baştan sona kesintisiz öğrenilir. Eşlik etmediğiniz şarkılar, atladığınız şarkılar ve tekrara alınmış bir şarkı da öyle",
+      "p7": "OnKey yönettiğinde sonraki şarkı Spotify ve Apple Music’te duraklatılır. YouTube’da sonraki videonun da duraklatılması beklenir. OnKey yalnızca dinlediğinde sonraki şarkı duraklatılmaz: çalmaya devam eder ve OnKey şarkıyı tanıdığında kart genellikle kapanır",
+      "p8": "OnKey penceresi gizliyken, küçültülmüşken veya üstü örtülüyken kart çıkmaz: müzik duraklatılmadan ve sesi kısılmadan sonraki şarkıyla devam eder",
+      "p9": "Spotify’da çapraz geçiş açıkken kart çıkmaz: sonraki şarkı bu şarkı bitmeden başlar ve OnKey hâlâ söylediğiniz bir şarkıyı kesmez",
+      "p10": "Söylemekte olduğunuz bir şarkıyı duraklatıp Bitir’e basarsanız kart yine görünür ve müzik uygulamanızdaki sonraki şarkıyı çalmayı önerir",
+      "p11": "Müziğin eskisi gibi devam etmesi için Ayarlar → “Söylediğiniz bir şarkı bittiğinde” → “Çalmaya devam et” seçeneğini seçin"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Sonraki şarkı bir an bile duyulmuyor",
+      "summary": "Sonraki şarkıyı duraklatmak bir an sürer; bu yüzden duraklatma gerçekleşmeden ilk notaları duyulabiliyordu. Spotify ve Apple Music için OnKey artık, söylediğiniz şarkının son yarım saniyesinde müzik uygulamasının kendi sesini kısıyor.",
+      "p1": "Ses düzeyi, sonraki şarkıyı başında duraklatan aynı adımda eski hâline getirilir",
+      "p2": "Kısılan, Mac’inizin değil müzik uygulamasının sesidir ve bu yalnızca kart görünmek üzereyken olur",
+      "p3": "Sonraki şarkı gelmezse, duraklatırsanız, geri sararsanız veya OnKey’den çıkarsanız ses düzeyi o anda eski hâline getirilir. OnKey o yarım saniye içinde kapatıldıysa, siz o arada değiştirmediyseniz ses düzeyi OnKey’in bir sonraki açılışında eski hâline getirilir",
+      "p4": "YouTube için geçerli değil: orada ses düzeyi değiştirilmez, bu yüzden sonraki videonun başı duyulabilir"
+    },
+    "learning-now-in-the-library": {
+      "title": "Arşiv’de şu an öğreniyor",
+      "summary": "Öğrenilmekte olan şarkılar, Arşiv’deki kartların arasında sıralama onları nereye koyduysa orada duruyordu; bu yüzden En son dışındaki bir sıralamada, bir filtrede veya aramada neyin öğrenilmekte olduğunu göremiyordunuz. Artık kartların üstünde kendi satırları var: “Şu an öğreniyor”.",
+      "p1": "Sıralama, filtreler ve arama ne olursa olsun görünür. Şarkılar tek satıra sığmadığında “+N daha” kaç tane daha olduğunu söyler",
+      "p2": "Her şarkı için bir ilerleme çubuğu: şarkı ilk kez çalarken dolar, OnKey sonrasında şarkı üzerinde çalışırken ilerlemeyi sürdürür ve asla geri gitmez",
+      "p3": "Küçük bir simge şarkının ne durumda olduğunu söyler: OnKey şarkının çaldığını duyarken müzikle birlikte hareket eden çubuklar, OnKey şarkı üzerinde çalışırken de yavaşça dönen bir dişli",
+      "p4": "⋯ menüsü öğrenmeyi durdurur. Bir şarkı öğrenildiğinde aşağıdaki kartlara katılır"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Erkenden baştan başlatılan deneme saklanmıyor",
+      "summary": "Bir şarkıyı birkaç satır sonra baştan başlatmak, söylediğiniz kısmı puanlıyor ve bitirmeyi hiç düşünmediğiniz bir şarkı için düşük bir puan olarak Geçmiş’e koyuyordu.",
+      "p1": "Öğrenilmiş bir şarkı yarısı çalmadan baştan başlatılırsa o deneme puanlanmaz ve Geçmiş’e girmez",
+      "p2": "Yarısından sonra deneme, eskisi gibi puanlanır ve saklanır",
+      "p3": "İlk çalınış erkenden baştan başlatılırsa OnKey duyduklarından yine öğrenir ve hiçbir deneme kaydedilmez"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Sonraki söz satırı daha büyük",
+      "summary": "Söyle sayfasında, söylenen satırdan sonraki satır artık daha büyük: eski boyutu ile söylediğiniz satırın tam ortasında. Böylece ileriyi okumak daha kolay."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Sözlerdeki kelimeler zamanında yanıyor",
+      "summary": "Bazı öğrenilmiş şarkılarda bir satırın kelimeleri geç, aynı anda iki yerde ya da hepsi birden yanıyordu. Artık her kelime, kendi heceleri söylendikçe yanıyor; hem de çok daha fazla şarkıda.",
+      "p1": "Bir satır, son kelimeleri yanmadan değiştirilmek yerine son kelimesi söylenene kadar ekranda kalıyor",
+      "p2": "Yanan bir kelime gri kopyasının tam üzerine oturuyor; eskiden biraz sağda duruyordu, bu yüzden tümüyle yanmış kelimeler çift görünüyordu",
+      "p3": "358 öğrenilmiş şarkıda, söylendiği ana en çok 0,3 saniye farkla yanan kelimelerin oranı %86’dan %97’ye çıktı",
+      "p4": "Nedeni bulan ve düzeltmeyi gönderen altShiftDev’e teşekkürler"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Baştan başlat, şarkıyı baştan çalıyor",
+      "summary": "Şarkı duraklatılmışken OnKey’de baştan başlat’a basmak Spotify’ı 0:00’a geri alıyor ama duraklatılmış bırakıyordu; OnKey de duraklatılmış denemeyi göstermeyi sürdürüyor, bir dakika sonra da puanlıyordu.",
+      "p1": "Baştan başlat artık şarkı ister çalıyor ister duraklatılmış olsun, Spotify, Apple Music ve YouTube’da şarkının başına gidip çalıyor",
+      "p2": "Müzik uygulamanızda başa dönüp duraklatılmış bırakırsanız deneme bir dakika sonra değil, hemen biter"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Bir şarkının iki kopyası artık yer değiştirmiyor",
+      "summary": "Aynı kayıt arşivinizde iki kez bulunduğunda, örneğin bir şarkı ve onun bir edit versiyonu, OnKey şarkının ortasında bir kopyadan diğerine geçip geri dönebiliyor, her seferinde denemenizi bitiriyordu. Bu, OnKey müzik uygulamanızı yönetse de yalnızca dinlese de olabiliyordu.",
+      "p1": "OnKey artık şarkı değişene kadar başladığı kopyada kalıyor"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Öğrenilmiş şarkılar bir aradan sonra daha çabuk hizalanıyor",
       "summary": "OnKey bir süre sessiz kaldığında, çaldığınız ilk şarkı müziğin bir iki saniye önünde başlayabiliyordu. OnKey bunu bir an sonra düzeltiyor, ardından kendi düzeltmesini geri alıyordu.",
       "p1": "Düzeltme artık kalıyor; böylece sözler ve notalar daha sık, yaklaşık bir saniye içinde hizalanıyor",
       "p2": "Bazı şarkılarda müzik uygulaması başta hâlâ biraz ilerideki bir yeri bildiriyor; OnKey o zaman birkaç saniye sonra müziğin kendisine göre hizalanıyor"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Şarkıyı erkenden baştan başlatmak onu sıfırdan başlatıyor",
+      "summary": "Öğrenilmiş bir şarkıyı ilk birkaç saniyesinde baştan başlatmak fark edilmiyordu: müzik yeniden başlarken sözler ve notalar kaldıkları yerden devam ediyor, her basış durumu daha da kötüleştiriyordu.",
+      "p1": "Artık birkaç saniye sonra yapılan bir baştan başlatma şarkıyı sıfırdan başlatıyor ve hemen hizalanıyor"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Şarkı artık yarı öğrenilmiş olarak takılıp kalmıyor",

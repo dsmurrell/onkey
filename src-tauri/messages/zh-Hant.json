@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey 聆聽你的歌聲，顯示你唱得有多準。錄音只留在你的 Mac 上。",
     "NSAudioCaptureUsageDescription": "OnKey 聆聽 Mac 上播放的音樂，學習原唱的旋律。它絕不儲存或傳送音樂。在聆聽模式下，音樂的一小段指紋（不是音訊）會送到 Apple 的 Shazam 來辨識歌名。",
-    "NSAppleEventsUsageDescription": "OnKey 向 Spotify、音樂或瀏覽器（用於 YouTube）詢問正在播放什麼，並在你按播放、跳過或從頭開始時控制播放。"
+    "NSAppleEventsUsageDescription": "OnKey 向 Spotify、音樂或瀏覽器（用於 YouTube）詢問正在播放什麼，並在你按播放、跳過或從頭開始時控制播放，還會在你唱完一首歌時讓 Spotify 或音樂短暫靜音。"
   }
 }

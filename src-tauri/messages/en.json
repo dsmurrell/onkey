@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey listens to your singing to show how in tune you are. Your recordings stay on your Mac.",
     "NSAudioCaptureUsageDescription": "OnKey listens to the music playing on your Mac to learn the singer's melody. It never saves the music or sends it. In listening mode a short fingerprint of it (not the audio) goes to Apple's Shazam to name the song.",
-    "NSAppleEventsUsageDescription": "OnKey asks Spotify, Music or your browser (for YouTube) what's playing and controls playback when you press play, skip or start over."
+    "NSAppleEventsUsageDescription": "OnKey asks Spotify, Music or your browser (for YouTube) what's playing, controls playback when you press play, skip or start over, and mutes Spotify or Music for a moment at the end of a song you sang."
   }
 }

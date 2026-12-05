@@ -209,6 +209,26 @@ function Row({ id, title, sub, more, on, onChange, badge, warn, disabled, extra 
   );
 }
 
+/** "At the end of a song you sang": pause the next song and show what's next (the end card, the default), or keep
+ *  playing as the music app does (src-tauri/src/endcard.rs). */
+function EndOfSong({ pause, onChange }: { pause: boolean; onChange: (pause: boolean) => void }) {
+  const t = useT();
+  const choices: [boolean, string, string][] = [[true, "set-end-pause", t("settings.endOfSong.pause")], [false, "set-end-keep", t("settings.endOfSong.keep")]];
+  return (
+    <section className="glass overflow-hidden rounded-3xl px-5 py-4">
+      <div role="radiogroup" aria-label={t("settings.endOfSong.title")} className="flex gap-1 rounded-full bg-white/6 p-1">
+        {choices.map(([on, id, name]) => (
+          <button key={id} id={id} role="radio" aria-checked={pause === on} onClick={() => pause !== on && onChange(on)}
+                  className={`flex-1 rounded-full px-3 py-1.5 text-sm transition ${pause === on ? "bg-accent-500 font-medium text-white" : "text-ink-300 hover:bg-white/6"}`}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-ink-400">{pause ? t("settings.endOfSong.pauseAbout") : t("settings.endOfSong.keepAbout")}</p>
+    </section>
+  );
+}
+
 /** How strictly takes are scored: Relaxed (the default), Steady or Pro, from the next take on. */
 function ScoringLevel({ level, onChange }: { level: Level; onChange: (l: Level) => void }) {
   const t = useT();
@@ -259,7 +279,7 @@ export default function SettingsPage() {
   };
   const changeSetting = async (key: Exclude<keyof Settings, "small_mac" | "listen_only" | "scoring_level" | "language">, on: boolean) => {
     if (key === "youtube") await setYouTube(on);
-    else if (key === "keep_models" || key === "battery_30fps" || key === "voice_breaks" || key === "shazam" || key === "show_lyrics" || key === "fade_guide") await setSetting(key, on);
+    else if (key === "keep_models" || key === "battery_30fps" || key === "voice_breaks" || key === "shazam" || key === "show_lyrics" || key === "fade_guide" || key === "end_card") await setSetting(key, on);
     else if ((key === "control_spotify" || key === "control_music") && !on && s && !s.listening) {
       // the older way (following the apps by asking them, which controls both): turning one off moves to listening,
       // with the other app still allowed, as the old "Listen only" switch's way out did
@@ -339,6 +359,8 @@ export default function SettingsPage() {
         )}
         {s && (
           <>
+            <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.endOfSong.title")}</h2>
+            <EndOfSong pause={s.end_card !== false} onChange={on => change("end_card", on)} />
             <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.scoring.title")}</h2>
             <ScoringLevel level={levelOf(s.scoring_level)} onChange={async l => { await setScoringLevel(l); setS(await getSettings()); }} />
             <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.voice.title")}</h2>

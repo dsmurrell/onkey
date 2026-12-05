@@ -44,18 +44,34 @@ pub fn volume() -> Option<i32> {
     osa(r#"tell application "Spotify" to sound volume"#).and_then(|v| v.trim().parse::<i32>().ok())
 }
 
-/// "restart", "next", "previous", "playpause", "pause" or "play".
+/// "restart", "next", "previous", "playpause", "pause", "play" or "pause_at_start".
 pub fn control(action: &str) {
+    if let Some(script) = control_script(action) {
+        osa(&script);
+    }
+}
+
+/// The script for `control`. Restart is from the top and playing, in one script: moved to 0 alone, a paused song
+/// sat there, still paused (live, 4 Dec: the restart button pressed five times on a paused song, nothing heard).
+fn control_script(action: &str) -> Option<String> {
     let cmd = match action {
-        "restart" => "set player position to 0",
+        "restart" => return Some("tell application \"Spotify\"\nset player position to 0\nplay\nend tell".to_string()),
+        // the song it just moved on to, held at its start for the end card (endcard.rs): paused first, so as little
+        // of it as can be is heard, then put back to 0 (where it stays paused), in one script
+        "pause_at_start" => return Some("tell application \"Spotify\"\npause\nset player position to 0\nend tell".to_string()),
+        // the end card's "Play the next song" after a take finished while paused (endcard.rs): on to it, and playing
+        "next_play" => return Some("tell application \"Spotify\"\nnext track\nplay\nend tell".to_string()),
+        // the end card's "Sing it again" while the next song waits at its start: back to the song before, and playing
+        // (the playlist stays as it was; lib.rs `sing_again_previous` checks it got there)
+        "previous_play" => return Some("tell application \"Spotify\"\nprevious track\nplay\nend tell".to_string()),
         "next" => "next track",
         "previous" => "previous track",
         "playpause" => "playpause",
         "pause" => "pause",
         "play" => "play",
-        _ => return,
+        _ => return None,
     };
-    osa(&format!(r#"tell application "Spotify" to {cmd}"#));
+    Some(format!(r#"tell application "Spotify" to {cmd}"#))
 }
 
 /// The position `state` gives is Spotify's own: always.
@@ -109,6 +125,22 @@ end tell"#)
 
 #[cfg(test)]
 mod play_tests {
+    #[test]
+    fn restart_goes_to_the_top_and_plays_in_one_script() {
+        // (a paused song moved to 0 stayed paused: live, 4 Dec)
+        assert_eq!(super::control_script("restart").unwrap(), "tell application \"Spotify\"\nset player position to 0\nplay\nend tell");
+        assert_eq!(super::control_script("pause").unwrap(), r#"tell application "Spotify" to pause"#);
+        assert_eq!(super::control_script("playpause").unwrap(), r#"tell application "Spotify" to playpause"#);
+        assert!(super::control_script("dance").is_none());
+    }
+
+    #[test]
+    fn the_next_song_is_paused_then_put_back_to_its_start_in_one_script() {
+        assert_eq!(super::control_script("previous_play").unwrap(), "tell application \"Spotify\"\nprevious track\nplay\nend tell");
+        assert_eq!(super::control_script("next_play").unwrap(), "tell application \"Spotify\"\nnext track\nplay\nend tell");
+        assert_eq!(super::control_script("pause_at_start").unwrap(), "tell application \"Spotify\"\npause\nset player position to 0\nend tell");
+    }
+
     #[test]
     fn the_song_already_there_is_started_over_not_played_again() {
         let s = super::play_script("spotify:track:3JvKfv6T31zO0ini8iNItO");

@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "Cho OnKey điều khiển",
-      "introMac": "Bật mặc định: OnKey đọc bài nào đang phát và tới đâu (vị trí chính xác, tức thì), và có thể phát, tạm dừng, tua và bắt đầu bài hát. Không gì khác. macOS hỏi một lần cho mỗi ứng dụng.",
+      "introMac": "Bật mặc định: OnKey đọc bài nào đang phát và tới đâu (vị trí chính xác, tức thì), và có thể phát, tạm dừng, tua và bắt đầu bài hát, cũng như tắt tiếng Spotify hoặc Apple Music trong chốc lát khi hết một bài bạn vừa hát. Không gì khác. macOS hỏi một lần cho mỗi ứng dụng.",
       "introPc": "Bật mặc định: OnKey đọc bài nào đang phát và tới đâu, và có thể phát, tạm dừng, tua và bắt đầu bài hát. Không gì khác.",
       "introAsking": "OnKey theo Spotify và Apple Music bằng cách hỏi chúng, nên đã điều khiển được rồi.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "Từ LRCLIB, cơ sở dữ liệu lời bài hát miễn phí của cộng đồng.",
         "more": "Khi tắt, OnKey không hỏi LRCLIB gì cả, và bạn hát theo nốt thôi: gợi ý cao độ và điểm số vẫn hoạt động như thường."
       }
+    },
+    "endOfSong": {
+      "title": "Khi hết một bài bạn vừa hát",
+      "pause": "Tạm dừng và gợi ý hát gì tiếp",
+      "keep": "Phát tiếp",
+      "pauseAbout": "Khi ứng dụng nhạc chuyển sang bài tiếp, OnKey tạm dừng bài đó ngay từ đầu rồi hiện điểm số của bạn và gợi ý hát gì tiếp. Những bài bạn không hát theo và lần phát đầu vẫn phát tiếp như thường.",
+      "keepAbout": "Bài tiếp phát ngay, như trong ứng dụng nhạc của bạn."
     },
     "voice": {
       "title": "Giọng của bạn",
@@ -799,7 +806,7 @@
       "title": "Cho OnKey theo Spotify và Apple Music",
       "recommended": "Nên dùng",
       "why": "Để lời và nốt đúng chỗ từ giây đầu tiên, và OnKey có thể phát hay hát lại bài cho bạn.",
-      "scope": "OnKey đọc được bài nào đang phát và tới đâu, và có thể phát, tạm dừng, tua. Không gì khác. macOS hỏi một lần cho mỗi ứng dụng.",
+      "scope": "OnKey đọc được bài nào đang phát và tới đâu, và có thể phát, tạm dừng, tua, cũng như tắt tiếng ứng dụng trong chốc lát khi hết một bài bạn vừa hát. Không gì khác. macOS hỏi một lần cho mỗi ứng dụng.",
       "waitingMac": "Đang chờ macOS. Nếu macOS đang hỏi về Spotify hay Apple Music (câu hỏi có thể mở sau cửa sổ này), hãy trả lời. Không thấy câu hỏi? Cứ tiếp tục: macOS sẽ hỏi lần đầu bạn phát một bài ở đó.",
       "noAnswer": "macOS chưa nhận được câu trả lời. Nếu câu hỏi đang hiện, hãy trả lời; nếu không, macOS sẽ hỏi lần đầu bạn phát một bài ở đó.",
       "listenOnly": "Chỉ nghe",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} mới học một phần",
     "shownLearned": "{count} đã học xong",
     "partlyNote": "OnKey chỉ nghe được một phần những bài này. Phát trọn một bài và OnKey sẽ học xong, rồi bài chuyển sang Tất cả.",
+    "learningNow": {
+      "title": "Đang học lúc này",
+      "more": "+{count} bài nữa"
+    },
     "noFavourites": "Chạm ♥ trên một bài để giữ ở đây.",
     "none": {
       "partly": "Không có bài nào mới học một phần: mọi bài đều sẵn sàng.",
@@ -1434,6 +1445,44 @@
     "singNamed": "Hát {name}",
     "starting": "Đang bắt đầu…",
     "sing": "Hát"
+  },
+  "endCard": {
+    "title": "Tiếp theo hát gì?",
+    "again": {
+      "sub": "Hát lại từ đầu, khi bài còn mới trong đầu.",
+      "standing": "Lần này {score} · cao nhất của bạn {best}",
+      "best": "Điểm cao nhất của bạn từ trước đến nay",
+      "first": "Điểm đầu tiên của bạn với bài này"
+    },
+    "score": {
+      "best": "cao nhất {score}",
+      "last": "lần trước {score}",
+      "newBest": "kỷ lục mới"
+    },
+    "discover": {
+      "title": "Khám phá bài mới",
+      "sub": "OnKey chưa biết bài này: hát theo trong lúc OnKey học, và lần sau bạn sẽ thấy trước từng nốt.",
+      "button": "Phát bài này",
+      "playing": "Bài đang phát: hát theo nhé"
+    },
+    "upNext": {
+      "title": "Bài tiếp",
+      "sub": "Đã học xong: các nốt đã sẵn sàng."
+    },
+    "skip": {
+      "sub": "Xem {app} phát bài gì tiếp theo: nếu OnKey chưa biết bài đó, hát theo trong lúc OnKey học.",
+      "button": "Phát bài tiếp trong {app}"
+    },
+    "library": {
+      "title": "Từ thư viện của bạn",
+      "practise": "Lần trước bạn được {score} điểm",
+      "days": "Chưa hát {count, plural, other {{count} ngày}} rồi",
+      "weeks": "Chưa hát {count, plural, other {{count} tuần}} rồi",
+      "months": "Chưa hát {count, plural, other {{count} tháng}} rồi",
+      "never": "Đã học xong, chưa hát lần nào",
+      "favourite": "Một bài bạn yêu thích",
+      "none": "Khi OnKey học thêm nhiều bài, gợi ý hát gì tiếp theo sẽ hiện ở đây."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Đường: trung bình của bạn qua {avg} lần phát · chấm: mỗi lần phát} other {Đường: trung bình của bạn qua {avg} lượt hát · chấm: mỗi lượt hát}}",

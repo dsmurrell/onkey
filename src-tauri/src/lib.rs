@@ -17,6 +17,8 @@ pub mod discard;
 pub mod ear;
 #[cfg(feature = "devtest")]
 pub mod mirror;
+pub mod endcard;
+pub mod endmute;
 pub mod engine;
 pub mod feedback;
 pub mod learn;
@@ -106,6 +108,39 @@ fn player_control(action: String) -> Value {
     }
     app.control(&action);
     serde_json::json!({"ok": true})
+}
+
+/// The end card's "Sing it again" while the next song waits, paused at its start: Spotify or Apple Music is asked for
+/// the previous track, and to play, which keeps your playlist as it was (starting the song by its id plays it on
+/// its own). True once the app plays song `id`; false when that isn't possible here, or the app went somewhere
+/// else (shuffle, a queue): the window then starts the song by its id, as History's "Sing it again" does.
+#[tauri::command(async)]
+fn sing_again_previous(id: String, shared: State<Shared>) -> bool {
+    let app = following();
+    if !matches!(app, source::Source::Spotify | source::Source::Music) || !source::controllable(app) || devtest::sim_player_on() {
+        return false;
+    }
+    // (only from a song waiting at its start: further in, "previous" starts that song over)
+    let waiting = shared.lock().unwrap().player_now.as_ref().is_some_and(|(_, playing, pos, _)| !*playing && *pos < 2.0);
+    if !waiting {
+        return false;
+    }
+    app.control("previous_play");
+    for _ in 0..25 {
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        if shared.lock().unwrap().player_now.as_ref().is_some_and(|(t, playing, _, _)| *playing && *t == id) {
+            return true;
+        }
+    }
+    engine::log("the previous track wasn't the song just sung: started by its id instead");
+    false
+}
+
+/// OnKey's window can be seen, or can't (hidden, minimised, covered: the window's own word, lib/session.ts): a
+/// song's end is only muted and the next song only paused for the end card while it can (engine.rs).
+#[tauri::command]
+fn ui_visible(visible: bool) {
+    engine::WINDOW_VISIBLE.store(visible, std::sync::atomic::Ordering::Relaxed);
 }
 
 /// The app being listened to now (listening mode), if it's one OnKey knows.
@@ -569,7 +604,7 @@ fn set_youtube(on: bool) {
 /// A setting saved across restarts (see settings.rs for the keys).
 #[tauri::command]
 fn set_setting(key: String, on: bool) -> Result<(), String> {
-    if matches!(key.as_str(), "listening" | "control_spotify" | "control_music" | "hide_starters" | "shazam" | "show_lyrics" | "fade_guide") {
+    if matches!(key.as_str(), "listening" | "control_spotify" | "control_music" | "hide_starters" | "shazam" | "show_lyrics" | "fade_guide" | "end_card") {
         settings::try_set(&key, on)?;
     }
     if key == "battery_30fps" || key == "voice_breaks" {
@@ -701,7 +736,7 @@ fn settings_now() -> Value {
     serde_json::json!({"listening": settings::listening(), "control_spotify": settings::control("control_spotify"),
         "control_music": settings::control("control_music"), "youtube": youtube::enabled(), "listen_only": settings::listen_only(),
         "hide_starters": settings::get("hide_starters"), "shazam": settings::shazam(), "show_lyrics": settings::show_lyrics(),
-        "fade_guide": settings::fade_guide(),
+        "fade_guide": settings::fade_guide(), "end_card": settings::end_card(),
         "keep_models": lowmem::keep_learning_models(), "keep_models_default": lowmem::keep_by_default(), "small_mac": lowmem::low_memory(),
         "battery_30fps": settings::get_opt("battery_30fps").unwrap_or(true),
         "voice_breaks": settings::get_opt("voice_breaks").unwrap_or(true), "scoring_level": dsp::Level::current().name(),
@@ -1204,7 +1239,7 @@ pub fn run() {
     // the menu bar: the Mac's standard menus with "Report a Problem…" in Help; none on Windows (it would sit inside
     // the window: Report a problem is in Settings)
     platform::app::menu(builder)
-        .invoke_handler(tauri::generate_handler![catch_up, player_control, play_track, set_blind, takes, library, voice_range, take, set_not_melody, take_audio, share_window, share_take, share_prompt, share_prompt_seen, feedback_ask, feedback_asked, feedback_send, open_privacy_settings, ui_log, ui_moving, skip_to, set_mini, forget_song, learn_again, lyrics_look_again, dev_hook, stop_learning, learn_anyway, delete_take, set_echo_cancel, set_youtube, set_setting, set_listening_paused, set_scoring_level, set_language, ui_locale, ui_region, settings_now, allow_control, open_in_app, along_mode, join_along, finish_take, play_along, stop_play_along, player_now, voice_open, voice_play, voice_stop, voice_close, voice_gain, links::link_take, dev_tools, dev_ear, dev_copy, copy_challenge, sign_challenge, tuner_start, tuner_stop, tuner_read, rename_track, take_playing, demo_info,
+        .invoke_handler(tauri::generate_handler![catch_up, player_control, sing_again_previous, ui_visible, play_track, set_blind, takes, library, voice_range, take, set_not_melody, take_audio, share_window, share_take, share_prompt, share_prompt_seen, feedback_ask, feedback_asked, feedback_send, open_privacy_settings, ui_log, ui_moving, skip_to, set_mini, forget_song, learn_again, lyrics_look_again, dev_hook, stop_learning, learn_anyway, delete_take, set_echo_cancel, set_youtube, set_setting, set_listening_paused, set_scoring_level, set_language, ui_locale, ui_region, settings_now, allow_control, open_in_app, along_mode, join_along, finish_take, play_along, stop_play_along, player_now, voice_open, voice_play, voice_stop, voice_close, voice_gain, links::link_take, dev_tools, dev_ear, dev_copy, copy_challenge, sign_challenge, tuner_start, tuner_stop, tuner_read, rename_track, take_playing, demo_info,
             setup_status, setup_request, setup_open_settings, setup_meter, setup_level, setup_done, setup_control, third_party_notices, perf_frames, report_prepare, report_save, report_open_folder, report_show, report_issue, open_link, starter_cover, set_favorite, is_favorite, open_app, mics, set_mic, output_timing, output_timing_check, output_timing_reset, output_timing_dismiss,
             update_status, update_check, update_set_auto, update_restart])
         .setup(move |app| {

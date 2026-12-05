@@ -146,11 +146,37 @@ pub fn sessions() -> Vec<Said> {
     players().iter().filter_map(|p| read(p)).collect()
 }
 
-/// "restart", "next", "previous", "playpause", "pause" or "play" to the player with this bus name.
+/// "restart", "next", "previous", "playpause", "pause", "play" or "pause_at_start" to the player with this bus name.
 pub fn control_app(app: &str, action: &str) {
     let Some(p) = proxy(app, PLAYER) else { return };
     let method = match action {
-        "restart" => return seek_app(app, 0.0),
+        // (from the top and playing, as on macOS: a paused song stayed paused at 0:00)
+        "restart" => {
+            seek_app(app, 0.0);
+            "Play"
+        }
+        // the song it just moved on to, held at its start for the end card (endcard.rs): paused first, so as little
+        // of it as can be is heard, then put back to 0
+        "pause_at_start" => {
+            if let Err(e) = p.call::<_, _, ()>("Pause", &()) {
+                crate::engine::log(&format!("MPRIS: {app} didn't take Pause: {e}"));
+            }
+            seek_app(app, 0.0);
+            return;
+        }
+        // (the end card's "Play the next song": on to it, and playing)
+        "next_play" => {
+            if let Err(e) = p.call::<_, _, ()>("Next", &()) {
+                crate::engine::log(&format!("MPRIS: {app} didn't take Next: {e}"));
+            }
+            "Play"
+        }
+        "previous_play" => {
+            if let Err(e) = p.call::<_, _, ()>("Previous", &()) {
+                crate::engine::log(&format!("MPRIS: {app} didn't take Previous: {e}"));
+            }
+            "Play"
+        }
         "next" => "Next",
         "previous" => "Previous",
         "playpause" => "PlayPause",

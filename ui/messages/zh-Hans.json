@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "允许 OnKey 控制",
-      "introMac": "默认开启：OnKey 读取正在播放什么、播到哪里（精确、即时的位置），并能播放、暂停、跳转和开始歌曲。仅此而已。macOS 会为每个应用询问一次。",
+      "introMac": "默认开启：OnKey 读取正在播放什么、播到哪里（精确、即时的位置），并能播放、暂停、跳转和开始歌曲，还能在你唱完一首歌时让 Spotify 或 Apple Music 短暂静音。仅此而已。macOS 会为每个应用询问一次。",
       "introPc": "默认开启：OnKey 读取正在播放什么、播到哪里，并能播放、暂停、跳转和开始歌曲。仅此而已。",
       "introAsking": "OnKey 通过询问 Spotify 和 Apple Music 来跟随它们，所以已经可以控制它们。",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "来自 LRCLIB，一个免费的社区歌词数据库。",
         "more": "关闭后，OnKey 不会向 LRCLIB 请求任何歌词，你只看着音符唱：音高提示和评分照常工作。"
       }
+    },
+    "endOfSong": {
+      "title": "唱完一首歌时",
+      "pause": "暂停并显示接下来唱什么",
+      "keep": "继续播放",
+      "pauseAbout": "音乐应用切到下一首时，OnKey 会让它在开头暂停，并显示你的评分和接下来可以唱的歌。你没有跟唱的歌和首次播放的歌照常继续。",
+      "keepAbout": "下一首会立即播放，和在音乐应用里一样。"
     },
     "voice": {
       "title": "你的嗓子",
@@ -799,7 +806,7 @@
       "title": "允许 OnKey 跟随 Spotify 和 Apple Music",
       "recommended": "推荐",
       "why": "这样从第一秒起歌词和音符就在正确的位置，OnKey 也能帮你播放和重播歌曲。",
-      "scope": "它可以读取正在播放什么、播到哪里，并能播放、暂停和跳转。仅此而已。macOS 会为每个应用询问一次。",
+      "scope": "它可以读取正在播放什么、播到哪里，并能播放、暂停和跳转，还能在你唱完一首歌时让应用短暂静音。仅此而已。macOS 会为每个应用询问一次。",
       "waitingMac": "正在等待 macOS。如果它在询问 Spotify 或 Apple Music 的事（询问窗口可能开在这个窗口后面），请回答它。没有询问？继续就好：你第一次在那里播放歌曲时 macOS 会问。",
       "noAnswer": "macOS 还没有收到回答。如果它的询问正在显示，请回答；否则你第一次在那里播放歌曲时它会问。",
       "listenOnly": "只聆听",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} 首部分学会",
     "shownLearned": "{count} 首已学会",
     "partlyNote": "OnKey 只听到了这些歌的一部分。完整播放一遍，它就会学完，然后移到“全部”。",
+    "learningNow": {
+      "title": "正在学习的歌曲",
+      "more": "还有 {count} 首"
+    },
     "noFavourites": "点歌曲上的 ♥，把它留在这里。",
     "none": {
       "partly": "没有部分学会的歌：每首歌都准备好了。",
@@ -1434,6 +1445,44 @@
     "singNamed": "唱“{name}”",
     "starting": "正在启动…",
     "sing": "唱"
+  },
+  "endCard": {
+    "title": "接下来唱什么？",
+    "again": {
+      "sub": "趁热打铁，从头再来一次。",
+      "standing": "这次 {score} · 你的最高 {best}",
+      "best": "你的最高分",
+      "first": "你在这首歌的第一个分数"
+    },
+    "score": {
+      "best": "最高 {score}",
+      "last": "上次 {score}",
+      "newBest": "新纪录"
+    },
+    "discover": {
+      "title": "发现新歌",
+      "sub": "OnKey 还没学过这首：跟着唱，它边听边学，下次你就能看到每个音符。",
+      "button": "播放",
+      "playing": "正在播放：跟着唱吧"
+    },
+    "upNext": {
+      "title": "下一首",
+      "sub": "已学会：音符已备好。"
+    },
+    "skip": {
+      "sub": "看看 {app} 接下来放什么：如果 OnKey 还没学过，就跟着唱，它边听边学。",
+      "button": "在 {app} 中播放下一首"
+    },
+    "library": {
+      "title": "来自你的资料库",
+      "practise": "上次得了 {score} 分",
+      "days": "已有 {count, plural, other {{count} 天}}没唱",
+      "weeks": "已有 {count, plural, other {{count} 周}}没唱",
+      "months": "已有 {count, plural, other {{count} 个月}}没唱",
+      "never": "已学会，还没唱过",
+      "favourite": "你的收藏之一",
+      "none": "OnKey 学会的歌多了，这里就会出现接下来唱什么的建议。"
+    }
   },
   "trend": {
     "legend": "{unit, select, play {线：你最近 {avg} 次播放的平均 · 点：每次播放} other {线：你最近 {avg} 次演唱的平均 · 点：每次演唱}}",

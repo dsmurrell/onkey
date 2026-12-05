@@ -125,6 +125,31 @@
       "out": "0e05f5331c2909c0",
       "human": false
     },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "70e45f29d0a04604",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "0062bc689c0122d8",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "4fa837c4d2bc7569",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "9255dcaaa2df8219",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "6015524fc6ecbe57",
+      "human": false
+    },
     "entries.a-tidier-app-page-by-page.p1": {
       "en": "51224889c3c1afb4",
       "out": "275ce1ed535ff88e",
@@ -265,6 +290,36 @@
       "out": "0fb1624a7fe5135d",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "f74161d803ff1546",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "04ba58aff4936b7e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "8a56e75edb1c3044",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "5cf68177a008dc24",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "5dba00f87a42d59e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "0856a93a78ff1298",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "e75bb456f1c5b729",
@@ -283,6 +338,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "a9021cd37521b836",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "4f54854f4f8f4591",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "bba6a0ed9425b197",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "847e88b59973feef",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "f5c13b8f7a3a8f19",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "081faa179c561853",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "e42512ed56de93ed",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -358,6 +443,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "ca5f28ef71dfb256",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "ff4bf476c67b3418",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "787df4c1183de7e8",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "175ea82f469ecd23",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "0706b734c26e3873",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "a71bf90cd11c506f",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "d5ae7387fe59aaa4",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -518,6 +633,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "acff0d5cced888bf",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "0a3f62ec08d86c22",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "d48e6c1237ea2ddf",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "6765275117d8b7c8",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "800a42f62a83c05c",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -740,6 +875,16 @@
       "out": "be20587bba26041d",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "e93de7ec1541304c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "10b7ac9878eb48eb",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "20e87580727c7f62",
@@ -788,6 +933,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "d026a2f69301e45f",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "2c84447b14c4fe69",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "0998f5c94eb36236",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "03f35cdc3be9efad",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "cffdd950d280b4da",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "27bda0c808fc0ad8",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "a9e97610c5e33e46",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "7e3953d375dde01d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "2b30b4c0face77cd",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "5c42e6cf27de60d7",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "0759ad91a7a3b2d0",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "0c675b55a720bcc4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "9ebacbae48c58f8c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "ab038b0a9570b4cc",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "83dbc3f249a7fb9a",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "724bd8677728adbe",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "420165ece6e019cc",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -924,6 +1149,11 @@
       "en": "2228f750001c988e",
       "out": "c95914337141114b",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "51ee71d6ab47c37a",
+      "human": false
     }
   },
   "es": {
@@ -1050,6 +1280,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "b41787c36d0d4ecd",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "fbf12b697d911e9e",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "770858ee5f6acefa",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "1018c476e5584de8",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "003538621797d4e9",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "b1e0813b95023d7e",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -1192,6 +1447,36 @@
       "out": "d734a5aa0c55848b",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "3e4185474086bc68",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "fca7234e96d45970",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "02b6e92d19be454e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "4ea6bfbe9af8571a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "672a1d4f1012ba8e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "84b83bfb5c754a9f",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "e0cc7dbaa2ba91da",
@@ -1210,6 +1495,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "962fba7d0efbd6c1",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "2c1168b6198414f4",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "ac269bddfb27819d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "e91a9dc0f81a733c",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "8bac0f1a1a069c25",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "5ec01c110827f5eb",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "14397e16e1411820",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -1285,6 +1600,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "fad068017ee6a9a4",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "e0da7f5c39a89b07",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "6311b6becd3eb6f6",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "a2d1c97c2f1814df",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "286f0a0154062f3b",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "fc6fb738a785076d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "610f62f284cb46e2",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -1445,6 +1790,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "a350ad4034f73b84",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "cf296cc72833a7de",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "1c45959b83317ee5",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "7346ef3f09d3dd40",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "d8cf4c1ba4b1651d",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -1667,6 +2032,16 @@
       "out": "a8445f41d293d357",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "e792ec7b480a13ad",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "cb5c486673da81cb",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "11472434921fe377",
@@ -1715,6 +2090,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "627bbdaf4798d357",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "c58cbed01b1ae43d",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "bbfb75e588fd00a0",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "b5b801c21d36dad3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "1cb34e6aab9d8e2f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "98f7ce2f3e303c25",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "7a44b856af1faf5c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "3762620c297bcf77",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "41aeebb04d4962db",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "ae2e4b060636002b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "41673c90d92ae2ef",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "f31958f865fd2e77",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "47ccc4140def84f9",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "33d5eda3ed2b2a49",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "e449cbf7561217c7",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "5c5bc1caaf2ef947",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "87610f49f294ebb2",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -1851,6 +2306,11 @@
       "en": "2228f750001c988e",
       "out": "cc062c2b8fea1590",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "39a8e7a12d9516a1",
+      "human": false
     }
   },
   "es-ES": {
@@ -1977,6 +2437,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "b41787c36d0d4ecd",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "fbf12b697d911e9e",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "770858ee5f6acefa",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "5483eecd59c3752a",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "003538621797d4e9",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "b1e0813b95023d7e",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -2119,6 +2604,36 @@
       "out": "d734a5aa0c55848b",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "3e4185474086bc68",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "fca7234e96d45970",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "2c57f4e18b77ada0",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "4ea6bfbe9af8571a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "672a1d4f1012ba8e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "84b83bfb5c754a9f",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "e0cc7dbaa2ba91da",
@@ -2137,6 +2652,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "962fba7d0efbd6c1",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "479a434e60576e99",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "ac269bddfb27819d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "1f26f9cf1d4c8e6b",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "8bac0f1a1a069c25",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "5ec01c110827f5eb",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "14397e16e1411820",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -2212,6 +2757,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "fad068017ee6a9a4",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "e0da7f5c39a89b07",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "518e33286e556f40",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "a2d1c97c2f1814df",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "9ffeec7eff1df4e2",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "572da07a40851691",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "610f62f284cb46e2",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -2372,6 +2947,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "a350ad4034f73b84",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "cf296cc72833a7de",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "1c45959b83317ee5",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "7346ef3f09d3dd40",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "d8cf4c1ba4b1651d",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -2594,6 +3189,16 @@
       "out": "a8445f41d293d357",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "e792ec7b480a13ad",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "cb5c486673da81cb",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "cb825c94ad00fedc",
@@ -2642,6 +3247,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "627bbdaf4798d357",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "c58cbed01b1ae43d",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "bbfb75e588fd00a0",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "b5b801c21d36dad3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "1cb34e6aab9d8e2f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "a188785a370ecf7a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "17a3351ee70ea970",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "8426c36e1f1a89b4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "75aeca092328b034",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "8868fe9fa6712f83",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "41673c90d92ae2ef",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "729aff7be9bc29c5",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "249cd05d3f054c3e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "33d5eda3ed2b2a49",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "e449cbf7561217c7",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "140ead9432afd364",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "87610f49f294ebb2",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -2778,6 +3463,11 @@
       "en": "2228f750001c988e",
       "out": "cc062c2b8fea1590",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "a7d87b7a9f4a8d19",
+      "human": false
     }
   },
   "fr": {
@@ -2904,6 +3594,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "9491a349061f052d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "db0b04322caf8394",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "52941ead9fb9bf9b",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "663a8a611f96311f",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "2675a12a4de2de5e",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "f291ede49ac524dc",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -3046,6 +3761,36 @@
       "out": "e29e23108c93b753",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "3aa6db67d117a96b",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "dedd7f5dbf03ad5c",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "8edfe47c5a63bffd",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "46f98fa505174db8",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "45a078bf6462c39a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "19faaddf6b068b2d",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "7bd1545778f56f9a",
@@ -3064,6 +3809,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "461ede1382302e9a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "40378889f648c785",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "df163cec43d651d6",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "c57095161c7fedad",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "46f68b78c1e06eba",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "42e7f374eefc8ec3",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "4952d538dedf5959",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -3139,6 +3914,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "b38c6b0625997136",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "012e3e23b5295e71",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "f6867fd0bbb70074",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "7c48c2692942fbdd",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "84bc28ab537ccf38",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "2c3b696be47d2c01",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "b376095fcdead471",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -3299,6 +4104,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b72bdb07865aabff",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "ae53f5d8a01b8048",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "0ffe6de889d712be",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "224cff352c06b8f9",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "f39379176bba4370",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -3521,6 +4346,16 @@
       "out": "3b0156a2a21f9ff4",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "ec62c4cd793117ef",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "35cc225ad012cdfe",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "8393efc2790424f5",
@@ -3569,6 +4404,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "df1cf9f3b367fd5a",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "55c46183de9bd610",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "4bb84d13e90f31b7",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "4cf35fb7dfec05dd",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "c32890d0635e34a2",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "e5737928097fe633",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "8ffe2f28411184e5",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "484f832b28385d43",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "8fe25a360cdfd4af",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "653a0c57259ca40c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "14dc580f0e77f756",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "ff32bbd7a6c21c15",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "07e0df035cd7ba96",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "78ae730a44d42539",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "1633e0d5d8150b75",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "95ccc3426ad46a29",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "31e93f7496e9e88b",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -3705,6 +4620,11 @@
       "en": "2228f750001c988e",
       "out": "2f23e573b8761db0",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "bf7b2f0ebf2d7d00",
+      "human": false
     }
   },
   "hi": {
@@ -3831,6 +4751,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "aaa5fdc9e39a6a11",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "1b9f6061032d6e88",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "2246861ac491a6a7",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "20cdd48a5af74f82",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "32710429cc1d0fdc",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "af6c7da3d24a16ee",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -3973,6 +4918,36 @@
       "out": "b34db22738b9e303",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "bc34557fd5eb226a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "2ff54f6e12eae9f0",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "e123d5db48606b2a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "c468faa2bcd31cba",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "64e3146e36f53735",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "7d4c8c51b6edd470",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "4599dc6b3c000c24",
@@ -3991,6 +4966,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "1f390201a1c7d280",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "29c2dbf548035504",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "1410db8f4d8d4c3a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "42740bb7dc6c6f3d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "190cfcb2a2f303ca",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "770390fd2c5bace6",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "a499d292e3c10e5e",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -4066,6 +5071,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "3f1fe586bb701990",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "e217dcdeb7252c3b",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "4b5a4e06d2dfa8f1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "aea413a5ac4d6177",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "6ee8fc13b23166ec",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "c2d68e2265b8435b",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "312c0a167565acdb",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -4226,6 +5261,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "cc6243a10889e402",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "8d39e73f3f5f7a6d",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "b60ae50d3eb7c2c0",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "05d7934de81ce37a",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "dda70bc3ff756766",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -4448,6 +5503,16 @@
       "out": "735c0e2305523404",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "c973a77f3b32b900",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "8b07d81b66c72480",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "f749ad730846f606",
@@ -4496,6 +5561,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "0365335824bc1f5a",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "f390bdc1ab310dcb",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "0e0bdb801a29bca4",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "333a87ff165348cb",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "29f175d6daeb821a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "4bbf28bcd02526b9",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "be8ae6c44c0522ce",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "8da957f796709407",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "6ece46bb282a8d93",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "28636556979a5fa2",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "83c58b975cdc2018",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "d2cd70e12cc850e3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "df9a0fd122a18774",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "0e2935af68c884b5",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "df2786b030d50e42",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "ee03e27831518ecc",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "4002fcbadf05510c",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -4632,6 +5777,11 @@
       "en": "2228f750001c988e",
       "out": "bfd438ee7271d555",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "43a27e75dd8c1177",
+      "human": false
     }
   },
   "id": {
@@ -4758,6 +5908,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "f6b20ed1c657f916",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "24c17659c05489ae",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "7cbc519297e76ca9",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "c20d7e594c4b44e1",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "fc9b4e8da44361cf",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "a558e980749b8b90",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -4900,6 +6075,36 @@
       "out": "bb017d711430121d",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "64e9e78c0f7f79da",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "b0c562ff9f1a0104",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "4a5562969311c326",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "74e38c6ca5470783",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "c9b139c7514fb67a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "f1fd24def49fc71d",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "3af3fc5704ab2c1f",
@@ -4918,6 +6123,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "fa786688df4c7755",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "306df888616c7f3c",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "d006445fc3bdfb30",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "705a9f9e6eab1fdc",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "964d1a10a1b771b7",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "a7658c9caaeab70a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "6a8e412377bc1f2d",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -4993,6 +6228,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "e535b458d4b7c9d9",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "9b6c9e825826cff1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "8b8da726bcc5c749",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "60570706e2a53554",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "d3a715bf09a63b88",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "4609b837f599c9c1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "907f7a7d8646212a",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -5153,6 +6418,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "74cceffdfde02d78",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "0c3fa43e4163ee02",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "c60b7c2f2d094276",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "cc38509f28710dcd",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "b57c6700d8407fc8",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -5375,6 +6660,16 @@
       "out": "431ea554360f73cb",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "b0964b6f1780c183",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "a4f4399fa8f62cf3",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "4fb4e4edd6f6d352",
@@ -5423,6 +6718,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "fc1d2038a62c0e92",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "0cfad35a6b3120b1",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "cc830daf91fd372f",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "f751576c83843f31",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "ae9edcaabffc149e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "b26cbcee911d0068",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "e509e1c1bd310cfd",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "86391dbd83055578",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "97f2081093d499c5",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "4596051819b7908d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "b877fad569677c01",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "fe31b295fa458c27",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "becb1e5c8705fad0",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "cb45f6ef125a89a4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "07e04d90a7e6af21",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "2d141a92244e6e69",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "fac9faa46a813bed",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -5559,6 +6934,11 @@
       "en": "2228f750001c988e",
       "out": "c3040b5fcfca75c2",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "432dbe8a8e540ab9",
+      "human": false
     }
   },
   "it": {
@@ -5685,6 +7065,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "fdb1efa13b302fb5",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "df5d861d76c29314",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "391579d7c0a5b395",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "0fc2f0b5e6b69970",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "0f25e75f4aa8cb1d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "713e90d24a833752",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -5827,6 +7232,36 @@
       "out": "dfa99f0a5fd919b5",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "28de13499ce8be83",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "b27043917dedcfd6",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "9775027dfdc26e0e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "410af0a31377a6e9",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "887968fe5433aeb0",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "5fb5b561015453fd",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "c0cfe2d8092c1c6e",
@@ -5845,6 +7280,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "35353b5777e4b889",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "4864514b7d9db8a1",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "d10976aa0c085171",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "f80965d0501f13e5",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "936b20d54f1bd240",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "447b43f3f15712e6",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "6b24a1ff2a1c9bc6",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -5920,6 +7385,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "d39669851fec034d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "226f8e1bc01d0ebd",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "0ec57c19b3fb6830",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "3353343ab9749498",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "420b4d563c9d296e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "1761726525e972af",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "65c61a217edcc6b7",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -6080,6 +7575,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "75691c8ba702d34c",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "c746abce66a4bcc0",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "d2dfc103403b0350",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "2d62e12d3e6d9b02",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "36c9885002b722dd",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -6302,6 +7817,16 @@
       "out": "76cf8c16ad9db89b",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "777b3e81329e9df6",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "bff5a5890ba8d054",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "bd76eb1313bdad72",
@@ -6350,6 +7875,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "bb9c4880029d2ab0",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "6adb4dd4fb2be972",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "34cbb0eb9fa78221",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "bcbd15cc45fa7683",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "c408d53da561dca0",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "528c44a6a3a62b21",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "f3bd64ecc8839cf4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "e136cda8bce7f7f8",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "14b68f652e4effb9",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "f830385b0fbbed26",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "63ca2c0c323e932f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "e7b8dde0fa2b1f2b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "45da68102ca4ea3c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "17c3303f73d4dbdc",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "dfadb6bc554a58cf",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "c41b0d5d40704001",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "8089717dc133085b",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -6486,6 +8091,11 @@
       "en": "2228f750001c988e",
       "out": "b1e05d442193d294",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "7d2494edc455d548",
+      "human": false
     }
   },
   "ja": {
@@ -6612,6 +8222,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "8d6765311fd3ef60",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "fe5f7eb39a3d708b",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "3cdffef3a6f7d7da",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "97acfa92d3020d21",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "6c4353e1fd6dc3a4",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "589828ee7487ea5a",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -6754,6 +8389,36 @@
       "out": "e0623781bbcdf41d",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "d8d1ad8791bc30a7",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "0e543a50ff3ed4dc",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "096cfdf7e1cffa9e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "efb8d4bd2f4bbce6",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "b76b20f97deb78cb",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "de180152e1d2048f",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "f24007f64e3c1386",
@@ -6772,6 +8437,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "32828ae809191b69",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "479a762f40d424a6",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "16727ffeb64a7fdf",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "93b9f66b9b69cf48",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "464f86b0dcf26b07",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "e534eed8fe7c1c85",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "8131eb9f2ff56e2f",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -6847,6 +8542,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "b17df115e55ee030",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "195f8a5b64920648",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "1e7425cce8697e9f",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "ba71a4fb00478ab5",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "b71fdb922566085d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "5abe87b909af611d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "f0ff30ecb72073b0",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -7007,6 +8732,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "377352e6e76f873e",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "e7776a91e255a2bf",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "9f21daf85090f6b9",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "374f740a5ec870f9",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "af2d810b06d9e630",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -7229,6 +8974,16 @@
       "out": "4f3e203ec61f83b5",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "920867e6b69cf8fd",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "2927cfc315803078",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "20e8dfd05f7dbd8c",
@@ -7277,6 +9032,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "51f9a64e381f1709",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "a1d02a10e80eac98",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "258269a118f97c10",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "2ce4a7a23057dd93",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "2f6fd1f5c0db435c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "cea43370519f5050",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "4505560d6a1266e2",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "734a5364ed07c672",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "877982c24d06e5e0",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "3b9d79963ff1143d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "4691640849af30fa",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "b20e7beeaa618a1e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "14037b1af2c69823",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "83a989fc24e9b6b7",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "a9e67edb3f11a70c",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "8017f0131b49454c",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "5438e30f1501988b",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -7413,6 +9248,11 @@
       "en": "2228f750001c988e",
       "out": "7baf528e131696e2",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "e5a0fd5b4b3e7861",
+      "human": false
     }
   },
   "ko": {
@@ -7539,6 +9379,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "78b96e0b0c3a96c7",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "706adc00cffcca62",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "75553a512d164bac",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "f7bd18d0cc9a573f",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "8fa40810447ce727",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "543cbae1f2a6b8ed",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -7681,6 +9546,36 @@
       "out": "1eeb105183eb97c8",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "87f0ec7cc923a75c",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "6ddd7e02a4672138",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "829a60d0de04462f",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "6aab949bc9c0fe4a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "5e511a8bf1b885d7",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "13ac5c36a13cdf5e",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "d7dea2b3500c7245",
@@ -7699,6 +9594,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "092274b9e160ce30",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "fa5fea79eb1ccfbe",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "6426c40b789d0542",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "a82ea00a1647b1a9",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "f88e56d5d8a8ca93",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "7aecf24ebc8e7359",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "0c466ba211f537b1",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -7774,6 +9699,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "9458abd14e5f01cf",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "a23a64b53a1563c9",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "12d5b046353066c4",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "72fc2912cc7377a3",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "7703cead8f2da2fa",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "6f10bf206a88d978",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "f1c899da40821631",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -7934,6 +9889,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "aa8737d8eab88a6e",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "192995359b2b6226",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "37d8ca77763ab4b9",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "a086a84aacf0d07a",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "89d130373aee4f75",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -8156,6 +10131,16 @@
       "out": "b4709dc6ce7a6ed7",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "3609fe1506547c56",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "132773c07c7b0869",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "0ccd5b593326fc51",
@@ -8204,6 +10189,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "7d5318efd0ba553c",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "595847d7adeb637f",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "3c3fd9f372a39067",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "d2a51ea7e7c63631",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "0fc0f51b31e5350b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "5029d818b5a3f719",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "741445cb55909742",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "081d59e99d97a99b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "3dfc62d0c69f9f2d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "483580d47e4f36a3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "96ef2e5cce2e84f8",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "2e3df226105a792c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "9b2e614eec276a73",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "8a6492cf2f7fbcd1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "a3d129aad6a171fd",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "8cf51c33067f3c75",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "91ea01c31f450044",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -8340,6 +10405,11 @@
       "en": "2228f750001c988e",
       "out": "40722111371977ce",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "683fac83b12a417c",
+      "human": false
     }
   },
   "nl": {
@@ -8466,6 +10536,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "9a523dcf78099e79",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "5ca643ef80392902",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "61c5f8fcabf895de",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "dc5924505ad71b09",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "33885955ff67e9c9",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "38786e6da6e06afc",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -8608,6 +10703,36 @@
       "out": "b9e00f8c83ce35c1",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "1c9fd64112c249e6",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "bce4062a759c86f6",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "a86c0ea09f4d6792",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "2ff5157245ec5475",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "8cdeb2ca0bde6822",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "be8c064b046beeb4",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "78a956251a14eb0b",
@@ -8626,6 +10751,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "294e26235a8fd134",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "9f82d701115a7b1f",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "6b979f5a9c822e65",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "63da6417b172e925",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "de9d728062303aa0",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "eb95c7e8d3479648",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "caccfc6e4c9b3848",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -8701,6 +10856,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "2b444498d9a6c47e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "c1f2d321f7adc7eb",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "094f3b6eabd373c3",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "a5790ea574a4afdb",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "a8ff8487ea8db5ab",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "ec497b02d11e96cb",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "9324f3279943aaf6",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -8861,6 +11046,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "79fdb15b447127b9",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "a60ba7d07f3ab658",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "17a58f2af7807956",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "3ab61e271c8fdfbe",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "3f4f8af466b75c93",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -9083,6 +11288,16 @@
       "out": "ddb8dd700825133b",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "d3d9322e0ca4bf92",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "eb32bf74d8b401ad",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "76b639fe3f85c6c5",
@@ -9131,6 +11346,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "fc1d2038a62c0e92",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "63db4720a6f7f70b",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "4059209bcd1209ad",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "d966635f4002915b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "1ea651ae6c0706f3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "b8432bc8be343ae1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "ad7c152348c12538",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "a4a8e268ca54988e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "9ee5eedb78feca0a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "63d997595db70d66",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "762ef3bcc617a9d6",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "dc992463bd4864aa",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "ce9260b2803b1374",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "370c41ae8ec7267a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "4e54107e50a97d21",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "b713281522663c23",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "14c0ee4e4f4ecc1a",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -9267,6 +11562,11 @@
       "en": "2228f750001c988e",
       "out": "0a1ffb274e97de98",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "eb6ae39f60c4933b",
+      "human": false
     }
   },
   "pl": {
@@ -9393,6 +11693,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "a862115ab7d8c50c",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "fea2c19f75435bca",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "e2f7e3960eb26062",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "47d00fcde7782d0d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "52b3bec56539a69d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "45537a1a43fd2427",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -9535,6 +11860,36 @@
       "out": "817a9eb69fd1ac4e",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "262f4c2d7b1a62b1",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "3fb68faf5211ecb9",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "59c00486e75dfde4",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "a4957ad96bf0559e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "ab74e779efe60e4d",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "4d9c31f21d511d4d",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "1eef850ff0912ba1",
@@ -9553,6 +11908,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "e7e9bb3703fc51c9",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "ae1138153a9dc5f6",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "c54b63699bd59ea9",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "062f7012327b1809",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "e4d07fbdb9b9c329",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "e6768242c9fe7579",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "f5be2b89536cb9e5",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -9628,6 +12013,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "41c491f66075ba87",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "8164bd8b4342c484",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "9bce7a4013a4b84e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "c92342088aea09fe",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "435c8d8674eb8df8",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "d1dd64fca3cb5f73",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "0365f1374b0f7e83",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -9788,6 +12203,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "1d5ee90106e4af2a",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "10fab95343262ed4",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "247e4bfa402c826c",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "f6a94eb03aaa43d3",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "ec8b4d2642c69409",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -10010,6 +12445,16 @@
       "out": "2cac768ad96e400e",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "e2e5603189ce45b0",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "382e4b6532ba998f",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "b3419385d29e9418",
@@ -10058,6 +12503,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "5f353412d5f022f4",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "9e10f0b435cd2225",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "f7984724331eeb7b",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "83d1e22af8665ee1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "fe53b43f9cbab939",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "17265b24c7e98b1d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "82ba743b425682f8",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "2340bcdb79ae96df",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "4eebe8b7da73fc31",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "682d513e9731737f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "77901fb8b4129198",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "0fcd2558c76bf0ab",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "14b3a61bccbdbc76",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "aebf9dc1bed7764e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "406e5c908e099cae",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "55f5551463017c73",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "4629097d20af9dc7",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -10194,6 +12719,11 @@
       "en": "2228f750001c988e",
       "out": "76b4d3984a74f219",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "f1b45bf85f503b1f",
+      "human": false
     }
   },
   "pt": {
@@ -10320,6 +12850,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "fd5dca1bb8d324af",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "0f63cff584dd53b7",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "0be6c248120d3257",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "1725bf6664a48657",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "a6b9b7b6e6bf1382",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "a55e8af1d1e6da34",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -10462,6 +13017,36 @@
       "out": "8338a3be804bed74",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "8e03b89832869a87",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "900284f4c5b696f2",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "db597b9a2594bcf4",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "b72d0eabcfe019dd",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "df5569e57fa7ba7b",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "9c9020ad7fa42561",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "08de252d7a1e56ad",
@@ -10480,6 +13065,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "ff0952be4cf1c84f",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "57df2a94bcb9ec5b",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "f648dc38b39fa917",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "bb0840fc35d0053f",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "dce929cbe47f2992",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "3a015d652fc9b053",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "c9e133746c145909",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -10555,6 +13170,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "68233cf2e4bf19d1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "b00a0efd4c99d2d2",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "eecd751b278e2a2a",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "bd395934a0055bd1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "61f2bb35b7be4144",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "839d164e21942cd5",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "1dc21b76dcadf96c",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -10715,6 +13360,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "d7bc44abe50069bc",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "be1457e16d5ca92c",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "55ee78b7716d4877",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "1f47c9594f25baae",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "62d4ac3e0aaf647e",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -10937,6 +13602,16 @@
       "out": "440edd5dab527c0f",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "01631091a0f84d91",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "50f7a66c4249f1f2",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "ce8d08a87b9ee5ca",
@@ -10985,6 +13660,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "627bbdaf4798d357",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "5cdbde7f721e4369",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "66abe19f2b6acb06",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "57b490d90b0e4e94",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "6258e691a9317b5f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "dfd1ac1ea0f4842a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "eb99f9097c917476",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "3b072c9577b350aa",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "c5709a6bd35aafb3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "56fea251b497fa1c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "83d2c92a4c87f38a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "16fdb75694dae7a6",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "1010841d93b86525",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "bccfe392fbb86f46",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "63c70ffef6e25edf",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "42fc62154788eb4a",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "d266ef8284871123",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -11121,6 +13876,11 @@
       "en": "2228f750001c988e",
       "out": "5b8ea9607ba847df",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "f3176145ed3dba6c",
+      "human": false
     }
   },
   "ru": {
@@ -11247,6 +14007,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "3fd959900d944ee2",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "3346596e94a873bf",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "894f89ce1ea59120",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "2feea4d153d5bd28",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "37fa69ad12ee08dc",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "2751aaa650a002ef",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -11389,6 +14174,36 @@
       "out": "d494f96dc990d9b3",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "ecc4b9826d2e72f7",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "aabea6c65bede1f4",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "b9be294d69c4c9d5",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "9a7ee299cdd70475",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "c90d20e86a3e3a33",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "aab3a2ab3317243d",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "a0a09b1cadeafcb0",
@@ -11407,6 +14222,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "9a3b413214e3d59d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "c8d948c89a9df009",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "f968eb423db66139",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "e5c68021072bd4a5",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "8814dedf6fd90989",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "6a4de7a99b54eec9",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "5a0dccb5b70f9e90",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -11482,6 +14327,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "acf3d8b61f370638",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "4bb5887a1c7229b7",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "bbe17ab1cb7ad549",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "51b85e605292234a",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "3ecfd66ff33acf5f",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "5430c787e2dd327c",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "b5b9ad9ac7b6020f",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -11642,6 +14517,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b3b15e243a2c5744",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "05258e69994fd9a7",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "dfdd8d3aa15ebf92",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "22e4881c66d54776",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "877d84dc3cd2247e",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -11864,6 +14759,16 @@
       "out": "a004d7334bafa48b",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "eed252da354d892c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "420cde227553ce2b",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "993abbdd2008ed22",
@@ -11912,6 +14817,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "846583b3aad428fa",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "eff843f7fb4eef9f",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "a0e675177e070d75",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "7a6b48a9e1749a3e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "3493506108d80bb0",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "07e30fec2b6ac6a2",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "f10d0d4a8e21c82f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "035dc7ebc84b7d56",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "bdef7bc6aeea2275",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "ee12eb5c8dafc186",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "88a5c72d248a1007",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "92b83b0b553a4c7e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "e5ace9411c374cce",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "57d1a9e32f0329af",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "68f0a67b609e0e97",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "8c0908e2db4e8c2b",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "541de3d325cd5722",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -12048,6 +15033,11 @@
       "en": "2228f750001c988e",
       "out": "124c0c148e214b6e",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "e9ad03b7b45307c7",
+      "human": false
     }
   },
   "th": {
@@ -12174,6 +15164,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "f769d6e08168a88a",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "11ea4250e1596fd2",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "85be7734898950d8",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "c626154fa04808ba",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "0ec5eb510cff892d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "c6b00792f5722745",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -12316,6 +15331,36 @@
       "out": "074ace857c0c3d05",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "1496d5c9c1a49305",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "bd205818b23d766e",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "6233fadb4872996b",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "bb99db69dd881680",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "3a8b48b397dd75d1",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "581c3c3c0aca6434",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "157322e745714ad0",
@@ -12334,6 +15379,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "8a58a0c16c205d07",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "1cb2765bdf865475",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "9396aad9d3b1bc87",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "8fd2e26e527083c2",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "765d18e76cf75d1d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "80842ed063893ba0",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "1841906e1804c026",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -12409,6 +15484,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "356617ea14bdbcda",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "88809323cd777382",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "8e27a56d7829f9b1",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "53c9eda277018a80",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "ab929f9c4ff4ae2e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "b5ac9100dc96bf3c",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "3e3a799c6c6d749a",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -12569,6 +15674,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "ea23ee35248c0193",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "3017a6cbeb80bc6d",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "21c2fe0d9ac8c902",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "a3176ef2d5ab161a",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "bbf4cbd6579198d2",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -12791,6 +15916,16 @@
       "out": "c528d30341ec14a7",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "c1d9933617185cb1",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "3c3f466939209a16",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "4830d33da352d3ac",
@@ -12839,6 +15974,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "d9c0c0523bb6e7db",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "79a2ea4a69bd0481",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "bed2ef2dcbdecf7c",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "dae64e8ae3a38a52",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "d627b64ce33d9ae6",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "3d77e1ea0127dd5e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "d64fe6cfaae99315",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "2f6724a515ffafb1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "05b4a9e6444454d1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "dd03d22e8a3cdb7f",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "f291be11d49f2c57",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "4310133d99e98b95",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "eaafab5b34696fe3",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "f25f243723bb457b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "3369c040d1c6bd88",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "3e3121bdf1257dd0",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "43b9cd44a9652ffc",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -12975,6 +16190,11 @@
       "en": "2228f750001c988e",
       "out": "9b4a04bbfd1100a1",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "e6395e1c8129f5bc",
+      "human": false
     }
   },
   "tr": {
@@ -13101,6 +16321,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "af5622aa0849f17f",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "2546eecd65ea6a4f",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "0a859afda74f21a0",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "6c8fbb4b2704f437",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "7dfd1fadd2f999c0",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "aa7a5e1843540d25",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -13243,6 +16488,36 @@
       "out": "0276b25b47e232df",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "e8f81c0bbc5e30e5",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "efe2cd30a5000cae",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "71e7642b46e76e14",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "376b81544520b63a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "de178211b53b02b7",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "0245ce18f9269b08",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "a504d4ec09d77191",
@@ -13261,6 +16536,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "20a70873eb959056",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "edbd28a428245973",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "4a674c371c6793f5",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "e85ebcd17ce01062",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "ec89bce7f317ea8d",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "fff46a4be31e83b2",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "00a347d550cd9d87",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -13336,6 +16641,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "696d7c4839d0c304",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "582f1afc79ddd8a3",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "d92a64ec437f64e8",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "5a1d374a1cb4f6d3",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "fb6e76320047f8ae",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "aeb7adcd7a31d133",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "29805792601b6f1e",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -13496,6 +16831,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "afb58eca62658b8d",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "83e63349e269b389",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "9ec3aa519a9b61ac",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "96b73e12256ace8b",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "e91fbe119c2624b4",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -13718,6 +17073,16 @@
       "out": "9a99b80ffe4588a6",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "4a406eee101273aa",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "6ce5e52c1e0f378b",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "c26e2e587a709a89",
@@ -13766,6 +17131,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "ad3f098ef6203898",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "4d90f9f4879b2e9d",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "133d48751cef119b",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "b5ff4c31c109337c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "186b57dcb9ad2de1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "9693bb18ea6fd829",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "c249750653c41aef",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "200f13330219403c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "e0ba692219426ae2",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "3a54fc486117cb5c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "55649f63043e1a00",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "bd201c2615c4da5c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "c8a3028209b219ec",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "801ede05be078e22",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "8cbc5d098ee159fb",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "faee38e41c9f960c",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "efc60d319852aa47",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -13902,6 +17347,11 @@
       "en": "2228f750001c988e",
       "out": "cf8ef9320c608e2a",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "6cecba0895314060",
+      "human": false
     }
   },
   "vi": {
@@ -14028,6 +17478,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "93baa7e91ce672e9",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "dcc7721e3ea02dee",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "4f66788f81f0ee73",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "539c73904d1a4dcc",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "6731c62578ca5ea2",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "c05d4f897f2e32ac",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -14170,6 +17645,36 @@
       "out": "c8a58f36f2af7ea5",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "4dcb6c4a58e23539",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "7f8de482f1674f65",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "1815a888719ebcb3",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "4edfbf91b40215f9",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "0910db0346b7e1e8",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "ef1e50559ea74eb6",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "c9377ac2559d6c67",
@@ -14188,6 +17693,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "c4aaf4157280caee",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "c8ffd9c88ee1ae68",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "5d0ece1ddfdda108",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "24b2c799efddf570",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "498f17a01ab93677",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "1a3a44e850de2606",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "d03741bbd7fe8f13",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -14263,6 +17798,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "a2dc009a96444e4e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "e67b20f029b43e15",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "ca4621161410c220",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "c76fee77d2931661",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "2411dfc944d09269",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "e06526c3f434022c",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "bd0c10cb4a097f4c",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -14423,6 +17988,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "b0bfba31f4dfea58",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "527e50ed2dc3f10d",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "3cc58f88a7f2e572",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "7125f231caa9bffa",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "facef0de229eb706",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -14645,6 +18230,16 @@
       "out": "77466cf7cca59eb3",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "f4d6b4b55ee095aa",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "38abad58687541ee",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "04806c4bb495872a",
@@ -14693,6 +18288,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "e7baf7f1ea520779",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "acf91d06ac7e67aa",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "26a1fa4cf14c0d9d",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "f8679d06b1a82343",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "09df6d85a9a5cd71",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "bf03abc2a0df58c6",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "cdca9ac0f42c00ea",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "1a07fecbd295cd35",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "f7440358b2d1a436",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "d66ab6c7246a9ddf",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "ca3752f71ce92683",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "d779cbb64ef9af61",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "e5f77fe0a9b3e9e4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "46db051b458fd34c",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "8f37e9fb5a9b15cf",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "210e607a795d0862",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "aab9a956adbef602",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -14829,6 +18504,11 @@
       "en": "2228f750001c988e",
       "out": "3e8a1cd38ae84684",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "6a54ff3897e3baf1",
+      "human": false
     }
   },
   "zh-Hans": {
@@ -14955,6 +18635,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "31df150d098f137d",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "230a92209cfcce24",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "d79a51cb4153621a",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "91bde57025f48aa7",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "c58a1486d92dbdae",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "3b494cd6018d2934",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -15097,6 +18802,36 @@
       "out": "78031296d3c1423d",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "d3f36dcc19dd9cec",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "6a67d670b4138a00",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "9f0fc73df01f744d",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "f297606c66c8875a",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "9c459675df5e9f34",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "f4ff1873a4eb7396",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "4595e3444d117904",
@@ -15115,6 +18850,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "3337b7d5d6dd166c",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "b9ec918762661f07",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "0671db10276cd35a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "da013cf11ab91a4a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "d0aea73a4cdc77dd",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "17242975e696f1c3",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "fe30f12abc8a7373",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -15190,6 +18955,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "654a8e159ebe1fd4",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "4c3cabf16fd4f1b5",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "feeb173011b2f35d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "bc4f42a928c6316d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "22f8c91850fe2047",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "8970aa464df462fa",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "60f14670ddcacfed",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -15350,6 +19145,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "1a337b6e256a3f94",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "67f6cedde5c1e2ee",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "014e80e70a6d601a",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "943ea94a25610ab7",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "0527c809b53d4056",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -15572,6 +19387,16 @@
       "out": "58119294c1fb684e",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "bdf0d92d87a9ab5c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "52e65159e1ff2ba0",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "8c224e7c58c41ce8",
@@ -15620,6 +19445,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "3ea42413583117ae",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "851a7a0397a550d4",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "98752b82ac278f4a",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "be901c9105e455b4",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "9d0ac8de19c6491e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "c70a5ba0b384bf88",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "3cceb3a5b04f377b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "a0fb7d2f7f945cb1",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "e9596d320955c930",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "0edcbbbbaf6631cd",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "6d05b4503cdd48db",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "f2d7e9de2a03a069",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "f95ac72872e66d4e",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "156f33012b4a6a98",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "9f0365136a374fc8",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "1024271bd4be0825",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "6bfd6fdb99da50b3",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -15756,6 +19661,11 @@
       "en": "2228f750001c988e",
       "out": "29f047f26810440e",
       "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "5022d10d0df7ccec",
+      "human": false
     }
   },
   "zh-Hant": {
@@ -15882,6 +19792,31 @@
     "entries.a-song-no-longer-gets-stuck-half-learned.title": {
       "en": "5a809f769ddf1de1",
       "out": "7fac0226c446abdb",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p1": {
+      "en": "759ff8226c750174",
+      "out": "0eb1f610c740ce07",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p2": {
+      "en": "67f0bafd25d76b05",
+      "out": "a782222d653a1f6e",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.p3": {
+      "en": "85a312006f8b3f69",
+      "out": "9ef06307e213e696",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.summary": {
+      "en": "7735214ebf9d75bc",
+      "out": "7d656fc38cbe86ed",
+      "human": false
+    },
+    "entries.a-take-restarted-early-is-not-kept.title": {
+      "en": "1877ad76c1dad25d",
+      "out": "96e206dcbea4aaf2",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -16024,6 +19959,36 @@
       "out": "050c61e6652470e1",
       "human": false
     },
+    "entries.learning-now-in-the-library.p1": {
+      "en": "adb7f78ad85fcd3b",
+      "out": "aecc60cbdde80d9f",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p2": {
+      "en": "11af740849e2c435",
+      "out": "2545add70982e0e4",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p3": {
+      "en": "a8da9452fd5e980b",
+      "out": "ce27f5765218e657",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.p4": {
+      "en": "d846fa5239ab944d",
+      "out": "243815121a6d0313",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.summary": {
+      "en": "42c71e3985804651",
+      "out": "a637ecc9427ef68b",
+      "human": false
+    },
+    "entries.learning-now-in-the-library.title": {
+      "en": "6a533efe4e692bef",
+      "out": "5a6c2d66535e0600",
+      "human": false
+    },
     "entries.leave-out-what-isn-t-the-melody.summary": {
       "en": "11059ce0abe1895d",
       "out": "d31c294ba5d90ff3",
@@ -16042,6 +20007,36 @@
     "entries.listening-back-stays-in-step-after-a-skip.title": {
       "en": "31f47b4fbf10ce57",
       "out": "7aba8e3460c3ac62",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p1": {
+      "en": "e2b3ae55b910fd20",
+      "out": "1c39e683abd5f46a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p2": {
+      "en": "f9b0d60eb8816e30",
+      "out": "e8939adb64f71ed5",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p3": {
+      "en": "ccb95a2974bbea44",
+      "out": "3b5fca880e84722b",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.p4": {
+      "en": "5f6a0ce648452676",
+      "out": "5b46603afadb7259",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.summary": {
+      "en": "2eab9c99d213b50e",
+      "out": "84408af83af2349a",
+      "human": false
+    },
+    "entries.lyric-words-light-up-on-time.title": {
+      "en": "30567ead78d8b815",
+      "out": "35d713df7d9693fd",
       "human": false
     },
     "entries.lyrics-keep-time-in-more-languages.p1": {
@@ -16117,6 +20112,36 @@
     "entries.music-turned-right-down.title": {
       "en": "a3078485aaa299e5",
       "out": "b3bf9165d1d0282e",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p1": {
+      "en": "891e4710c6ef7060",
+      "out": "72c65a4db144b777",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p2": {
+      "en": "a2ec07b909b24055",
+      "out": "c94c9eaebface804",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p3": {
+      "en": "c1f10ccc235542f2",
+      "out": "f7148a72e6103dc6",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.p4": {
+      "en": "e23c2e40e078276d",
+      "out": "63eb7dc38b3f7c8d",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.summary": {
+      "en": "0cd70acd75b8161a",
+      "out": "4efc42d8201ba753",
+      "human": false
+    },
+    "entries.no-blip-of-the-next-song.title": {
+      "en": "2cc30e640b6a5bf8",
+      "out": "e20ebc249329807a",
       "human": false
     },
     "entries.notes-go-red-only-when-you-sing-them-off.p1": {
@@ -16277,6 +20302,26 @@
     "entries.reliability-fixes.title": {
       "en": "5a898f3c0fdaaa40",
       "out": "d86ed1841152b963",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p1": {
+      "en": "10d329324f68af3d",
+      "out": "597748e07be9d1ec",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.p2": {
+      "en": "652d273ebdae4d5b",
+      "out": "330a284b6a106b50",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.summary": {
+      "en": "cd993d639a98a649",
+      "out": "6648df1b643dfdc0",
+      "human": false
+    },
+    "entries.restart-plays-from-the-top.title": {
+      "en": "bd61df9caa4247a3",
+      "out": "69cdd21558a72cdc",
       "human": false
     },
     "entries.restarting-a-song-early-starts-it-afresh.p1": {
@@ -16499,6 +20544,16 @@
       "out": "516d3944a756edfa",
       "human": false
     },
+    "entries.the-next-lyric-line-is-larger.summary": {
+      "en": "e7575b96acb45df0",
+      "out": "88a9bc706b6abe39",
+      "human": false
+    },
+    "entries.the-next-lyric-line-is-larger.title": {
+      "en": "4864720675e3985e",
+      "out": "f560430443c6e93c",
+      "human": false
+    },
     "entries.the-right-lyrics-for-a-single.p1": {
       "en": "bb371a7b62ee8a07",
       "out": "295d2e4395b1466d",
@@ -16547,6 +20602,86 @@
     "entries.tuner.title": {
       "en": "fc1d2038a62c0e92",
       "out": "dcf50a34639cd6a0",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.p1": {
+      "en": "7a5f290afac8a60b",
+      "out": "9845970326d5fcf0",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.summary": {
+      "en": "6fdb0b275c081e82",
+      "out": "f3fb57453caee406",
+      "human": false
+    },
+    "entries.two-copies-of-a-song-no-longer-swap.title": {
+      "en": "02963ab8fe92baa7",
+      "out": "6c97d72baf319a68",
+      "human": false
+    },
+    "entries.what-to-sing-next.p1": {
+      "en": "fb34d9e5bf27997e",
+      "out": "ff68c04cf182a532",
+      "human": false
+    },
+    "entries.what-to-sing-next.p10": {
+      "en": "e62d8d1fdde80728",
+      "out": "c77d304d3c51d8ef",
+      "human": false
+    },
+    "entries.what-to-sing-next.p11": {
+      "en": "986655711ea8c7aa",
+      "out": "61d5e00f9d61946a",
+      "human": false
+    },
+    "entries.what-to-sing-next.p2": {
+      "en": "8d5f8aac0ee33fad",
+      "out": "5e1cf39e006aa192",
+      "human": false
+    },
+    "entries.what-to-sing-next.p3": {
+      "en": "47c7ce6aac0c2cc2",
+      "out": "f3832c08cb19912d",
+      "human": false
+    },
+    "entries.what-to-sing-next.p4": {
+      "en": "199eb4fdcd3b549a",
+      "out": "36a7ef651cab6906",
+      "human": false
+    },
+    "entries.what-to-sing-next.p5": {
+      "en": "a953b9fc17c48297",
+      "out": "e7a8bf5953b2e929",
+      "human": false
+    },
+    "entries.what-to-sing-next.p6": {
+      "en": "dadce615b06b1ece",
+      "out": "fe4801a82a27fdcb",
+      "human": false
+    },
+    "entries.what-to-sing-next.p7": {
+      "en": "13b73f3d5e742a29",
+      "out": "ce855bbde159487b",
+      "human": false
+    },
+    "entries.what-to-sing-next.p8": {
+      "en": "2ce3f2706761c092",
+      "out": "ac2505d71c1ac7ca",
+      "human": false
+    },
+    "entries.what-to-sing-next.p9": {
+      "en": "ed8bde98d21a4341",
+      "out": "164af8c13acb29f2",
+      "human": false
+    },
+    "entries.what-to-sing-next.summary": {
+      "en": "676a2605e545338f",
+      "out": "a0253e3de7eb1e96",
+      "human": false
+    },
+    "entries.what-to-sing-next.title": {
+      "en": "6b6bad9edcf52466",
+      "out": "286ab5daff329d8c",
       "human": false
     },
     "entries.when-a-song-has-no-lyrics.p1": {
@@ -16682,6 +20817,11 @@
     "releases.0-3-3.note": {
       "en": "2228f750001c988e",
       "out": "d5075892d2e84c0b",
+      "human": false
+    },
+    "releases.0-3-4.note": {
+      "en": "019cc47ea74d0185",
+      "out": "6ffc736573f1789f",
       "human": false
     }
   }

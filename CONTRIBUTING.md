@@ -114,6 +114,10 @@ listener and checks OnKey knows where it is in the song. It and a few other harn
 need recordings of real music, which can't be shared, so they aren't in the repo. If your change touches
 placement, timing or scoring, say so in the pull request and I'll run them.
 
+**No real lyrics in the repo, tests included.** OnKey never ships lyrics: it fetches them from LRCLIB while it runs.
+In tests, fixtures and comments, use made-up songs and words (the tests already use "Paper Lanterns" by "Velvet
+Harbour"). Naming a real song to describe a bug is fine; quoting its words isn't.
+
 ## Checking a release
 
 Each release lists the SHA-256 of its files in `SHA256SUMS`, attached to the release. To check a downloaded disk
@@ -139,8 +143,14 @@ reproducible across machines yet.
 What happens next: I read every pull request, usually within a few days. The checks have to pass; for a translation
 I may ask another speaker of the language to look, and for code that touches timing or scoring I run the sync suite
 described above. I might suggest changes in the review; once it's ready I merge it here on GitHub, and it ships in
-the next release. (OnKey is developed in a separate working copy, so after merging I bring your commit over with you
-as its author; you don't need to do anything for that.)
+the next release.
+
+**Why this repo has one commit per release.** OnKey is developed in a private working copy, because much of its
+testing needs material that can't be published: recordings of real songs and of people singing them, the lyrics
+learned with them, and the harnesses that replay them (the sync suite above, the scoring and alignment evals). Each
+release copies everything else here, in one commit. All of the app's code is here, and nothing in a release is built
+from anything you can't see. Your merged commit stays in this repo's history under your name, and I bring it over to
+the private copy with you as its author; you don't need to do anything for that.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 [package]
 name = "onkey"
-version = "0.3.3"
+version = "0.3.4"
 description = "Sing along and see how in tune you are"
 authors = ["OnKey contributors"]
 license = "MIT"

@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "O OnKey ouve você cantar para mostrar como está a sua afinação. Suas gravações ficam no seu Mac.",
     "NSAudioCaptureUsageDescription": "O OnKey ouve a música que toca no seu Mac para aprender a melodia de quem canta. Ele nunca salva nem envia a música. No modo de escuta, uma impressão digital curta dela (não o áudio) vai para o Shazam da Apple para identificar a música.",
-    "NSAppleEventsUsageDescription": "O OnKey pergunta ao Spotify, ao Música ou ao seu navegador (para o YouTube) o que está tocando e controla a reprodução quando você toca, pula ou recomeça uma música."
+    "NSAppleEventsUsageDescription": "O OnKey pergunta ao Spotify, ao Música ou ao seu navegador (para o YouTube) o que está tocando, controla a reprodução quando você toca, pula ou recomeça uma música, e silencia o Spotify ou o Música por um instante no fim de uma música que você cantou."
   }
 }

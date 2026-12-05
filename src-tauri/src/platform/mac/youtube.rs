@@ -359,13 +359,16 @@ fn current_video() -> Option<String> {
 pub fn control(action: &str) {
     let Some(v) = current_video() else { return };
     let js = match action {
-        "restart" => "document.querySelector('video').currentTime=0",
+        // (from the top and playing, as in the music apps: a paused video stayed paused at 0:00)
+        "restart" => "var v=document.querySelector('video');v.currentTime=0;v.play()",
         "playpause" => "var v=document.querySelector('video');v.paused?v.play():v.pause()",
         "pause" => "document.querySelector('video').pause()",
+        // the video it just moved on to, held at its start for the end card (endcard.rs)
+        "pause_at_start" => "var v=document.querySelector('video');v.pause();v.currentTime=0",
         "play" => "document.querySelector('video').play()",
         // YouTube Music's own buttons, else youtube.com's
-        "next" => "var b=document.querySelector('.next-button,.ytp-next-button');if(b)b.click()",
-        "previous" => "var b=document.querySelector('.previous-button');if(b)b.click();else document.querySelector('video').currentTime=0",
+        "next" | "next_play" => "var b=document.querySelector('.next-button,.ytp-next-button');if(b)b.click()",
+        "previous" | "previous_play" => "var b=document.querySelector('.previous-button');if(b)b.click();else document.querySelector('video').currentTime=0",
         _ => return,
     };
     let _ = in_tab(&v, js);

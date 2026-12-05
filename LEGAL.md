@@ -10,8 +10,9 @@ audio-capture permission, to learn the singer's melody and show a pitch guide, a
   sound (not the audio) to name the song. The microphone is never sent;
 - doesn't use any streaming service's developer API or SDK, and doesn't touch any app's files, memory or
   encryption. By default (asked in setup, through macOS's Automation permission) it reads what Spotify or Apple
-  Music is playing and where, and can play, pause and seek there, as any remote control can; "Listen only" in
-  setup, or the app switches in Settings, turn this off;
+  Music is playing and where, and can play, pause and seek there, as any remote control can, and set that app's own
+  volume to zero for the last moment of a song the user sang, putting it back as the next song is paused; "Listen
+  only" in setup, or the app switches in Settings, turn this off;
 - makes only these network requests: synced lyrics from [LRCLIB](https://lrclib.net) when a song is first played,
   unless the user turns "Show lyrics" off (the song's artist, title, album and length; the answer is kept on your Mac, so a song played again isn't
   asked about again, and is never shared); a

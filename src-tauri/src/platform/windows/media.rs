@@ -219,15 +219,24 @@ pub fn control(name: &str, action: &str) {
 fn act(s: &Session, action: &str) {
     let r = match action {
         "restart" => s.TryChangePlaybackPositionAsync(0),
-        "next" => s.TrySkipNextAsync(),
-        "previous" => s.TrySkipPreviousAsync(),
+        // (the end card's "Play the next song": on to it, then played, below)
+        "next" | "next_play" => s.TrySkipNextAsync(),
+        "previous" | "previous_play" => s.TrySkipPreviousAsync(),
         "playpause" => s.TryTogglePlayPauseAsync(),
-        "pause" => s.TryPauseAsync(),
+        // the song it just moved on to, held at its start for the end card (endcard.rs): paused, then put back to 0 (below)
+        "pause" | "pause_at_start" => s.TryPauseAsync(),
         "play" => s.TryPlayAsync(),
         _ => return,
     };
     if let Ok(app) = s.SourceAppUserModelId() {
         within(&app.to_string(), r);
+        // restart is from the top and playing, as on macOS: a paused song stayed paused at 0:00
+        if action == "restart" || action == "next_play" || action == "previous_play" {
+            within(&app.to_string(), s.TryPlayAsync());
+        }
+        if action == "pause_at_start" {
+            within(&app.to_string(), s.TryChangePlaybackPositionAsync(0));
+        }
     }
 }
 

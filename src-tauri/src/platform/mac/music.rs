@@ -38,18 +38,34 @@ pub fn state() -> Option<State> {
     })
 }
 
-/// "restart", "next", "previous", "playpause", "pause" or "play".
+/// "restart", "next", "previous", "playpause", "pause", "play" or "pause_at_start".
 pub fn control(action: &str) {
+    if let Some(script) = control_script(action) {
+        osa(&script);
+    }
+}
+
+/// The script for `control`. Restart is from the top and playing, in one script: moved to 0 alone, a paused song
+/// sat there, still paused (live, 4 Dec: the restart button pressed five times on a paused song, nothing heard).
+fn control_script(action: &str) -> Option<String> {
     let cmd = match action {
-        "restart" => "set player position to 0",
+        "restart" => return Some("tell application \"Music\"\nset player position to 0\nplay\nend tell".to_string()),
+        // the song it just moved on to, held at its start for the end card (endcard.rs): paused first, so as little
+        // of it as can be is heard, then put back to 0 (where it stays paused), in one script
+        "pause_at_start" => return Some("tell application \"Music\"\npause\nset player position to 0\nend tell".to_string()),
+        // the end card's "Play the next song" after a take finished while paused (endcard.rs): on to it, and playing
+        "next_play" => return Some("tell application \"Music\"\nnext track\nplay\nend tell".to_string()),
+        // the end card's "Sing it again" while the next song waits at its start: back to the song before, and playing
+        // (the playlist stays as it was; lib.rs `sing_again_previous` checks it got there)
+        "previous_play" => return Some("tell application \"Music\"\nprevious track\nplay\nend tell".to_string()),
         "next" => "next track",
         "previous" => "previous track",
         "playpause" => "playpause",
         "pause" => "pause",
         "play" => "play",
-        _ => return,
+        _ => return None,
     };
-    osa(&format!(r#"tell application "Music" to {cmd}"#));
+    Some(format!(r#"tell application "Music" to {cmd}"#))
 }
 
 /// The position `state` gives is Music's own: always.
@@ -74,4 +90,15 @@ pub fn play_track(id: &str) -> bool {
         crate::engine::log(&format!("Apple Music didn't play {id} (not in your library, or Music didn't answer)"));
     }
     done
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn restart_goes_to_the_top_and_plays_in_one_script() {
+        assert_eq!(super::control_script("restart").unwrap(), "tell application \"Music\"\nset player position to 0\nplay\nend tell");
+        assert_eq!(super::control_script("next").unwrap(), r#"tell application "Music" to next track"#);
+        assert!(super::control_script("dance").is_none());
+        assert_eq!(super::control_script("pause_at_start").unwrap(), "tell application \"Music\"\npause\nset player position to 0\nend tell");
+    }
 }

@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey hört deinem Gesang zu, um zu zeigen, wie gut du den Ton triffst. Deine Aufnahmen bleiben auf deinem Mac.",
     "NSAudioCaptureUsageDescription": "OnKey hört die Musik, die auf deinem Mac läuft, um die Melodie der Gesangsstimme zu lernen. Die Musik wird nie gespeichert oder gesendet. Im Zuhörmodus geht ein kurzer Fingerabdruck davon (nicht das Audio) an Apples Shazam, um den Song zu erkennen.",
-    "NSAppleEventsUsageDescription": "OnKey fragt Spotify, Musik oder deinen Browser (für YouTube), was gerade läuft, und steuert die Wiedergabe, wenn du Play, Überspringen oder Von vorn drückst."
+    "NSAppleEventsUsageDescription": "OnKey fragt Spotify, Musik oder deinen Browser (für YouTube), was gerade läuft, steuert die Wiedergabe, wenn du Play, Überspringen oder Von vorn drückst, und schaltet Spotify oder Musik am Ende eines Songs, den du gesungen hast, kurz stumm."
   }
 }

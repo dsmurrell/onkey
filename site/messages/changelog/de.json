@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Wenn du einen Song bis zum Ende gesungen hast, pausiert OnKey den nächsten und zeigt dir, wie es lief und was du als Nächstes singen kannst. Die Bibliothek zeigt, welche Songs gerade gelernt werden."
+    },
     "0-3-3": {
       "note": "Gelernte Songs sitzen nach einer Pause schneller, ein früher Neustart eines Songs funktioniert, und Songs bleiben nicht mehr halb gelernt hängen."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Ein früher Neustart beginnt den Song von vorn",
-      "summary": "Wurde ein gelernter Song in den ersten Sekunden neu gestartet, blieb das unbemerkt: Text und Noten liefen von ihrer Stelle aus weiter, während die Musik von vorn begann, und jeder Druck machte es schlimmer.",
-      "p1": "Ein Neustart nach ein paar Sekunden beginnt den Song jetzt von vorn, und alles sitzt sofort"
+    "what-to-sing-next": {
+      "title": "Was du als Nächstes singen kannst",
+      "summary": "Bisher ging deine Musik-App am Ende eines Songs direkt zum nächsten weiter, und den hast du dann als Nächstes gesungen. Jetzt pausiert OnKey den nächsten Song am Anfang, wenn ein gelernter Song, den du gesungen hast, bis zum Ende gelaufen ist, und die Seite Singen zeigt deine Punktzahl und wie es weitergeht.",
+      "p1": "Unter deiner Punktzahl: dein Bestwert für den Song und deine Punktzahl vom letzten Mal, etwa „Bestwert 58 · letztes Mal 45“. Ein neuer Bestwert ist grün, und dort steht „neuer Bestwert“",
+      "p2": "Noch mal singen: noch einmal von vorn, solange er frisch ist (drück R). Dort steht, wo dieser Take steht, etwa „Diesmal 36 · dein Bestwert 58“ oder „Dein bisher bester Wert“, dazu die Punktelinie des Songs, sobald er zwei Punktzahlen hat",
+      "p3": "Der Song, zu dem deine Musik-App gewechselt ist, wartet am Anfang: Drück die Leertaste, um ihn abzuspielen. Bei einem gelernten Song steht ein Grund dabei, ihn zu singen, wie bei den Songs aus der Bibliothek darunter. Hat OnKey ihn noch nicht gelernt, sing mit, während OnKey ihn lernt",
+      "p4": "Aus deiner Bibliothek: bis zu drei gelernte Songs, jeder mit einem Grund, etwa „Letztes Mal hattest du 62“, „Seit 2 Wochen nicht gesungen“, „Gelernt, noch nicht gesungen“ oder „Einer deiner Favoriten“ (drück 1, 2 oder 3)",
+      "p5": "Esc schließt die Karte. Im Mini-Modus erscheint der wartende Song in einer Zeile mit einer Wiedergabetaste",
+      "p6": "Sie erscheint nur nach einem gelernten Song, den du gesungen hast und der bis zum Ende gelaufen ist. Beim ersten Abspielen geht es mit dem nächsten Song weiter, damit eine Playlist weiterhin in einem Zug gelernt wird; ebenso bei Songs, bei denen du nicht mitgesungen hast, bei Songs, die du übersprungen hast, und bei einem Song, der auf Wiederholen steht",
+      "p7": "Der nächste Song wird in Spotify und Apple Music pausiert, wenn OnKey sie steuert. In YouTube sollte das nächste Video ebenfalls pausiert werden. Wenn OnKey nur zuhört, wird der nächste Song nicht pausiert: Er läuft weiter, und die Karte verschwindet meist, sobald OnKey ihn erkennt",
+      "p8": "Solange das Fenster von OnKey ausgeblendet, minimiert oder verdeckt ist, gibt es keine Karte: Die Musik läuft zum nächsten Song weiter, nicht pausiert und nicht leiser gedreht",
+      "p9": "Ist in Spotify Crossfade an, gibt es keine Karte: Der nächste Song beginnt, bevor dieser zu Ende ist, und OnKey schneidet keinen Song ab, den du noch singst",
+      "p10": "Wenn du einen Song pausierst, den du gesungen hast, und auf „Jetzt beenden“ drückst, erscheint die Karte auch und bietet an, den nächsten Song deiner Musik-App abzuspielen",
+      "p11": "Soll die Musik wie bisher weiterlaufen, wähl Einstellungen → „Am Ende eines Songs, den du gesungen hast“ → „Weiterspielen“"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Der nächste Song klingt nicht mehr kurz an",
+      "summary": "Den nächsten Song zu pausieren dauert einen Moment, sodass seine ersten Töne zu hören sein konnten, bevor die Pause griff. Bei Spotify und Apple Music dreht OnKey jetzt die Lautstärke der Musik-App selbst für die letzte halbe Sekunde des Songs herunter, den du gesungen hast.",
+      "p1": "Die Lautstärke wird im selben Schritt zurückgestellt, der den nächsten Song am Anfang pausiert",
+      "p2": "Es ist die Lautstärke der Musik-App, nicht die deines Mac, und es passiert nur, wenn die Karte gleich erscheint",
+      "p3": "Erscheint der nächste Song nicht, pausierst du, spulst zurück oder beendest OnKey, wird die Lautstärke dann zurückgestellt. Wurde OnKey in dieser halben Sekunde geschlossen, wird sie beim nächsten Öffnen von OnKey zurückgestellt, außer du hast sie inzwischen geändert",
+      "p4": "Nicht bei YouTube: Dessen Lautstärke wird nicht geändert, deshalb kann der Anfang des nächsten Videos zu hören sein"
+    },
+    "learning-now-in-the-library": {
+      "title": "„Wird gerade gelernt“ in der Bibliothek",
+      "summary": "Songs, die gerade gelernt wurden, standen zwischen den Karten der Bibliothek, wo die Sortierung sie eben hinstellte. Mit jeder Sortierung außer „Zuletzt“, mit einem Filter oder einer Suche konntest du also nicht sehen, was gerade gelernt wurde. Jetzt haben sie eine eigene Reihe über den Karten: „Wird gerade gelernt“.",
+      "p1": "Sie erscheint unabhängig von Sortierung, Filtern und Suche. Sind es mehr Songs, als in eine Reihe passen, zeigt „+N weitere“, wie viele",
+      "p2": "Ein Fortschrittsbalken pro Song: Er füllt sich, während der Song zum ersten Mal läuft, geht weiter, während OnKey danach an dem Song arbeitet, und läuft nie rückwärts",
+      "p3": "Ein kleines Symbol zeigt, was mit dem Song gerade passiert: Balken, die sich zur Musik bewegen, während OnKey ihn laufen hört, und ein Zahnrad, das sich langsam dreht, während OnKey an ihm arbeitet",
+      "p4": "Das ⋯-Menü stoppt das Lernen. Sobald ein Song gelernt ist, kommt er zu den Karten darunter"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Ein früh neu gestarteter Take wird nicht behalten",
+      "summary": "Wurde ein Song nach ein paar Zeilen neu gestartet, wurde bisher das gesungene Stück bewertet und landete im Verlauf, als niedrige Punktzahl für einen Song, den du nie zu Ende singen wolltest.",
+      "p1": "Ein gelernter Song, der neu gestartet wird, bevor die Hälfte gelaufen ist: Dieser Take wird nicht bewertet und kommt nicht in den Verlauf",
+      "p2": "Ab der Hälfte wird der Take wie bisher bewertet und behalten",
+      "p3": "Ein erstes Abspielen, das früh neu gestartet wird: OnKey lernt trotzdem aus dem, was es gehört hat, und es wird kein Take gespeichert"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Die nächste Textzeile ist größer",
+      "summary": "Auf der Seite Singen ist die Zeile nach der, die gerade gesungen wird, jetzt größer: auf halbem Weg zwischen ihrer alten Größe und der Zeile, die du singst. So kannst du leichter vorauslesen."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Wörter im Text leuchten pünktlich auf",
+      "summary": "Bei manchen gelernten Songs leuchteten die Wörter einer Zeile zu spät auf, an zwei Stellen zugleich oder alle auf einmal. Jetzt leuchtet jedes Wort anhand seiner eigenen Silben auf, während sie gesungen werden, und das bei viel mehr Songs.",
+      "p1": "Eine Zeile bleibt stehen, bis ihr letztes Wort gesungen ist, statt ersetzt zu werden, bevor ihre letzten Wörter aufgeleuchtet sind",
+      "p2": "Ein leuchtendes Wort liegt genau auf seiner grauen Kopie; früher lag es etwas weiter rechts, sodass voll leuchtende Wörter doppelt aussahen",
+      "p3": "Über 358 gelernte Songs hinweg stieg der Anteil der Wörter, die auf 0,3 Sekunden genau zum Gesang aufleuchten, von 86 % auf 97 %",
+      "p4": "Danke an altShiftDev fürs Finden der Ursache und fürs Schicken der Korrektur"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Neustart spielt von vorn",
+      "summary": "Wurde in OnKey auf Neustart gedrückt, während der Song pausiert war, sprang Spotify zurück auf 0:00, blieb aber pausiert; OnKey zeigte weiter den pausierten Take und bewertete ihn eine Minute später.",
+      "p1": "Ein Neustart springt jetzt an den Anfang des Songs und spielt ihn ab, egal ob er lief oder pausiert war, in Spotify, Apple Music und YouTube",
+      "p2": "Wenn du in deiner Musik-App an den Anfang zurückgehst und sie pausiert lässt, endet der Take sofort statt eine Minute später"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Zwei Kopien eines Songs wechseln sich nicht mehr ab",
+      "summary": "Ist dieselbe Aufnahme zweimal in deiner Bibliothek, zum Beispiel ein Song und ein Edit davon, konnte OnKey mitten im Song von einer Kopie zur anderen und zurück wechseln, und jedes Mal endete dein Take. Das konnte passieren, egal ob OnKey deine Musik-App steuert oder nur zuhört.",
+      "p1": "OnKey bleibt jetzt bei der Kopie, mit der es angefangen hat, bis der Song wechselt"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Gelernte Songs sitzen nach einer Pause schneller",
       "summary": "War OnKey eine Weile ruhig gewesen, konnte der erste Song, den du abgespielt hast, ein oder zwei Sekunden vor der Musik starten. OnKey korrigierte das einen Moment später und machte die eigene Korrektur dann wieder rückgängig.",
       "p1": "Die Korrektur bleibt jetzt, so sitzen Text und Noten öfter innerhalb von etwa einer Sekunde",
       "p2": "Bei manchen Songs meldet die Musik-App anfangs noch eine Stelle, die etwas voraus ist; OnKey richtet sich dann nach ein paar Sekunden an der Musik selbst aus"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Ein früher Neustart beginnt den Song von vorn",
+      "summary": "Wurde ein gelernter Song in den ersten Sekunden neu gestartet, blieb das unbemerkt: Text und Noten liefen von ihrer Stelle aus weiter, während die Musik von vorn begann, und jeder Druck machte es schlimmer.",
+      "p1": "Ein Neustart nach ein paar Sekunden beginnt den Song jetzt von vorn, und alles sitzt sofort"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Ein Song bleibt nicht mehr halb gelernt hängen",

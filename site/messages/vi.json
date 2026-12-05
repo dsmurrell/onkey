@@ -164,7 +164,7 @@
       "audio": "<strong>Ghi âm thanh hệ thống</strong>",
       "audioWhy": "Để nghe ứng dụng nhạc, nhờ đó OnKey học được giai điệu và giữ các nốt đúng nhịp. macOS gọi đây là ghi âm, nhưng OnKey chỉ phân tích âm thanh trong lúc phát và không bao giờ lưu lại.",
       "control": "<strong>Điều khiển Spotify và Nhạc</strong> (hỏi khi thiết lập)",
-      "controlWhy": "Để đọc bài nào đang phát và tới đâu, và để phát, tạm dừng, tua cho “Hát lại” và chuyển bài. Thiết lập sẽ nhờ macOS hỏi cho từng ứng dụng đang mở. Ứng dụng chưa mở sẽ được hỏi lần đầu bạn phát một bài trong đó. Chọn “Chỉ nghe” thì OnKey không bao giờ gửi gì cho Spotify hay Nhạc, và theo bài hát bằng âm thanh.",
+      "controlWhy": "Để đọc bài nào đang phát và tới đâu, và để phát, tạm dừng, tua cho “Hát lại” và chuyển bài, cũng như để tắt tiếng ứng dụng trong chốc lát khi hết một bài bạn vừa hát, nhờ vậy bạn không nghe thấy bài tiếp bắt đầu. Thiết lập sẽ nhờ macOS hỏi cho từng ứng dụng đang mở. Ứng dụng chưa mở sẽ được hỏi lần đầu bạn phát một bài trong đó. Chọn “Chỉ nghe” thì OnKey không bao giờ gửi gì cho Spotify hay Nhạc, và theo bài hát bằng âm thanh.",
       "browser": "<strong>Điều khiển trình duyệt</strong> (tùy chọn, cho YouTube)",
       "browserWhy": "Chỉ khi bạn bật YouTube, trong Cài đặt hoặc trên trang Hát: để đọc thời gian và tiêu đề của tab YouTube, và để phát, tạm dừng, tua tab đó.",
       "after": "Bài bạn đã hát trước đây được nhận ra ngay trên máy Mac, bài mới thì nhờ Shazam. Nếu bạn lỡ từ chối một quyền, vào <strong>Cài đặt hệ thống → Quyền riêng tư & Bảo mật</strong>, tìm mục tương ứng và bật OnKey."
@@ -209,7 +209,7 @@
       "q": "OnKey hỏi những quyền gì?",
       "mic": "<strong>Micrô</strong>: để nghe bạn hát.",
       "audio": "<strong>Ghi âm thanh hệ thống</strong>: để nghe ứng dụng nhạc hoặc trình duyệt đang phát. macOS gọi đây là ghi âm, nhưng OnKey chỉ phân tích âm thanh trong lúc phát và không lưu lại.",
-      "control": "<strong>Điều khiển Spotify và Nhạc</strong> (hỏi khi thiết lập): để đọc bài nào đang phát và tới đâu, và để phát, tạm dừng, tua cho “Hát lại”. Chọn “Chỉ nghe” khi thiết lập, hoặc tắt chúng trong mục “Cho OnKey điều khiển” ở Cài đặt, thì OnKey không bao giờ gửi gì cho chúng.",
+      "control": "<strong>Điều khiển Spotify và Nhạc</strong> (hỏi khi thiết lập): để đọc bài nào đang phát và tới đâu, và để phát, tạm dừng, tua cho “Hát lại”, cũng như để tắt tiếng ứng dụng trong chốc lát khi hết một bài bạn vừa hát. Chọn “Chỉ nghe” khi thiết lập, hoặc tắt chúng trong mục “Cho OnKey điều khiển” ở Cài đặt, thì OnKey không bao giờ gửi gì cho chúng.",
       "browser": "<strong>Điều khiển trình duyệt</strong> (chỉ khi bạn bật YouTube): tương tự cho tab YouTube."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Dịch vụ phát nhạc",
         "noMusic": "OnKey không cung cấp, phát trực tuyến hay tải nhạc. Ứng dụng nhạc của chính bạn phát nhạc, và OnKey nghe qua quyền thu âm thanh của macOS. OnKey không dùng SDK hay API cho nhà phát triển của bất kỳ dịch vụ phát nhạc nào, và không chạm vào tệp, bộ nhớ hay mã hóa của ứng dụng nào.",
-        "control": "Mặc định, OnKey theo Spotify và Apple Music qua quyền Tự động hóa của macOS (hỏi khi thiết lập): nó đọc đang phát gì và ở đâu, rồi phát, tạm dừng, tua và bắt đầu bài. Nếu bạn bật “YouTube trong trình duyệt” trong Cài đặt (ban đầu tắt), OnKey cũng đọc và điều khiển tab YouTube trong Chrome, Brave, Edge hoặc Safari. Chọn “Chỉ nghe” khi thiết lập, hoặc tắt trong mục “Cho OnKey điều khiển” ở Cài đặt, và OnKey không bao giờ gửi gì cho các ứng dụng đó.",
+        "control": "Mặc định, OnKey theo Spotify và Apple Music qua quyền Tự động hóa của macOS (hỏi khi thiết lập): nó đọc đang phát gì và ở đâu, rồi phát, tạm dừng, tua và bắt đầu bài, cũng như tắt tiếng ứng dụng trong chốc lát khi hết một bài bạn vừa hát. Nếu bạn bật “YouTube trong trình duyệt” trong Cài đặt (ban đầu tắt), OnKey cũng đọc và điều khiển tab YouTube trong Chrome, Brave, Edge hoặc Safari. Chọn “Chỉ nghe” khi thiết lập, hoặc tắt trong mục “Cho OnKey điều khiển” ở Cài đặt, và OnKey không bao giờ gửi gì cho các ứng dụng đó.",
         "terms": "OnKey không bao giờ lưu hay xuất nhạc mà nó nghe. Điều khoản của dịch vụ nhạc bạn dùng vẫn áp dụng với cách bạn sử dụng dịch vụ đó."
       },
       "rights": {

@@ -339,9 +339,12 @@ pub fn state() -> Option<State> {
 pub fn control(action: &str) {
     let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) else { return };
     match action {
-        "restart" if can_seek => mpris::seek_app(&app, 0.0),
+        // (`control_app`'s restart: to 0, then Play)
+        "restart" if can_seek => mpris::control_app(&app, "restart"),
         // (Firefox's player takes no position: Previous starts the video over, as its own button does)
         "restart" => mpris::control_app(&app, "previous"),
+        // (the end card's pause of the next video: a player that takes no position is paused where it is)
+        "pause_at_start" if !can_seek => mpris::control_app(&app, "pause"),
         a => mpris::control_app(&app, a),
     }
 }

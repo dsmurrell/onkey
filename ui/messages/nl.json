@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "Laat OnKey bedienen",
-      "introMac": "Standaard aan: OnKey leest wat er speelt en waar (exacte, directe posities), en kan nummers afspelen, pauzeren, doorspoelen en starten. Niets anders. macOS vraagt het één keer per app.",
+      "introMac": "Standaard aan: OnKey leest wat er speelt en waar (exacte, directe posities), en kan nummers afspelen, pauzeren, doorspoelen en starten, en Spotify of Apple Music heel even dempen aan het einde van een nummer dat je hebt gezongen. Niets anders. macOS vraagt het één keer per app.",
       "introPc": "Standaard aan: OnKey leest wat er speelt en waar, en kan nummers afspelen, pauzeren, doorspoelen en starten. Niets anders.",
       "introAsking": "OnKey volgt Spotify en Apple Music door het ze te vragen, dus het bedient ze al.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "Van LRCLIB, een gratis songtekstdatabase van de community.",
         "more": "Staat het uit, dan vraagt OnKey LRCLIB om niets en zing je alleen op de noten: de notenhulp en je score werken zoals gewoonlijk."
       }
+    },
+    "endOfSong": {
+      "title": "Aan het einde van een nummer dat je hebt gezongen",
+      "pause": "Pauzeer en toon wat er hierna kan",
+      "keep": "Speel door",
+      "pauseAbout": "Als je muziekapp naar het volgende nummer gaat, pauzeert OnKey het aan het begin en toont je score en wat je hierna kunt zingen. Nummers waarbij je niet meezong, en eerste keren, spelen gewoon door.",
+      "keepAbout": "Het volgende nummer speelt meteen, zoals in je muziekapp."
     },
     "voice": {
       "title": "Je stem",
@@ -799,7 +806,7 @@
       "title": "Laat OnKey Spotify en Apple Music volgen",
       "recommended": "Aangeraden",
       "why": "Zodat songtekst en noten vanaf de eerste seconde op de juiste plek staan, en OnKey nummers voor je kan afspelen en opnieuw starten.",
-      "scope": "Het kan lezen wat er speelt en waar, en afspelen, pauzeren en doorspoelen. Niets anders. macOS vraagt het één keer per app.",
+      "scope": "Het kan lezen wat er speelt en waar, afspelen, pauzeren en doorspoelen, en de app heel even dempen aan het einde van een nummer dat je hebt gezongen. Niets anders. macOS vraagt het één keer per app.",
       "waitingMac": "Wachten op macOS. Als het iets vraagt over Spotify of Apple Music (de vraag kan achter dit venster opengaan), beantwoord het dan. Geen vraag? Ga verder: macOS vraagt het de eerste keer dat je daar een nummer afspeelt.",
       "noAnswer": "macOS heeft nog geen antwoord gekregen. Staat de vraag op het scherm, beantwoord hem dan; anders vraagt macOS het de eerste keer dat je daar een nummer afspeelt.",
       "listenOnly": "Alleen luisteren",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} deels geleerd",
     "shownLearned": "{count} geleerd",
     "partlyNote": "OnKey heeft hiervan maar een deel gehoord. Speel er een helemaal af en het leren wordt afgemaakt, daarna verhuist het naar Alles.",
+    "learningNow": {
+      "title": "Nu aan het leren",
+      "more": "+{count} meer"
+    },
     "noFavourites": "Tik op ♥ bij een nummer om het hier te bewaren.",
     "none": {
       "partly": "Niets deels geleerd: elk nummer is klaar.",
@@ -1434,6 +1445,44 @@
     "singNamed": "Zing {name}",
     "starting": "Starten…",
     "sing": "Zing"
+  },
+  "endCard": {
+    "title": "Wat nu?",
+    "again": {
+      "sub": "Nog een keer vanaf het begin, nu het vers is.",
+      "standing": "Deze keer {score} · je beste {best}",
+      "best": "Je beste tot nu toe",
+      "first": "Je eerste score op dit nummer"
+    },
+    "score": {
+      "best": "beste {score}",
+      "last": "vorige keer {score}",
+      "newBest": "nieuw record"
+    },
+    "discover": {
+      "title": "Ontdek iets nieuws",
+      "sub": "Nieuw voor OnKey: zing mee terwijl OnKey het leert, en de volgende keer zie je elke noot aankomen.",
+      "button": "Speel af",
+      "playing": "Het speelt al: zing mee"
+    },
+    "upNext": {
+      "title": "Hierna",
+      "sub": "Geleerd: de noten staan klaar."
+    },
+    "skip": {
+      "sub": "Kijk wat {app} hierna speelt: is het nieuw voor OnKey, zing dan mee terwijl OnKey het leert.",
+      "button": "Speel het volgende nummer af in {app}"
+    },
+    "library": {
+      "title": "Uit je bibliotheek",
+      "practise": "Vorige keer scoorde je {score}",
+      "days": "Al {count, plural, one {{count} dag} other {{count} dagen}} niet gezongen",
+      "weeks": "Al {count, plural, one {{count} week} other {{count} weken}} niet gezongen",
+      "months": "Al {count, plural, one {{count} maand} other {{count} maanden}} niet gezongen",
+      "never": "Geleerd, nog niet gezongen",
+      "favourite": "Een van je favorieten",
+      "none": "Naarmate OnKey meer nummers leert, verschijnen hier ideeën voor wat je hierna kunt zingen."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Lijn: je gemiddelde over {avg} beurten · stippen: elke beurt} other {Lijn: je gemiddelde over {avg} takes · stippen: elke take}}",

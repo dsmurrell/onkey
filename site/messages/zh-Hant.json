@@ -164,7 +164,7 @@
       "audio": "<strong>系統錄音</strong>",
       "audioWhy": "用來聽音樂 App，讓 OnKey 學習旋律並讓音符保持同步。macOS 叫它「錄音」，但 OnKey 只在播放時分析聲音，絕不儲存。",
       "control": "<strong>控制 Spotify 和音樂</strong>（在設定流程中詢問）",
-      "controlWhy": "用來讀取正在播放什麼、播到哪裡，並為「再唱一次」和跳轉提供播放、暫停和定位。設定流程會為每個開著的 App 向 macOS 申請。沒開的 App，會在你第一次在裡面播放歌曲時詢問。選擇「只聆聽」，OnKey 就絕不會傳任何東西給 Spotify 或音樂，只靠聲音跟隨歌曲。",
+      "controlWhy": "用來讀取正在播放什麼、播到哪裡，並為「再唱一次」和跳轉提供播放、暫停和定位，以及在你唱完一首歌時讓 App 短暫靜音，免得你聽到下一首的開頭。設定流程會為每個開著的 App 向 macOS 申請。沒開的 App，會在你第一次在裡面播放歌曲時詢問。選擇「只聆聽」，OnKey 就絕不會傳任何東西給 Spotify 或音樂，只靠聲音跟隨歌曲。",
       "browser": "<strong>控制瀏覽器</strong>（選用，用於 YouTube）",
       "browserWhy": "只在你開啟 YouTube 時（在設定或唱歌頁面）：用來讀取 YouTube 分頁的時間和標題，並播放、暫停和定位。",
       "after": "你唱過的歌會在 Mac 上直接辨識，新歌由 Shazam 辨識。如果你不小心拒絕了某項權限，前往<strong>系統設定 → 隱私權與安全性</strong>，找到相應的區段，開啟 OnKey。"
@@ -209,7 +209,7 @@
       "q": "它會要求哪些權限？",
       "mic": "<strong>麥克風</strong>：用來聽你唱。",
       "audio": "<strong>系統錄音</strong>：用來聽正在播放的音樂 App 或瀏覽器。macOS 叫它「錄音」，但 OnKey 只在播放時分析聲音，不儲存。",
-      "control": "<strong>控制 Spotify 和音樂</strong>（在設定流程中詢問）：用來讀取正在播放什麼、播到哪裡，並為「再唱一次」提供播放、暫停和定位。在設定流程中選「只聆聽」，或在設定的「允許 OnKey 控制」下關掉它們，OnKey 就絕不會傳任何東西給它們。",
+      "control": "<strong>控制 Spotify 和音樂</strong>（在設定流程中詢問）：用來讀取正在播放什麼、播到哪裡，並為「再唱一次」提供播放、暫停和定位，以及在你唱完一首歌時讓 App 短暫靜音。在設定流程中選「只聆聽」，或在設定的「允許 OnKey 控制」下關掉它們，OnKey 就絕不會傳任何東西給它們。",
       "browser": "<strong>控制瀏覽器</strong>（只在你開啟 YouTube 時）：對 YouTube 分頁做同樣的事。"
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "串流服務",
         "noMusic": "OnKey 不提供、不串流、也不下載音樂。播放的是你自己的音樂 App，OnKey 透過 macOS 的音訊擷取權限來聽。它不使用任何串流服務的 SDK 或開發者 API，也不碰任何 App 的檔案、記憶體或加密。",
-        "control": "預設情況下，它透過 macOS 的「自動化」權限（在設定流程中詢問）跟隨 Spotify 和 Apple Music：讀取在播什麼、播到哪，並播放、暫停、拖曳和開始歌曲。如果你在設定裡開啟「瀏覽器中的 YouTube」（一開始是關閉的），OnKey 也會讀取並控制 Chrome、Brave、Edge 或 Safari 裡的 YouTube 分頁。在設定流程中選「只聆聽」，或在設定的「允許 OnKey 控制」下把它們關掉，OnKey 就絕不會向那些 App 傳送任何東西。",
+        "control": "預設情況下，它透過 macOS 的「自動化」權限（在設定流程中詢問）跟隨 Spotify 和 Apple Music：讀取在播什麼、播到哪，並播放、暫停、拖曳和開始歌曲，還會在你唱完一首歌時讓 App 短暫靜音。如果你在設定裡開啟「瀏覽器中的 YouTube」（一開始是關閉的），OnKey 也會讀取並控制 Chrome、Brave、Edge 或 Safari 裡的 YouTube 分頁。在設定流程中選「只聆聽」，或在設定的「允許 OnKey 控制」下把它們關掉，OnKey 就絕不會向那些 App 傳送任何東西。",
         "terms": "OnKey 絕不儲存或匯出它聽到的音樂。你的音樂服務自己的條款仍然適用於你對它的使用。"
       },
       "rights": {

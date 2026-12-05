@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.4 · 2026-12-05
+
+When you've sung a song to its end, OnKey pauses the next one and shows how you did and what to sing next.
+
+- What's next: after a learned song you sang plays to its end, the next song waits at its start and the Sing page shows your score, with your best and last time on the song, and three choices: Sing it again, the song your music app moved on to, or one of three songs from your library, each with a reason to sing it.
+- No blip of the next song: Spotify and Apple Music are turned down for the last half second of the song, and their volume is put back as the next song is paused. In YouTube the next video should be paused too, though its start may be heard.
+- Prefer the music to carry on? Settings → "At the end of a song you sang" → "Keep playing". Songs you didn't sing along to, and first plays, carry on as always. So does the music while OnKey's window is hidden: no card, mute or pause.
+- Learning now: songs being learned show at the top of the Library, whatever the sort, filter or search, each with one progress bar that fills from the first play on.
+- A take you restart before half the song has played is no longer scored or put in History. From halfway on it's kept, as before.
+- Lyric words light up in time with the singer on many more learned songs (thanks to @altShiftDev for the fix, #4), and the next lyric line is larger.
+- Fixes: restart now plays the song from the top when it was paused (in Spotify it sat paused at 0:00, and the paused take was scored a minute later); when a recording is in your library twice, OnKey no longer swaps between the two mid-song.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.3 · 2026-12-03
 
 Learned songs line up sooner after a break, restarting a song early works, and songs no longer get stuck half-learned.

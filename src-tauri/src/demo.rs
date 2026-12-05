@@ -238,7 +238,7 @@ impl Demo {
                 self.player.seek(0.0);
                 self.player.play();
             }
-            "next" => s.ended = true,
+            "next" | "next_play" => s.ended = true,
             "pause" => self.player.pause(),
             "play" => self.player.play(),
             "playpause" if playing => self.player.pause(),

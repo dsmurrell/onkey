@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey, ne kadar doğru tonda olduğunuzu göstermek için şarkı söylemenizi dinler. Kayıtlarınız Mac’inizde kalır.",
     "NSAudioCaptureUsageDescription": "OnKey, şarkıcının melodisini öğrenmek için Mac’inizde çalan müziği dinler. Müziği hiçbir zaman kaydetmez veya göndermez. Dinleme modunda şarkıyı adlandırmak için müziğin kısa bir parmak izi (ses değil) Apple’ın Shazam servisine gider.",
-    "NSAppleEventsUsageDescription": "OnKey; Spotify’a, Müzik’e veya tarayıcınıza (YouTube için) ne çaldığını sorar ve oynat, atla veya baştan başlat dediğinizde çalmayı yönetir."
+    "NSAppleEventsUsageDescription": "OnKey; Spotify’a, Müzik’e veya tarayıcınıza (YouTube için) ne çaldığını sorar, oynat, atla veya baştan başlat dediğinizde çalmayı yönetir ve söylediğiniz bir şarkının sonunda Spotify’ı veya Müzik’i bir anlığına sessize alır."
   }
 }

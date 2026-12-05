@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Quand vous avez chanté une chanson jusqu’au bout, OnKey met la suivante en pause et affiche comment ça s’est passé et quoi chanter ensuite. La Bibliothèque montre quelles chansons sont en cours d’apprentissage."
+    },
     "0-3-3": {
       "note": "Les chansons apprises se calent plus vite après une pause, relancer une chanson dès le début fonctionne, et les chansons ne restent plus bloquées à moitié apprises."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Relancer une chanson dès le début la reprend à zéro",
-      "summary": "Relancer une chanson apprise dans ses premières secondes passait inaperçu : les paroles et les notes continuaient là où elles en étaient alors que la musique recommençait, et chaque appui aggravait les choses.",
-      "p1": "Relancée au bout de quelques secondes, la chanson reprend désormais à zéro, calée tout de suite"
+    "what-to-sing-next": {
+      "title": "Quoi chanter ensuite",
+      "summary": "Jusqu’ici, à la fin d’une chanson, votre app de musique passait aussitôt à la suivante, et c’était elle que vous chantiez ensuite. Désormais, quand une chanson apprise que vous avez chantée joue jusqu’au bout, OnKey met la chanson suivante en pause à son début et la page Chanter affiche votre score et la suite.",
+      "p1": "Sous votre score : votre record sur la chanson et votre score de la dernière fois, par exemple « record 58 · la dernière fois 45 ». Un nouveau record est en vert et indique « nouveau record »",
+      "p2": "La rechanter : encore une fois depuis le début, tant qu’elle est fraîche (appuyez sur R). La carte indique où se situe cette prise, par exemple « Cette fois 36 · votre record 58 » ou « Votre meilleur score à ce jour », avec la courbe des scores de la chanson dès qu’elle en a deux",
+      "p3": "La chanson à laquelle votre app de musique est passée, en attente à son début : appuyez sur Espace pour la lancer. Une chanson apprise vient avec une raison de la chanter, comme les chansons de la bibliothèque en dessous. Si OnKey ne l’a pas encore apprise, chantez pendant qu’il l’apprend",
+      "p4": "De votre bibliothèque : jusqu’à trois chansons apprises, chacune avec une raison, par exemple « Vous avez eu 62 la dernière fois », « Pas chantée depuis 2 semaines », « Apprise, pas encore chantée » ou « Parmi vos favoris » (appuyez sur 1, 2 ou 3)",
+      "p5": "Esc ferme la carte. En mode mini, la chanson en attente s’affiche sur une ligne avec un bouton de lecture",
+      "p6": "La carte ne s’affiche qu’après une chanson apprise que vous avez chantée et qui a joué jusqu’au bout. Les premières lectures enchaînent sur la chanson suivante, pour qu’une playlist s’apprenne toujours d’une traite, tout comme les chansons que vous n’avez pas chantées, celles que vous avez passées et une chanson réglée pour se répéter",
+      "p7": "La chanson suivante est mise en pause dans Spotify et Apple Music quand OnKey les contrôle. Dans YouTube, la vidéo suivante devrait être mise en pause elle aussi. Quand OnKey ne fait qu’écouter, la chanson suivante n’est pas mise en pause : elle continue de jouer, et la carte disparaît en général dès qu’OnKey la reconnaît",
+      "p8": "Tant que la fenêtre d’OnKey est masquée, réduite ou recouverte, il n’y a pas de carte : la musique enchaîne sur la chanson suivante, sans pause et sans baisse du volume",
+      "p9": "Avec le fondu enchaîné activé dans Spotify, il n’y a pas de carte : la chanson suivante commence avant la fin de celle-ci, et OnKey ne coupera pas une chanson que vous chantez encore",
+      "p10": "Si vous mettez en pause une chanson que vous étiez en train de chanter et appuyez sur Terminer, la carte s’affiche aussi et propose de lancer la chanson suivante de votre app de musique",
+      "p11": "Pour que la musique continue comme avant, choisissez Réglages → « À la fin d’une chanson que vous avez chantée » → « Continuer la lecture »"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Pas une note de la chanson suivante",
+      "summary": "Mettre en pause la chanson suivante prend un instant, et ses premières notes pouvaient s’entendre avant que la pause arrive. Pour Spotify et Apple Music, OnKey baisse maintenant le volume de l’app de musique elle-même pendant la dernière demi-seconde de la chanson que vous avez chantée.",
+      "p1": "Le volume est rétabli au moment même où la chanson suivante est mise en pause à son début",
+      "p2": "C’est le volume de l’app de musique, pas celui de votre Mac, et cela n’arrive que lorsque la carte est sur le point de s’afficher",
+      "p3": "Si la chanson suivante n’arrive pas, si vous mettez en pause, revenez en arrière ou quittez OnKey, le volume est rétabli à ce moment-là. Si OnKey a été fermé pendant cette demi-seconde, il est rétabli à la prochaine ouverture d’OnKey, sauf si vous l’avez changé entre-temps",
+      "p4": "Pas pour YouTube : son volume n’est pas modifié, le début de la vidéo suivante peut donc s’entendre"
+    },
+    "learning-now-in-the-library": {
+      "title": "En cours d’apprentissage dans la Bibliothèque",
+      "summary": "Les chansons en cours d’apprentissage se trouvaient parmi les cartes de la Bibliothèque, là où le tri les plaçait : avec un tri autre que Récentes, un filtre ou une recherche, vous ne pouviez pas voir ce qui était en train d’être appris. Elles ont maintenant leur propre rangée, « En cours d’apprentissage », au-dessus des cartes.",
+      "p1": "Elle s’affiche quels que soient le tri, les filtres et la recherche. Quand il y a plus de chansons que la rangée ne peut en contenir, « +N de plus » indique combien",
+      "p2": "Une barre de progression par chanson : elle se remplit pendant que la chanson joue pour la première fois, continue pendant qu’OnKey travaille ensuite sur la chanson, et ne recule jamais",
+      "p3": "Une petite icône indique ce qui se passe pour la chanson : des barres qui bougent avec la musique pendant qu’OnKey l’entend jouer, et un engrenage qui tourne lentement pendant qu’OnKey travaille dessus",
+      "p4": "Le menu ⋯ arrête l’apprentissage. Une fois apprise, la chanson rejoint les cartes en dessous"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Une prise relancée tôt n’est pas gardée",
+      "summary": "Relancer une chanson au bout de quelques lignes notait le peu que vous aviez chanté et le mettait dans l’Historique, comme un score bas pour une chanson que vous n’aviez jamais voulu finir.",
+      "p1": "Une chanson apprise relancée avant d’avoir joué à moitié : cette prise n’est pas notée et ne va pas dans l’Historique",
+      "p2": "À partir de la moitié, la prise est notée et gardée, comme avant",
+      "p3": "Une première lecture relancée tôt : OnKey apprend quand même de ce qu’il a entendu, et aucune prise n’est enregistrée"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "La ligne de paroles suivante est plus grande",
+      "summary": "Sur la page Chanter, la ligne qui suit celle en train d’être chantée est maintenant plus grande, à mi-chemin entre son ancienne taille et celle de la ligne que vous chantez : il est plus facile de lire en avance."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Les mots des paroles s’allument au bon moment",
+      "summary": "Sur certaines chansons apprises, les mots d’une ligne s’allumaient en retard, à deux endroits à la fois, ou tous ensemble. Chaque mot s’allume maintenant à partir de ses propres syllabes, à mesure qu’elles sont chantées, sur beaucoup plus de chansons.",
+      "p1": "Une ligne reste affichée jusqu’à ce que son dernier mot ait été chanté, au lieu d’être remplacée avant que ses derniers mots s’allument",
+      "p2": "Un mot allumé se place exactement sur sa copie grise ; avant, il était un peu décalé vers la droite, si bien que les mots entièrement allumés semblaient dédoublés",
+      "p3": "Sur 358 chansons apprises, les mots qui s’allument à moins de 0,3 seconde du moment où ils sont chantés sont passés de 86 % à 97 %",
+      "p4": "Merci à altShiftDev, qui a trouvé la cause et envoyé la correction"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Relancer joue la chanson depuis le début",
+      "summary": "Appuyer sur relancer dans OnKey alors que la chanson était en pause ramenait Spotify à 0:00 mais le laissait en pause, et OnKey continuait d’afficher la prise en pause, puis la notait une minute plus tard.",
+      "p1": "Relancer revient maintenant au début de la chanson et la joue, qu’elle ait été en lecture ou en pause, dans Spotify, Apple Music et YouTube",
+      "p2": "Si vous revenez au début dans votre app de musique et la laissez en pause, la prise se termine tout de suite, et non une minute plus tard"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Deux copies d’une chanson ne s’échangent plus",
+      "summary": "Quand le même enregistrement est deux fois dans votre bibliothèque, par exemple une chanson et sa version edit, OnKey pouvait passer d’une copie à l’autre, puis revenir, en pleine chanson, ce qui terminait votre prise à chaque fois. Cela pouvait arriver qu’OnKey contrôle votre app de musique ou ne fasse qu’écouter.",
+      "p1": "OnKey reste maintenant sur la copie avec laquelle il a commencé jusqu’à ce que la chanson change"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Les chansons apprises se calent plus vite après une pause",
       "summary": "Quand OnKey était resté au calme un moment, la première chanson que vous lanciez pouvait démarrer une ou deux secondes en avance sur la musique. OnKey corrigeait cela un instant plus tard, puis annulait sa propre correction.",
       "p1": "La correction est désormais conservée : les paroles et les notes se calent plus souvent en une seconde environ",
       "p2": "Sur certaines chansons, l’app de musique indique encore au début une position un peu en avance ; OnKey se cale alors sur la musique elle-même, au bout de quelques secondes"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Relancer une chanson dès le début la reprend à zéro",
+      "summary": "Relancer une chanson apprise dans ses premières secondes passait inaperçu : les paroles et les notes continuaient là où elles en étaient alors que la musique recommençait, et chaque appui aggravait les choses.",
+      "p1": "Relancée au bout de quelques secondes, la chanson reprend désormais à zéro, calée tout de suite"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Une chanson ne reste plus bloquée à moitié apprise",

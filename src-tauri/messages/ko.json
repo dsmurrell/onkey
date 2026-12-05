@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey는 노래를 듣고 음정이 얼마나 맞는지 보여 줘요. 녹음은 Mac에만 남아요.",
     "NSAudioCaptureUsageDescription": "OnKey는 Mac에서 재생되는 음악을 듣고 가수의 멜로디를 익혀요. 음악을 저장하거나 보내는 일은 절대 없어요. 듣기 모드에서는 노래 이름을 알아내기 위해 짧은 지문(오디오가 아니에요)이 Apple의 Shazam에 보내져요.",
-    "NSAppleEventsUsageDescription": "OnKey는 Spotify, 음악 또는 브라우저(YouTube용)에 무엇이 재생 중인지 묻고, 재생·건너뛰기·처음부터를 누르면 재생을 제어해요."
+    "NSAppleEventsUsageDescription": "OnKey는 Spotify, 음악 또는 브라우저(YouTube용)에 무엇이 재생 중인지 묻고, 재생·건너뛰기·처음부터를 누르면 재생을 제어하고, 부른 노래가 끝날 때 Spotify나 음악을 잠깐 음소거해요."
   }
 }

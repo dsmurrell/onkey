@@ -164,7 +164,7 @@
       "audio": "<strong>Rekaman audio sistem</strong>",
       "audioWhy": "Untuk mendengar aplikasi musik, supaya OnKey dapat mempelajari melodi dan menjaga not tetap tepat waktu. macOS menyebutnya merekam, tetapi OnKey menganalisis suara saat diputar dan tidak pernah menyimpannya.",
       "control": "<strong>Mengontrol Spotify dan Musik</strong> (ditanyakan saat penyiapan)",
-      "controlWhy": "Untuk membaca lagu yang diputar dan posisinya, serta memutar, menjeda dan menggeser untuk “Nyanyikan lagi” dan melompat. Penyiapan meminta macOS bertanya untuk setiap aplikasi yang terbuka. Aplikasi yang belum terbuka ditanyakan saat Anda pertama kali memutar lagu di sana. Pilih “Hanya mendengarkan” dan OnKey tidak pernah mengirim apa pun ke Spotify atau Musik, lalu mengikuti lagu dari suaranya.",
+      "controlWhy": "Untuk membaca lagu yang diputar dan posisinya, memutar, menjeda dan menggeser untuk “Nyanyikan lagi” dan melompat, serta membisukan aplikasi itu sejenak di akhir lagu yang Anda nyanyikan agar awal lagu berikutnya tidak terdengar. Penyiapan meminta macOS bertanya untuk setiap aplikasi yang terbuka. Aplikasi yang belum terbuka ditanyakan saat Anda pertama kali memutar lagu di sana. Pilih “Hanya mendengarkan” dan OnKey tidak pernah mengirim apa pun ke Spotify atau Musik, lalu mengikuti lagu dari suaranya.",
       "browser": "<strong>Mengontrol browser Anda</strong> (opsional, untuk YouTube)",
       "browserWhy": "Hanya jika Anda mengaktifkan YouTube, di Pengaturan atau di halaman Nyanyi: untuk membaca waktu dan judul tab YouTube, serta memutar, menjeda dan menggesernya.",
       "after": "Lagu yang pernah Anda nyanyikan dikenali di Mac Anda, lagu baru oleh Shazam. Jika Anda tidak sengaja menolak izin, buka <strong>Pengaturan Sistem → Privasi & Keamanan</strong>, cari bagiannya, dan aktifkan OnKey."
@@ -209,7 +209,7 @@
       "q": "Izin apa saja yang dimintanya?",
       "mic": "<strong>Mikrofon</strong>: untuk mendengar Anda bernyanyi.",
       "audio": "<strong>Rekaman audio sistem</strong>: untuk mendengar aplikasi musik atau browser yang sedang memutar. macOS menyebutnya merekam, tetapi OnKey menganalisis suara saat diputar dan tidak menyimpannya.",
-      "control": "<strong>Kontrol atas Spotify dan Musik</strong> (ditanyakan saat penyiapan): untuk membaca lagu yang diputar dan posisinya, serta memutar, menjeda dan menggeser untuk “Nyanyikan lagi”. Pilih “Hanya mendengarkan” saat penyiapan, atau matikan di bawah “Izinkan OnKey mengontrol” di Pengaturan, dan OnKey tidak pernah mengirim apa pun ke keduanya.",
+      "control": "<strong>Kontrol atas Spotify dan Musik</strong> (ditanyakan saat penyiapan): untuk membaca lagu yang diputar dan posisinya, memutar, menjeda dan menggeser untuk “Nyanyikan lagi”, serta membisukan aplikasi itu sejenak di akhir lagu yang Anda nyanyikan. Pilih “Hanya mendengarkan” saat penyiapan, atau matikan di bawah “Izinkan OnKey mengontrol” di Pengaturan, dan OnKey tidak pernah mengirim apa pun ke keduanya.",
       "browser": "<strong>Kontrol atas browser Anda</strong> (hanya jika Anda mengaktifkan YouTube): hal yang sama untuk tab YouTube."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Layanan streaming",
         "noMusic": "OnKey tidak menyediakan, men-streaming, atau mengunduh musik. Aplikasi musik Anda sendiri yang memutarnya, dan OnKey mendengarkan lewat izin penangkapan audio macOS. Ia tidak memakai SDK atau API pengembang layanan streaming mana pun, dan tidak menyentuh berkas, memori, atau enkripsi aplikasi mana pun.",
-        "control": "Secara bawaan ia mengikuti Spotify dan Apple Music lewat izin Automasi macOS (diminta saat penyiapan): ia membaca apa yang diputar dan di mana, serta memutar, menjeda, menggeser dan memulai lagu. Jika Anda mengaktifkan “YouTube di browser Anda” di Pengaturan (awalnya mati), OnKey juga membaca dan mengontrol tab YouTube di Chrome, Brave, Edge atau Safari. Pilih “Hanya mendengarkan” saat penyiapan, atau matikan di bawah “Izinkan OnKey mengontrol” di Pengaturan, dan OnKey tidak pernah mengirim apa pun ke aplikasi-aplikasi itu.",
+        "control": "Secara bawaan ia mengikuti Spotify dan Apple Music lewat izin Automasi macOS (diminta saat penyiapan): ia membaca apa yang diputar dan di mana, memutar, menjeda, menggeser dan memulai lagu, serta membisukan aplikasi itu sejenak di akhir lagu yang Anda nyanyikan. Jika Anda mengaktifkan “YouTube di browser Anda” di Pengaturan (awalnya mati), OnKey juga membaca dan mengontrol tab YouTube di Chrome, Brave, Edge atau Safari. Pilih “Hanya mendengarkan” saat penyiapan, atau matikan di bawah “Izinkan OnKey mengontrol” di Pengaturan, dan OnKey tidak pernah mengirim apa pun ke aplikasi-aplikasi itu.",
         "terms": "OnKey tidak pernah menyimpan atau mengekspor musik yang didengarnya. Ketentuan layanan musik Anda sendiri tetap berlaku untuk cara Anda memakainya."
       },
       "rights": {

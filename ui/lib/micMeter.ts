@@ -8,6 +8,14 @@ export function meterFill(db: number | null, ageMs: number, playing: boolean): n
   return Math.max(0, Math.min(1, (db - 3) / 21));
 }
 
+/** The same for the music (the engine's `music`: dB over the song's own level of the last few seconds, so the same
+ *  at any volume): a song at its usual loudness fills 70%, a beat up to all of it, the dip between phrases (6 dB
+ *  under) 40%, and nothing from 14 dB under. */
+export function musicFill(db: number | null, ageMs: number, playing: boolean): number {
+  if (db == null || !playing || ageMs > 400) return 0;
+  return Math.max(0, Math.min(1, (db + 14) / 20));
+}
+
 /** The next shown value on the way to `target`: up fast (a syllable is there at once), down slowly (it doesn't
  *  flicker between syllables), and exactly `target` once close, so a still meter stops being redrawn. */
 export function meterGlide(shown: number, target: number): number {

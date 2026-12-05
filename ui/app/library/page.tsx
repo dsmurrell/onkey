@@ -8,14 +8,16 @@ import CardMenu, { MenuItem } from "@/components/CardMenu";
 import DeleteButton from "@/components/DeleteButton";
 import Heart, { HEART } from "@/components/Heart";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
-import LearnBar from "@/components/LearnBar";
+import LearnBar, { LearnActivityIcon, LearnTrack, useLearnBar } from "@/components/LearnBar";
 import StarterSongs, { useStartersHidden } from "@/components/StarterSongs";
 import ReadError from "@/components/ReadError";
 import { DifficultyPicker, SortMenu, difficultyWord } from "@/components/ListControls";
 import { useT } from "@/lib/i18n";
 import { fitText } from "@/lib/engineText";
 import { readList, runDelete } from "@/lib/dataSafety";
-import { firstPlayGoing, forgetSong, getLibrary, learnAgain, stopLearning, learnLabel, learnNow, live, type LearnJob, type LibrarySong, nowLocal, openInApp, playTrack, setFavorite, useSession } from "@/lib/session";
+import { learnActivity } from "@/lib/learnProgress";
+import { gridColumns, learningNow, splitLearning, stripMax, stripRows } from "@/lib/learningStrip";
+import { forgetSong, getLibrary, learnAgain, stopLearning, learnLabel, learnNow, learnStage, live, type LearnJob, type LibrarySong, nowLocal, openInApp, playTrack, setFavorite, useSession } from "@/lib/session";
 
 type Filter = "all" | "favorites" | "unscored" | "partial";
 const FILTER_KEY = "onkey.libraryFilter";
@@ -99,17 +101,9 @@ export default function Library() {
   // the play under way, while it is: once it ends (Stop learning and delete, say) its card goes, though the music
   // app may play on
   const song = ended ? null : playing;
-  // newest activity first (top left): the song learning as it plays, then those finishing (the latest first), then
-  // the library, the last played or learned first
-  const learning = useMemo(() => {
-    const m = new Map<string, { track: LibrarySong["track"] }>();
-    if (song && firstPlayGoing(song, takes, song.track)) m.set(song.track.id, { track: song.track });
-    for (const j of [...jobs].reverse()) if (!m.has(j.track_id))
-      m.set(j.track_id, { track: { id: j.track_id, name: j.name, artist: j.artist, album: "", duration: 0 } });
-    for (const tk of [...takes].reverse()) if (tk.status === "learning" && tk.track_id && !m.has(tk.track_id))
-      m.set(tk.track_id, { track: { id: tk.track_id, name: tk.name, artist: tk.artist, album: "", duration: 0 } });
-    return m;
-  }, [song, takes, jobs]);
+  // newest activity first: the song learning as it plays, then those finishing (the latest first). They show in the
+  // "Learning now" strip above the grid, whatever the sort, filters and search, and join the grid once learned
+  const learning = useMemo(() => new Map(learningNow(song, takes, jobs).map(tr => [tr.id, tr])), [song, takes, jobs]);
   // a song being learned (playing for the first time, or its learning still going) can't be started until it's done
   const learnFor = (track: LibrarySong["track"]): LearnJob | null =>
     learnNow(jobs, takes, song, track);   // (as useLearn)
@@ -122,13 +116,11 @@ export default function Library() {
       if ("items" in r) { setSongs(r.items.filter(s => s?.track?.id)); setReadErr(null); } else setReadErr(r);
     });
   }, [settled, tries]);
-  const all = useMemo(() => {
-    if (songs === null) return null;
-    const byId = new Map(songs.map(s => [s.track.id, s]));
-    const now: LibrarySong[] = [...learning.values()]
-      .map(l => byId.get(l.track.id) ?? { track: l.track, learned: null, fraction: 0, ready: false, best: null });
-    return [...now, ...songs.filter(s => !learning.has(s.track.id))];
-  }, [songs, learning]);
+  // `strip`: the songs being learned; `all`: every other song, for the grid
+  const split = useMemo(() => songs === null ? null : splitLearning<LibrarySong, LibrarySong["track"]>(songs, [...learning.values()],
+    track => ({ track, learned: null, fraction: 0, ready: false, best: null })), [songs, learning]);
+  const all = split?.grid ?? null;
+  const strip = split?.strip ?? [];
   // each song's heart: as hearted here, else as loaded
   const withHearts = useMemo(() => (all ?? []).map(s => hearts.has(s.track.id)
     ? { ...s, favorite: hearts.get(s.track.id) != null, favorited_at: hearts.get(s.track.id) ?? s.favorited_at } : s), [all, hearts]);
@@ -182,7 +174,7 @@ export default function Library() {
 
         {readErr ? <ReadError {...readErr} onRetry={() => setTries(n => n + 1)} /> : all === null ? (
           <div className={GRID}>{[0, 1, 2, 3].map(i => <div key={i} className="glass h-[88px] rounded-3xl shimmer" />)}</div>
-        ) : all.length === 0 ? (
+        ) : all.length === 0 && strip.length === 0 ? (
           <div className={`glass rounded-3xl px-6 text-center ${startersHidden === false ? "pt-16 pb-6" : "py-20"}`}>
             <h2 className="text-xl font-semibold">{t("library.empty.title")}</h2>
             <p className="mx-auto mt-1 max-w-md text-ink-300">{t("library.empty.body")}</p>
@@ -192,7 +184,8 @@ export default function Library() {
             {startersHidden && <button onClick={() => hideStarters(false)} className="mt-4 block w-full text-xs text-ink-500 transition hover:text-ink-200">{t("library.empty.showStarters")}</button>}
           </div>
         ) : (<>
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+          {/* the filters, once there are songs to filter (a first song still being learned has only its row below) */}
+          {all.length > 0 && <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
           <div role="radiogroup" aria-label={t("library.filter.label")} className="inline-flex rounded-full border border-white/8 bg-white/4 p-1 text-sm">
             {([["all", main.length], ["favorites", favCount], ["unscored", unscoredCount],
                ...(partlyCount ? [["partial", partlyCount]] as const : [])] as const).map(([f, n]) => (
@@ -216,14 +209,15 @@ export default function Library() {
           )}
           <SortMenu sorts={SORTS.map(k => [k, t(`library.sort.${k}`)] as [Sort, string])} sort={sort} onSort={setSort} />
           <span className="tabular text-sm text-ink-500">{filter === "partial" ? t("library.shownPartly", { count: shown.length }) : t("library.shownLearned", { count: shown.length })}</span>
-          </div>
+          </div>}
           {filter === "partial" && partlyCount > 0 && (
             <div className="-mt-1 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1 text-sm text-ink-400">
               <p>{t("library.partlyNote")}</p>
               <ClearPartly songs={shown.filter(x => !x.favorite)} hearted={shown.filter(x => x.favorite).length} narrowed={narrowed} onDelete={forget} />
             </div>
           )}
-          {filter === "favorites" && favCount === 0 ? (
+          <LearningStrip songs={strip} jobFor={learnFor} onStop={stop} />
+          {all.length === 0 ? null : filter === "favorites" && favCount === 0 ? (
             <div className="glass rounded-3xl px-6 py-16 text-center">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="mx-auto mb-3 text-accent-400"><path d={HEART} /></svg>
               <p className="text-ink-200">{t("library.noFavourites")}</p>
@@ -293,18 +287,7 @@ export default function Library() {
                         {s.ready && !being && !isDemo(s.track.id) && (
                           <MenuItem onSelect={() => void learnItAgain(s, !learnsAgain)}>{learnsAgain ? t("library.menu.dontLearnAgain") : t("library.menu.learnAgain")}</MenuItem>
                         )}
-                        {/* the row presses its trash button, which asks before deleting (the label goes while it asks) */}
-                        <span onClick={e => { if (!(e.target as HTMLElement).closest("button")) e.currentTarget.querySelector("button")?.click(); }}
-                              className="flex cursor-pointer items-center gap-1 rounded-xl py-0.5 pr-3 pl-1 text-ink-300 transition hover:bg-white/8 [&:has(>span:first-child)>[data-label]]:hidden">
-                          {!being ? (
-                            <DeleteButton what={t("library.menu.deleteWhat")} confirm={t("library.menu.deleteConfirm")}
-                                          onDelete={() => forget(s.track.id)} />
-                          ) : (
-                            <DeleteButton what={t("library.menu.stopWhat")} confirm={t("library.menu.stopConfirm")}
-                                          onDelete={() => stop(s.track)} />
-                          )}
-                          <span data-label>{being ? t("library.menu.stop") : t("library.menu.delete")}</span>
-                        </span>
+                        <TrashItem being={being} onForget={() => forget(s.track.id)} onStop={() => stop(s.track)} />
                       </CardMenu>
                     </span>
                     {!job && (
@@ -339,8 +322,104 @@ export default function Library() {
   );
 }
 
-/** The cards: up to four across on a wide window. */
+/** The cards: up to four across on a wide window (lib/learningStrip.ts gridColumns says how many, for the strip). */
 const GRID = "grid gap-3 sm:grid-cols-2 lg:grid-cols-3 min-[1400px]:grid-cols-4";
+
+/** A CardMenu's last item: delete the song, or stop learning it and delete it while it's being learned. The row
+ *  presses its trash button, which asks before deleting (the label goes while it asks). */
+function TrashItem({ being, onForget, onStop }: { being: boolean; onForget: () => Promise<void>; onStop: () => Promise<void> }) {
+  const t = useT();
+  return (
+    <span onClick={e => { if (!(e.target as HTMLElement).closest("button")) e.currentTarget.querySelector("button")?.click(); }}
+          className="flex cursor-pointer items-center gap-1 rounded-xl py-0.5 pr-3 pl-1 text-ink-300 transition hover:bg-white/8 [&:has(>span:first-child)>[data-label]]:hidden">
+      {!being ? (
+        <DeleteButton what={t("library.menu.deleteWhat")} confirm={t("library.menu.deleteConfirm")} onDelete={onForget} />
+      ) : (
+        <DeleteButton what={t("library.menu.stopWhat")} confirm={t("library.menu.stopConfirm")} onDelete={onStop} />
+      )}
+      <span data-label>{being ? t("library.menu.stop") : t("library.menu.delete")}</span>
+    </span>
+  );
+}
+
+/** "Learning now": the songs being learned or waiting to be, above the grid whatever its sort, filters and search
+ *  (lib/learningStrip.ts). Status, not something to pick: compact tiles on the cards' own columns (so they line up
+ *  with the cards below), one row of them and then "+N more". Gone when nothing is learning; a song learned shows
+ *  in the grid as a card. */
+function LearningStrip({ songs, jobFor, onStop }: { songs: LibrarySong[]; jobFor: (track: LibrarySong["track"]) => LearnJob | null;
+                                                    onStop: (track: LibrarySong["track"]) => Promise<void> }) {
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+  // the grid's columns in this window (three until it's known)
+  const [columns, setColumns] = useState(3);
+  useEffect(() => {
+    const measure = () => setColumns(gridColumns(window.innerWidth));
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  const max = stripMax(columns);
+  const { rows, more } = stripRows(songs, expanded, max);
+  // folded again once the rest have been learned, for the next time there are more
+  const few = songs.length <= max;
+  useEffect(() => { if (few) setExpanded(false); }, [few]);
+  if (songs.length === 0) return null;
+  return (
+    // over the cards below while a tile's menu is open
+    <section aria-labelledby="learning-now" className="relative mb-5 has-[[aria-expanded=true]]:z-20">
+      <div className="mb-2 flex items-center gap-3 px-1">
+        <h2 id="learning-now" className="flex items-center gap-1.5 text-xs font-medium text-accent-300">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent-400" />{t("library.learningNow.title")}
+        </h2>
+        {more > 0 && (
+          <button onClick={() => setExpanded(true)} aria-expanded={false} aria-controls="learning-now-songs"
+                  className="-my-0.5 rounded-full px-2 py-0.5 text-xs font-medium text-ink-300 outline-none transition hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-accent-400/60">
+            {t("library.learningNow.more", { count: more })}
+          </button>
+        )}
+      </div>
+      <ul id="learning-now-songs" className={GRID}>
+        {rows.map(s => (
+          <LearningTile key={s.track.id} song={s} onStop={onStop}
+                        job={jobFor(s.track) ?? { track_id: s.track.id, name: s.track.name, artist: s.track.artist, fraction: null, stage: "waiting" }} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** One song in the strip, about half a card high: its cover, "Title · Artist", what its learning is doing and how
+ *  far it is, a small icon while it's heard or worked on and the ⋯ menu to stop it, and the bar across the tile (see LearnBar). Flatter than a card, and nothing to
+ *  press but the menu: it's status. */
+function LearningTile({ song: s, job, onStop }: { song: LibrarySong; job: LearnJob; onStop: (track: LibrarySong["track"]) => Promise<void> }) {
+  const t = useT();
+  const { bar, pct, aria } = useLearnBar(job);
+  return (
+    <li className="relative min-w-0 rounded-2xl border border-accent-400/12 bg-accent-500/[.045] px-3 pt-2 pb-2.5 has-[[aria-expanded=true]]:z-20">
+      <div className="flex items-center gap-2.5">
+        <Cover name={s.track.name} art={s.track.art} link={s.track.link} size={32} />
+        <div className="min-w-0 flex-1" {...aria}>
+          {/* (room for the menu at the tile's corner, and the icon beside it) */}
+          <div className={`truncate text-sm ${learnActivity(job.stage) ? "pr-12" : "pr-6"}`} title={s.track.artist ? `${s.track.name} · ${s.track.artist}` : s.track.name}>
+            <span className="font-medium">{s.track.name}</span>
+            {s.track.artist && <span className="text-ink-400"> · {s.track.artist}</span>}
+          </div>
+          <div className="flex items-baseline justify-between gap-2 text-xs">
+            <span className="truncate text-ink-300">{learnStage(job)}</span>
+            {pct != null && <span className="tabular text-ink-400">{pct}%</span>}
+          </div>
+        </div>
+      </div>
+      <span className="absolute top-0.5 right-1.5 flex items-center gap-1">
+        <LearnActivityIcon job={job} />
+        <CardMenu label={t("library.menu.more", { name: s.track.name })}>
+          <TrashItem being onForget={() => onStop(s.track)} onStop={() => onStop(s.track)} />
+        </CardMenu>
+      </span>
+      <LearnTrack bar={bar} className="mt-2" />
+    </li>
+  );
+}
 
 /** How hard a song is to sing, as 1-5 dots (store::difficulty): mostly the range of its melody. */
 function Difficulty({ level }: { level: number }) {

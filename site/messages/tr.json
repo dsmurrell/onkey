@@ -164,7 +164,7 @@
       "audio": "<strong>Sistem sesi kaydı</strong>",
       "audioWhy": "Müzik uygulamasını duymak için; böylece OnKey melodiyi öğrenir ve notaları zamanında tutar. macOS buna kayıt diyor ama OnKey sesi çalarken çözümler ve hiçbir zaman kaydetmez.",
       "control": "<strong>Spotify ve Müzik’i yönetme</strong> (kurulumda sorulur)",
-      "controlWhy": "Ne çaldığını ve neresinde olduğunu okumak; “Yeniden söyle” ve atlama için oynatmak, duraklatmak ve ileri sarmak için. Kurulum, açık olan her uygulama için macOS’e sorar. Açık olmayan bir uygulama, o uygulamada ilk şarkı çaldığınızda sorar. “Yalnızca dinle”yi seçerseniz OnKey Spotify’a veya Müzik’e hiçbir şey göndermez ve şarkıyı sesinden takip eder.",
+      "controlWhy": "Ne çaldığını ve neresinde olduğunu okumak; “Yeniden söyle” ve atlama için oynatmak, duraklatmak ve ileri sarmak; sonraki şarkının başladığını duymayın diye, söylediğiniz bir şarkının sonunda uygulamayı bir anlığına sessize almak için. Kurulum, açık olan her uygulama için macOS’e sorar. Açık olmayan bir uygulama, o uygulamada ilk şarkı çaldığınızda sorar. “Yalnızca dinle”yi seçerseniz OnKey Spotify’a veya Müzik’e hiçbir şey göndermez ve şarkıyı sesinden takip eder.",
       "browser": "<strong>Tarayıcınızı yönetme</strong> (isteğe bağlı, YouTube için)",
       "browserWhy": "Yalnızca Ayarlar’dan veya Söyle sayfasından YouTube’u açarsanız: YouTube sekmesinin zamanını ve başlığını okumak; oynatmak, duraklatmak ve ileri sarmak için.",
       "after": "Daha önce söylediğiniz şarkılar Mac’inizde tanınır, yeniler Shazam’la. Bir izni yanlışlıkla reddettiyseniz <strong>Sistem Ayarları → Gizlilik ve Güvenlik</strong>’e gidin, ilgili bölümü bulun ve OnKey’i açın."
@@ -209,7 +209,7 @@
       "q": "Hangi izinleri istiyor?",
       "mic": "<strong>Mikrofon</strong>: şarkı söylemenizi duymak için.",
       "audio": "<strong>Sistem sesi kaydı</strong>: çalan müzik uygulamasını veya tarayıcıyı duymak için. macOS buna kayıt diyor ama OnKey sesi çalarken çözümler ve kaydetmez.",
-      "control": "<strong>Spotify ve Müzik’i yönetme</strong> (kurulumda sorulur): ne çaldığını ve neresinde olduğunu okumak; “Yeniden söyle” için oynatmak, duraklatmak ve ileri sarmak için. Kurulumda “Yalnızca dinle”yi seçin veya Ayarlar’da “OnKey yönetebilir” altından kapatın; OnKey onlara hiçbir şey göndermez.",
+      "control": "<strong>Spotify ve Müzik’i yönetme</strong> (kurulumda sorulur): ne çaldığını ve neresinde olduğunu okumak; “Yeniden söyle” için oynatmak, duraklatmak ve ileri sarmak; söylediğiniz bir şarkının sonunda uygulamayı bir anlığına sessize almak için. Kurulumda “Yalnızca dinle”yi seçin veya Ayarlar’da “OnKey yönetebilir” altından kapatın; OnKey onlara hiçbir şey göndermez.",
       "browser": "<strong>Tarayıcınızı yönetme</strong> (yalnızca YouTube’u açarsanız): bir YouTube sekmesi için aynısı."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Müzik akışı hizmetleri",
         "noMusic": "OnKey müzik sağlamaz, akış yapmaz veya indirmez. Müziği kendi müzik uygulamanız çalar; OnKey, macOS’in ses yakalama izniyle dinler. Hiçbir akış hizmetinin SDK’sını veya geliştirici API’sini kullanmaz; hiçbir uygulamanın dosyalarına, belleğine veya şifrelemesine dokunmaz.",
-        "control": "Varsayılan olarak Spotify ve Apple Music’i macOS’in Otomasyon izniyle (kurulumda istenir) takip eder: ne çaldığını ve nerede olduğunu okur; çalar, duraklatır, sarar ve şarkıları başlatır. Ayarlar’da “Tarayıcınızda YouTube”u açarsanız (başta kapalıdır) OnKey, Chrome, Brave, Edge veya Safari’deki YouTube sekmesini de okur ve yönetir. Kurulumda “Yalnızca dinle”yi seçin ya da Ayarlar’da “OnKey yönetebilir” altından kapatın; OnKey o uygulamalara hiçbir şey göndermez.",
+        "control": "Varsayılan olarak Spotify ve Apple Music’i macOS’in Otomasyon izniyle (kurulumda istenir) takip eder: ne çaldığını ve nerede olduğunu okur; çalar, duraklatır, sarar, şarkıları başlatır ve söylediğiniz bir şarkının sonunda uygulamayı bir anlığına sessize alır. Ayarlar’da “Tarayıcınızda YouTube”u açarsanız (başta kapalıdır) OnKey, Chrome, Brave, Edge veya Safari’deki YouTube sekmesini de okur ve yönetir. Kurulumda “Yalnızca dinle”yi seçin ya da Ayarlar’da “OnKey yönetebilir” altından kapatın; OnKey o uygulamalara hiçbir şey göndermez.",
         "terms": "OnKey duyduğu müziği hiçbir zaman kaydetmez veya dışa aktarmaz. Müzik hizmetinizin kendi koşulları, onu nasıl kullandığınız için geçerliliğini korur."
       },
       "rights": {

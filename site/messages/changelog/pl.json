@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Gdy zaśpiewasz piosenkę do końca, OnKey wstrzymuje następną i pokazuje Twój wynik oraz co zaśpiewać dalej. Biblioteka pokazuje, których piosenek OnKey właśnie się uczy."
+    },
     "0-3-3": {
       "note": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie, wczesne puszczenie piosenki od nowa działa, a piosenki nie utykają już w połowie nauki."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Piosenka puszczona od nowa na samym początku zaczyna się od zera",
-      "summary": "Gdy nauczona piosenka była puszczana od nowa w pierwszych sekundach, OnKey tego nie zauważał: tekst i nuty szły dalej od miejsca, w którym były, a muzyka zaczynała się od początku, i każde naciśnięcie to pogarszało.",
-      "p1": "Puszczenie piosenki od nowa po kilku sekundach zaczyna ją teraz od zera, od razu zgraną z muzyką"
+    "what-to-sing-next": {
+      "title": "Co zaśpiewać dalej",
+      "summary": "Do tej pory, gdy piosenka się kończyła, aplikacja muzyczna od razu przechodziła do następnej i to ją śpiewało się dalej. Teraz, gdy nauczona piosenka, którą śpiewasz, dogra do końca, OnKey wstrzymuje następną na początku, a strona Śpiewaj pokazuje Twój wynik i co dalej.",
+      "p1": "Pod wynikiem: Twój najlepszy wynik w tej piosence i wynik z ostatniego razu, na przykład „najlepszy 58 · ostatnio 45”. Nowy rekord jest zielony i ma napis „nowy rekord”",
+      "p2": "Zaśpiewaj jeszcze raz: jeszcze raz od początku, póki masz ją na świeżo (naciśnij R). Pokazuje, jak wypada to podejście, na przykład „Tym razem 36 · Twój najlepszy 58” albo „Twój najlepszy wynik do tej pory”, a do tego linię wyników piosenki, gdy ma ona już dwa wyniki",
+      "p3": "Piosenka, do której przeszła Twoja aplikacja muzyczna, czeka na początku: naciśnij spację, aby ją odtworzyć. Nauczona piosenka ma podany powód, by ją zaśpiewać, tak jak piosenki z biblioteki poniżej. Jeśli OnKey jeszcze się jej nie nauczył, śpiewaj, gdy OnKey się jej uczy",
+      "p4": "Z Twojej biblioteki: do trzech nauczonych piosenek, każda z powodem, na przykład „Ostatnio Twój wynik to 62”, „Nieśpiewana od 2 tygodni”, „Nauczona, jeszcze nieśpiewana” albo „Jedna z Twoich ulubionych” (naciśnij 1, 2 lub 3)",
+      "p5": "Esc zamyka kartę. W trybie mini czekająca piosenka pokazuje się w jednej linii z przyciskiem odtwarzania",
+      "p6": "Karta pokazuje się tylko po nauczonej piosence, którą śpiewasz i która dograła do końca. Pierwsze odtworzenia przechodzą dalej do następnej piosenki, więc OnKey nadal uczy się playlisty ciągiem, i tak samo piosenki, których nie śpiewasz, piosenki pominięte i piosenka ustawiona na powtarzanie",
+      "p7": "Następna piosenka jest wstrzymywana w Spotify i Apple Music, gdy OnKey nimi steruje. W YouTube następny film też powinien zostać wstrzymany. Gdy OnKey tylko słucha, następna piosenka nie jest wstrzymywana: gra dalej, a karta zwykle znika, gdy OnKey rozpozna tę piosenkę",
+      "p8": "Gdy okno OnKey jest ukryte, zminimalizowane lub zasłonięte, karty nie ma: muzyka gra dalej i przechodzi do następnej piosenki, bez wstrzymania i bez ściszania",
+      "p9": "Przy włączonym płynnym przejściu (crossfade) w Spotify karty nie ma: następna piosenka zaczyna się, zanim ta się skończy, a OnKey nie utnie piosenki, którą jeszcze śpiewasz",
+      "p10": "Jeśli wstrzymasz piosenkę, którą śpiewasz, i naciśniesz „Zakończ teraz”, karta też się pokaże i zaproponuje odtworzenie następnej piosenki z Twojej aplikacji muzycznej",
+      "p11": "Aby muzyka grała dalej jak dotąd, wybierz Ustawienia → „Na końcu piosenki, którą śpiewasz” → „Odtwarzaj dalej”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Bez urywka następnej piosenki",
+      "summary": "Wstrzymanie następnej piosenki trwa chwilę, więc jej pierwsze nuty mogły być słyszalne, zanim pauza zadziałała. W Spotify i Apple Music OnKey ścisza teraz samą aplikację muzyczną na ostatnie pół sekundy piosenki, którą śpiewasz.",
+      "p1": "Głośność wraca w tym samym kroku, który wstrzymuje następną piosenkę na początku",
+      "p2": "To głośność aplikacji muzycznej, nie Twojego Maca, i dzieje się to tylko wtedy, gdy karta ma się zaraz pokazać",
+      "p3": "Jeśli następna piosenka się nie pojawi, wstrzymasz odtwarzanie, cofniesz piosenkę lub zamkniesz OnKey, głośność wraca właśnie wtedy. Jeśli OnKey został zamknięty w ciągu tego pół sekundy, głośność wróci przy następnym otwarciu OnKey, chyba że od tego czasu została zmieniona",
+      "p4": "Nie dotyczy YouTube: tam głośność się nie zmienia, więc początek następnego filmu może być słyszalny"
+    },
+    "learning-now-in-the-library": {
+      "title": "Uczy się teraz w Bibliotece",
+      "summary": "Piosenki, których OnKey się uczy, stały wśród kart Biblioteki tam, gdzie umieściło je sortowanie, więc przy sortowaniu innym niż Ostatnie, przy filtrze lub wyszukiwaniu nie było widać, czego OnKey się uczy. Teraz mają własny rząd „Uczy się teraz” nad kartami.",
+      "p1": "Widać go bez względu na sortowanie, filtry i wyszukiwanie. Gdy piosenek jest więcej, niż mieści się w jednym rzędzie, „+N więcej” mówi, ile ich jest",
+      "p2": "Jeden pasek postępu dla każdej piosenki: wypełnia się, gdy piosenka gra po raz pierwszy, rośnie dalej, gdy OnKey potem nad nią pracuje, i nigdy się nie cofa",
+      "p3": "Mała ikona pokazuje, co dzieje się z piosenką: słupki poruszające się z muzyką, gdy OnKey słyszy, jak piosenka gra, i powoli obracające się kółko zębate, gdy OnKey nad nią pracuje",
+      "p4": "Menu ⋯ zatrzymuje naukę. Gdy piosenka jest już nauczona, dołącza do kart poniżej"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Podejście puszczone wcześnie od nowa nie jest zachowywane",
+      "summary": "Puszczenie piosenki od nowa po kilku wersach kończyło się dotąd oceną zaśpiewanego kawałka i wpisem w Historii, jako niski wynik za piosenkę, której wcale nie miało się zamiaru dokończyć.",
+      "p1": "Nauczona piosenka puszczona od nowa, zanim zagrała połowa: to podejście nie jest oceniane i nie trafia do Historii",
+      "p2": "Od połowy podejście jest oceniane i zachowywane, jak dotąd",
+      "p3": "Pierwsze odtworzenie puszczone wcześnie od nowa: OnKey i tak uczy się z tego, co usłyszał, a żadne podejście nie jest zapisywane"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Następny wers tekstu jest większy",
+      "summary": "Na stronie Śpiewaj wers po tym, który jest właśnie śpiewany, jest teraz większy: w połowie między dawnym rozmiarem a wersem, który śpiewasz, więc łatwiej czytać z wyprzedzeniem."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Słowa tekstu podświetlają się na czas",
+      "summary": "W niektórych nauczonych piosenkach słowa wersu podświetlały się za późno, w dwóch miejscach naraz albo wszystkie razem. Teraz każde słowo podświetla się według własnych sylab, gdy są śpiewane, i to w dużo większej liczbie piosenek.",
+      "p1": "Wers zostaje na ekranie, aż jego ostatnie słowo zostanie zaśpiewane, zamiast być zastępowany, zanim podświetlą się jego ostatnie słowa",
+      "p2": "Podświetlone słowo leży dokładnie na swojej szarej kopii; wcześniej było trochę przesunięte w prawo, więc w pełni podświetlone słowa wyglądały na podwójne",
+      "p3": "W 358 nauczonych piosenkach odsetek słów, które podświetlają się nie dalej niż 0,3 sekundy od chwili zaśpiewania, wzrósł z 86% do 97%",
+      "p4": "Podziękowania dla altShiftDev za znalezienie przyczyny i przysłanie poprawki"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Start od nowa gra od początku",
+      "summary": "Naciśnięcie w OnKey przycisku startu od początku przy wstrzymanej piosence cofało Spotify do 0:00, ale zostawiało pauzę, a OnKey dalej pokazywał wstrzymane podejście i po minucie je oceniał.",
+      "p1": "Start od nowa przechodzi teraz na początek piosenki i ją odtwarza, niezależnie od tego, czy grała, czy była wstrzymana, w Spotify, Apple Music i YouTube",
+      "p2": "Jeśli w aplikacji muzycznej wrócisz na początek i zostawisz pauzę, podejście kończy się od razu, a nie po minucie"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Dwie kopie piosenki już się nie zamieniają",
+      "summary": "Gdy to samo nagranie jest w Twojej bibliotece dwa razy, na przykład piosenka i jej wersja edit, OnKey mógł w trakcie piosenki przeskakiwać z jednej kopii na drugą i z powrotem, za każdym razem kończąc Twoje podejście. Mogło się to zdarzyć niezależnie od tego, czy OnKey steruje aplikacją muzyczną, czy tylko słucha.",
+      "p1": "OnKey trzyma się teraz kopii, od której zaczął, aż piosenka się zmieni"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie",
       "summary": "Gdy w OnKey przez jakiś czas panował spokój, pierwsza odtwarzana piosenka mogła zacząć się sekundę lub dwie przed muzyką. OnKey poprawiał to chwilę później, a potem cofał własną poprawkę.",
       "p1": "Poprawka teraz zostaje, więc tekst i nuty częściej zgrywają się z muzyką w ciągu około sekundy",
       "p2": "Przy niektórych piosenkach aplikacja muzyczna nadal podaje na początku miejsce trochę z przodu; OnKey zgrywa się wtedy z samą muzyką po kilku sekundach"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Piosenka puszczona od nowa na samym początku zaczyna się od zera",
+      "summary": "Gdy nauczona piosenka była puszczana od nowa w pierwszych sekundach, OnKey tego nie zauważał: tekst i nuty szły dalej od miejsca, w którym były, a muzyka zaczynała się od początku, i każde naciśnięcie to pogarszało.",
+      "p1": "Puszczenie piosenki od nowa po kilku sekundach zaczyna ją teraz od zera, od razu zgraną z muzyką"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Piosenka nie utyka już w połowie nauki",

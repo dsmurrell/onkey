@@ -17,6 +17,11 @@
 //!   fade_guide       "Fade the guide": on a song you've sung well before, your own pitch line on the Sing screen
 //!                    fades (the window decides how far, from your past takes: ui/lib/guideFade.ts); off unless
 //!                    turned on
+//!   end_card         "At the end of a song you sang": pause the next song and show what's next (endcard.rs); on
+//!                    unless you chose "Keep playing" (an install from before it has no choice kept: on)
+//!   end_mute         not a choice: the music app's volume to put back ({"app", "volume"}), written while OnKey has it
+//!                    muted for a song's last moment (endmute.rs) and removed once it's back, so a mute OnKey didn't
+//!                    live to undo is undone at the next launch
 //!   listening_paused "Pause listening": OnKey follows nothing (no capture, nothing named, recognised or learned,
 //!                    no take) until you resume it (engine.rs); off unless turned on, and it stays paused across
 //!                    restarts
@@ -219,6 +224,16 @@ pub fn show_lyrics() -> bool {
     get_opt("show_lyrics").unwrap_or(true)
 }
 
+/// "At the end of a song you sang": pause the song the music app moves on to and show what's next (the end card);
+/// on unless you chose "Keep playing". Nothing kept (a new install, or one from before the setting) is on.
+pub fn end_card() -> bool {
+    end_card_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
+}
+
+fn end_card_in(v: &Value) -> bool {
+    v["end_card"].as_bool().unwrap_or(true)
+}
+
 /// "Pause listening": off unless you paused it; kept until you resume, also across restarts.
 pub fn listening_paused() -> bool {
     listening_paused_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
@@ -292,6 +307,18 @@ mod tests {
             assert_eq!(language_in(&read_back), back, "read back as saved");
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_end_card_is_on_unless_you_chose_to_keep_playing() {
+        assert!(end_card_in(&json!({})), "a new install");
+        assert!(end_card_in(&json!({"setup_done": true, "control_spotify": true})), "an install from before the setting: nothing kept, so on");
+        assert!(!end_card_in(&json!({"end_card": false})), "Keep playing");
+        assert!(end_card_in(&json!({"end_card": true})));
+        // an existing install's migration writes nothing for it: the default stays the default
+        let mut v = json!({"setup_done": true});
+        migrate(&mut v, true);
+        assert!(v["end_card"].is_null() && end_card_in(&v));
     }
 
     #[test]

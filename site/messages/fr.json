@@ -164,7 +164,7 @@
       "audio": "<strong>Enregistrement des sons du système</strong>",
       "audioWhy": "Pour entendre l’appli musique, afin qu’OnKey apprenne la mélodie et garde les notes en rythme. macOS appelle ça un enregistrement, mais OnKey analyse le son pendant qu’il joue et ne l’enregistre jamais.",
       "control": "<strong>Contrôler Spotify et Musique</strong> (demandé à la configuration)",
-      "controlWhy": "Pour lire ce qui joue et où, et pour lancer, mettre en pause et avancer pour « La rechanter » et le passage de chansons. La configuration le demande à macOS pour chaque appli ouverte. Une appli fermée le demande la première fois que vous y lancez une chanson. Choisissez « Écouter seulement » et OnKey n’envoie jamais rien à Spotify ni à Musique, et suit la chanson à son son.",
+      "controlWhy": "Pour lire ce qui joue et où, pour lancer, mettre en pause et avancer pour « La rechanter » et le passage de chansons, et pour couper le son de l’appli un instant à la fin d’une chanson que vous avez chantée, pour que vous n’entendiez pas la suivante démarrer. La configuration le demande à macOS pour chaque appli ouverte. Une appli fermée le demande la première fois que vous y lancez une chanson. Choisissez « Écouter seulement » et OnKey n’envoie jamais rien à Spotify ni à Musique, et suit la chanson à son son.",
       "browser": "<strong>Contrôler votre navigateur</strong> (facultatif, pour YouTube)",
       "browserWhy": "Seulement si vous activez YouTube, dans les Réglages ou sur la page Chanter : pour lire la position et le titre de l’onglet YouTube, et le lancer, le mettre en pause et avancer.",
       "after": "Les chansons que vous avez déjà chantées sont reconnues sur votre Mac, les nouvelles par Shazam. Si vous avez refusé une autorisation par erreur, allez dans <strong>Réglages Système → Confidentialité et sécurité</strong>, trouvez la section et activez OnKey."
@@ -209,7 +209,7 @@
       "q": "Quelles autorisations demande-t-il ?",
       "mic": "<strong>Microphone</strong> : pour vous entendre chanter.",
       "audio": "<strong>Enregistrement des sons du système</strong> : pour entendre l’appli musique ou le navigateur qui joue. macOS appelle ça un enregistrement, mais OnKey analyse le son pendant qu’il joue et ne l’enregistre pas.",
-      "control": "<strong>Contrôle de Spotify et de Musique</strong> (demandé à la configuration) : pour lire ce qui joue et où, et pour lancer, mettre en pause et avancer pour « La rechanter ». Choisissez « Écouter seulement » à la configuration, ou désactivez-les sous « Laisser OnKey contrôler » dans les Réglages, et OnKey ne leur envoie jamais rien.",
+      "control": "<strong>Contrôle de Spotify et de Musique</strong> (demandé à la configuration) : pour lire ce qui joue et où, pour lancer, mettre en pause et avancer pour « La rechanter », et pour couper le son de l’appli un instant à la fin d’une chanson que vous avez chantée. Choisissez « Écouter seulement » à la configuration, ou désactivez-les sous « Laisser OnKey contrôler » dans les Réglages, et OnKey ne leur envoie jamais rien.",
       "browser": "<strong>Contrôle de votre navigateur</strong> (seulement si vous activez YouTube) : la même chose pour un onglet YouTube."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Services de streaming",
         "noMusic": "OnKey ne fournit, ne diffuse ni ne télécharge aucune musique. C’est votre propre appli musique qui la joue, et OnKey écoute via la permission de capture audio de macOS. Il n’utilise ni SDK ni API développeur d’aucun service de streaming, et ne touche ni aux fichiers, ni à la mémoire, ni au chiffrement d’aucune app.",
-        "control": "Par défaut, il suit Spotify et Apple Music via la permission Automatisation de macOS (demandée à la configuration) : il lit ce qui joue et où, et lance, met en pause, avance et démarre des chansons. Si vous activez « YouTube dans votre navigateur » dans les Réglages (désactivé au départ), OnKey lit et contrôle aussi l’onglet YouTube dans Chrome, Brave, Edge ou Safari. Choisissez « Écouter seulement » à la configuration, ou désactivez-les sous « Laisser OnKey contrôler » dans les Réglages, et OnKey n’envoie jamais rien à ces applis.",
+        "control": "Par défaut, il suit Spotify et Apple Music via la permission Automatisation de macOS (demandée à la configuration) : il lit ce qui joue et où, lance, met en pause, avance et démarre des chansons, et coupe le son de l’appli un instant à la fin d’une chanson que vous avez chantée. Si vous activez « YouTube dans votre navigateur » dans les Réglages (désactivé au départ), OnKey lit et contrôle aussi l’onglet YouTube dans Chrome, Brave, Edge ou Safari. Choisissez « Écouter seulement » à la configuration, ou désactivez-les sous « Laisser OnKey contrôler » dans les Réglages, et OnKey n’envoie jamais rien à ces applis.",
         "terms": "OnKey n’enregistre ni n’exporte jamais la musique qu’il entend. Les conditions de votre service de musique continuent de s’appliquer à votre usage."
       },
       "rights": {

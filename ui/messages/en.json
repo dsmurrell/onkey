@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "Let OnKey control",
-      "introMac": "On by default: OnKey reads what’s playing and where (exact, instant positions), and can play, pause, seek and start songs. Nothing else. macOS asks once for each.",
+      "introMac": "On by default: OnKey reads what’s playing and where (exact, instant positions), and can play, pause, seek and start songs, and mute Spotify or Apple Music for a moment at the end of a song you sang. Nothing else. macOS asks once for each.",
       "introPc": "On by default: OnKey reads what’s playing and where, and can play, pause, seek and start songs. Nothing else.",
       "introAsking": "OnKey follows Spotify and Apple Music by asking them, so it controls them already.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "From LRCLIB, a free community lyrics database.",
         "more": "When off, OnKey doesn’t ask LRCLIB for any, and you sing to the notes alone: the pitch guide and your score work as usual."
       }
+    },
+    "endOfSong": {
+      "title": "At the end of a song you sang",
+      "pause": "Pause and show what’s next",
+      "keep": "Keep playing",
+      "pauseAbout": "When your music app moves on to the next song, OnKey pauses it at its start and shows your score and what to sing next. Songs you didn’t sing along to, and first plays, carry on as always.",
+      "keepAbout": "The next song plays straight away, as it does in your music app."
     },
     "voice": {
       "title": "Your voice",
@@ -799,7 +806,7 @@
       "title": "Let OnKey follow Spotify and Apple Music",
       "recommended": "Recommended",
       "why": "So lyrics and notes are in the right place from the first second, and OnKey can play and restart songs for you.",
-      "scope": "It can read what’s playing and where, and play, pause and seek. Nothing else. macOS asks once for each app.",
+      "scope": "It can read what’s playing and where, play, pause and seek, and mute the app for a moment at the end of a song you sang. Nothing else. macOS asks once for each app.",
       "waitingMac": "Waiting for macOS. If it’s asking about Spotify or Apple Music (its question can open behind this window), answer it. No question? Carry on: macOS asks the first time you play a song there.",
       "noAnswer": "macOS hasn’t had an answer yet. If its question is showing, answer it; otherwise it asks the first time you play a song there.",
       "listenOnly": "Listen only",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} partly learned",
     "shownLearned": "{count} learned",
     "partlyNote": "OnKey heard only part of these. Play one through and it finishes learning it, then it moves to All.",
+    "learningNow": {
+      "title": "Learning now",
+      "more": "+{count} more"
+    },
     "noFavourites": "Tap ♥ on a song to keep it here.",
     "none": {
       "partly": "Nothing partly learned: every song is ready.",
@@ -1434,6 +1445,44 @@
     "singNamed": "Sing {name}",
     "starting": "Starting…",
     "sing": "Sing"
+  },
+  "endCard": {
+    "title": "What’s next?",
+    "again": {
+      "sub": "Once more from the top, while it’s fresh.",
+      "standing": "This time {score} · your best {best}",
+      "best": "Your best yet",
+      "first": "Your first score on it"
+    },
+    "score": {
+      "best": "best {score}",
+      "last": "last time {score}",
+      "newBest": "new best"
+    },
+    "discover": {
+      "title": "Discover something new",
+      "sub": "New to OnKey: sing along while it learns it, and next time you’ll see every note.",
+      "button": "Play it",
+      "playing": "It’s playing: sing along"
+    },
+    "upNext": {
+      "title": "Up next",
+      "sub": "Learned: its notes are ready."
+    },
+    "skip": {
+      "sub": "See what {app} plays next: if it’s new to OnKey, sing along while it learns it.",
+      "button": "Play the next song in {app}"
+    },
+    "library": {
+      "title": "From your library",
+      "practise": "You scored {score} last time",
+      "days": "Not sung for {count, plural, one {{count} day} other {{count} days}}",
+      "weeks": "Not sung for {count, plural, one {{count} week} other {{count} weeks}}",
+      "months": "Not sung for {count, plural, one {{count} month} other {{count} months}}",
+      "never": "Learned, not sung yet",
+      "favourite": "One of your favourites",
+      "none": "As OnKey learns more songs, ideas for what to sing next show up here."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Line: your average over {avg} plays · dots: each play} other {Line: your average over {avg} takes · dots: each take}}",

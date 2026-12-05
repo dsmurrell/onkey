@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "Izinkan OnKey mengontrol",
-      "introMac": "Aktif secara bawaan: OnKey membaca lagu yang diputar dan posisinya (tepat dan instan), serta dapat memutar, menjeda, menggeser dan memulai lagu. Tidak lebih. macOS bertanya sekali untuk masing-masing.",
+      "introMac": "Aktif secara bawaan: OnKey membaca lagu yang diputar dan posisinya (tepat dan instan), serta dapat memutar, menjeda, menggeser dan memulai lagu, juga membisukan Spotify atau Apple Music sejenak di akhir lagu yang Anda nyanyikan. Tidak lebih. macOS bertanya sekali untuk masing-masing.",
       "introPc": "Aktif secara bawaan: OnKey membaca lagu yang diputar dan posisinya, serta dapat memutar, menjeda, menggeser dan memulai lagu. Tidak lebih.",
       "introAsking": "OnKey mengikuti Spotify dan Apple Music dengan bertanya langsung ke aplikasinya, jadi OnKey sudah mengontrol keduanya.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "Dari LRCLIB, basis data lirik komunitas yang gratis.",
         "more": "Jika dimatikan, OnKey tidak meminta apa pun ke LRCLIB dan Anda bernyanyi mengikuti not saja: panduan nada dan skor Anda tetap berfungsi seperti biasa."
       }
+    },
+    "endOfSong": {
+      "title": "Di akhir lagu yang Anda nyanyikan",
+      "pause": "Jeda dan tampilkan pilihan berikutnya",
+      "keep": "Terus putar",
+      "pauseAbout": "Saat aplikasi musik Anda berpindah ke lagu berikutnya, OnKey menjedanya di awal dan menampilkan skor Anda serta apa yang bisa dinyanyikan berikutnya. Lagu yang tidak Anda nyanyikan, dan putaran pertama, tetap berlanjut seperti biasa.",
+      "keepAbout": "Lagu berikutnya langsung diputar, seperti di aplikasi musik Anda."
     },
     "voice": {
       "title": "Suara Anda",
@@ -799,7 +806,7 @@
       "title": "Izinkan OnKey mengikuti Spotify dan Apple Music",
       "recommended": "Disarankan",
       "why": "Supaya lirik dan not berada di tempat yang tepat sejak detik pertama, dan OnKey dapat memutar dan mengulang lagu untuk Anda.",
-      "scope": "OnKey dapat membaca lagu yang diputar dan posisinya, serta memutar, menjeda dan menggeser. Tidak lebih. macOS bertanya sekali untuk setiap aplikasi.",
+      "scope": "OnKey dapat membaca lagu yang diputar dan posisinya, memutar, menjeda dan menggeser, serta membisukan aplikasi itu sejenak di akhir lagu yang Anda nyanyikan. Tidak lebih. macOS bertanya sekali untuk setiap aplikasi.",
       "waitingMac": "Menunggu macOS. Jika macOS bertanya soal Spotify atau Apple Music (pertanyaannya bisa muncul di belakang jendela ini), jawablah. Tidak ada pertanyaan? Lanjutkan: macOS bertanya saat Anda pertama kali memutar lagu di sana.",
       "noAnswer": "macOS belum mendapat jawaban. Jika pertanyaannya tampil, jawablah; jika tidak, macOS bertanya saat Anda pertama kali memutar lagu di sana.",
       "listenOnly": "Hanya mendengarkan",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} sebagian dipelajari",
     "shownLearned": "{count} sudah dipelajari",
     "partlyNote": "OnKey hanya mendengar sebagian dari lagu-lagu ini. Putar satu sampai selesai dan OnKey menuntaskan pembelajarannya, lalu lagu itu pindah ke Semua.",
+    "learningNow": {
+      "title": "Sedang dipelajari",
+      "more": "+{count} lainnya"
+    },
     "noFavourites": "Ketuk ♥ pada sebuah lagu untuk menyimpannya di sini.",
     "none": {
       "partly": "Tidak ada yang sebagian dipelajari: setiap lagu sudah siap.",
@@ -1434,6 +1445,44 @@
     "singNamed": "Nyanyikan {name}",
     "starting": "Memulai…",
     "sing": "Nyanyi"
+  },
+  "endCard": {
+    "title": "Selanjutnya apa?",
+    "again": {
+      "sub": "Sekali lagi dari awal, selagi masih segar.",
+      "standing": "Kali ini {score} · terbaik Anda {best}",
+      "best": "Skor terbaik Anda sejauh ini",
+      "first": "Skor pertama Anda di lagu ini"
+    },
+    "score": {
+      "best": "terbaik {score}",
+      "last": "terakhir kali {score}",
+      "newBest": "terbaik baru"
+    },
+    "discover": {
+      "title": "Temukan sesuatu yang baru",
+      "sub": "Baru bagi OnKey: ikut bernyanyi selagi OnKey mempelajarinya, dan lain kali Anda akan melihat setiap not yang datang.",
+      "button": "Putar",
+      "playing": "Sedang diputar: ikut bernyanyi"
+    },
+    "upNext": {
+      "title": "Berikutnya",
+      "sub": "Sudah dipelajari: not-notnya siap."
+    },
+    "skip": {
+      "sub": "Lihat apa yang diputar {app} berikutnya: kalau baru bagi OnKey, ikut bernyanyi selagi OnKey mempelajarinya.",
+      "button": "Putar lagu berikutnya di {app}"
+    },
+    "library": {
+      "title": "Dari pustaka Anda",
+      "practise": "Terakhir kali skor Anda {score}",
+      "days": "Belum dinyanyikan selama {count, plural, other {{count} hari}}",
+      "weeks": "Belum dinyanyikan selama {count, plural, other {{count} minggu}}",
+      "months": "Belum dinyanyikan selama {count, plural, other {{count} bulan}}",
+      "never": "Sudah dipelajari, belum dinyanyikan",
+      "favourite": "Salah satu favorit Anda",
+      "none": "Makin banyak lagu yang dipelajari OnKey, ide lagu untuk dinyanyikan berikutnya akan muncul di sini."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Garis: rata-rata Anda dari {avg} putaran · titik: setiap putaran} other {Garis: rata-rata Anda dari {avg} take · titik: setiap take}}",

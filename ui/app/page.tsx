@@ -9,6 +9,7 @@ import StarterSongs, { StarterSheet, useStartersHidden } from "@/components/Star
 import VoiceBreak from "@/components/VoiceBreak";
 import DemoSong from "@/components/DemoSong";
 import RecentSongs from "@/components/RecentSongs";
+import EndCard from "@/components/EndCard";
 import { offerDemo } from "@/lib/demo";
 import Heart from "@/components/Heart";
 import GuideFade from "@/components/GuideFade";
@@ -16,12 +17,13 @@ import MicMeter from "@/components/MicMeter";
 import { DevCopy, logTime, takeLink } from "@/components/Dev";
 import { SongDevTools } from "@devhooks/hooks";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
-import { FinishSong, PausedFinish, SingSwitches, Icon, Lyrics, ScoreAndHint, SkipToSinging, SongClock, StatusChips, TakeToast, Transport, useTick } from "@/components/LiveBits";
+import { FinishSong, PausedFinish, SingSwitches, Icon, ICONS, Lyrics, ScoreAndHint, SkipToSinging, SongClock, StatusChips, TakeToast, Transport, useTick } from "@/components/LiveBits";
 import { errorText } from "@/lib/dataSafety";
 import { appText, lineText, modelsError, youtubeSetting } from "@/lib/engineText";
-import { getLibrary, inApp, learnAnyway, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
+import { control, getLibrary, inApp, learnAnyway, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
 import type { StartingView } from "@/lib/starting";
 import { typing } from "@/lib/keys";
+import { cardScore } from "@/lib/endCard";
 import { pcWords, usePc, useWindows } from "@/lib/platform";
 import { clock, sourceName } from "@/lib/music";
 import { useT, type Translator } from "@/lib/i18n";
@@ -29,7 +31,7 @@ import { useT, type Translator } from "@/lib/i18n";
 export default function Sing() {
   const t = useT();
   useEffect(() => { live.start(); }, []);
-  const { song: playing, connected, status, ended, takes, problem, score, line, learning, drowned, notSong, blind } = useSession();
+  const { song: playing, connected, status, ended, takes, problem, score, line, learning, drowned, notSong, blind, endCard } = useSession();
   // listening mode, the song changed (or isn't named yet): the old one goes at once, the status line says what's happening
   const finding = !!line && line.kind !== "learning";
   // a song just started from the Library, History or a take: shown as starting in its app at once, until it plays
@@ -158,7 +160,10 @@ export default function Sing() {
         {!setup && <Notices status={status} song={song} />}
         {!setup && song?.mode === "sing" && !ended && drowned && <SpeakerHint key={song.version} id={song.track.id} />}
         {!setup && notSong && <NotASong key={notSong.track_id} id={notSong.track_id} name={notSong.name} />}
-        {ended && !finding && !start && !paused && <Ended takes={takes} />}
+        {/* a learned song sung to its end, the music app moved on: your score and what's next (the next song waits,
+            paused, or plays on under it). Else, with nothing playing, the session's takes */}
+        {endCard && !start && !paused && !setup ? <EndCard key={endCard.version} card={endCard} />
+          : ended && !finding && !start && !paused && <Ended takes={takes} />}
         {(problem === "permission" || status.audio === "denied") && !setup && <NeedsPermission app={status.player?.app ?? t("sing.permission.yourApp")} />}
       </main>
       {setup && <Setup onClose={() => setSetup(false)} />}
@@ -631,7 +636,10 @@ function NeedsPermission({ app }: { app: string }) {
  *  is a handle); the button opens the full window again. */
 function Mini({ onExpand }: { onExpand: () => void }) {
   const t = useT();
-  const { song, score } = useSession();
+  const { song, score, endCard, takes } = useSession();
+  // the end card, in a line: the song you sang ended and the next one waits, paused (the full window shows the rest)
+  const waiting = endCard?.next?.paused ? endCard.next : null;
+  const sung = endCard ? cardScore(takes, endCard.version) : null;
   const dancerOn = useDancer();
   // the dancer can be hidden from this card alone (the full window's switch is separate), remembered
   const [miniDancer, setMiniDancerState] = useState(true);
@@ -650,10 +658,17 @@ function Mini({ onExpand }: { onExpand: () => void }) {
         <div data-tauri-drag-region className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           <div data-tauri-drag-region className="flex items-center gap-3">
             <div className="pointer-events-none min-w-0 flex-1">
-              {song ? <Lyrics compact /> : <p className="text-sm text-ink-400">{t("sing.mini.playASong")}</p>}
+              {waiting ? (
+                <button onClick={() => control("play", "mini end card")} title={waiting.learned ? t("recent.sing") : t("endCard.discover.button")}
+                        className="pointer-events-auto flex max-w-full cursor-pointer items-center gap-2 rounded-full bg-accent-500/20 py-1 pr-3 pl-2 text-left text-sm text-ink-100 transition hover:bg-accent-500/40">
+                  <Icon d={ICONS.play} filled size={13} />
+                  <span className="shrink-0 text-[10px] font-medium uppercase tracking-wider text-accent-300">{waiting.learned ? t("endCard.upNext.title") : t("endCard.discover.title")}</span>
+                  <span className="truncate">{waiting.track.name}</span>
+                </button>
+              ) : song ? <Lyrics compact /> : <p className="text-sm text-ink-400">{t("sing.mini.playASong")}</p>}
             </div>
             <div className="pointer-events-none text-right">
-              <div className="tabular text-xl font-bold leading-none">{song?.mode === "learn" ? "–" : score ?? "–"}</div>
+              <div className="tabular text-xl font-bold leading-none">{sung?.state === "done" ? sung.score ?? "–" : song?.mode === "learn" ? "–" : score ?? "–"}</div>
               <div className="text-[9px] uppercase tracking-wider text-ink-500">{t("sing.mini.score")}</div>
             </div>
           </div>

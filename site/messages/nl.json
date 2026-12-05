@@ -164,7 +164,7 @@
       "audio": "<strong>Systeemaudio-opname</strong>",
       "audioWhy": "Om de muziekapp te horen, zodat OnKey de melodie kan leren en de noten in de maat kan houden. macOS noemt het opnemen, maar OnKey analyseert het geluid terwijl het speelt en bewaart het nooit.",
       "control": "<strong>Spotify en Muziek bedienen</strong> (gevraagd tijdens de configuratie)",
-      "controlWhy": "Om te lezen wat er speelt en waar, en om af te spelen, te pauzeren en door te spoelen voor ‘Zing het opnieuw’ en overslaan. De configuratie vraagt macOS om toestemming voor elke app die open is. Een app die niet open is, vraagt het de eerste keer dat je er een nummer afspeelt. Kies ‘Alleen luisteren’ en OnKey stuurt Spotify of Muziek nooit iets, en volgt het nummer op zijn geluid.",
+      "controlWhy": "Om te lezen wat er speelt en waar, om af te spelen, te pauzeren en door te spoelen voor ‘Zing het opnieuw’ en overslaan, en om de app heel even te dempen aan het einde van een nummer dat je hebt gezongen, zodat je het volgende niet hoort beginnen. De configuratie vraagt macOS om toestemming voor elke app die open is. Een app die niet open is, vraagt het de eerste keer dat je er een nummer afspeelt. Kies ‘Alleen luisteren’ en OnKey stuurt Spotify of Muziek nooit iets, en volgt het nummer op zijn geluid.",
       "browser": "<strong>Je browser bedienen</strong> (optioneel, voor YouTube)",
       "browserWhy": "Alleen als je YouTube aanzet, in Instellingen of op de pagina Zingen: om de tijd en titel van de YouTube-tab te lezen, en die af te spelen, te pauzeren en door te spoelen.",
       "after": "Nummers die je eerder zong, worden op je Mac herkend, nieuwe door Shazam. Heb je per ongeluk nee gezegd tegen een toestemming, ga dan naar <strong>Systeeminstellingen → Privacy en beveiliging</strong>, zoek het onderdeel op en zet OnKey aan."
@@ -209,7 +209,7 @@
       "q": "Welke toestemmingen vraagt het?",
       "mic": "<strong>Microfoon</strong>: om je te horen zingen.",
       "audio": "<strong>Systeemaudio-opname</strong>: om de muziekapp of browser te horen die speelt. macOS noemt het opnemen, maar OnKey analyseert het geluid terwijl het speelt en bewaart het niet.",
-      "control": "<strong>Bediening van Spotify en Muziek</strong> (gevraagd tijdens de configuratie): om te lezen wat er speelt en waar, en om af te spelen, te pauzeren en door te spoelen voor ‘Zing het opnieuw’. Kies ‘Alleen luisteren’ in de configuratie, of zet ze uit onder ‘Laat OnKey bedienen’ in Instellingen, en OnKey stuurt ze nooit iets.",
+      "control": "<strong>Bediening van Spotify en Muziek</strong> (gevraagd tijdens de configuratie): om te lezen wat er speelt en waar, om af te spelen, te pauzeren en door te spoelen voor ‘Zing het opnieuw’, en om de app heel even te dempen aan het einde van een nummer dat je hebt gezongen. Kies ‘Alleen luisteren’ in de configuratie, of zet ze uit onder ‘Laat OnKey bedienen’ in Instellingen, en OnKey stuurt ze nooit iets.",
       "browser": "<strong>Bediening van je browser</strong> (alleen als je YouTube aanzet): hetzelfde voor een YouTube-tab."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Streamingdiensten",
         "noMusic": "OnKey levert, streamt of downloadt geen muziek. Je eigen muziekapp speelt die af, en OnKey luistert via de audio-opnametoestemming van macOS. Het gebruikt geen SDK of ontwikkelaars-API van een streamingdienst, en raakt de bestanden, het geheugen of de encryptie van geen enkele app aan.",
-        "control": "Standaard volgt het Spotify en Apple Music via de toestemming Automatisering van macOS (gevraagd bij het instellen): het leest wat er speelt en waar, en speelt af, pauzeert, spoelt en start nummers. Zet je ‘YouTube in je browser’ aan in Instellingen (het staat eerst uit), dan leest en bedient OnKey ook de YouTube-tab in Chrome, Brave, Edge of Safari. Kies ‘Alleen luisteren’ bij het instellen, of zet ze uit onder ‘Laat OnKey bedienen’ in Instellingen, en OnKey stuurt die apps nooit iets.",
+        "control": "Standaard volgt het Spotify en Apple Music via de toestemming Automatisering van macOS (gevraagd bij het instellen): het leest wat er speelt en waar, speelt af, pauzeert, spoelt en start nummers, en dempt de app heel even aan het einde van een nummer dat je hebt gezongen. Zet je ‘YouTube in je browser’ aan in Instellingen (het staat eerst uit), dan leest en bedient OnKey ook de YouTube-tab in Chrome, Brave, Edge of Safari. Kies ‘Alleen luisteren’ bij het instellen, of zet ze uit onder ‘Laat OnKey bedienen’ in Instellingen, en OnKey stuurt die apps nooit iets.",
         "terms": "OnKey bewaart of exporteert nooit de muziek die het hoort. De eigen voorwaarden van je muziekdienst blijven gelden voor hoe je die gebruikt."
       },
       "rights": {

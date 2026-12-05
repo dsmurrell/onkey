@@ -164,7 +164,7 @@
       "audio": "<strong>System audio recording</strong>",
       "audioWhy": "To hear the music app, so OnKey can learn the melody and keep the notes in time. macOS calls it recording, but OnKey analyses the sound as it plays and never saves it.",
       "control": "<strong>Control Spotify and Music</strong> (asked in setup)",
-      "controlWhy": "To read what's playing and where, and to play, pause, and seek for \"Sing it again\" and skipping. Setup asks macOS for each app that's open. An app that isn't open asks the first time you play a song in it. Choose \"Listen only\" and OnKey never sends Spotify or Music anything, and follows the song by its sound.",
+      "controlWhy": "To read what's playing and where, to play, pause, and seek for \"Sing it again\" and skipping, and to mute the app for a moment at the end of a song you sang, so you don't hear the next one start. Setup asks macOS for each app that's open. An app that isn't open asks the first time you play a song in it. Choose \"Listen only\" and OnKey never sends Spotify or Music anything, and follows the song by its sound.",
       "browser": "<strong>Control your browser</strong> (optional, for YouTube)",
       "browserWhy": "Only if you turn YouTube on, in Settings or on the Sing page: to read the YouTube tab's time and title, and play, pause, and seek it.",
       "after": "Songs you've sung before are recognised on your Mac, new ones by Shazam. If you said no to a permission by mistake, go to <strong>System Settings → Privacy & Security</strong>, find the section, and switch OnKey on."
@@ -209,7 +209,7 @@
       "q": "Which permissions does it ask for?",
       "mic": "<strong>Microphone</strong>: to hear you sing.",
       "audio": "<strong>System audio recording</strong>: to hear the music app or browser that's playing. macOS calls it recording, but OnKey analyses the sound as it plays and doesn't save it.",
-      "control": "<strong>Control of Spotify and Music</strong> (asked in setup): to read what's playing and where, and to play, pause, and seek for \"Sing it again\". Choose \"Listen only\" in setup, or turn them off under \"Let OnKey control\" in Settings, and OnKey never sends them anything.",
+      "control": "<strong>Control of Spotify and Music</strong> (asked in setup): to read what's playing and where, to play, pause, and seek for \"Sing it again\", and to mute the app for a moment at the end of a song you sang. Choose \"Listen only\" in setup, or turn them off under \"Let OnKey control\" in Settings, and OnKey never sends them anything.",
       "browser": "<strong>Control of your browser</strong> (only if you turn YouTube on): the same for a YouTube tab."
     },
     "macs": {
@@ -736,7 +736,7 @@
       "streaming": {
         "title": "Streaming services",
         "noMusic": "OnKey doesn't provide, stream, or download music. Your own music app plays it, and OnKey listens through macOS's audio-capture permission. It doesn't use any streaming service's SDK or developer API, and doesn't touch any app's files, memory, or encryption.",
-        "control": "By default it follows Spotify and Apple Music through macOS's Automation permission (asked in setup): it reads what's playing and where, and plays, pauses, seeks and starts songs. If you turn on “YouTube in your browser” in Settings (it's off at first), OnKey also reads and controls the YouTube tab in Chrome, Brave, Edge or Safari. Choose “Listen only” in setup, or turn them off under “Let OnKey control” in Settings, and OnKey never sends those apps anything.",
+        "control": "By default it follows Spotify and Apple Music through macOS's Automation permission (asked in setup): it reads what's playing and where, plays, pauses, seeks and starts songs, and mutes the app for a moment at the end of a song you sang. If you turn on “YouTube in your browser” in Settings (it's off at first), OnKey also reads and controls the YouTube tab in Chrome, Brave, Edge or Safari. Choose “Listen only” in setup, or turn them off under “Let OnKey control” in Settings, and OnKey never sends those apps anything.",
         "terms": "OnKey never saves or exports the music it hears. Your music service's own terms still apply to how you use it."
       },
       "rights": {

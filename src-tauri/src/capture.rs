@@ -421,11 +421,13 @@ pub struct MusicLevel {
     /// mean square of the music, smoothed over ~TAU_S of sound
     ms: f64,
     heard_s: f64,
+    /// mean square of the music just now: each block's, falling away over NOW_TAU_S (silence included)
+    now_ms: f64,
 }
 
 impl Default for MusicLevel {
     fn default() -> Self {
-        MusicLevel { ms: 0.0, heard_s: 0.0 }
+        MusicLevel { ms: 0.0, heard_s: 0.0, now_ms: 0.0 }
     }
 }
 
@@ -433,6 +435,10 @@ impl MusicLevel {
     /// Below this (smoothed) the music is too quiet to trust.
     pub const QUIET_DB: f32 = -55.0;
     const TAU_S: f64 = 4.0;
+    /// How fast the level "now" falls after a loud block (a beat is seen, the gap after it isn't a flicker).
+    const NOW_TAU_S: f64 = 0.12;
+    /// Under this (mean square: -90 dBFS) there is no music now.
+    const NOW_SILENT_MS: f64 = 1e-9;
 
     /// Measure a block of interleaved [L, R, mic] frames at `rate`.
     pub fn measure(&mut self, block: &[f32], rate: f64) {
@@ -441,8 +447,9 @@ impl MusicLevel {
             return;
         }
         let ms: f64 = block.chunks_exact(CHANNELS).map(|f| 0.5 * ((f[0] * f[0] + f[1] * f[1]) as f64)).sum::<f64>() / frames as f64;
+        let dt = frames as f64 / rate;
+        self.now_ms = ms.max(self.now_ms * (-dt / Self::NOW_TAU_S).exp());
         if ms > 0.0 {
-            let dt = frames as f64 / rate;
             let a = if self.heard_s == 0.0 { 1.0 } else { 1.0 - (-dt / Self::TAU_S).exp() };
             self.ms += a * (ms - self.ms);
             self.heard_s += dt;
@@ -452,6 +459,14 @@ impl MusicLevel {
     /// The music's level (dBFS, smoothed); -120 before any sound.
     pub fn level_db(&self) -> f32 {
         if self.heard_s == 0.0 { -120.0 } else { (10.0 * (self.ms + 1e-15).log10()) as f32 }
+    }
+
+    /// How loud the music is right now, in dB over its own level of the last few seconds (0: as loud as the song
+    /// has been; a beat a few dB over, a gap between phrases under): the window's music meter, as `mic` is the
+    /// mic's. Over the song's own level, not full scale, so it moves the same with the music app turned down.
+    /// None while there's no music (paused, nothing heard yet).
+    pub fn now_db(&self) -> Option<f32> {
+        (self.heard_s > 0.0 && self.now_ms > Self::NOW_SILENT_MS).then(|| (10.0 * (self.now_ms / (self.ms + 1e-15)).log10()) as f32)
     }
 
     /// The music has been too quiet to trust (after a couple of seconds of it, so a song's first notes don't
@@ -571,6 +586,24 @@ mod tests {
         let gaps: Vec<f64> = r.windows(2).map(|p| p[1] - p[0]).collect();
         assert!(r.len() >= 5 && r.len() <= 7, "{r:?}");
         assert!(gaps.windows(2).skip(1).all(|g| g[1] > g[0] * 1.5), "{gaps:?}");
+    }
+
+    #[test]
+    fn the_music_meter_follows_the_song_at_any_volume_and_stops_with_it() {
+        let block = |amp: f32| [amp, -amp, 0.3].repeat(480);       // 10 ms; the mic channel (loud here) isn't counted
+        for vol in [1.0f32, 0.05] {                                 // the music app at full, and turned well down
+            let mut m = MusicLevel::default();
+            assert!(m.now_db().is_none(), "nothing heard yet");
+            for _ in 0..800 { m.measure(&block(0.1 * vol), 48_000.0); }
+            assert!(m.now_db().unwrap().abs() < 0.5, "steady music sits at its own level: {:?}", m.now_db());
+            m.measure(&block(0.2 * vol), 48_000.0);                // a beat, 6 dB up: there at once
+            assert!((m.now_db().unwrap() - 6.0).abs() < 0.5, "{:?}", m.now_db());
+            for _ in 0..30 { m.measure(&block(0.01 * vol), 48_000.0); }   // a gap between phrases: falls, within 0.3 s
+            let gap = m.now_db().unwrap();
+            assert!(gap < -1.0 && gap > -20.0, "{gap}");
+            for _ in 0..200 { m.measure(&block(0.0), 48_000.0); }  // paused: digital silence
+            assert!(m.now_db().is_none());
+        }
     }
 
     #[test]

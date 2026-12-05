@@ -7,12 +7,15 @@ export default function CardMenu({ label, children }: { label: string; children:
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  // opened from the keyboard (a click with no pointer: detail 0): only then does the first item take focus, so a
+  // mouse click doesn't show a focus ring on it
+  const byKey = useRef(false);
   useEffect(() => {
     if (!open) return;
     const away = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("mousedown", away);
     // focus the first item, for the keyboard
-    box.current?.querySelector<HTMLElement>("[role=menu] button, [role=menu] a")?.focus();
+    if (byKey.current) box.current?.querySelector<HTMLElement>("[role=menu] button, [role=menu] a")?.focus();
     return () => document.removeEventListener("mousedown", away);
   }, [open]);
   return (
@@ -24,7 +27,7 @@ export default function CardMenu({ label, children }: { label: string; children:
           // focus moved elsewhere (tabbing away); not when it's simply lost, as when Delete turns into its confirm
           onBlur={e => { if (e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <button ref={button} type="button" aria-haspopup="menu" aria-expanded={open} aria-label={label} title={label}
-              onClick={() => setOpen(o => !o)}
+              onClick={e => { byKey.current = e.detail === 0; setOpen(o => !o); }}
               className={`grid h-7 w-7 place-items-center rounded-full text-ink-400 outline-none transition hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-accent-400/60 ${open ? "bg-white/8 text-white" : ""}`}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="19" cy="12" r="1.7" /></svg>

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { barHeight, meterFill, meterGlide, METER_BARS } from "./micMeter.ts";
+import { barHeight, meterFill, meterGlide, musicFill, METER_BARS } from "./micMeter.ts";
 
 test("the meter is empty for the room, the middle for talking, full for singing out", () => {
   assert.equal(meterFill(-5, 0, true), 0);
@@ -30,4 +30,15 @@ test("bars are dots at rest and never leave their box", () => {
     for (const sh of [-1, 0, 1]) { const h = barHeight(1, share, sh); assert.ok(h >= 0.2 && h <= 1); }
   }
   assert.ok(barHeight(1, 1) > barHeight(1, 0.5));      // the middle bar is the tallest
+});
+
+test("the music meter sits at 40 to 90% for a song's usual ups and downs, and empty without music", () => {
+  assert.ok(Math.abs(musicFill(0, 0, true) - 0.7) < 1e-9);
+  assert.ok(Math.abs(musicFill(-6, 0, true) - 0.4) < 1e-9);
+  assert.ok(Math.abs(musicFill(4, 0, true) - 0.9) < 1e-9);
+  assert.equal(musicFill(10, 0, true), 1);
+  assert.equal(musicFill(-14, 0, true), 0);
+  assert.equal(musicFill(null, 0, true), 0);
+  assert.equal(musicFill(0, 401, true), 0);
+  assert.equal(musicFill(0, 0, false), 0);
 });

@@ -259,8 +259,14 @@ pub fn state() -> Option<State> {
 pub fn control(action: &str) {
     let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) else { return };
     match action {
-        "restart" if can_seek => media::seek_app(&app, 0.0),
+        // (from the top and playing, as on macOS: a paused video stayed paused at 0:00)
+        "restart" if can_seek => {
+            media::seek_app(&app, 0.0);
+            media::control_app(&app, "play");
+        }
         "restart" => {}
+        // (the end card's pause of the next video: a page that takes no position is paused where it is)
+        "pause_at_start" if !can_seek => media::control_app(&app, "pause"),
         a => media::control_app(&app, a),
     }
 }

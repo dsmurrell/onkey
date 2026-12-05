@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "OnKey yönetebilir",
-      "introMac": "Varsayılan olarak açık: OnKey ne çaldığını ve neresinde olduğunu okur (tam ve anlık konumlar); şarkıları oynatabilir, duraklatabilir, sarabilir ve başlatabilir. Başka hiçbir şey yapmaz. macOS her biri için bir kez sorar.",
+      "introMac": "Varsayılan olarak açık: OnKey ne çaldığını ve neresinde olduğunu okur (tam ve anlık konumlar); şarkıları oynatabilir, duraklatabilir, sarabilir, başlatabilir ve söylediğiniz bir şarkının sonunda Spotify’ı veya Apple Music’i bir anlığına sessize alabilir. Başka hiçbir şey yapmaz. macOS her biri için bir kez sorar.",
       "introPc": "Varsayılan olarak açık: OnKey ne çaldığını ve neresinde olduğunu okur; şarkıları oynatabilir, duraklatabilir, sarabilir ve başlatabilir. Başka hiçbir şey yapmaz.",
       "introAsking": "OnKey, Spotify ve Apple Music’i onlara sorarak takip ediyor; yani onları zaten yönetiyor.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "Ücretsiz bir topluluk söz veri tabanı olan LRCLIB’den.",
         "more": "Kapalıyken OnKey LRCLIB’den hiçbir şey istemez ve yalnızca notalarla söylersiniz: ses rehberi ve puanınız her zamanki gibi çalışır."
       }
+    },
+    "endOfSong": {
+      "title": "Söylediğiniz bir şarkı bittiğinde",
+      "pause": "Duraklat ve sırada ne olduğunu göster",
+      "keep": "Çalmaya devam et",
+      "pauseAbout": "Müzik uygulamanız sonraki şarkıya geçtiğinde OnKey onu başında duraklatır ve puanınızı ve sırada ne söyleyebileceğinizi gösterir. Eşlik etmediğiniz şarkılar ve ilk çalmalar her zamanki gibi devam eder.",
+      "keepAbout": "Sonraki şarkı, müzik uygulamanızdaki gibi hemen çalar."
     },
     "voice": {
       "title": "Sesiniz",
@@ -799,7 +806,7 @@
       "title": "OnKey, Spotify ve Apple Music’i takip edebilsin",
       "recommended": "Önerilen",
       "why": "Böylece sözler ve notalar ilk saniyeden doğru yerde olur; OnKey şarkıları sizin için çalabilir ve baştan başlatabilir.",
-      "scope": "Ne çaldığını ve neresinde olduğunu okuyabilir; oynatabilir, duraklatabilir ve sarabilir. Başka hiçbir şey yapmaz. macOS her uygulama için bir kez sorar.",
+      "scope": "Ne çaldığını ve neresinde olduğunu okuyabilir; oynatabilir, duraklatabilir, sarabilir ve söylediğiniz bir şarkının sonunda uygulamayı bir anlığına sessize alabilir. Başka hiçbir şey yapmaz. macOS her uygulama için bir kez sorar.",
       "waitingMac": "macOS bekleniyor. Spotify veya Apple Music hakkında soruyorsa (sorusu bu pencerenin arkasında açılabilir) yanıtlayın. Soru yok mu? Devam edin: macOS orada ilk şarkı çaldığınızda sorar.",
       "noAnswer": "macOS henüz yanıt almadı. Sorusu görünüyorsa yanıtlayın; yoksa orada ilk şarkı çaldığınızda sorar.",
       "listenOnly": "Yalnızca dinle",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} kısmen öğrenildi",
     "shownLearned": "{count} öğrenildi",
     "partlyNote": "OnKey bunların yalnızca bir kısmını duydu. Birini baştan sona çalın, öğrenmeyi tamamlar ve Hepsi’ne taşınır.",
+    "learningNow": {
+      "title": "Şu an öğreniyor",
+      "more": "+{count} daha"
+    },
     "noFavourites": "Bir şarkıda ♥ simgesine dokunun, burada kalsın.",
     "none": {
       "partly": "Kısmen öğrenilen yok: her şarkı hazır.",
@@ -1434,6 +1445,44 @@
     "singNamed": "{name} şarkısını söyle",
     "starting": "Başlatılıyor…",
     "sing": "Söyle"
+  },
+  "endCard": {
+    "title": "Sırada ne var?",
+    "again": {
+      "sub": "Hazır tazeyken baştan bir kez daha.",
+      "standing": "Bu sefer {score} · en iyiniz {best}",
+      "best": "Şimdiye kadarki en iyiniz",
+      "first": "Bu şarkıdaki ilk puanınız"
+    },
+    "score": {
+      "best": "en iyi {score}",
+      "last": "son sefer {score}",
+      "newBest": "yeni rekor"
+    },
+    "discover": {
+      "title": "Yeni bir şey keşfedin",
+      "sub": "OnKey için yeni: o öğrenirken eşlik edin, bir sonraki sefer her notayı önceden göreceksiniz.",
+      "button": "Çal",
+      "playing": "Çalıyor: eşlik edin"
+    },
+    "upNext": {
+      "title": "Sıradaki",
+      "sub": "Öğrenildi: notaları hazır."
+    },
+    "skip": {
+      "sub": "{app} sırada ne çalıyor, görün: OnKey için yeniyse, o öğrenirken eşlik edin.",
+      "button": "{app} uygulamasında sonraki şarkıyı çal"
+    },
+    "library": {
+      "title": "Arşivinizden",
+      "practise": "Son sefer {score} puan aldınız",
+      "days": "{count, plural, one {{count} gündür} other {{count} gündür}} söylenmedi",
+      "weeks": "{count, plural, one {{count} haftadır} other {{count} haftadır}} söylenmedi",
+      "months": "{count, plural, one {{count} aydır} other {{count} aydır}} söylenmedi",
+      "never": "Öğrenildi, henüz söylenmedi",
+      "favourite": "Favorilerinizden biri",
+      "none": "OnKey daha çok şarkı öğrendikçe, sırada ne söyleyeceğinize dair fikirler burada görünür."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Çizgi: {avg} çalmanın ortalaması · noktalar: her çalma} other {Çizgi: {avg} denemenin ortalaması · noktalar: her deneme}}",

@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Als je een nummer tot het einde hebt gezongen, pauzeert OnKey het volgende en toont je score en wat je hierna kunt zingen. De Bibliotheek toont welke nummers OnKey aan het leren is."
+    },
     "0-3-3": {
       "note": "Geleerde nummers lopen na een pauze sneller gelijk, een nummer vroeg opnieuw starten werkt, en nummers blijven niet meer half geleerd hangen."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Een nummer vroeg opnieuw starten begint het helemaal opnieuw",
-      "summary": "Als je een geleerd nummer in de eerste seconden opnieuw startte, merkte OnKey dat niet: de songtekst en noten liepen door vanaf waar ze waren terwijl de muziek opnieuw begon, en elke druk maakte het erger.",
-      "p1": "Start je na een paar seconden opnieuw, dan begint het nummer nu helemaal opnieuw en loopt alles meteen gelijk"
+    "what-to-sing-next": {
+      "title": "Wat je hierna kunt zingen",
+      "summary": "Tot nu toe ging je muziekapp aan het einde van een nummer meteen door naar het volgende, en dat zong je dan daarna. Nu pauzeert OnKey het volgende nummer aan het begin zodra een geleerd nummer dat je hebt gezongen tot het einde is gespeeld, en de pagina Zingen toont je score en wat er hierna kan.",
+      "p1": "Onder je score: je beste score op het nummer en je score van de vorige keer, zoals ‘beste 58 · vorige keer 45’. Een nieuw record is groen en er staat ‘nieuw record’ bij",
+      "p2": "Zing het opnieuw: nog een keer vanaf het begin, nu het vers is (druk op R). Er staat bij hoe deze take ervoor staat, zoals ‘Deze keer 36 · je beste 58’ of ‘Je beste tot nu toe’, met de scorelijn van het nummer zodra het twee scores heeft",
+      "p3": "Het nummer waar je muziekapp naartoe ging, wachtend aan het begin: druk op Spatie om het af te spelen. Bij een geleerd nummer staat een reden om het te zingen, net als bij de nummers uit je bibliotheek eronder. Heeft OnKey het nog niet geleerd, zing dan mee terwijl OnKey het leert",
+      "p4": "Uit je bibliotheek: maximaal drie geleerde nummers, elk met een reden, zoals ‘Vorige keer scoorde je 62’, ‘Al 2 weken niet gezongen’, ‘Geleerd, nog niet gezongen’ of ‘Een van je favorieten’ (druk op 1, 2 of 3)",
+      "p5": "Esc sluit de kaart. In de minimodus staat het wachtende nummer op één regel met een afspeelknop",
+      "p6": "De kaart verschijnt alleen na een geleerd nummer dat je hebt gezongen en dat tot het einde is gespeeld. Bij een eerste keer afspelen gaat de muziek door naar het volgende nummer, zodat een playlist nog steeds in één keer wordt geleerd, en dat geldt ook voor nummers waarbij je niet meezong, nummers die je oversloeg en een nummer dat op herhalen staat",
+      "p7": "Het volgende nummer wordt gepauzeerd in Spotify en Apple Music als OnKey ze bedient. In YouTube zou de volgende video ook gepauzeerd moeten worden. Als OnKey alleen luistert, wordt het volgende nummer niet gepauzeerd: het speelt door, en de kaart verdwijnt meestal zodra OnKey het herkent",
+      "p8": "Zolang het venster van OnKey verborgen, geminimaliseerd of bedekt is, is er geen kaart: de muziek speelt door naar het volgende nummer, niet gepauzeerd en niet zachter gezet",
+      "p9": "Met crossfade aan in Spotify is er geen kaart: het volgende nummer begint voordat dit is afgelopen, en OnKey kapt geen nummer af dat je nog zingt",
+      "p10": "Als je een nummer dat je aan het zingen was pauzeert en op ‘Rond nu af’ drukt, verschijnt de kaart ook, met het aanbod om het volgende nummer van je muziekapp af te spelen",
+      "p11": "Wil je dat de muziek doorspeelt zoals voorheen, kies dan Instellingen → ‘Aan het einde van een nummer dat je hebt gezongen’ → ‘Speel door’"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Geen flard van het volgende nummer",
+      "summary": "Het volgende nummer pauzeren duurt even, waardoor de eerste noten te horen konden zijn voordat de pauze inging. Voor Spotify en Apple Music zet OnKey nu het volume van de muziekapp zelf omlaag tijdens de laatste halve seconde van het nummer dat je hebt gezongen.",
+      "p1": "Het volume wordt teruggezet in dezelfde stap die het volgende nummer aan het begin pauzeert",
+      "p2": "Het gaat om het volume van de muziekapp, niet dat van je Mac, en het gebeurt alleen als de kaart op het punt staat te verschijnen",
+      "p3": "Als het volgende nummer niet verschijnt, je pauzeert, terugspoelt of OnKey afsluit, wordt het volume op dat moment teruggezet. Is OnKey in die halve seconde gesloten, dan wordt het teruggezet zodra OnKey weer opent, tenzij je het intussen hebt veranderd",
+      "p4": "Niet voor YouTube: daar verandert het volume niet, dus het begin van de volgende video kan te horen zijn"
+    },
+    "learning-now-in-the-library": {
+      "title": "Nu aan het leren in de Bibliotheek",
+      "summary": "Nummers die OnKey aan het leren was, stonden tussen de kaarten van de Bibliotheek op de plek waar de sortering ze neerzette. Met elke sortering behalve Recent, met een filter of met een zoekopdracht zag je dus niet wat er werd geleerd. Nu hebben ze een eigen rij, ‘Nu aan het leren’, boven de kaarten.",
+      "p1": "De rij is er altijd, wat de sortering, de filters en de zoekopdracht ook zijn. Passen niet alle nummers in één rij, dan zegt ‘+N meer’ hoeveel er nog zijn",
+      "p2": "Eén voortgangsbalk per nummer: hij loopt vol terwijl het nummer voor het eerst speelt, gaat verder terwijl OnKey daarna aan het nummer werkt, en loopt nooit terug",
+      "p3": "Een klein pictogram laat zien wat er met het nummer gebeurt: balkjes die meebewegen met de muziek terwijl OnKey het hoort spelen, en een langzaam draaiend tandwiel terwijl OnKey eraan werkt",
+      "p4": "Met het menu ⋯ stop je het leren. Is een nummer geleerd, dan komt het bij de kaarten eronder"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Een vroeg opnieuw gestarte take wordt niet bewaard",
+      "summary": "Als je een nummer na een paar regels opnieuw startte, kreeg het stukje dat je had gezongen een score en kwam het in Geschiedenis, als lage score voor een nummer dat je nooit wilde afmaken.",
+      "p1": "Een geleerd nummer dat opnieuw wordt gestart voordat de helft is gespeeld: die take krijgt geen score en komt niet in Geschiedenis",
+      "p2": "Vanaf de helft krijgt de take een score en wordt hij bewaard, zoals voorheen",
+      "p3": "Een eerste keer afspelen die vroeg opnieuw wordt gestart: OnKey leert nog steeds van wat het hoorde, en er wordt geen take bewaard"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "De volgende tekstregel is groter",
+      "summary": "Op de pagina Zingen is de regel na de regel die wordt gezongen nu groter: halverwege tussen de oude grootte en de regel die je zingt. Zo lees je makkelijker vooruit."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Woorden in de songtekst lichten op tijd op",
+      "summary": "Bij sommige geleerde nummers lichtten de woorden van een regel te laat op, op twee plekken tegelijk, of allemaal in één keer. Elk woord licht nu op vanuit zijn eigen lettergrepen terwijl ze worden gezongen, bij veel meer nummers.",
+      "p1": "Een regel blijft staan tot het laatste woord is gezongen, in plaats van te worden vervangen voordat de laatste woorden oplichtten",
+      "p2": "Een opgelicht woord staat precies op zijn grijze kopie; eerst stond het iets naar rechts, waardoor volledig opgelichte woorden dubbel leken",
+      "p3": "Over 358 geleerde nummers ging het aandeel woorden dat binnen 0,3 seconde van het zingen oplicht van 86% naar 97%",
+      "p4": "Met dank aan altShiftDev, die de oorzaak vond en de oplossing instuurde"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Opnieuw beginnen speelt vanaf het begin",
+      "summary": "Als je in OnKey op opnieuw beginnen drukte terwijl het nummer gepauzeerd was, ging Spotify terug naar 0:00 maar bleef het gepauzeerd, en OnKey bleef de gepauzeerde take tonen en gaf die een minuut later een score.",
+      "p1": "Opnieuw beginnen gaat nu naar het begin van het nummer en speelt af, of het nu speelde of gepauzeerd was, in Spotify, Apple Music en YouTube",
+      "p2": "Als je in je muziekapp teruggaat naar het begin en die gepauzeerd laat, eindigt de take meteen in plaats van een minuut later"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Twee exemplaren van een nummer wisselen elkaar niet meer af",
+      "summary": "Als dezelfde opname twee keer in je bibliotheek staat, bijvoorbeeld een nummer en een edit ervan, kon OnKey midden in het nummer van het ene exemplaar naar het andere wisselen en weer terug, en elke keer eindigde je take. Dat kon gebeuren of OnKey je muziekapp nu bedient of alleen luistert.",
+      "p1": "OnKey blijft nu bij het exemplaar waarmee het begon tot het nummer verandert"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Geleerde nummers lopen sneller gelijk na een pauze",
       "summary": "Als OnKey een tijdje stil was geweest, kon het eerste nummer dat je afspeelde een seconde of twee voor de muziek uit beginnen. OnKey corrigeerde dat even later en draaide zijn eigen correctie daarna weer terug.",
       "p1": "De correctie blijft nu staan, zodat de songtekst en noten vaker binnen ongeveer een seconde gelijklopen",
       "p2": "Bij sommige nummers meldt de muziekapp eerst nog een plek die iets vooruitloopt; OnKey loopt dan na een paar seconden gelijk op basis van de muziek zelf"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Een nummer vroeg opnieuw starten begint het helemaal opnieuw",
+      "summary": "Als je een geleerd nummer in de eerste seconden opnieuw startte, merkte OnKey dat niet: de songtekst en noten liepen door vanaf waar ze waren terwijl de muziek opnieuw begon, en elke druk maakte het erger.",
+      "p1": "Start je na een paar seconden opnieuw, dan begint het nummer nu helemaal opnieuw en loopt alles meteen gelijk"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Een nummer blijft niet meer half geleerd hangen",

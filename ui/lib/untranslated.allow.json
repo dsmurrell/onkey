@@ -68,6 +68,11 @@
       "file": "components/ReportProblem.tsx",
       "text": "logs/",
       "why": "the folder's name inside the report's zip, not words"
+    },
+    {
+      "file": "components/EndCard.tsx",
+      "text": "R",
+      "why": "a key's name beside the button it presses (R sings it again, as R starts a song over elsewhere): not words"
     }
   ]
 }

@@ -92,7 +92,7 @@
     },
     "control": {
       "title": "Lascia che OnKey controlli",
-      "introMac": "Attivo di default: OnKey legge cosa sta suonando e a che punto è (posizioni esatte e istantanee), e può riprodurre, mettere in pausa, spostarsi e avviare brani. Nient’altro. macOS lo chiede una volta per ciascuna app.",
+      "introMac": "Attivo di default: OnKey legge cosa sta suonando e a che punto è (posizioni esatte e istantanee), e può riprodurre, mettere in pausa, spostarsi e avviare brani, e silenziare Spotify o Apple Music per un attimo alla fine di un brano che hai cantato. Nient’altro. macOS lo chiede una volta per ciascuna app.",
       "introPc": "Attivo di default: OnKey legge cosa sta suonando e a che punto è, e può riprodurre, mettere in pausa, spostarsi e avviare brani. Nient’altro.",
       "introAsking": "OnKey segue Spotify e Apple Music chiedendo direttamente a loro, quindi li controlla già.",
       "spotify": {
@@ -136,6 +136,13 @@
         "sub": "Da LRCLIB, una banca dati di testi gratuita e gestita dalla comunità.",
         "more": "Se disattivato, OnKey non chiede nulla a LRCLIB e canti solo con le note: la guida all’intonazione e il punteggio funzionano come sempre."
       }
+    },
+    "endOfSong": {
+      "title": "Alla fine di un brano che hai cantato",
+      "pause": "Metti in pausa e mostra cosa c’è dopo",
+      "keep": "Continua a riprodurre",
+      "pauseAbout": "Quando la tua app musicale passa al brano successivo, OnKey lo mette in pausa all’inizio e ti mostra il punteggio e cosa cantare dopo. I brani che non hai cantato e i primi ascolti proseguono come sempre.",
+      "keepAbout": "Il brano successivo parte subito, come nella tua app musicale."
     },
     "voice": {
       "title": "La tua voce",
@@ -799,7 +806,7 @@
       "title": "Lascia che OnKey segua Spotify e Apple Music",
       "recommended": "Consigliato",
       "why": "Così testi e note sono al punto giusto fin dal primo secondo, e OnKey può avviare e ricominciare i brani per te.",
-      "scope": "Può leggere cosa sta suonando e a che punto è, e riprodurre, mettere in pausa e spostarsi. Nient’altro. macOS lo chiede una volta per ciascuna app.",
+      "scope": "Può leggere cosa sta suonando e a che punto è, riprodurre, mettere in pausa e spostarsi, e silenziare l’app per un attimo alla fine di un brano che hai cantato. Nient’altro. macOS lo chiede una volta per ciascuna app.",
       "waitingMac": "In attesa di macOS. Se sta chiedendo di Spotify o Apple Music (la domanda può aprirsi dietro questa finestra), rispondi. Nessuna domanda? Vai avanti: macOS chiederà la prima volta che metti un brano lì.",
       "noAnswer": "macOS non ha ancora avuto risposta. Se la domanda è in vista, rispondi; altrimenti chiederà la prima volta che metti un brano lì.",
       "listenOnly": "Solo ascolto",
@@ -1244,6 +1251,10 @@
     "shownPartly": "{count} imparati in parte",
     "shownLearned": "{count} imparati",
     "partlyNote": "OnKey ha sentito solo una parte di questi. Fanne suonare uno fino alla fine e finisce di impararlo, poi passa in Tutti.",
+    "learningNow": {
+      "title": "Sta imparando ora",
+      "more": "+{count} in più"
+    },
     "noFavourites": "Tocca ♥ su un brano per tenerlo qui.",
     "none": {
       "partly": "Nessun brano imparato in parte: sono tutti pronti.",
@@ -1434,6 +1445,44 @@
     "singNamed": "Canta {name}",
     "starting": "Avvio…",
     "sing": "Canta"
+  },
+  "endCard": {
+    "title": "E adesso?",
+    "again": {
+      "sub": "Ancora una volta dall’inizio, finché è fresco.",
+      "standing": "Stavolta {score} · il tuo migliore {best}",
+      "best": "Il tuo migliore finora",
+      "first": "Il tuo primo punteggio su questo brano"
+    },
+    "score": {
+      "best": "migliore {score}",
+      "last": "l’ultima volta {score}",
+      "newBest": "nuovo record"
+    },
+    "discover": {
+      "title": "Scopri qualcosa di nuovo",
+      "sub": "Nuovo per OnKey: canta mentre lo impara, e la prossima volta vedrai arrivare ogni nota.",
+      "button": "Riproducilo",
+      "playing": "Sta già suonando: canta"
+    },
+    "upNext": {
+      "title": "A seguire",
+      "sub": "Imparato: le note sono pronte."
+    },
+    "skip": {
+      "sub": "Scopri cosa suona dopo {app}: se è nuovo per OnKey, canta mentre lo impara.",
+      "button": "Riproduci il brano successivo in {app}"
+    },
+    "library": {
+      "title": "Dalla tua libreria",
+      "practise": "L’ultima volta hai fatto {score}",
+      "days": "Non lo canti da {count, plural, one {{count} giorno} other {{count} giorni}}",
+      "weeks": "Non lo canti da {count, plural, one {{count} settimana} other {{count} settimane}}",
+      "months": "Non lo canti da {count, plural, one {{count} mese} other {{count} mesi}}",
+      "never": "Imparato, non ancora cantato",
+      "favourite": "Uno dei tuoi preferiti",
+      "none": "Man mano che OnKey impara altri brani, qui compaiono idee su cosa cantare dopo."
+    }
   },
   "trend": {
     "legend": "{unit, select, play {Linea: la tua media su {avg} ascolti · punti: ogni ascolto} other {Linea: la tua media su {avg} esibizioni · punti: ogni esibizione}}",

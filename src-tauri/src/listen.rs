@@ -95,6 +95,10 @@ const NEAR_END_S: f64 = 3.0;
 /// another recording of the song playing, this close to the clock (s), is the same song
 const ALIAS_S: f64 = 3.0;
 
+/// another song learned here, found by its signature this close to the clock (s), is another entry of the recording
+/// playing (a different song was named after this one had played 2.4 s or more, and is that far from its clock)
+const TWIN_S: f64 = 1.0;
+
 /// Two tracks that are the same song (as far as following it goes): the same artist, and titles that share most
 /// words once versions and features are left out ("Somewhere Over the Rainbow" and "Over the Rainbow / What a
 /// Wonderful World", "Shallow" and "Shallow - Radio Edit").
@@ -789,9 +793,14 @@ impl Listener {
                 self.next_verify = t + verify_every(c.by);
                 // another recording of this song (a single and its album version, or a medley of it) that Shazam
                 // names by turns: the same song, where its place agrees with the clock
-                if let Some(m) = other.as_ref().filter(|m| m.track.id != c.track.id && same_song(&m.track, &c.track) && (pos - c.pos).abs() <= ALIAS_S) {
-                    self.notes.push((t, format!("Shazam names {} ({}) at {pos:.1} s: another recording of {} (clock {:.1} s), kept as it is",
-                                                m.track.name, m.track.id, c.track.name, c.pos)));
+                // ...and another song learned here, whatever it's called, that the catalog on this Mac finds right
+                // where the clock is: the same recording, learned under two entries (live, 4 Dec: Take On Me - MTV
+                // Unplugged and a second catalogue entry of it, "… / Edit"). Its places are exact, and a song that
+                // really is another one isn't at the clock's place: it started after this one was named
+                if let Some(m) = other.as_ref().filter(|m| m.track.id != c.track.id
+                        && ((same_song(&m.track, &c.track) && (pos - c.pos).abs() <= ALIAS_S) || (m.by != "shazam" && (pos - c.pos).abs() <= TWIN_S))) {
+                    self.notes.push((t, format!("{} names {} ({}) at {pos:.1} s: another recording of {} (clock {:.1} s), kept as it is",
+                                                if m.by == "shazam" { "Shazam" } else { "the catalog here" }, m.track.name, m.track.id, c.track.name, c.pos)));
                     self.suspect = None;
                     return;
                 }
@@ -1432,11 +1441,13 @@ pub fn follow() -> Option<State> {
     if away {
         return None;
     }
+    // (is the song's name listening's, not the music app's own word?)
+    let mut heard = false;
     let st = match app {
         Some(st) => Some(known_here(st)),
         // the music app didn't answer: listening's word, else (for a few seconds, while it still sounds) the app's
         // last, run on
-        None => state().or_else(|| {
+        None => state().inspect(|_| heard = true).or_else(|| {
             let held = APP_SAID.lock().unwrap().as_ref().filter(|_| !ignored && music_app && now.is_some() && crate::source::controllable(src.unwrap()))
                 .and_then(|(s, t)| app_held(s, t.elapsed().as_secs_f64()));
             if held.is_some() {
@@ -1448,9 +1459,21 @@ pub fn follow() -> Option<State> {
     // the same song from the other source (the app didn't answer once, and listening said what plays, by its
     // ISRC; or back): it stays the song it was, its id, name and cover, so its take carries on and the window
     // shows no other release; only where its place comes from changes
-    static LAST: Mutex<Option<Track>> = Mutex::new(None);
+    // (also another entry of the same recording, named by listening where the song followed is: see `as_followed`)
+    static LAST: Mutex<Option<Followed>> = Mutex::new(None);
     let st = st.map(|mut s| {
-        s.track = as_followed(&mut LAST.lock().unwrap(), s.track);
+        let named = s.track.clone();
+        s.track = as_followed(&mut LAST.lock().unwrap(), s.track, s.position, s.playing, heard, start_clock());
+        if s.track.id != named.id && !crate::store::same_title(&s.track, &named) {
+            static SAID: Mutex<Option<(String, String)>> = Mutex::new(None);
+            let pair = (named.id.clone(), s.track.id.clone());
+            let mut said = SAID.lock().unwrap();
+            if said.as_ref() != Some(&pair) {
+                crate::engine::log(&format!("listening names {} ({}) at {:.1} s, where {} is: the same recording under another entry, still followed as {}",
+                                            named.name, named.id, s.position, s.track.name, s.track.name));
+                *said = Some(pair);
+            }
+        }
         s
     });
     // a YouTube song being followed keeps its browser listened to
@@ -1498,16 +1521,46 @@ pub fn app_held(said: &State, ago: f64) -> Option<State> {
     (ago <= APP_HOLD_S).then(|| State { position: said.position + if said.playing { ago } else { 0.0 }, ..said.clone() })
 }
 
-/// `t` as the song followed so far, when it's that song under another id (the music app's, or listening's ISRC):
-/// the same artist and title. Otherwise `t`, followed from now on.
-pub fn as_followed(last: &mut Option<Track>, t: Track) -> Track {
-    match last.as_ref() {
-        Some(l) if l.id != t.id && crate::store::same_title(l, &t) => l.clone(),
-        _ => {
-            *last = Some(t.clone());
-            t
-        }
-    }
+/// The song `follow` followed last: where it was (song s, as said then), when (s on a steady clock) and whether
+/// it played.
+#[derive(Debug, Clone)]
+pub struct Followed {
+    pub track: Track,
+    pub pos: f64,
+    pub at: f64,
+    pub playing: bool,
+}
+
+/// Listening naming another song this close (s) to where the song followed is names the same recording (the
+/// music app's position runs up to a second ahead of the sound; a song that really is another one was named
+/// after the one before played for 2.4 s at least, and is that far from its clock, or minutes)
+pub const SAME_PLACE_S: f64 = 2.0;
+
+/// ...if the song followed was last said this short a time ago (s)
+pub const SAME_PLACE_AGE_S: f64 = 3.0;
+
+/// `t` (said at `pos`, at time `now`) as the song followed so far, when it's that song under another id:
+///   - the same artist and title (the music app's id, or listening's ISRC), or
+///   - named by listening (`heard`: not the music app's own word) at the place the song followed is at: another
+///     entry of the same recording (live, 4 Dec: "Take On Me - MTV Unplugged" and a second catalogue entry of it,
+///     "… / Edit", both learned. Spotify said the one, listening's catalog named the other, and each poll Spotify
+///     didn't answer ended the take and started one of the other entry, then back within a second). A different
+///     song isn't at the same place, and a song the music app itself names is always taken as it says.
+/// Otherwise `t`, followed from now on.
+pub fn as_followed(last: &mut Option<Followed>, t: Track, pos: f64, playing: bool, heard: bool, now: f64) -> Track {
+    let same = last.as_ref().is_some_and(|l| l.track.id != t.id && (crate::store::same_title(&l.track, &t) || {
+        let there = l.pos + if l.playing { now - l.at } else { 0.0 };
+        heard && now - l.at <= SAME_PLACE_AGE_S && (pos - there).abs() <= SAME_PLACE_S
+            // (the entry followed has that place: one that's shorter, over, gives way)
+            && (l.track.duration <= 0.0 || pos < l.track.duration)
+            && !crate::demo::is_demo(&l.track.id) && !crate::demo::is_demo(&t.id)
+    }));
+    let track = match last.as_ref() {
+        Some(l) if same => l.track.clone(),
+        _ => t,
+    };
+    *last = Some(Followed { track: track.clone(), pos, at: now, playing });
+    track
 }
 
 /// OnKey asked the music app to play a song (its own id there), at this time (s): until the app really plays it
@@ -2265,17 +2318,91 @@ mod tests {
     }
 
     #[test]
+    fn another_entry_of_the_recording_named_at_the_clock_doesnt_change_the_song() {
+        // live, 4 Dec: Take On Me - MTV Unplugged learned under two entries (the second one Shazam's "… / Edit" of
+        // it). The catalog here answers with either; nothing in the names need say they're one song. Listen only
+        fn twin(p: &Play, pos: f64, n: usize) -> Option<(&'static str, &'static str, f64)> {
+            if p.id == "cat:full" && n > 4 { Some(("cat:edit", "MTV Unplugged / Edit", pos)) } else { Some((p.id, p.name, pos)) }
+        }
+        let mut r = Radio::new(vec![song(0.0, "cat:full", "Take On Me", 254.0), song(90.0, "cat:other", "Crying in the Rain", 260.0)]);
+        r.quirk = twin;
+        assert!(!same_song(&Track { name: "Take On Me".into(), artist: "A".into(), ..Default::default() },
+                           &Track { name: "MTV Unplugged / Edit".into(), artist: "A".into(), ..Default::default() }));
+        let x = r.audio(120.0);
+        let mut l = Listener::new();
+        listen_to(&mut l, &mut r, &x[..80 * SR], 0.05, |_, _| {});
+        // every check from the fifth answer on names the other entry, at the clock's place: still the song it was
+        assert!(r.n > 10, "{} answers", r.n);
+        assert_eq!(l.events.iter().filter(|(_, e)| matches!(e, Event::Started { .. } | Event::Changed { .. } | Event::Lost | Event::Jumped { .. })).count(), 1, "{:?}", l.events);
+        let c = l.now().unwrap();
+        assert_eq!(c.track.id, "cat:full");
+        assert!((c.pos - 80.0).abs() < 0.3, "{}", c.pos);
+        assert!(l.notes.iter().any(|(_, n)| n.contains("another recording of Take On Me")), "{:?}", l.notes);
+        // a different song then starts (no gap): named somewhere else than the clock, it is the song now
+        listen_to(&mut l, &mut r, &x[80 * SR..], 0.05, |_, _| {});
+        let c = l.now().unwrap();
+        assert_eq!(c.track.id, "cat:other", "{:?}", l.events);
+        assert!((c.pos - 30.0).abs() < 0.3, "{}", c.pos);
+    }
+
+    #[test]
     fn a_song_from_the_other_source_stays_the_song_followed() {
         // Spotify didn't answer once mid-song (a lone -1743): listening said what plays, by ISRC, then Spotify again.
         // One song throughout (its take carries on, no other release's cover); a new song is taken as it comes
         let t = |id: &str, name: &str, art: &str| Track { id: id.into(), name: name.into(), artist: "ABBA".into(), art: Some(art.into()), ..Default::default() };
         let spotify = t("spotify:track:6zk4", "When I Kissed The Teacher", "spotify-cover");
         let mut last = None;
-        assert_eq!(as_followed(&mut last, spotify.clone()).id, spotify.id);
-        let heard = as_followed(&mut last, t("isrc:SEAYD7601010", "When I Kissed the Teacher", "compilation-cover"));
+        assert_eq!(as_followed(&mut last, spotify.clone(), 60.0, true, false, 0.0).id, spotify.id);
+        let heard = as_followed(&mut last, t("isrc:SEAYD7601010", "When I Kissed the Teacher", "compilation-cover"), 60.0, true, true, 0.4);
         assert_eq!((heard.id.as_str(), heard.art.as_deref()), (spotify.id.as_str(), Some("spotify-cover")));
-        assert_eq!(as_followed(&mut last, spotify.clone()).id, spotify.id);
-        assert_eq!(as_followed(&mut last, t("spotify:track:dq", "Dancing Queen", "dq")).id, "spotify:track:dq");
+        assert_eq!(as_followed(&mut last, spotify.clone(), 61.3, true, false, 0.8).id, spotify.id);
+        assert_eq!(as_followed(&mut last, t("spotify:track:dq", "Dancing Queen", "dq"), 0.3, true, false, 1.2).id, "spotify:track:dq");
+    }
+
+    #[test]
+    fn another_entry_of_the_recording_heard_at_the_same_place_stays_the_song_followed() {
+        // live, 4 Dec: two entries of one recording learned; Spotify says the one, listening's catalog the other
+        let t = |id: &str, name: &str, d: f64| Track { id: id.into(), name: name.into(), artist: "a-ha".into(), duration: d, ..Default::default() };
+        let (full, edit) = (t("spotify:track:7htt", "Take On Me - MTV Unplugged", 254.0), t("spotify:track:2MQv", "Take On Me - MTV Unplugged / Edit", 222.8));
+        assert!(!crate::store::same_title(&full, &edit));
+        // Spotify says the full one; it doesn't answer once, and listening names the edit where the song is: one song
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.6, true, false, 10.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.5, true, true, 10.4).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.9, true, true, 10.8).id, full.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 101.8, true, false, 11.2).id, full.id);
+        // ...for as long as Spotify doesn't answer, and while the song is paused
+        for k in 0..100 {
+            assert_eq!(as_followed(&mut last, edit.clone(), 101.4 + 0.4 * k as f64, true, true, 11.6 + 0.4 * k as f64).id, full.id);
+        }
+        assert_eq!(as_followed(&mut last, edit.clone(), 141.0, false, true, 52.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 141.0, false, true, 54.0).id, full.id);
+        // listen only: listening itself changes to the other entry, at the same place
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, edit.clone(), 50.0, true, true, 0.0).id, edit.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 50.2, true, true, 0.15).id, edit.id);
+        // past the end of the entry followed (the edit is shorter): the other entry's from there
+        assert_eq!(as_followed(&mut last, edit.clone(), 222.0, true, true, 172.0).id, edit.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 223.5, true, true, 173.4).id, full.id);
+
+        // another song is another song: named by listening somewhere else in it (a switch mid-song, autoplay)...
+        let other = t("spotify:track:hunting", "Hunting High and Low", 225.0);
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.0, true, true, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 4.0, true, true, 0.4).id, other.id);
+        // ...or, skipped to as soon as the first was named (2.4 s of it), by the time it's named itself
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 5.4, true, true, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 3.0, true, true, 0.15).id, other.id);
+        // ...or said by the music app itself, wherever it is (the next song at the same place: yours to choose)
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 0.4, true, false, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 0.2, true, false, 0.4).id, other.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 0.6, true, false, 0.8).id, edit.id);
+        // ...or heard long after the song followed was last said (nothing followed meanwhile)
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.0, false, false, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.0, true, true, 30.0).id, edit.id);
     }
 
     #[test]

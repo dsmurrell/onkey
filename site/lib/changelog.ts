@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.4", date: "2026-12-05" },
   { version: "0.3.3", date: "2026-12-03" },
   { version: "0.3.2", date: "2026-12-01" },
   { version: "0.3.1", date: "2026-11-11" },
@@ -43,6 +44,14 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "what-to-sing-next", date: "2026-12-04", version: "0.3.4", kind: "new" },
+  { id: "no-blip-of-the-next-song", date: "2026-12-04", version: "0.3.4", kind: "new" },
+  { id: "learning-now-in-the-library", date: "2026-12-05", version: "0.3.4", kind: "new" },
+  { id: "a-take-restarted-early-is-not-kept", date: "2026-12-04", version: "0.3.4", kind: "better" },
+  { id: "the-next-lyric-line-is-larger", date: "2026-12-05", version: "0.3.4", kind: "better" },
+  { id: "lyric-words-light-up-on-time", date: "2026-12-04", version: "0.3.4", kind: "fix" },
+  { id: "restart-plays-from-the-top", date: "2026-12-04", version: "0.3.4", kind: "fix" },
+  { id: "two-copies-of-a-song-no-longer-swap", date: "2026-12-04", version: "0.3.4", kind: "fix" },
   { id: "restarting-a-song-early-starts-it-afresh", date: "2026-12-03", version: "0.3.3", kind: "fix" },
   { id: "learned-songs-line-up-sooner-after-a-break", date: "2026-12-03", version: "0.3.3", kind: "better" },
   { id: "a-song-no-longer-gets-stuck-half-learned", date: "2026-12-03", version: "0.3.3", kind: "fix" },

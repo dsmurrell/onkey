@@ -49,6 +49,6 @@
   "infoPlist": {
     "NSMicrophoneUsageDescription": "OnKey nghe bạn hát để cho biết bạn đang đúng tông đến đâu. Bản ghi giọng hát của bạn chỉ lưu trên máy Mac này.",
     "NSAudioCaptureUsageDescription": "OnKey nghe nhạc đang phát trên máy Mac để học giai điệu của ca sĩ. OnKey không bao giờ lưu hay gửi bản nhạc đi. Ở chế độ nghe, chỉ một mã nhận dạng ngắn của bản nhạc (không phải âm thanh) được gửi tới Shazam của Apple để tìm tên bài hát.",
-    "NSAppleEventsUsageDescription": "OnKey hỏi Spotify, Nhạc hoặc trình duyệt của bạn (cho YouTube) xem bài nào đang phát, và điều khiển phát nhạc khi bạn nhấn phát, chuyển bài hay hát lại từ đầu."
+    "NSAppleEventsUsageDescription": "OnKey hỏi Spotify, Nhạc hoặc trình duyệt của bạn (cho YouTube) xem bài nào đang phát, và điều khiển phát nhạc khi bạn nhấn phát, chuyển bài hay hát lại từ đầu, cũng như tắt tiếng Spotify hoặc Nhạc trong chốc lát khi hết một bài bạn vừa hát."
   }
 }

@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-4": {
+      "note": "Khi bạn hát hết một bài, OnKey tạm dừng bài tiếp rồi hiện điểm số của bạn và gợi ý hát gì tiếp. Thư viện cho biết những bài nào đang được học."
+    },
     "0-3-3": {
       "note": "Bài đã học khớp sớm hơn sau một lúc nghỉ, phát lại từ đầu khi bài vừa bắt đầu đã hoạt động đúng, và bài không còn bị kẹt ở trạng thái học dở."
     },
@@ -36,16 +39,77 @@
     }
   },
   "entries": {
-    "restarting-a-song-early-starts-it-afresh": {
-      "title": "Phát lại sớm sẽ bắt đầu bài lại từ đầu",
-      "summary": "Trước đây, khi bạn phát lại một bài đã học trong vài giây đầu, OnKey không nhận ra: lời và nốt vẫn chạy tiếp từ chỗ cũ trong khi nhạc bắt đầu lại, và mỗi lần nhấn lại làm tệ hơn.",
-      "p1": "Giờ phát lại sau vài giây sẽ bắt đầu bài lại từ đầu, khớp ngay lập tức"
+    "what-to-sing-next": {
+      "title": "Hát gì tiếp theo",
+      "summary": "Trước đây, khi hết một bài, ứng dụng nhạc chuyển ngay sang bài tiếp và đó là bài bạn hát tiếp. Giờ, sau khi một bài đã học mà bạn vừa hát phát đến hết, OnKey tạm dừng bài tiếp ngay từ đầu và trang Hát hiện điểm số của bạn cùng gợi ý hát gì tiếp.",
+      "p1": "Dưới điểm của bạn: điểm cao nhất của bạn với bài đó và điểm lần trước, chẳng hạn “cao nhất 58 · lần trước 45”. Điểm cao nhất mới có màu xanh lá và ghi “kỷ lục mới”",
+      "p2": "Hát lại: hát lại từ đầu, khi bài còn mới trong đầu (nhấn R). Mục này cho biết lượt hát này đứng ở đâu, chẳng hạn “Lần này 36 · cao nhất của bạn 58” hoặc “Điểm cao nhất của bạn từ trước đến nay”, kèm đường điểm của bài khi bài đã có hai điểm",
+      "p3": "Bài mà ứng dụng nhạc vừa chuyển sang, đang chờ ở đầu bài: nhấn Dấu cách để phát. Bài đã học có kèm một lý do để hát, giống các bài từ thư viện bên dưới. Nếu OnKey chưa học bài đó, hãy hát theo trong lúc OnKey học",
+      "p4": "Từ thư viện của bạn: tối đa ba bài đã học, mỗi bài kèm một lý do, chẳng hạn “Lần trước bạn được 62 điểm”, “Chưa hát 2 tuần rồi”, “Đã học xong, chưa hát lần nào” hoặc “Một bài bạn yêu thích” (nhấn 1, 2 hoặc 3)",
+      "p5": "Esc đóng thẻ. Ở chế độ thu nhỏ, bài đang chờ hiện trên một dòng kèm nút phát",
+      "p6": "Thẻ chỉ hiện sau một bài đã học mà bạn đã hát và đã phát đến hết. Lần phát đầu vẫn chuyển tiếp sang bài sau, nên cả danh sách phát vẫn được học liền một mạch; những bài bạn không hát theo, những bài bạn bỏ qua và bài đặt lặp lại cũng vậy",
+      "p7": "Bài tiếp được tạm dừng trong Spotify và Apple Music khi OnKey điều khiển các ứng dụng này. Trong YouTube, về nguyên tắc video tiếp theo cũng được tạm dừng. Khi OnKey chỉ nghe, bài tiếp không bị tạm dừng: bài vẫn phát tiếp, và thẻ thường biến mất khi OnKey nhận ra bài đó",
+      "p8": "Khi cửa sổ OnKey đang ẩn, thu nhỏ hoặc bị che thì không có thẻ: nhạc phát tiếp sang bài sau, không tạm dừng và không vặn nhỏ",
+      "p9": "Khi bật chuyển bài mượt (Crossfade) trong Spotify thì không có thẻ: bài tiếp bắt đầu trước khi bài này kết thúc, và OnKey sẽ không cắt ngang bài bạn còn đang hát",
+      "p10": "Nếu bạn tạm dừng một bài đang hát rồi nhấn “Kết thúc ngay”, thẻ cũng hiện và đề nghị phát bài tiếp của ứng dụng nhạc",
+      "p11": "Để nhạc phát tiếp như trước, chọn Cài đặt → “Khi hết một bài bạn vừa hát” → “Phát tiếp”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Không còn lọt tiếng bài tiếp",
+      "summary": "Tạm dừng bài tiếp mất một chút thời gian, nên có thể nghe thấy mấy nốt đầu của bài đó trước khi lệnh tạm dừng kịp có tác dụng. Với Spotify và Apple Music, giờ OnKey vặn nhỏ âm lượng của chính ứng dụng nhạc trong nửa giây cuối của bài bạn vừa hát.",
+      "p1": "Âm lượng được trả lại trong cùng bước tạm dừng bài tiếp ở đầu bài",
+      "p2": "Đó là âm lượng của ứng dụng nhạc, không phải của máy Mac, và chỉ xảy ra khi thẻ sắp hiện",
+      "p3": "Nếu bài tiếp không xuất hiện, hoặc bạn tạm dừng, tua lại hay thoát OnKey, âm lượng được trả lại ngay lúc đó. Nếu OnKey bị đóng trong nửa giây ấy, âm lượng được trả lại vào lần mở OnKey kế tiếp, trừ khi bạn đã đổi âm lượng từ lúc đó",
+      "p4": "Không áp dụng cho YouTube: âm lượng của YouTube không bị thay đổi, nên có thể nghe thấy đoạn đầu của video tiếp theo"
+    },
+    "learning-now-in-the-library": {
+      "title": "Đang học lúc này trong Thư viện",
+      "summary": "Trước đây, các bài đang học nằm lẫn giữa các thẻ của Thư viện, ở chỗ nào là tùy cách sắp xếp, nên với mọi cách sắp xếp trừ Gần đây, hoặc khi dùng bộ lọc hay tìm kiếm, bạn không thấy được bài nào đang được học. Giờ chúng có một hàng riêng, “Đang học lúc này”, phía trên các thẻ.",
+      "p1": "Hàng này luôn hiện, bất kể cách sắp xếp, bộ lọc và tìm kiếm. Khi có nhiều bài hơn số bài vừa một hàng, “+N bài nữa” cho biết còn bao nhiêu",
+      "p2": "Mỗi bài một thanh tiến trình: thanh đầy dần khi bài phát lần đầu, tiếp tục chạy trong lúc OnKey xử lý bài sau đó, và không bao giờ lùi lại",
+      "p3": "Một biểu tượng nhỏ cho biết bài đang làm gì: các thanh chuyển động theo nhạc khi OnKey nghe bài phát, và một bánh răng quay chậm khi OnKey xử lý bài",
+      "p4": "Menu ⋯ dừng việc học. Khi một bài đã học xong, bài đó nhập vào các thẻ bên dưới"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Lượt hát bị phát lại từ đầu sớm thì không được lưu",
+      "summary": "Trước đây, khi bạn phát lại một bài từ đầu sau vài câu hát, OnKey chấm điểm đoạn bạn đã hát và đưa vào Lịch sử, thành một điểm thấp cho bài bạn chưa bao giờ định hát hết.",
+      "p1": "Bài đã học bị phát lại từ đầu khi chưa phát được nửa bài: lượt hát đó không được chấm điểm và không vào Lịch sử",
+      "p2": "Từ nửa bài trở đi, lượt hát vẫn được chấm điểm và lưu như trước",
+      "p3": "Lần phát đầu bị phát lại từ đầu sớm: OnKey vẫn học từ những gì đã nghe, và không lượt hát nào được lưu"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Dòng lời tiếp theo to hơn",
+      "summary": "Trên trang Hát, dòng ngay sau dòng đang hát giờ to hơn, ở khoảng giữa cỡ cũ và dòng bạn đang hát, nên dễ đọc trước hơn."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Từng chữ trong lời sáng lên đúng lúc",
+      "summary": "Ở một số bài đã học, các chữ trong một câu sáng lên muộn, sáng ở hai chỗ cùng lúc hoặc sáng cả câu một lượt. Giờ mỗi chữ sáng lên theo chính các âm tiết của nó khi được hát, ở nhiều bài hơn hẳn.",
+      "p1": "Một câu ở lại cho đến khi chữ cuối được hát xong, thay vì bị thay trước khi mấy chữ cuối kịp sáng",
+      "p2": "Chữ đã sáng nằm đúng trên bản màu xám của nó; trước đây nó lệch sang phải một chút, nên chữ sáng hết trông như bị nhân đôi",
+      "p3": "Trên 358 bài đã học, số chữ sáng lên trong vòng 0,3 giây kể từ lúc được hát tăng từ 86% lên 97%",
+      "p4": "Cảm ơn altShiftDev đã tìm ra nguyên nhân và gửi bản sửa"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Phát lại sẽ phát từ đầu bài",
+      "summary": "Trước đây, nhấn phát lại từ đầu trong OnKey khi bài đang tạm dừng sẽ đưa Spotify về 0:00 nhưng vẫn để tạm dừng, còn OnKey tiếp tục hiện lượt hát đang tạm dừng rồi một phút sau mới chấm điểm.",
+      "p1": "Giờ phát lại sẽ về đầu bài và phát, dù bài đang phát hay đang tạm dừng, trong Spotify, Apple Music và YouTube",
+      "p2": "Nếu bạn quay về đầu bài trong ứng dụng nhạc và để tạm dừng, lượt hát kết thúc ngay thay vì một phút sau"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Hai bản của cùng một bài không còn đổi qua lại",
+      "summary": "Khi cùng một bản thu có hai lần trong thư viện của bạn, ví dụ một bài và một bản biên tập của nó, OnKey có thể đổi từ bản này sang bản kia rồi đổi lại giữa bài, mỗi lần như vậy lại kết thúc lượt hát của bạn. Chuyện này có thể xảy ra dù OnKey điều khiển ứng dụng nhạc hay chỉ nghe.",
+      "p1": "Giờ OnKey giữ nguyên bản đã bắt đầu cho đến khi bài đổi"
     },
     "learned-songs-line-up-sooner-after-a-break": {
       "title": "Bài đã học khớp sớm hơn sau một lúc nghỉ",
       "summary": "Khi OnKey đã im một lúc, bài đầu tiên bạn phát có thể bắt đầu sớm hơn nhạc một hai giây. OnKey sửa lại ngay sau đó, rồi lại tự bỏ chỗ sửa của mình.",
       "p1": "Giờ chỗ sửa được giữ lại, nên lời và nốt khớp trong khoảng một giây thường xuyên hơn",
       "p2": "Ở một số bài, ứng dụng nhạc lúc đầu vẫn báo vị trí hơi sớm; khi đó OnKey khớp theo chính tiếng nhạc, sau vài giây"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Phát lại sớm sẽ bắt đầu bài lại từ đầu",
+      "summary": "Trước đây, khi bạn phát lại một bài đã học trong vài giây đầu, OnKey không nhận ra: lời và nốt vẫn chạy tiếp từ chỗ cũ trong khi nhạc bắt đầu lại, và mỗi lần nhấn lại làm tệ hơn.",
+      "p1": "Giờ phát lại sau vài giây sẽ bắt đầu bài lại từ đầu, khớp ngay lập tức"
     },
     "a-song-no-longer-gets-stuck-half-learned": {
       "title": "Bài hát không còn bị kẹt ở trạng thái học dở",
