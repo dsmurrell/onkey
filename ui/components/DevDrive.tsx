@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { listen } from "@tauri-apps/api/event";
-import { useDevTools } from "@/components/Dev";
+import { useDevBuild } from "@/components/Dev";
 import { driveHref, type DriveEvent } from "@/lib/devDrive";
 
 /** Development tools only (nothing shows): "Play with the song" driven without a click, for a coding agent testing it
@@ -10,7 +10,7 @@ import { driveHref, type DriveEvent } from "@/lib/devDrive";
  *  "Play with the song" from the place asked through the button's own code (app/take/page.tsx); a stop is passed
  *  to the take page as "onkey-dev-along-stop", which presses Stop. */
 export default function DevDrive() {
-  const on = useDevTools();
+  const on = useDevBuild();   // (works with the tools hidden: nothing shows)
   const router = useRouter();
   useEffect(() => {
     if (!on) return;

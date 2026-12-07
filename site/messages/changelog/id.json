@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-5": {
+      "note": "“Selesai sekarang” langsung menampilkan skor Anda, take yang mungkin bukan Anda disisihkan, dan banyak perbaikan dari peninjauan menyeluruh atas aplikasi."
+    },
     "0-3-4": {
       "note": "Setelah Anda menyanyikan sebuah lagu sampai habis, OnKey menjeda lagu berikutnya dan menampilkan skor Anda serta apa yang bisa dinyanyikan berikutnya. Pustaka menampilkan lagu mana yang sedang dipelajari."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "“Selesai sekarang” kini langsung menampilkan skor Anda",
+      "summary": "Dulu, menekan “Selesai sekarang” pada lagu yang sudah dipelajari menampilkan daftar lama “Sesi selesai”, dan kartu “Selanjutnya apa?” baru muncul kalau lagu diputar sampai habis. Kini kartu itu langsung muncul.",
+      "p1": "“Selesai sekarang” pada lagu yang sudah dipelajari dan Anda nyanyikan: kartu “Selanjutnya apa?” langsung terbuka dengan skor Anda, di atas lagu yang terus diputar",
+      "p2": "“Nyanyikan lagi” mengulang lagu dari awal di tempat selama aplikasi musik Anda masih di lagu itu",
+      "p3": "Layar lama “Sesi selesai” sudah tidak ada: kini hanya ada satu layar akhir"
+    },
+    "maybe-not-you": {
+      "title": "Mungkin bukan Anda",
+      "summary": "Lagu yang dibiarkan diputar saat orang-orang mengobrol bisa dinilai seolah-olah Anda menyanyikannya, dan skor itu bisa menjadi skor terbaik Anda. Kini OnKey menyisihkan take seperti itu.",
+      "p1": "Take yang OnKey tidak yakin berasal dari Anda tetap disimpan dan ditandai “Mungkin bukan Anda” di Riwayat, pada take itu dan pada kartu akhir lagu",
+      "p2": "Take itu tidak dihitung untuk skor terbaik, rentang suara atau Pudarkan panduan, dan tidak pernah disebut terbaik baru",
+      "p3": "“Itu saya” membuatnya dihitung sejak saat itu. “Hapus” menghapusnya, setelah bertanya dulu"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Kartu akhir lagu tidak lagi memindahkan Anda",
+      "summary": "Dulu, saat lagu yang Anda nyanyikan berakhir ketika Anda berada di Pustaka, Riwayat atau Pengaturan, jendela melompat ke halaman Nyanyi untuk kartu “Selanjutnya apa?”.",
+      "p1": "Anda tetap di tempat: bilah kecil di bagian bawah menampilkan skor Anda dan lagunya, dengan tombol “Selanjutnya apa?” yang membuka kartu",
+      "p2": "× pada bilah menutup kartu"
+    },
+    "live-score-then-your-score": {
+      "title": "Skor langsung, lalu skor Anda",
+      "summary": "Angka di kanan atas saat Anda bernyanyi adalah perkiraan, dan skor yang Anda dapat setelahnya bisa berbeda. Kini tertulis skor mana yang sedang Anda lihat.",
+      "p1": "Saat Anda bernyanyi, labelnya “Skor langsung”",
+      "p2": "Setelah putaran itu dinilai, yang tampil adalah skor putaran itu sendiri"
+    },
+    "a-steadier-tuner": {
+      "title": "Tuner yang lebih stabil",
+      "summary": "Nama not di Tuner bisa berkedip di antara dua nama, atau melompat satu oktaf sesaat.",
+      "p1": "Di dekat titik tengah antara dua not, nama bertahan pada not yang sedang ditampilkan",
+      "p2": "Sesaat yang terbaca meleset satu oktaf tidak lagi mengubah oktaf yang ditampilkan"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Periksa Pembaruan di menu",
+      "summary": "Memeriksa versi baru hanya bisa dilakukan di Pengaturan, dan tombol “Periksa sekarang” di sana kadang tidak berbuat apa-apa.",
+      "p1": "Menu OnKey → “Periksa Pembaruan…” menjalankan pemeriksaan dan menampilkan hasilnya di Pengaturan",
+      "p2": "“Periksa sekarang” di Pengaturan berfungsi lagi"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Jendela OnKey terbuka lebih cepat: tidak lagi menunggu seluruh pustaka saat dibuka",
+      "p2": "Pengingat untuk mengistirahatkan suara muncul setelah sekitar 20 menit bernyanyi, dan lagu yang sedang dipelajari tidak lagi dihitung sebagai bernyanyi",
+      "p3": "Headphone yang disambungkan di tengah lagu mematikan peredam gema, sama seperti di awal lagu",
+      "p4": "Membangunkan Mac saat lagu dijeda tidak lagi membuat sisa take bergeser terlambat",
+      "p5": "Baris lirik dengan kurung tutup yang nyasar tidak lagi kehilangan kata-kata setelahnya",
+      "p6": "Garis Anda pada grafik take digambar melewati jeda saat penyanyi beristirahat",
+      "p7": "Kartu Pustaka ikut menghitung take yang tersimpan dengan id lain lagu itu, sehingga jumlah putaran dan skor terbaiknya lengkap",
+      "p8": "Dialog mengambil alih keyboard: Tab tetap di dalam dialog, dan fokus kembali ke tempat semula saat dialog ditutup",
+      "p9": "Teks yang diketik di Kirim masukan atau Laporkan masalah tetap ada jika dialog tertutup karena klik yang tidak disengaja",
+      "p10": "Penyiapan berlanjut dari langkahnya setelah “Tutup & Buka Ulang”, dan menutup sendiri begitu musik diputar",
+      "p11": "Lirik memakai lebih banyak lebar jendela, dan tuts untuk not yang harus dinyanyikan tetap stabil, dengan pendar hijau lembut selama Anda tepat di not itu",
+      "p12": "Baris “naik 4 dari 10 sebelumnya” di Riwayat tampil dalam bahasa Anda",
+      "p13": "Kartu YouTube di halaman Nyanyi ditujukan untuk pengguna baru: kartu itu hilang setelah “Nanti saja” atau setelah tiga lagu dinyanyikan di tempat lain"
+    },
     "what-to-sing-next": {
       "title": "Apa yang dinyanyikan berikutnya",
       "summary": "Selama ini, saat sebuah lagu berakhir, aplikasi musik Anda langsung lanjut ke lagu berikutnya, dan itulah yang Anda nyanyikan berikutnya. Kini, setelah lagu yang sudah dipelajari dan Anda nyanyikan diputar sampai habis, OnKey menjeda lagu berikutnya di awal dan halaman Nyanyi menampilkan skor Anda serta pilihan berikutnya.",

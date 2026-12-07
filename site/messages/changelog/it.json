@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-5": {
+      "note": "Termina mostra subito il tuo punteggio, le esibizioni in cui forse non eri tu vengono messe da parte, e tante correzioni nate da una revisione completa dell’app."
+    },
     "0-3-4": {
       "note": "Quando hai cantato un brano fino alla fine, OnKey mette in pausa il successivo e ti mostra com’è andata e cosa cantare dopo. La Libreria mostra quali brani OnKey sta imparando."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "Ora Termina mostra subito il tuo punteggio",
+      "summary": "Finora, premendo Termina su un brano imparato compariva un vecchio elenco “Sessione terminata”, e la scheda “E adesso?” arrivava solo se il brano suonava fino alla fine. Ora la scheda arriva subito.",
+      "p1": "Termina su un brano imparato che hai cantato: la scheda “E adesso?” si apre subito con il tuo punteggio, sopra il brano che continua a suonare",
+      "p2": "Cantalo di nuovo fa ripartire il brano da capo lì dove sei, se la tua app della musica è ancora su quel brano",
+      "p3": "La vecchia schermata “Sessione terminata” non c’è più: ora c’è una sola schermata finale"
+    },
+    "maybe-not-you": {
+      "title": "Forse non eri tu",
+      "summary": "Un brano lasciato in riproduzione mentre la gente parla poteva ricevere un punteggio come se l’avessi cantato tu, e quel punteggio poteva diventare il tuo migliore. Ora OnKey mette da parte queste esibizioni.",
+      "p1": "Un’esibizione in cui OnKey non è sicuro che fossi tu viene conservata e segnata “Forse non eri tu” nella Cronologia, sull’esibizione e sulla scheda finale",
+      "p2": "Non conta per il tuo migliore, per la tua estensione vocale né per Sfuma la guida, e non viene mai chiamata nuovo record",
+      "p3": "“Ero io” la fa contare da quel momento. “Rimuovi” la elimina, dopo aver chiesto conferma"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "La scheda finale non ti sposta più",
+      "summary": "Quando un brano che avevi cantato finiva mentre eri in Libreria, Cronologia o Impostazioni, la finestra saltava alla pagina Canta per la scheda “E adesso?”.",
+      "p1": "Resti dove sei: una piccola barra in basso mostra il tuo punteggio e il brano, con un pulsante “E adesso?” che apre la scheda",
+      "p2": "× sulla barra chiude la scheda"
+    },
+    "live-score-then-your-score": {
+      "title": "Punteggio live, poi il tuo punteggio",
+      "summary": "Il numero in alto a destra mentre canti è una stima, e il punteggio che ricevi dopo può essere diverso. Ora dice quale dei due stai guardando.",
+      "p1": "Mentre canti c’è scritto “Punteggio live”",
+      "p2": "Quando l’ascolto è stato valutato, mostra il punteggio di quell’ascolto"
+    },
+    "a-steadier-tuner": {
+      "title": "Un Accordatore più stabile",
+      "summary": "Il nome della nota nell’Accordatore poteva lampeggiare tra due nomi, o saltare di un’ottava per un attimo.",
+      "p1": "Vicino al punto a metà tra due note, il nome resta su quella che stava mostrando",
+      "p2": "Un istante letto un’ottava fuori non cambia più l’ottava mostrata"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Verifica aggiornamenti nel menu",
+      "summary": "La ricerca di una nuova versione era solo nelle Impostazioni, e il suo pulsante “Controlla ora” poteva non fare nulla.",
+      "p1": "Menu OnKey → “Verifica aggiornamenti…” avvia il controllo e mostra il risultato nelle Impostazioni",
+      "p2": "“Controlla ora” nelle Impostazioni funziona di nuovo"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Piccole correzioni",
+      "summary": "Cose che erano un po’ storte, ora a posto.",
+      "p1": "La finestra di OnKey si apre prima: all’avvio non aspetta più tutta la libreria",
+      "p2": "Il promemoria per riposare la voce arriva dopo circa 20 minuti di canto, e non conta più come canto i brani che OnKey sta imparando",
+      "p3": "Le cuffie collegate a metà brano disattivano la cancellazione dell’eco, come succede all’inizio",
+      "p4": "Riattivare il Mac mentre un brano è in pausa non fa più slittare in ritardo il resto dell’esibizione",
+      "p5": "Una riga del testo con una parentesi chiusa di troppo non perde più le parole che la seguono",
+      "p6": "La tua linea nel grafico di un’esibizione viene tracciata anche attraverso i vuoti in cui chi canta riposa",
+      "p7": "Una scheda della Libreria conta le esibizioni salvate sotto l’altro id del brano, così i suoi ascolti e il suo migliore sono completi",
+      "p8": "Le finestre di dialogo prendono la tastiera: Tab resta all’interno, e quando si chiudono il focus torna dov’era",
+      "p9": "Il testo scritto in Invia feedback o Segnala un problema resta se la finestra viene chiusa da un clic per sbaglio",
+      "p10": "La configurazione riprende dal suo passo dopo Esci e riapri, e si chiude da sola appena parte la musica",
+      "p11": "Il testo usa più larghezza della finestra, e il tasto della nota da cantare resta fermo, con un leggero bagliore verde mentre ci sei sopra",
+      "p12": "La riga “4 in più delle 10 precedenti” della Cronologia compare nella tua lingua",
+      "p13": "La scheda di YouTube nella pagina Canta è per chi è agli inizi: sparisce dopo “Non ora” o dopo tre brani cantati altrove"
+    },
     "what-to-sing-next": {
       "title": "Cosa cantare dopo",
       "summary": "Finora, quando un brano finiva, la tua app della musica passava subito al successivo, ed era quello che cantavi dopo. Ora, quando un brano imparato che hai cantato arriva alla fine, OnKey mette in pausa il brano successivo all’inizio e la pagina Canta mostra il tuo punteggio e cosa c’è dopo.",

@@ -83,6 +83,29 @@ pub fn valid_song_id(id: &str) -> bool {
     id.len() <= 255 && id.chars().any(|c| c.is_ascii_alphanumeric())
 }
 
+/// A file renamed over another, as an atomic write ends. On Windows the rename is refused (access denied, or a
+/// sharing violation) while another program has either file open: antivirus reading the temp file just written,
+/// the search indexer, OneDrive on a redirected folder. That passes in milliseconds, so there it's tried again
+/// for up to a third of a second; one refusal lost a take from History, a setting, or a report.
+pub(crate) fn rename_over(from: &Path, to: &Path) -> std::io::Result<()> {
+    retry_busy(|| std::fs::rename(from, to), cfg!(windows), |ms| std::thread::sleep(std::time::Duration::from_millis(ms)))
+}
+
+/// `op`, tried again after 10, 20, 40, 80 and 160 ms while it fails as a file held by another program does on
+/// Windows (errors 5 and 32), if `retry`; any other error, or the sixth refusal, is the answer.
+fn retry_busy(mut op: impl FnMut() -> std::io::Result<()>, retry: bool, mut wait: impl FnMut(u64)) -> std::io::Result<()> {
+    let mut delay = 10;
+    loop {
+        match op() {
+            Err(e) if retry && delay <= 160 && matches!(e.raw_os_error(), Some(5) | Some(32)) => {
+                wait(delay);
+                delay *= 2;
+            }
+            r => return r,
+        }
+    }
+}
+
 /// Write a file so that whoever reads it next (or a crash, a kill, a power cut mid-write) sees the old file or
 /// the new one, never part of one: written to a temp file beside it, named for this writer alone (process and
 /// a counter, so two writers never share one), flushed to disk, then renamed over it. Every file OnKey keeps
@@ -93,7 +116,7 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
         f.write_all(bytes)?;
         f.sync_all()?;
-        std::fs::rename(&tmp, path)
+        rename_over(&tmp, path)
     })();
     if written.is_err() {
         let _ = std::fs::remove_file(&tmp);
@@ -974,15 +997,18 @@ impl Store {
     /// One-off: songs kept twice (the same ISRC, or the same artist and title under two ids, learned before songs
     /// were kept under one id) are merged into one. Returns how many entries were merged away.
     pub fn merge_duplicates(&self) -> usize {
-        let before = self.learned_tracks().len();
+        let all = self.learned_tracks();
         let mut done: Vec<String> = Vec::new();
-        for t in self.learned_tracks() {
+        // Only a song kept under two ids needs a look, and that is told from the list read once. (`canonical`
+        // reads every song's file to find them: asked of every song at every launch, that was the square of the
+        // library in file reads, seconds before the window showed with 400 songs.)
+        for t in all.iter().filter(|t| kept_twice(t, &all)) {
             if done.contains(&t.id) || !self.song_path(&t.id, "json").exists() {
                 continue;
             }
-            done.push(self.canonical(&t).id);
+            done.push(self.canonical(t).id);
         }
-        before - self.learned_tracks().len()
+        if done.is_empty() { 0 } else { all.len().saturating_sub(self.learned_tracks().len()) }
     }
 
     /// Every learned song's track (id, name, artist, …) as saved with it.
@@ -992,6 +1018,25 @@ impl Store {
             .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
             .filter_map(|m| serde_json::from_value::<Track>(m["track"].clone()).ok())
             .collect()
+    }
+
+    /// "It was me": a take kept as maybe not you (`take::doubt`) is yours from now on. The doubt stays in its result
+    /// as it was judged, with `mine` beside it; `doubt_of` reads the two. False when there's no such take.
+    pub fn set_mine(&self, id: &str) -> bool {
+        let Some(p) = self.take_dir(id).map(|d| d.join("result.json")) else { return false };
+        let Some(mut r) = std::fs::read(&p).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) else { return false };
+        r["mine"] = json!(true);
+        let saved = write_atomic(&p, r.to_string().as_bytes()).is_ok();
+        // this take's summary alone is read again (every other take's is still good: emptying the whole cache
+        // had the next History or Library read every take's result, seconds with hundreds of takes)
+        if let (Some(c), Some(d)) = (SUMMARIES.lock().unwrap().as_mut(), p.parent()) {
+            c.remove(d);
+        }
+        // (and it's part of your range from now: range::Row::Doubt)
+        if let Some(d) = p.parent().filter(|_| saved) {
+            crate::range::forget(&self.root, d);
+        }
+        saved
     }
 
     /// Delete a take (to the Trash, so it can be recovered). Not a take id: refused; already gone: done; can't be
@@ -1234,15 +1279,24 @@ impl Store {
         let mut best_level: std::collections::HashMap<String, String> = Default::default();
         let mut last: std::collections::HashMap<String, String> = Default::default();
         let mut sung: std::collections::HashMap<String, u32> = Default::default();
+        let metas: Vec<Value> = std::fs::read_dir(self.root.join("songs")).into_iter().flatten().flatten()
+            .filter(|e| is_song_meta(&e.path()))
+            .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
+            .filter(|m| m["track"]["id"].is_string()).collect();
+        // a take saved under one of a song's other ids (Spotify's, before the song was kept by its ISRC) is that
+        // song's take: without this its plays and its best were missing from the song's card
+        let kept_as: std::collections::HashMap<String, String> = metas.iter()
+            .flat_map(|m| { let id = m["track"]["id"].as_str().unwrap_or("").to_string(); aliases(m).into_iter().map(move |a| (a, id.clone())) }).collect();
         for t in self.takes() {
-            let id = t["track"]["id"].as_str().unwrap_or("").to_string();
+            let id = t["track"]["id"].as_str().unwrap_or("");
+            let id = kept_as.get(id).map_or(id, |k| k.as_str()).to_string();
             if let Some(r) = t["recorded"].as_str() {
                 let e = last.entry(id.clone()).or_default();
                 if r > e.as_str() {
                     *e = r.to_string();
                 }
             }
-            if t["coverage"].as_f64().unwrap_or(0.0) >= 0.1 {
+            if counts(&t) {
                 *sung.entry(id.clone()).or_default() += 1;
                 // takes come newest first: the first one sets the level the best is taken at
                 let level = t["level"].as_str().unwrap_or("relaxed");
@@ -1254,10 +1308,7 @@ impl Store {
                 *e = (*e).max(s);
             }
         }
-        let mut rows: Vec<Value> = std::fs::read_dir(self.root.join("songs")).into_iter().flatten().flatten()
-            .filter(|e| is_song_meta(&e.path()))
-            .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
-            .filter(|m| m["track"]["id"].is_string())
+        let mut rows: Vec<Value> = metas.into_iter()
             .map(|m| {
                 let id = m["track"]["id"].as_str().unwrap_or("").to_string();
                 let frac = m["fraction"].as_f64().unwrap_or(0.0);
@@ -1305,6 +1356,10 @@ impl Store {
 
     /// Every take's summary, newest first.
     pub fn takes(&self) -> Vec<Value> {
+        // one listing at a time: a second asked for meanwhile (the window's, while the launch's still reads every
+        // take's result for the first time) waits and finds the summaries kept, instead of reading them all too
+        static LISTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = LISTING.lock().unwrap_or_else(|e| e.into_inner());
         let mut dirs: Vec<PathBuf> = std::fs::read_dir(self.takes_dir()).into_iter().flatten().flatten()
             .map(|e| e.path()).filter(|p| p.is_dir()).collect();
         dirs.sort();
@@ -1344,6 +1399,8 @@ impl Store {
         }
         // every take's recording is kept, up to a cap for them all (takeaudio::retain): past it the oldest go
         r["audio_kept"] = json!(crate::takeaudio::recording(&d).is_some());
+        // may it not be you (take::doubt)? Not once you've said it was
+        r["doubt"] = json!(doubt_of(&r));
         Some(r)
     }
 }
@@ -1560,6 +1617,11 @@ pub(crate) fn trash_into(p: &Path, trash: &Path) -> Result<(), String> {
 
 /// songs/<track>.json (not the .syl.json syllable files beside it)
 /// Two tracks with the same artist and title (letters and digits, any case): the same song under two ids.
+/// Is `t` one of two or more of `all` with its artist and title (under other ids)?
+fn kept_twice(t: &Track, all: &[Track]) -> bool {
+    all.iter().any(|k| k.id != t.id && same_title(k, t))
+}
+
 pub fn same_title(a: &Track, b: &Track) -> bool {
     // the demo song is its own entry: never merged with (or into) a song of the same name learned from an app
     if crate::demo::is_demo(&a.id) || crate::demo::is_demo(&b.id) {
@@ -1636,6 +1698,21 @@ fn take_summary(d: &Path) -> Option<Value> {
     Some(v)
 }
 
+/// Why a take (its result, or its summary) may not be you ("talk", "speaker": `take::doubt`), until you've said it
+/// was ("It was me", `Store::set_mine`).
+pub fn doubt_of(t: &Value) -> Option<&str> {
+    t["doubt"].as_str().filter(|_| t["mine"] != json!(true))
+}
+
+/// Does a take (its result, or its summary) count towards your bests, your trend and how many times you've sung a
+/// song? One that was sung (a tenth of the singer's notes) and isn't in doubt. Every best is taken through here:
+/// the Library's (`Store::library`), the end card's picker (endcard.rs `rows`), the recording kept as a song's best
+/// (takeaudio.rs), "share this one?" (share.rs) and "how's it going?" (feedback.rs); the window's own are in
+/// ui/lib/counts.ts.
+pub fn counts(t: &Value) -> bool {
+    t["coverage"].as_f64().unwrap_or(0.0) >= 0.1 && doubt_of(t).is_none()
+}
+
 fn take_summary_at(d: &Path, level: crate::dsp::Level) -> Option<Value> {
     let mut r: Value = serde_json::from_slice(&std::fs::read(d.join("result.json")).ok()?).ok()?;
     crate::analysis::at_level(&mut r, level);
@@ -1644,7 +1721,7 @@ fn take_summary_at(d: &Path, level: crate::dsp::Level) -> Option<Value> {
         "bias_cents": r["bias_cents"], "latency_ms": r["latency_ms"], "live_score": r["live"]["score"],
         "repeat": r["live"]["cached"].as_bool().unwrap_or(false), "mode": r["mode"], "blind": r["blind"],
         "notes_hit": r["notes_hit"], "notes_total": r["notes_total"], "app": r["app"], "rescored": r["rescored"],
-        "level": crate::dsp::Level::parse(r["level"].as_str()).name(), "sung_level": r["sung_level"], "sung_score": r["sung_score"]}))
+        "level": crate::dsp::Level::parse(r["level"].as_str()).name(), "sung_level": r["sung_level"], "sung_score": r["sung_score"], "doubt": doubt_of(&r)}))
 }
 
 pub fn now_iso() -> String {
@@ -2066,6 +2143,21 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn a_rename_refused_because_the_file_is_held_is_tried_again_on_windows_only() {
+        let busy = |code| std::io::Error::from_raw_os_error(code);
+        let run = |fails: &[i32], retry: bool| {
+            let (mut calls, mut waited) = (0usize, Vec::new());
+            let r = retry_busy(|| { calls += 1; fails.get(calls - 1).map_or(Ok(()), |c| Err(busy(*c))) }, retry, |ms| waited.push(ms));
+            (r.is_ok(), calls, waited)
+        };
+        assert_eq!(run(&[], true), (true, 1, vec![]), "the usual: one call, no wait");
+        assert_eq!(run(&[5, 32], true), (true, 3, vec![10, 20]), "held twice, then free");
+        assert_eq!(run(&[5, 32], false), (false, 1, vec![]), "not on the Mac or Linux: as before");
+        assert_eq!(run(&[2], true), (false, 1, vec![]), "another error (no such file) is the answer at once");
+        assert_eq!(run(&[5; 9], true), (false, 6, vec![10, 20, 40, 80, 160]), "held throughout: given up after a third of a second");
+    }
 
     #[test]
     fn a_jump_seen_again_at_the_same_place_suggests_a_relearn() {
@@ -2813,6 +2905,53 @@ mod tests {
         assert!(!is_apple_art("https://i.scdn.co/image/ab67616d"));
         assert!(!is_apple_art("https://i.ytimg.com/vi/x/hqdefault.jpg"));
         assert!(!is_apple_art("https://evil.example/x.mzstatic.com/y"));
+    }
+
+    /// The launch's look for songs kept twice reads the library once and looks closer only at those with a twin.
+    #[test]
+    fn only_songs_with_a_twin_are_looked_at_for_merging() {
+        let t = |id: &str, name: &str, artist: &str| Track { id: id.into(), name: name.into(), artist: artist.into(), ..Default::default() };
+        let all = vec![t("spotify:track:a", "Shallow", "Lady Gaga"), t("isrc:USUM71813192", "Shallow", "Lady Gaga & Bradley Cooper"),
+                       t("spotify:track:b", "Stand By Me", "Ben E. King"), t("spotify:track:c", "Stand by Me!", "Oasis")];
+        assert_eq!(all.iter().map(|k| kept_twice(k, &all)).collect::<Vec<_>>(), vec![true, true, false, false]);
+        assert!(!kept_twice(&all[2], &all[2..3]), "never its own twin");
+    }
+
+    #[test]
+    fn a_take_that_may_not_be_you_is_kept_but_isnt_your_best_until_you_say_it_was() {
+        let dir = std::env::temp_dir().join(format!("onkey-doubt-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "t:doubt".into(), name: "Behind the Wall".into(), artist: "Tracy Chapman".into(), duration: 110.0, ..Default::default() };
+        let n = 11_000;
+        assert!(store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]));
+        // sung once for 20; then left playing while people talked: kept, scored 33, in doubt
+        for (name, score, coverage, doubt) in [("20261205-200000-x", 20, 0.5, Value::Null), ("20261206-171500-x", 33, 0.293, json!("talk"))] {
+            let (d, _) = store.new_take_dir(name).unwrap();
+            let r = json!({"track": {"id": song.id, "name": song.name, "artist": song.artist}, "recorded": format!("2026-12-{}T20:00:00Z", &name[6..8]),
+                           "score": score, "accuracy": 0.5, "coverage": coverage, "doubt": doubt, "elsewhere": 0.263, "echo": 0.1});
+            std::fs::write(d.join("result.json"), r.to_string()).unwrap();
+        }
+        let best = || store.library().into_iter().find(|r| r["track"]["id"] == "t:doubt").map(|r| (r["best"].clone(), r["takes"].clone()));
+        let doubts = || store.takes().iter().map(|t| t["doubt"].clone()).collect::<Vec<_>>();
+        assert_eq!(doubts(), vec![json!("talk"), Value::Null], "both kept, the newest first");
+        assert_eq!(best().unwrap().0, json!(20), "the doubted 33 isn't the best");
+        // a take saved under the song's id in an app (kept as an alias) is the song's take too
+        store.note_alias("t:doubt", "spotify:track:6WALL");
+        let (d, _) = store.new_take_dir("20261204-200000-x").unwrap();
+        std::fs::write(d.join("result.json"), json!({"track": {"id": "spotify:track:6WALL", "name": song.name, "artist": song.artist},
+            "recorded": "2026-12-04T20:00:00Z", "score": 61, "accuracy": 0.6, "coverage": 0.5}).to_string()).unwrap();
+        assert_eq!(best().unwrap(), (json!(61), json!(2)), "its best and its count, on the song's card");
+        std::fs::remove_dir_all(&d).unwrap();
+        assert_eq!(store.take_result("20261206-171500-x").unwrap()["doubt"], "talk");
+        // "It was me": for good
+        assert!(store.set_mine("20261206-171500-x"));
+        assert_eq!(doubts(), vec![Value::Null, Value::Null]);
+        assert_eq!(best().unwrap().0, json!(33));
+        let r = store.take_result("20261206-171500-x").unwrap();
+        assert_eq!((r["doubt"].clone(), r["mine"].clone(), r["elsewhere"].clone()), (Value::Null, json!(true), json!(0.263)), "what was measured stays");
+        assert!(!store.set_mine("../songs") && !store.set_mine("20260101-000000-none"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

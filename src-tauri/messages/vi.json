@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "Giới thiệu OnKey",
+      "checkForUpdates": "Kiểm tra bản cập nhật…",
       "services": "Dịch vụ",
       "pauseListening": "Tạm dừng nghe",
       "resumeListening": "Tiếp tục nghe",

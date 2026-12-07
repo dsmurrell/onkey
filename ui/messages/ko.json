@@ -148,7 +148,7 @@
       "title": "목소리",
       "breaks": {
         "title": "목 쉬기 알림",
-        "sub": "약 35분 노래하면 잠시 쉬라고 조용히 알려 줘요.",
+        "sub": "약 20분 노래하면 잠시 쉬라고 조용히 알려 줘요.",
         "more": "20분 동안 노래를 쉬면 다시 처음부터 세요."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "닫기",
       "never": "다시 보지 않기"
     },
-    "ended": {
-      "title": "세션 끝",
-      "howYouDid": "이번 결과예요.",
-      "noTakes": "이번에는 채점할 만큼 긴 테이크가 없었어요."
-    },
     "permission": {
       "yourApp": "음악 앱",
       "title": "OnKey가 아직 {app} 소리를 들을 수 없어요",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "점수",
+      "live": "실시간 점수",
+      "liveTitle": "노래하는 동안의 예상치예요. 점수는 노래가 끝나고 잠시 뒤에 계산되어 여기에 표시돼요.",
       "afterSong": "노래가 끝난 뒤",
       "onPitch": "✓ 음정 정확",
       "higher": "▲ 더 높게",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← 모든 테이크",
     "notFound": "이 테이크를 찾을 수 없어요.",
+    "doubt": {
+      "note": "내가 불렀다고 확인하기 전에는 최고 점수에 포함되지 않아요.",
+      "mine": "내가 불렀어요",
+      "mineFailed": "저장하지 못했어요.",
+      "remove": "제거"
+    },
     "header": {
       "singAgainBlocked": "익힌 뒤에 부를 수 있어요",
       "singAgain": "다시 부르기",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "첫 재생",
-    "blind": "블라인드"
+    "blind": "블라인드",
+    "maybeNotYou": "내가 아닐 수도 있음",
+    "talk": "가수의 소절 사이에서도 말소리 같은 목소리가 들렸어요.",
+    "speaker": "OnKey가 들은 소리의 대부분이 스피커에서 나온 노래 자체의 가수 목소리와 일치했어요."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "테이크",
       "average": "최근 10개 평균",
+      "averageUp": "이전 10개보다 {change}점 상승",
+      "averageDown": "이전 10개보다 {change}점 하락",
+      "averageSame": "이전 10개와 같음",
       "best": "최고",
       "songs": "부른 노래"
     },
@@ -1356,6 +1365,7 @@
       "search": "“{q}” 검색 결과가 없어요.",
       "favourites": "노래의 ♥를 누르면 여기에 모여요.",
       "filters": "이 필터에 맞는 노래가 없어요.",
+      "onlyDoubted": "아직 노래가 없어요. 지금까지의 테이크가 당신의 목소리인지 OnKey가 확신하지 못해요.",
       "clear": "지우기"
     },
     "col": {

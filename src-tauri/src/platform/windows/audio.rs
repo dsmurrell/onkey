@@ -305,7 +305,9 @@ fn process_loopback_client(pid: u32) -> ::windows::core::Result<IAudioClient> {
     unsafe {
         let op = ActivateAudioInterfaceAsync(VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK, &IAudioClient::IID, Some(&*pv), &handler)?;
         let (done, cv) = &*signal;
-        let (finished, _) = cv.wait_timeout_while(done.lock().unwrap(), Duration::from_secs(5), |d| !*d).unwrap();
+        // (2 s, under the 5 s `start` waits for this thread: at the same 5 s, an activation that hung never got
+        // as far as the whole-output fallback below. It normally answers in milliseconds)
+        let (finished, _) = cv.wait_timeout_while(done.lock().unwrap(), Duration::from_secs(2), |d| !*d).unwrap();
         if !*finished {
             // still running: it may read the parameters later, so they're never freed (a few bytes, rarely)
             std::mem::forget(params);
@@ -412,10 +414,13 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
         pump(music, source, mic, mic_uid, rate, cb, ctx as *mut c_void, &flag);
     });
     match rx.recv_timeout(Duration::from_secs(5)) {
-        Ok(Ok((rate, mic_open))) => {
+        Ok(Ok((rate, _mic_open))) => {
             *out_rate = rate;
-            // a mic that wouldn't open isn't the one listened to: none, so the window says there's no microphone
-            let mic = if mic_open { mic.unwrap_or_default() } else { Default::default() };
+            // the chosen mic, whether or not it opened (the log says when it didn't). Reported as none when it
+            // wouldn't open (the privacy switch off, another app holding it in exclusive mode), it never matched
+            // the chosen mic the engine compares it with each round: the capture restarted and the take ended
+            // with "the microphone changed", round after round
+            let mic = mic.unwrap_or_default();
             *CURRENT.lock().unwrap() = Some(Running { stop: stop_flag, thread, mic });
             0
         }
@@ -508,7 +513,8 @@ pub fn stop() {
     }
 }
 
-/// The mic the running capture listens to: (id, name), "" for both when none (or it wouldn't open).
+/// The mic the running capture listens to: (id, name), "" for both when none. (One that wouldn't open is still
+/// named: `start`.)
 pub fn capture_mic() -> (String, String) {
     CURRENT.lock().unwrap().as_ref().map(|r| r.mic.clone()).unwrap_or_default()
 }
@@ -613,15 +619,22 @@ pub fn meter(on: bool) -> i32 {
     let flag = stop.clone();
     std::thread::spawn(move || {
         super::com();
-        let Some(mut s) = mic_device(&uid).and_then(|d| Stream::open(&d, false, 1, 48_000).ok()) else {
-            let _ = tx.send(false);
-            return;
+        let opened = mic_device(&uid).map(|d| Stream::open(&d, false, 1, 48_000));
+        let mut s = match opened {
+            Some(Ok(s)) => s,
+            other => {
+                crate::engine::log(&format!("mic check (Windows): the mic wouldn't open ({})",
+                                            other.and_then(|r| r.err()).map_or("no such device".to_string(), |e| format!("{e:?}"))));
+                let _ = tx.send(false);
+                return;
+            }
         };
         let _ = tx.send(true);
         let mut buf = VecDeque::new();
         while !flag.load(Ordering::SeqCst) {
             std::thread::sleep(Duration::from_millis(20));
-            if s.drain(&mut buf).is_err() {
+            if let Err(e) = s.drain(&mut buf) {
+                crate::engine::log(&format!("mic check (Windows): the mic stopped ({e:?})"));
                 break;
             }
             if buf.is_empty() {

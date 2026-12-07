@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import { sizedArt, spotifySearch } from "@/components/Cover";
 import { getSettings, inApp, openLink, playTrack, setSetting } from "@/lib/session";
 import { useLocale, useT, type MessageKey } from "@/lib/i18n";
@@ -280,9 +281,10 @@ export function StarterSheet() {
     window.addEventListener("keydown", key);
     return () => { window.removeEventListener("onkey-songs-to-try", show); window.removeEventListener("keydown", key); };
   }, []);
+  const dialog = useDialogFocus(open);
   if (!open) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("starters.label")} onClick={() => setOpen(false)}
+    <div role="dialog" ref={dialog} tabIndex={-1} aria-modal="true" aria-label={t("starters.label")} onClick={() => setOpen(false)}
          className="fixed inset-0 z-40 grid place-items-start overflow-y-auto bg-ink-950/70 px-4 pt-24 pb-10 backdrop-blur-sm animate-rise">
       <div onClick={e => e.stopPropagation()} className="glass mx-auto w-full max-w-4xl rounded-3xl p-5">
         <StarterSongs onHide={() => setOpen(false)} onPlay={() => setOpen(false)} hideLabel={t("starters.close")} />

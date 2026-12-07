@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "Über OnKey",
+      "checkForUpdates": "Nach Updates suchen …",
       "services": "Dienste",
       "pauseListening": "Zuhören pausieren",
       "resumeListening": "Zuhören fortsetzen",

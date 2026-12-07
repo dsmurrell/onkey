@@ -148,7 +148,7 @@
       "title": "Sua voz",
       "breaks": {
         "title": "Lembrar de descansar a voz",
-        "sub": "Um lembrete discreto para fazer uma pausa depois de uns 35 minutos cantando.",
+        "sub": "Um lembrete discreto para fazer uma pausa depois de uns 20 minutos cantando.",
         "more": "Uma pausa de 20 minutos sem cantar reinicia a contagem."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Fechar",
       "never": "Não mostrar de novo"
     },
-    "ended": {
-      "title": "Sessão encerrada",
-      "howYouDid": "Veja como foi.",
-      "noTakes": "Nenhum take longo o suficiente para pontuar desta vez."
-    },
     "permission": {
       "yourApp": "seu app de música",
       "title": "O OnKey ainda não consegue ouvir o {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Pontuação",
+      "live": "Pontuação ao vivo",
+      "liveTitle": "Uma estimativa enquanto você canta. Sua pontuação é calculada logo depois que a música termina e aparece aqui.",
       "afterSong": "depois da música",
       "onPitch": "✓ Afinado",
       "higher": "▲ Mais agudo",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Todos os takes",
     "notFound": "Este take não foi encontrado.",
+    "doubt": {
+      "note": "Não conta para a sua melhor pontuação até você dizer que era você.",
+      "mine": "Era eu",
+      "mineFailed": "Não foi possível salvar.",
+      "remove": "Remover"
+    },
     "header": {
       "singAgainBlocked": "Pode ser cantada quando for aprendida",
       "singAgain": "Cantar de novo",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Primeira vez",
-    "blind": "Às cegas"
+    "blind": "Às cegas",
+    "maybeNotYou": "Talvez não seja você",
+    "talk": "O OnKey também ouviu uma voz entre os versos de quem canta, como uma conversa.",
+    "speaker": "Quase tudo o que o OnKey ouviu batia com a voz da própria música, vinda dos seus alto-falantes."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Takes",
       "average": "Média, últimos 10",
+      "averageUp": "{change} a mais que os 10 anteriores",
+      "averageDown": "{change} a menos que os 10 anteriores",
+      "averageSame": "igual aos 10 anteriores",
       "best": "Melhor",
       "songs": "Músicas cantadas"
     },
@@ -1356,6 +1365,7 @@
       "search": "Nenhuma música corresponde a “{q}”.",
       "favourites": "Toque em ♥ em uma música para mantê-la aqui.",
       "filters": "Nenhuma música corresponde a esses filtros.",
+      "onlyDoubted": "Ainda não há músicas: o OnKey não tem certeza de que suas gravações até agora eram suas.",
       "clear": "Limpar"
     },
     "col": {

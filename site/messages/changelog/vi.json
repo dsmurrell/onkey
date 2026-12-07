@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-5": {
+      "note": "“Kết thúc ngay” hiện điểm của bạn ngay lập tức, những lượt hát có thể không phải của bạn được để riêng, cùng nhiều bản sửa lỗi sau một đợt rà soát toàn bộ ứng dụng."
+    },
     "0-3-4": {
       "note": "Khi bạn hát hết một bài, OnKey tạm dừng bài tiếp rồi hiện điểm số của bạn và gợi ý hát gì tiếp. Thư viện cho biết những bài nào đang được học."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "“Kết thúc ngay” giờ hiện điểm của bạn ngay lập tức",
+      "summary": "Trước đây, nhấn “Kết thúc ngay” ở một bài đã học sẽ hiện danh sách cũ “Phiên hát đã kết thúc”, còn thẻ “Tiếp theo hát gì?” chỉ hiện nếu bài phát đến hết. Giờ thẻ hiện ngay.",
+      "p1": "“Kết thúc ngay” ở một bài đã học mà bạn đã hát: thẻ “Tiếp theo hát gì?” mở ngay kèm điểm của bạn, phía trên bài hát vẫn đang phát tiếp",
+      "p2": "“Hát lại” phát lại bài từ đầu ngay tại chỗ khi ứng dụng nhạc vẫn đang ở bài đó",
+      "p3": "Màn hình cũ “Phiên hát đã kết thúc” không còn nữa: giờ chỉ có một màn hình kết thúc"
+    },
+    "maybe-not-you": {
+      "title": "Có thể không phải bạn",
+      "summary": "Một bài để phát trong lúc mọi người trò chuyện có thể bị chấm điểm như thể bạn đã hát, và điểm đó có thể thành điểm cao nhất của bạn. Giờ OnKey để riêng những lượt hát như vậy.",
+      "p1": "Lượt hát mà OnKey không chắc là của bạn vẫn được giữ lại và gắn nhãn “Có thể không phải bạn” trong Lịch sử, trên lượt hát và trên thẻ cuối bài",
+      "p2": "Lượt hát đó không được tính vào điểm cao nhất, quãng giọng hay Ẩn dần gợi ý, và không bao giờ được gọi là kỷ lục mới",
+      "p3": "“Đó là tôi” sẽ tính lượt hát đó từ lúc ấy trở đi. “Xóa” sẽ xóa lượt hát, sau khi hỏi lại"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Thẻ cuối bài không còn kéo bạn đi chỗ khác",
+      "summary": "Khi một bài bạn hát kết thúc lúc bạn đang ở Thư viện, Lịch sử hoặc Cài đặt, cửa sổ từng nhảy sang trang Hát để hiện thẻ “Tiếp theo hát gì?”.",
+      "p1": "Bạn vẫn ở nguyên chỗ: một thanh nhỏ ở dưới cùng hiện điểm của bạn và bài hát, kèm nút “Tiếp theo hát gì?” để mở thẻ",
+      "p2": "× trên thanh sẽ đóng thẻ"
+    },
+    "live-score-then-your-score": {
+      "title": "Điểm trực tiếp, rồi đến điểm của bạn",
+      "summary": "Con số ở góc trên bên phải khi bạn hát chỉ là ước tính, và điểm bạn nhận sau đó có thể khác. Giờ con số ghi rõ bạn đang xem điểm nào.",
+      "p1": "Khi bạn đang hát, con số có nhãn “Điểm trực tiếp”",
+      "p2": "Khi lần phát đã được chấm, chỗ đó hiện điểm của chính lần phát ấy"
+    },
+    "a-steadier-tuner": {
+      "title": "Dò nốt ổn định hơn",
+      "summary": "Tên nốt trong Dò nốt có thể nhấp nháy giữa hai tên, hoặc nhảy một quãng tám trong chốc lát.",
+      "p1": "Gần điểm chính giữa hai nốt, tên vẫn giữ ở nốt đang hiện",
+      "p2": "Một khoảnh khắc bị đọc lệch một quãng tám không còn làm đổi quãng tám đang hiện"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Kiểm tra bản cập nhật trong menu",
+      "summary": "Trước đây chỉ có thể kiểm tra phiên bản mới trong Cài đặt, và nút “Kiểm tra ngay” ở đó có khi không làm gì cả.",
+      "p1": "Menu OnKey → “Kiểm tra bản cập nhật…” chạy kiểm tra và hiện kết quả trong Cài đặt",
+      "p2": "“Kiểm tra ngay” trong Cài đặt đã hoạt động trở lại"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Sửa lỗi nhỏ",
+      "summary": "Những thứ hơi lệch, giờ đã đúng.",
+      "p1": "Cửa sổ OnKey mở nhanh hơn: không còn chờ cả thư viện lúc khởi động",
+      "p2": "Lời nhắc cho giọng nghỉ hiện sau khoảng 20 phút hát, và không còn tính những bài đang được học là đang hát",
+      "p3": "Tai nghe được kết nối giữa bài sẽ tắt khử tiếng vọng, giống như khi kết nối từ đầu bài",
+      "p4": "Đánh thức Mac khi bài đang tạm dừng không còn làm phần còn lại của lượt hát bị lệch trễ",
+      "p5": "Dòng lời có dấu ngoặc đóng thừa không còn bị mất những chữ phía sau",
+      "p6": "Đường của bạn trên biểu đồ lượt hát được vẽ xuyên qua những khoảng ca sĩ nghỉ",
+      "p7": "Thẻ trong Thư viện tính cả những lượt hát được lưu dưới id khác của bài, nên số lần phát và điểm cao nhất được đầy đủ",
+      "p8": "Hộp thoại nhận bàn phím: Tab chỉ di chuyển bên trong, và tiêu điểm trở về chỗ cũ khi hộp thoại đóng",
+      "p9": "Nội dung đã gõ trong Gửi góp ý hoặc Báo cáo sự cố vẫn còn nếu hộp thoại bị đóng do lỡ nhấp",
+      "p10": "Thiết lập tiếp tục từ bước đang dở sau “Thoát & mở lại”, và tự đóng khi nhạc phát",
+      "p11": "Lời bài hát dùng nhiều chiều rộng cửa sổ hơn, và phím của nốt cần hát đứng yên, có ánh xanh lá dịu khi bạn hát đúng nốt đó",
+      "p12": "Dòng “tăng 4 so với 10 lượt trước đó” trong Lịch sử được hiện bằng ngôn ngữ của bạn",
+      "p13": "Thẻ YouTube trên trang Hát dành cho người mới: thẻ biến mất sau khi chọn “Để sau” hoặc sau ba bài hát ở nơi khác"
+    },
     "what-to-sing-next": {
       "title": "Hát gì tiếp theo",
       "summary": "Trước đây, khi hết một bài, ứng dụng nhạc chuyển ngay sang bài tiếp và đó là bài bạn hát tiếp. Giờ, sau khi một bài đã học mà bạn vừa hát phát đến hết, OnKey tạm dừng bài tiếp ngay từ đầu và trang Hát hiện điểm số của bạn cùng gợi ý hát gì tiếp.",

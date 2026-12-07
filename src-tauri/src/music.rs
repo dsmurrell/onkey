@@ -176,7 +176,7 @@ fn starter_cover_with(dir: &std::path::Path, artist: &str, title: &str, now: u64
     let _ = std::fs::create_dir_all(dir);
     let tmp = path.with_extension("json.tmp");
     if std::fs::write(&tmp, serde_json::to_vec(&cache).unwrap_or_default()).is_ok() {
-        let _ = std::fs::rename(&tmp, &path);
+        let _ = crate::store::rename_over(&tmp, &path);
     }
     let art = entry["image"].as_str().or(entry["art"].as_str())?;
     Some(Cover { art: art.to_string(), link: entry["link"].as_str().map(String::from) })

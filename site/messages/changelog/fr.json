@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-5": {
+      "note": "Terminer affiche votre score tout de suite, les prises qui ne sont peut-être pas de vous sont mises de côté, et de nombreuses corrections issues d’une revue complète de l’app."
+    },
     "0-3-4": {
       "note": "Quand vous avez chanté une chanson jusqu’au bout, OnKey met la suivante en pause et affiche comment ça s’est passé et quoi chanter ensuite. La Bibliothèque montre quelles chansons sont en cours d’apprentissage."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "Terminer affiche maintenant votre score tout de suite",
+      "summary": "Appuyer sur Terminer pendant une chanson apprise affichait une ancienne liste « Session terminée », et la carte « Et maintenant ? » ne venait que si la chanson jouait jusqu’au bout. Désormais, la carte arrive tout de suite.",
+      "p1": "Terminer sur une chanson apprise que vous avez chantée : la carte « Et maintenant ? » s’ouvre aussitôt avec votre score, par-dessus la chanson qui continue de jouer",
+      "p2": "La rechanter relance la chanson sur place quand votre app de musique est encore dessus",
+      "p3": "L’ancien écran « Session terminée » a disparu : il n’y a plus qu’un seul écran de fin"
+    },
+    "maybe-not-you": {
+      "title": "Peut-être pas vous",
+      "summary": "Une chanson laissée en lecture pendant que des gens parlent pouvait être notée comme si vous l’aviez chantée, et ce score pouvait devenir votre record. OnKey met désormais ces prises de côté.",
+      "p1": "Une prise dont OnKey n’est pas sûr qu’elle soit de vous est conservée et marquée « Peut-être pas vous » dans l’Historique, sur la prise et sur la carte de fin",
+      "p2": "Elle ne compte ni pour votre record, ni pour votre tessiture, ni pour Estomper le guide, et n’est jamais annoncée comme un nouveau record",
+      "p3": "« C’était moi » la fait compter à partir de là. « Retirer » la supprime, après confirmation"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "La carte de fin ne vous déplace plus",
+      "summary": "Quand une chanson que vous aviez chantée se terminait alors que vous étiez dans la Bibliothèque, l’Historique ou les Réglages, la fenêtre sautait à la page Chanter pour la carte « Et maintenant ? ».",
+      "p1": "Vous restez où vous êtes : une petite barre en bas affiche votre score et la chanson, avec un bouton « Et maintenant ? » qui ouvre la carte",
+      "p2": "× sur la barre ferme la carte"
+    },
+    "live-score-then-your-score": {
+      "title": "Score en direct, puis votre score",
+      "summary": "Le nombre en haut à droite pendant que vous chantez est une estimation, et le score obtenu ensuite peut être différent. Il indique maintenant lequel vous regardez.",
+      "p1": "Pendant que vous chantez, il est libellé « Score en direct »",
+      "p2": "Une fois la lecture notée, il affiche le score de cette lecture"
+    },
+    "a-steadier-tuner": {
+      "title": "Un Accordeur plus stable",
+      "summary": "Le nom de la note dans l’Accordeur pouvait clignoter entre deux noms, ou sauter d’une octave un instant.",
+      "p1": "Près du milieu entre deux notes, le nom reste sur celle qu’il affichait",
+      "p2": "Un instant lu avec une octave d’écart ne change plus l’octave affichée"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Rechercher les mises à jour dans le menu",
+      "summary": "La recherche d’une nouvelle version n’était que dans les Réglages, et son bouton « Vérifier maintenant » pouvait ne rien faire.",
+      "p1": "Menu OnKey → « Rechercher les mises à jour… » lance la vérification et affiche le résultat dans les Réglages",
+      "p2": "« Vérifier maintenant » dans les Réglages fonctionne de nouveau"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Petites corrections",
+      "summary": "Des choses qui n’étaient pas tout à fait justes, maintenant au point.",
+      "p1": "La fenêtre d’OnKey s’ouvre plus vite : elle n’attend plus toute la bibliothèque au lancement",
+      "p2": "Le rappel de reposer votre voix arrive après environ 20 minutes de chant, et ne compte plus les chansons en cours d’apprentissage comme du chant",
+      "p3": "Des écouteurs branchés au milieu d’une chanson désactivent la suppression de l’écho, comme au début",
+      "p4": "Réveiller le Mac pendant qu’une chanson est en pause ne retarde plus le reste de la prise",
+      "p5": "Une ligne de paroles avec une parenthèse fermante égarée ne perd plus les mots qui la suivent",
+      "p6": "Votre ligne sur le graphique d’une prise est tracée à travers les pauses de l’interprète",
+      "p7": "Une carte de la Bibliothèque compte les prises enregistrées sous l’autre identifiant de la chanson : ses lectures et son record sont donc complets",
+      "p8": "Les boîtes de dialogue prennent le clavier : Tab reste à l’intérieur, et le focus revient où il était à leur fermeture",
+      "p9": "Le texte saisi dans Envoyer un avis ou Signaler un problème reste si un clic égaré ferme la boîte de dialogue",
+      "p10": "La configuration reprend à son étape après « Quitter et rouvrir », et se ferme toute seule dès que de la musique joue",
+      "p11": "Les paroles occupent plus de la largeur de la fenêtre, et la touche de la note à chanter reste stable, avec une douce lueur verte tant que vous êtes dessus",
+      "p12": "La ligne « 4 de plus que les 10 précédentes » de l’Historique s’affiche dans votre langue",
+      "p13": "La carte YouTube de la page Chanter est pour les nouveaux venus : elle disparaît après « Pas maintenant » ou trois chansons chantées ailleurs"
+    },
     "what-to-sing-next": {
       "title": "Quoi chanter ensuite",
       "summary": "Jusqu’ici, à la fin d’une chanson, votre app de musique passait aussitôt à la suivante, et c’était elle que vous chantiez ensuite. Désormais, quand une chanson apprise que vous avez chantée joue jusqu’au bout, OnKey met la chanson suivante en pause à son début et la page Chanter affiche votre score et la suite.",

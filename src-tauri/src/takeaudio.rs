@@ -53,7 +53,7 @@ fn atomically(path: &Path, write: impl FnOnce(&Path) -> std::io::Result<()>) -> 
         write(&tmp)?;
         // (opened for writing: Windows refuses to flush a file opened only for reading, "Access is denied")
         std::fs::OpenOptions::new().write(true).open(&tmp)?.sync_all()?;
-        std::fs::rename(&tmp, path)
+        crate::store::rename_over(&tmp, path)
     })();
     if done.is_err() {
         let _ = std::fs::remove_file(&tmp);
@@ -275,7 +275,7 @@ pub fn retain(data: &Path, cap: u64) -> Retained {
         if *fav.entry(key.clone()).or_insert_with(|| store.is_favorite(&track)) {
             keep.insert(d.clone());
         }
-        let rank = (res["coverage"].as_f64().unwrap_or(0.0) >= 0.1, res["score"].as_i64().unwrap_or(i64::MIN));
+        let rank = (crate::store::counts(&res), res["score"].as_i64().unwrap_or(i64::MIN));
         let e = best.entry(key).or_insert_with(|| (rank, d.clone()));
         if rank > e.0 {
             *e = (rank, d.clone());

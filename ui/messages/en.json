@@ -148,7 +148,7 @@
       "title": "Your voice",
       "breaks": {
         "title": "Remind me to rest my voice",
-        "sub": "A quiet reminder to take a break after about 35 minutes of singing.",
+        "sub": "A quiet reminder to take a break after about 20 minutes of singing.",
         "more": "A 20-minute pause from singing starts the count again."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Dismiss",
       "never": "Don’t show again"
     },
-    "ended": {
-      "title": "Session finished",
-      "howYouDid": "Here’s how you did.",
-      "noTakes": "No takes long enough to score this time."
-    },
     "permission": {
       "yourApp": "your music app",
       "title": "OnKey can’t hear {app} yet",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Score",
+      "live": "Live score",
+      "liveTitle": "An estimate while you sing. Your score is worked out a moment after the song ends, and shows here.",
       "afterSong": "after the song",
       "onPitch": "✓ On pitch",
       "higher": "▲ Sing higher",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← All takes",
     "notFound": "This take couldn’t be found.",
+    "doubt": {
+      "note": "It doesn’t count towards your best until you say it was you.",
+      "mine": "It was me",
+      "mineFailed": "Couldn’t save that.",
+      "remove": "Remove"
+    },
     "header": {
       "singAgainBlocked": "It can be sung once it’s learned",
       "singAgain": "Sing it again",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "First play",
-    "blind": "Blind"
+    "blind": "Blind",
+    "maybeNotYou": "Maybe not you",
+    "talk": "OnKey heard a voice between the singer’s lines too, like talking.",
+    "speaker": "Most of what OnKey heard matched the song’s own singer from your speakers."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Takes",
       "average": "Average, last 10",
+      "averageUp": "up {change} on the 10 before",
+      "averageDown": "down {change} on the 10 before",
+      "averageSame": "same as the 10 before",
       "best": "Best",
       "songs": "Songs sung"
     },
@@ -1356,6 +1365,7 @@
       "search": "No songs match “{q}”.",
       "favourites": "Tap ♥ on a song to keep it here.",
       "filters": "No songs match these filters.",
+      "onlyDoubted": "No songs yet: OnKey isn’t sure your takes so far were you.",
       "clear": "Clear"
     },
     "col": {

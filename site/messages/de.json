@@ -177,7 +177,7 @@
       "again": "Spiel ihn noch mal ab. Die Noten bleiben ein paar Sekunden gedimmt („Richtet sich am Song aus …“), bis OnKey weiß, wo du bist. Dann laufen sie mit den Wörtern darauf auf dich zu, und deine Tonhöhe wird live gezeichnet.",
       "score": "Wenn er endet, bekommst du eine Punktzahl, einen Bericht zu jeder Note und Zeile und deine Aufnahme, die du zusammen mit dem Song anhören kannst.",
       "learned": "Ein Song gilt als gelernt, wenn OnKey etwa 70 % davon gehört hat. Springst du hin und her, lernt es den Rest, wenn du diese Teile das nächste Mal abspielst.",
-      "rest": "Du singst viel? Lies mal <link>Entspannt singen</link>. Nach etwa 35 Minuten erinnert OnKey dich daran, deine Stimme zu schonen.",
+      "rest": "Du singst viel? Lies mal <link>Entspannt singen</link>. Nach etwa 20 Minuten erinnert OnKey dich daran, deine Stimme zu schonen.",
       "next": "Weiter: <how>So funktioniert OnKey</how>, <scoring>So wird bewertet</scoring> oder <troubleshooting>Fehlerbehebung</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Wärm dich auf und mach Pausen",
         "easy": "Fang mit ein paar leichten Songs an, oder summ ein, zwei Minuten sanft durch deine Lage auf und ab.",
         "water": "Hab Wasser in der Nähe.",
-        "rest": "Nach etwa 35 Minuten Singen erinnert dich OnKey an eine Pause (abschaltbar unter <strong>Einstellungen → Deine Stimme</strong>).",
+        "rest": "Nach etwa 20 Minuten Singen erinnert dich OnKey an eine Pause (abschaltbar unter <strong>Einstellungen → Deine Stimme</strong>).",
         "gradually": "Steiger dich langsam. Ein paar Stunden am ersten Tag sind weit mehr, als die meisten Stimmen gewohnt sind."
       },
       "pain": {

@@ -125,6 +125,26 @@
       "out": "0e05f5331c2909c0",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "95777afc484b78a9",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "036aede8f67f43e0",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "abf013a0a53efe1d",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "f589d93251df121f",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "70e45f29d0a04604",
@@ -230,6 +250,26 @@
       "out": "9ba4ef9cf122f217",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "7bdcf0e7e8797232",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "c25810e5480dccfd",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "3ddbb0217636d9b7",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "21f3a825e94a1b73",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "c037cf99f1f72fe8",
@@ -238,6 +278,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "a64545306cca7bfe",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "1725ff787082fa7c",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "a15642c11d4f2f83",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "928bcac800d05778",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "3ba7757a027eabd6",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "bdb6386dfedf327d",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -340,6 +405,26 @@
       "out": "a9021cd37521b836",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "f56efb907ff9d994",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "9ffd15445164b80d",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "1c9d1cac4aa3db5d",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "6e504be73ce3fadd",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "4f54854f4f8f4591",
@@ -423,6 +508,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "afe8de4958bda4e2",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "5bd0a174ec3b509a",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "5fd4151eaeaf536c",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "9b5fcaa0530206b4",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "b0d55be8ff3998a1",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "a6ef42d1af65c1e3",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -810,6 +920,81 @@
       "out": "25f4b78a88f9ec3d",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "ab4f6781355e3ab5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "41e2b21d9651e8f9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "157472d48410d3a2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "3c7fdd38335110e5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "f822cdee736232a1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "26528bc4889e97ae",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "ed17464f46484b8f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "98a36e418b9990c0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "8ad8d493f11460f0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "a8b05d3e12f6c0d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "8eb06f8a3f0097a3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "fe9d9bf7b30a10df",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "468d866ea6b399e0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "67f5457209816d0e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "25f4b78a88f9ec3d",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c4ab456661f8c529",
@@ -873,6 +1058,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "be20587bba26041d",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "1177d61079f1e91e",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "3f2c8a31502d8d23",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "b6b581ce1d11ad6c",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "29fb7bb62bee3bef",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -1154,6 +1359,11 @@
       "en": "019cc47ea74d0185",
       "out": "51ee71d6ab47c37a",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "c57c30549f5b6304",
+      "human": false
     }
   },
   "es": {
@@ -1282,6 +1492,26 @@
       "out": "b41787c36d0d4ecd",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "e719a7a617c4ae9d",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "07f8fb91043f5330",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "d8fa2be974eceb3f",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "ba0f8417ddb19bf8",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "fbf12b697d911e9e",
@@ -1387,6 +1617,26 @@
       "out": "136fd387b6ae95a0",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "e82d0eaaa6d4a6f8",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "6fe58ced30f74c21",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "50b2fdde1235614b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "79a3d642f76b1496",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "818d0819bd3b9bb9",
@@ -1395,6 +1645,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0f9a4bad4b09c07a",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "9702738d8b2c47e7",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "3ec61c70388d3101",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "ccab3bde4981abe2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "09b6908542041b6f",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "1a8f4c3dd62ee990",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -1497,6 +1772,26 @@
       "out": "962fba7d0efbd6c1",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "3359f88d26face79",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "49490027d2224775",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "5cc861d01fb75332",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "bd68b9d4ac7b3e1b",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "2c1168b6198414f4",
@@ -1580,6 +1875,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc373594ce55aa8e",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "e5e4b1f2524b8737",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "a0dbb779d1e55150",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "f8b5b697d4fbd123",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "a8954a421f227a22",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "433f3189501c307b",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -1967,6 +2287,81 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "2a0b8a85e5e7224c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "b1fb30d2034526ff",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "fcbeb72023ba681b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "d19651189b5ec473",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "17c3a46b8f2e26a5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "666cc7bbebf41625",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "4d53a6be333cba57",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "db85a4d0904ad653",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "1f68bb9083a5932c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "5766d9730246dea4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "d0b496fffa009da2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "2a4b7efb83a179a1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "741fc66d2aaa91a1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -2030,6 +2425,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a8445f41d293d357",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "b9c3639c76976456",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "306ccc18e3f1ef78",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "57c26ec8d2ebc407",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "1717b9dc77c28b74",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -2311,6 +2726,11 @@
       "en": "019cc47ea74d0185",
       "out": "39a8e7a12d9516a1",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "2e64e36f15be852f",
+      "human": false
     }
   },
   "es-ES": {
@@ -2439,6 +2859,26 @@
       "out": "b41787c36d0d4ecd",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "e719a7a617c4ae9d",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "07f8fb91043f5330",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "d8fa2be974eceb3f",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "ba0f8417ddb19bf8",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "fbf12b697d911e9e",
@@ -2544,6 +2984,26 @@
       "out": "136fd387b6ae95a0",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "e82d0eaaa6d4a6f8",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "6fe58ced30f74c21",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "50b2fdde1235614b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "79a3d642f76b1496",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "818d0819bd3b9bb9",
@@ -2552,6 +3012,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0f9a4bad4b09c07a",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "793282639a37c396",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "3ec61c70388d3101",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "ccab3bde4981abe2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "66fc58c0c7906505",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "1a8f4c3dd62ee990",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -2654,6 +3139,26 @@
       "out": "962fba7d0efbd6c1",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "322e17c74c4f5956",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "49490027d2224775",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "5cc861d01fb75332",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "cd3bc820748b7174",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "479a434e60576e99",
@@ -2737,6 +3242,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc373594ce55aa8e",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "e5e4b1f2524b8737",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "a0dbb779d1e55150",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "f8b5b697d4fbd123",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "a8954a421f227a22",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "433f3189501c307b",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -3124,6 +3654,81 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "2a0b8a85e5e7224c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "7c0498def4edf96e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "fcbeb72023ba681b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "d19651189b5ec473",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "17c3a46b8f2e26a5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "666cc7bbebf41625",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "4d53a6be333cba57",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "db85a4d0904ad653",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "1f68bb9083a5932c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "5766d9730246dea4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "d0b496fffa009da2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "2a4b7efb83a179a1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "741fc66d2aaa91a1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -3187,6 +3792,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a8445f41d293d357",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "6b63f67b5c38d183",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "306ccc18e3f1ef78",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "d2e65f43c60d555f",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "1717b9dc77c28b74",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -3468,6 +4093,11 @@
       "en": "019cc47ea74d0185",
       "out": "a7d87b7a9f4a8d19",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "2e64e36f15be852f",
+      "human": false
     }
   },
   "fr": {
@@ -3596,6 +4226,26 @@
       "out": "9491a349061f052d",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "6608bcf691673c17",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "ba8ffb71c975ef3c",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "2e8a3c0a69392ab4",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "bb386d796ddf3dfe",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "db0b04322caf8394",
@@ -3701,6 +4351,26 @@
       "out": "58d0314a29917e35",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "90f45bc6b4c48b37",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "1e63b960429ff5e2",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "a5c1a6e703ab9ec9",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "aa1ce7c9ef87783e",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "0af0338f08c77a04",
@@ -3709,6 +4379,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "b2a57cbc964492a9",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "e3a4862018216960",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "7af8543a1e48592c",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "a46a6adb0e8ff2cd",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "563459c35898bafc",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "86ee8feb2e207800",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -3811,6 +4506,26 @@
       "out": "461ede1382302e9a",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "d7d12a2328676833",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "f73313ae2966f000",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "6180da1ff450d7f0",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "794ddc5c6803c195",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "40378889f648c785",
@@ -3894,6 +4609,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "0d7f71476a059bb8",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "3ce9c020ada2c830",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "b58c6576f37382d9",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "3d28fcb17ed3ef85",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "33a0ac85d246dceb",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "1a9e2c2ab714b4fd",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -4281,6 +5021,81 @@
       "out": "5c4d6a5b2a9bc5d4",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "519c0735f7ee2764",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "fa162a1a499d61ad",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "ecb9f64273be3189",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "537ae40457715623",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "7720bc1a1f3369e1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "d5f33be95ecce132",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "d023de34cf3a2923",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "cf545694d810f4b7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "9c72b066b64aa232",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "15c07af86b66bdcc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "0b41fcd0feb8b2de",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "8be5832905938652",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "63594e663f66ec88",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "23cfd198dea5b954",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c4d6a5b2a9bc5d4",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "bc662187dc8eaf8a",
@@ -4344,6 +5159,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "3b0156a2a21f9ff4",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "e228447caa860014",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "af2777abd61c016b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "ddc1703754ff3300",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "baca678b6d22ea06",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -4625,6 +5460,11 @@
       "en": "019cc47ea74d0185",
       "out": "bf7b2f0ebf2d7d00",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "a4e7ae90eb0c0e8e",
+      "human": false
     }
   },
   "hi": {
@@ -4753,6 +5593,26 @@
       "out": "aaa5fdc9e39a6a11",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "335ef132a7824e7d",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "8227e014249b0fc2",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "03e1e8d20386b600",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "cdf29bf79d04aedc",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "1b9f6061032d6e88",
@@ -4858,6 +5718,26 @@
       "out": "c49685f33c2814b3",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "c8229ca6e6634841",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "bfe1fc98a958d356",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "80fbebec7ac2edb4",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "a87a5a6bddb16267",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "5afb1d2a22e4a441",
@@ -4866,6 +5746,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "023d30f50bf134f7",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "01d7fb154f7bbb2a",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "1b191764a12e6b67",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "9bb6b064f8acc2fd",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "41db3ede5030f0a2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "cb7e5df7bee15722",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -4968,6 +5873,26 @@
       "out": "1f390201a1c7d280",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "32ae925b5c4afbe1",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "a46e9b1d95704e26",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "428db17fad2ed971",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "fe3c520398c42721",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "29c2dbf548035504",
@@ -5051,6 +5976,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "c37ee998e15a8ed2",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "900937027e13e606",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "8317ea855e0ba4d8",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "0f8a5f46945c6c43",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "911cb6f46c7d71c9",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "b929698e5cb0265e",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -5438,6 +6388,81 @@
       "out": "b3e000d6ed4208fc",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "4bccc585ca7b2359",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "21f228687f1e2a99",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "d976f8992171215c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "d7f111d3f9eb1eb0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "c8a1e0f9ae959dc8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "9dfcde4d187359d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "d4db31bb5ad82c9e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "a13d17dfa198c174",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "98a50632446b09cb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "193e59d79e6709cf",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "1910bbf19ddf0592",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "ea5d28dbe32456a3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "d68cfc3b0c0dec4a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "054377c7e6a613d5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b3e000d6ed4208fc",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "04f71b87472fcff9",
@@ -5501,6 +6526,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "735c0e2305523404",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "8ab85273ee067ee9",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "526dbb9adcf4092b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "bd234c6b73c83108",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "bb1f5fc4ad1cab95",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -5782,6 +6827,11 @@
       "en": "019cc47ea74d0185",
       "out": "43a27e75dd8c1177",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "ecc793d986bfd3c1",
+      "human": false
     }
   },
   "id": {
@@ -5910,6 +6960,26 @@
       "out": "f6b20ed1c657f916",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "57b4152afa17a3b1",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "ebf488f49633f37d",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "c3e019b78bd0615b",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "ee079edd21f587ce",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "24c17659c05489ae",
@@ -6015,6 +7085,26 @@
       "out": "a5dd3685755f093c",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "e12872266190fd2b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "9febfd7153e25c2b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "ff471c05f208b57d",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "d903e96eac9ed78e",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "8c5239309467e75d",
@@ -6023,6 +7113,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "a14d8d2c922e9ebd",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "6434385aa47d8893",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "336cc6f181217f00",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "205aaa774745eaa1",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "8dd7764e544186cb",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "d4e5d673ad6fbbdf",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -6125,6 +7240,26 @@
       "out": "fa786688df4c7755",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "6f3a803a9a4f84f8",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "e5478b1167a44112",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "754788666f3a010a",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "3d3db9c6b75cbe56",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "306df888616c7f3c",
@@ -6208,6 +7343,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ab16ca72b9e71c1a",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "6c123113c5283447",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "e7dcb4902e1543ce",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "38f657d2ab9c4081",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "7145a2ccf80f337f",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "5860c9ed26ca7fb1",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -6595,6 +7755,81 @@
       "out": "16777a4aebb85e9f",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "3b9e210cb404757f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "6e3de329d2efa40c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "9c9e07f12c28066a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "79a784efe9304e08",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "df14a1bf9e6f1c75",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "f8cd8dee9dc17f90",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "cb249f1789063f61",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "3d14ab1497260146",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "13c510d2da2d56db",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "a0b32e25e59a3a47",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "de21c461f25f8cd6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "783ba467b63dbd84",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "f9c6e52a362b2658",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "54bd006382d4fd6d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "16777a4aebb85e9f",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "d7f2cb5d326110bd",
@@ -6658,6 +7893,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "431ea554360f73cb",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "2ec19205db3401da",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "b622503741f894b1",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "991c233e737f9d81",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "f00a92635184c069",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -6939,6 +8194,11 @@
       "en": "019cc47ea74d0185",
       "out": "432dbe8a8e540ab9",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "2ece64a6f9dc9c5c",
+      "human": false
     }
   },
   "it": {
@@ -7067,6 +8327,26 @@
       "out": "fdb1efa13b302fb5",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "6157d2e785fc2c3e",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "5d68948f0f6edec7",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "5fb503c1c799d102",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "1a2d0512162daf3b",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "df5d861d76c29314",
@@ -7172,6 +8452,26 @@
       "out": "8297dbe2c95ae425",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "c284c599889374cc",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "e4fede9bd1426f91",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "16ca000f9192bf3f",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "cfb05e1889b4ed7d",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "21c30300f95d16b1",
@@ -7180,6 +8480,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "bf9984e2a63b8646",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "81e6530c451a96a5",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "9593050ce1b9c31d",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "ff28f70d70bd02c5",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "ee6f5cee987d0580",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "4d1639285e1edf62",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -7282,6 +8607,26 @@
       "out": "35353b5777e4b889",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "9d38ec26a7431bc0",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "68af59a3624ff5c9",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "700c8572ea370933",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "49ac1335da654add",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "4864514b7d9db8a1",
@@ -7365,6 +8710,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "14f933d76c63735a",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "532b84a14b0979a4",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "aaf3a8c96e5025a1",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "9cadd20c6666a936",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "aadb36b5816c0653",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "56f35c1cebdaeac5",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -7752,6 +9122,81 @@
       "out": "5c54033dbc67a0a9",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "beb887fd99a0f6c5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "66fe809098981bf5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "c46a6b69c0a35d3f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "26a28b0a47f67fad",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "ed9ce6e26ce943ed",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "90d427e8558076f8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "3b8f8e0b8d8ee1c1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "b3cc70ae6bf34924",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "0a5fa38e1815d5d7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "5f0a0ff401fd734b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "9bfd57155f3eabd9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "2da76230ff8e72fe",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "be34cb9301885887",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "aafd729c3a8f94b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c54033dbc67a0a9",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "1e79bbe808fbfc7e",
@@ -7815,6 +9260,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "76cf8c16ad9db89b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "399fa8fd386ac930",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "4393025029eed4f3",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "eba495446f8bffb0",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "6f65dfb417198c50",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -8096,6 +9561,11 @@
       "en": "019cc47ea74d0185",
       "out": "7d2494edc455d548",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "4d303a6d0c2db81e",
+      "human": false
     }
   },
   "ja": {
@@ -8224,6 +9694,26 @@
       "out": "8d6765311fd3ef60",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "933d288a7d7e4c11",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "a7073c1b36fdf1de",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "29ff87273dda180b",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "860f6b0ce3487983",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "fe5f7eb39a3d708b",
@@ -8329,6 +9819,26 @@
       "out": "2fee521ea4b55164",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "e0ce69b474513af7",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "1fe4fd5c026db445",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "e774df31ec6e3206",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "b0e3de04cc872768",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "d274aae3196deb3e",
@@ -8337,6 +9847,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "f3af3990a92cdfb4",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "63d7eb45627c4aba",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "e88b9c85ddbf6130",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "25b75ec09aa387b2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "39455d53e668d9f4",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "78441faebb3ec1f2",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -8439,6 +9974,26 @@
       "out": "32828ae809191b69",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "eb771f391e9a1e83",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "7a34deebe2660139",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "ce14a6f8bb0b748b",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "914f3c39968bd329",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "479a762f40d424a6",
@@ -8522,6 +10077,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "b78cabc9072904e6",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "32cdd7cd218dc81b",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "fd203d61870f6893",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "ecd3ab895e49ed9a",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "1f76ca3e2390b4bc",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "f2670d1778baa2e8",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -8909,6 +10489,81 @@
       "out": "f8c4f8af9e49f074",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "5a87e99ded097523",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "39af9b6872086bcc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "5dbdcd1da9609936",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "435a1292055c7831",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "3c01317abfed338e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "4df4dea63e2738e8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "9b822dfbf5882a34",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "96d4663c8cee4d4d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "87ae9cfd581a9cc3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "5cbd36b0423cea26",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "c7ca14a61601b00d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "ee9a6790fe059503",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "ac8e43f9508c95c6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "8006cd07a0b3b676",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "f8c4f8af9e49f074",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c465f44565a194e9",
@@ -8972,6 +10627,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "4f3e203ec61f83b5",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "a67d3a0a5c7a3d76",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "69540be4a8be53ed",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "9012a6752461da3d",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "d2119bf09c024a4e",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -9253,6 +10928,11 @@
       "en": "019cc47ea74d0185",
       "out": "e5a0fd5b4b3e7861",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "007a7e4711b2a0f2",
+      "human": false
     }
   },
   "ko": {
@@ -9381,6 +11061,26 @@
       "out": "78b96e0b0c3a96c7",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "a140aa9f3ab3fc51",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "1d69036bb96f3aba",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "165492f8d72327a9",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "0f78a1cb68274334",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "706adc00cffcca62",
@@ -9486,6 +11186,26 @@
       "out": "b70e0310ca1b00d7",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "caa24265b0ee3363",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "32cf3440850c06ae",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "8e8180727abd5322",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "7aa9669138833119",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "35673cbc75d1026c",
@@ -9494,6 +11214,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "da6411bc15195ea7",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "bab706cf5236e391",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "e1776c470c9e56e2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "6da817b7bf12de8c",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "b88472bd0eb56e85",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "f7fcf000b39cc23f",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -9596,6 +11341,26 @@
       "out": "092274b9e160ce30",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "9280a79624f85814",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "d724d12ef886792f",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "e298b70f66c0865c",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "19bea8c905a90474",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "fa5fea79eb1ccfbe",
@@ -9679,6 +11444,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a0814e6008ed2677",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "e5dca0bb7c483022",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "51ea87f9d9177ef8",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "edc07a735fe8bf43",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "3d02a5c0ad7bb414",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "90c5d9eca7952009",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -10066,6 +11856,81 @@
       "out": "9ed688f7229d1a26",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "09b2d8a01aceda5d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "082c20c73b6226b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "e21d70cf632d9e7e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "18475b78a5409a2b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "12f954a1fc83e315",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "fe8873626df3f2ec",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "1da7562987bb3c99",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "02cba5c8e89a689b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "b72c077c45235c93",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "2ce6fc77c98605cb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "9ec347533a022b6e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "c6e608e37331ea3c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "70d9f9871acb5eb2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "74e4c4ea8d1ec8c5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "9ed688f7229d1a26",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "17c291fe1fb0dc63",
@@ -10129,6 +11994,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "b4709dc6ce7a6ed7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "7d33888a4d05b0d7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "6821925a7a45542a",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "42e56094a8dfaeab",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "8db72cf376bf39f0",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -10410,6 +12295,11 @@
       "en": "019cc47ea74d0185",
       "out": "683fac83b12a417c",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "6f26ec302ca1d87d",
+      "human": false
     }
   },
   "nl": {
@@ -10538,6 +12428,26 @@
       "out": "9a523dcf78099e79",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "da271f57164b3dba",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "502ea80322a2cd29",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "d2d6fc536e365770",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "a349115944503d54",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "5ca643ef80392902",
@@ -10643,6 +12553,26 @@
       "out": "91ada05631832784",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "a1f5c6b315d1dfc7",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "61c188355df97d6b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "3878dcc65d65f438",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "b52e70ae63bc239c",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "4a12a083c35ffcd3",
@@ -10651,6 +12581,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "da7a8e5d0e74fc34",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "543c8da93727dca2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "cfb73130b7c11dca",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "3103c3fa96456add",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "37fa2e79c380abe9",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "5815f6e0a38d226c",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -10753,6 +12708,26 @@
       "out": "294e26235a8fd134",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "4333d1ad0d95760d",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "faa0f615851dcb36",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "2d093bdcefb17d60",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "6fb09ba53c903f67",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "9f82d701115a7b1f",
@@ -10836,6 +12811,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "0afa2a38b7b457d3",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "64365db690f709a4",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "d1d0e4e47e7e7d7e",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "e9310bccbe1f4cca",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "5470a1d67ed4b4a6",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "d1a6fa61c81d749d",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -11223,6 +13223,81 @@
       "out": "3a509f36912951f3",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "43ba685f29f248a3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "eb8b3edee8f01df7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "fe58237a42665809",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "f41ff46daed5e0f8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "b281d228a5aa2c29",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "24f26b71d1c56cad",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "07123999d0c46814",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "c69eb62838c730fd",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "20798841a7198ada",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "c9d2f07e66941bce",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "c61160ed1aa26baf",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "0a9b80a40c25f6ec",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "c67d75bc57bfd114",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "98bf55ea352f176a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "3a509f36912951f3",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "01c7407fe00d0a23",
@@ -11286,6 +13361,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "ddb8dd700825133b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "4e2e2ce04a1f81b7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "7195e5c50364127a",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "8ab9c996b2c4bebb",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "6b1409f55f4636d6",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -11567,6 +13662,11 @@
       "en": "019cc47ea74d0185",
       "out": "eb6ae39f60c4933b",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "9cafa703bcb5b262",
+      "human": false
     }
   },
   "pl": {
@@ -11695,6 +13795,26 @@
       "out": "a862115ab7d8c50c",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "22a3990bdc1833f9",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "0262cc5734c3940b",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "20750fd3b24bd646",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "885098c29d4309ff",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "fea2c19f75435bca",
@@ -11800,6 +13920,26 @@
       "out": "f9ebfa7dc6097890",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "4ded9a23c1897be2",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "deea128a14e608dd",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "39a7e786900cefab",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "75c0fc2d807ef208",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "46c6b4a4358e982d",
@@ -11808,6 +13948,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "bc28ae0f4302e1e0",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "082a22884c966464",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "3eb6955f289fe423",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "847357b0e64978b2",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "82dc54d37c2d1883",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "08801c769537f941",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -11910,6 +14075,26 @@
       "out": "e7e9bb3703fc51c9",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "a7d3cf92639e4fc5",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "4256c8918548ae70",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "f84e449f7df91d28",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "d2af98fb8fc9516c",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "ae1138153a9dc5f6",
@@ -11993,6 +14178,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a896d009b4157983",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "b1917d8fe4e490e2",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "6de2a81c049a12d7",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "8832cae72979808f",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "53e52afabc5f2f98",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "a6096c5ad2d68956",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -12380,6 +14590,81 @@
       "out": "448504b6d7a0a33a",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "cb8acf5fbaa7332d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "59624c800fcbd4d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "c0da912606d7a080",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "ba20a35db64b8696",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "b6a9cb0355294ace",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "8e64434ccd5c9bed",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "21e8c9f707125c8c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "39025756ad86de87",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "40742435aa48e7ca",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "3939d6137b7b4347",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "91160ff51a2c8dce",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "0fbc829cf01d02cc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "a56d84f8f17bc552",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "e45e69247c6f3fe1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "448504b6d7a0a33a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6c75a9e552d8d86",
@@ -12443,6 +14728,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "2cac768ad96e400e",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "32062fe352c60e55",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "8e04636d726dac44",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "90fbc28291a394bf",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "f197bad179c5ba18",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -12724,6 +15029,11 @@
       "en": "019cc47ea74d0185",
       "out": "f1b45bf85f503b1f",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "141e6b83ca548020",
+      "human": false
     }
   },
   "pt": {
@@ -12852,6 +15162,26 @@
       "out": "fd5dca1bb8d324af",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "4b268c774b86870e",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "4f35f01592bf0df6",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "37cf96e7b91e8580",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "bad005dfe2ee29c1",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "0f63cff584dd53b7",
@@ -12957,6 +15287,26 @@
       "out": "5c5a9e0d6538865b",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "cb8edf6d6409d170",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "d625b1fb6e784f85",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "8b40826bcdcfb256",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "ab9b311dba507be1",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "52212a9bb77d117b",
@@ -12965,6 +15315,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "fd959a79c52dbd8b",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "d4308b12565fdbd7",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "46b3e33f8ff36c00",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "1e6e8754bf2cd42f",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "19daf263bd1e74e9",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "51e663de0da094ce",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -13067,6 +15442,26 @@
       "out": "ff0952be4cf1c84f",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "3259373f3e248f5f",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "10c098dc15610319",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "2f0e028ceabf4f93",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "cf5d026c750c4ef8",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "57df2a94bcb9ec5b",
@@ -13150,6 +15545,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ac772e2cae84937b",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "a00aacf6e13cece2",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "88df2bf645581ac3",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "846d2ea2c0a4d1a7",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "dce20674df171059",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "279199670b3e369d",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -13537,6 +15957,81 @@
       "out": "97283c96b8b491e6",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "4db789f0a5a5ba9d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "b4f26b801f71d78e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "2ccf3fd347544a2f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "672a1a237410212a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "e7764991a49e7ea5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "10c101f25699d5d7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "6eaf57ccebc34bea",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "7ce517c35e7103cd",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "9cac9637bedc849c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "7c6af7a5154a4c67",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "24e9fc8067c6c2bc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "ff04e570cf2c9354",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "ef7c6f00e626811c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "4b847d6f27ea21d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "97283c96b8b491e6",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "b73c15f72ece4341",
@@ -13600,6 +16095,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "440edd5dab527c0f",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "315353aeb7fb1af5",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "b54f0e58cde2f3d5",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "da7ed1d273e63368",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "ca8a68622d5f0bea",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -13881,6 +16396,11 @@
       "en": "019cc47ea74d0185",
       "out": "f3176145ed3dba6c",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "94da93da8045e462",
+      "human": false
     }
   },
   "ru": {
@@ -14009,6 +16529,26 @@
       "out": "3fd959900d944ee2",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "2cac7c089d7da6fe",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "23ddbef384b30781",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "1c34a71b754bddd0",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "fbd650ea99f316a2",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "3346596e94a873bf",
@@ -14114,6 +16654,26 @@
       "out": "b76079d745e1d4af",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "14a7c83d9e17a000",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "5594bcd7e16b013f",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "9fa449618390611a",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "0d1205a963b7642a",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "c72a633827e50891",
@@ -14122,6 +16682,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "41b210f719a017f4",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "d9a5ffbee812f6f6",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "25e6d2744c03871d",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "6bd621a969ef1128",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "f4f7455619cea500",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "52317623a1dab401",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -14224,6 +16809,26 @@
       "out": "9a3b413214e3d59d",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "a5bd64ec0e0131cc",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "8449cf70642d4766",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "8263bea0c2fc4395",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "a3eaa7dfc9ade8bf",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "c8d948c89a9df009",
@@ -14307,6 +16912,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "a167e3d56ec21f6e",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "41c1bce405bb172e",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "163c871da6cd6d25",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "d8cddbfddad1ddcb",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "2007c44afd3c9468",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "b4241bfd082e1954",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -14694,6 +17324,81 @@
       "out": "b1d643fabcb0ee47",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "2b10045c590df30a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "cbbf0a891600d9e7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "8c8b423ef7aae5b4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "a469b059b711bce7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "f151bd634d654e08",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "74702939c0c47c8d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "90f41cfd6cb3fefb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "70f733a09fa0b422",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "d498ab4f20ea4a20",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "9852ff887e021830",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "4757ee560861d645",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "47a5e2cdc2f10599",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "7ad26610fc64f30e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "21e8c8c5abdc39d1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d643fabcb0ee47",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "a7aecde614fb0b19",
@@ -14757,6 +17462,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "a004d7334bafa48b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "d74cab97657e3343",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "0d3fde55a778477f",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "9451c5faf6c054f7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "7e5c8156092f4440",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -15038,6 +17763,11 @@
       "en": "019cc47ea74d0185",
       "out": "e9ad03b7b45307c7",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "f663ef5452b89267",
+      "human": false
     }
   },
   "th": {
@@ -15166,6 +17896,26 @@
       "out": "f769d6e08168a88a",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "d6e5da66ff6b2055",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "9d5a10f4f514d307",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "4bd9fa75cf832e49",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "719549327ee90bc0",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "11ea4250e1596fd2",
@@ -15271,6 +18021,26 @@
       "out": "1754ebde957cca7e",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "106d85a470de1b06",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "11f42e001b449558",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "ae80317930418c08",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "55f8db5860826f8a",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "79316750b763356c",
@@ -15279,6 +18049,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "01b503b8f4ee9e03",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "829ec8959dd781cf",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "fcafda6202c2ed73",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "4582368e0caf26c6",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "44a6a9326fb5ae7f",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "04fb4c4049ef3278",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -15381,6 +18176,26 @@
       "out": "8a58a0c16c205d07",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "1a38e76eac92e69c",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "b91aa43fc2eb2eeb",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "155d62eae4f85db4",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "74b91264011d93e8",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "1cb2765bdf865475",
@@ -15464,6 +18279,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "12960614e4f037ac",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "7c5c289b3c50699b",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "2e2c2cf641c83e4a",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "a307f590cab8df4d",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "d409c8c18d536676",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "01d24293c1d0d271",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -15851,6 +18691,81 @@
       "out": "b14405dbf4424520",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "cb4a3254f0384aab",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "880f3bc2162633b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "7f6a521de40e861c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "39ea06cae1e038e3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "cb6a6a18ba34e32e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "0171cb3c86ad5624",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "8b263be73bfcc152",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "ab57f6d40a1e4b9e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "ddced3b9f5ac7964",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "49f29158fcced48c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "633748336eaa3bbe",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "ba56c271539f4674",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "5dd53932b2939985",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "092bf2a777fa0c3e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b14405dbf4424520",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "830d9579cf41e637",
@@ -15914,6 +18829,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "c528d30341ec14a7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "e240be8cbb76df02",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "eb06ccf4dc28f77b",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "f0c2c80b15873dc6",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "0c12f7bd441603d6",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -16195,6 +19130,11 @@
       "en": "019cc47ea74d0185",
       "out": "e6395e1c8129f5bc",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "be9c64eca49c0159",
+      "human": false
     }
   },
   "tr": {
@@ -16323,6 +19263,26 @@
       "out": "af5622aa0849f17f",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "61fa44afab7c0597",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "55867efa9b8f7cb6",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "1082e570acf27332",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "0dbf9e3d17f3b3c9",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "2546eecd65ea6a4f",
@@ -16428,6 +19388,26 @@
       "out": "2aab4892ef4f4ff2",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "27931683921c80dd",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "4f3c038113b96119",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "667185aaf262ca29",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "e4706a9936f7851c",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "7838fc5d9bcf4389",
@@ -16436,6 +19416,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "6390f722b4d867db",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "b867fbdadcd91c8a",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "8d7a6b2b09547ac3",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "69d90ab2993e0421",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "762e0057c931ea85",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "5e5f5539c344eec6",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -16538,6 +19543,26 @@
       "out": "20a70873eb959056",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "977f651bfdbdf96c",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "28b7dd90c356f604",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "7a7810516f0faf75",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "ac2587939aeb514e",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "edbd28a428245973",
@@ -16621,6 +19646,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "dc555f6c0137426b",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "7a6f04029c13b398",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "177a8453a2b87fcc",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "df3438b8f56f96f1",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "395252c8756fba94",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "5ff7d734b6cd6d58",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -17008,6 +20058,81 @@
       "out": "6de6932cad860f0b",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "c4dd9522b8c59481",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "facfe6df27d5e3f0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "420bffb0e6944dff",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "bea6316015433cd6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "1396d0101d08bd65",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "f2a13ee689611ca4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "60a1c15a0151afe8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "495969145d131b37",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "fd48127bdb2581dc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "872497007bd4761a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "b7586cbc6875128b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "a43e3bec25e79785",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "2331392de8791b4d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "3265d82fc668b82d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "6de6932cad860f0b",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "f25ebbc2a2f0fe3f",
@@ -17071,6 +20196,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "9a99b80ffe4588a6",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "b92603ec593baf6c",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "d8de756a80dfe6fb",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "95889b10cba991c9",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "8d2ed7f5219913a5",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -17352,6 +20497,11 @@
       "en": "019cc47ea74d0185",
       "out": "6cecba0895314060",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "a920d29934973cc8",
+      "human": false
     }
   },
   "vi": {
@@ -17480,6 +20630,26 @@
       "out": "93baa7e91ce672e9",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "2d43cb59fa1805f2",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "135ee79bbc2e7d18",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "c2c6975a1e32cdca",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "adfe699dc22d2681",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "dcc7721e3ea02dee",
@@ -17585,6 +20755,26 @@
       "out": "76c96e54fcacdff7",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "df47eddb15425082",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "edb6695720aa7348",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "9a2d03661a9470f2",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "c7184c328960559c",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "4a03608f3b464e9b",
@@ -17593,6 +20783,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "f507a277cee85618",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "25b6c4835daa9364",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "24c98018a938b933",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "62456e853e8f0c8c",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "b81fce30959157af",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "dd96548d43c9dfb9",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -17695,6 +20910,26 @@
       "out": "c4aaf4157280caee",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "9a14d4ac23ec2fcf",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "e29429a0775575db",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "d5459ca7ece7a38b",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "02643060860f802a",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "c8ffd9c88ee1ae68",
@@ -17778,6 +21013,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "da75ad664e11ed6d",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "f52c14efce105dea",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "04a035110258d3da",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "4d9d068ad88d59fd",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "cd272b247acb5a7a",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "e7d7989f14601937",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -18165,6 +21425,81 @@
       "out": "34c2dc0fc1abb65a",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "b252a84e69ae59ff",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "de65b8dc9db23a4b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "055a216237c72cb4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "4b0d60a1e1da175c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "365e783576d432e3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "7980affd5f3cc473",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "172839ab92fbb4e8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "212ca07e6a167b94",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "4fc72172650583f8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "b6c6b37a43f05abf",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "3e180a19acc923c8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "7551f944663119c1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "169a23b2a29702c4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "f2afcef5312a54d8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "34c2dc0fc1abb65a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "6c2ebf974cbc1602",
@@ -18228,6 +21563,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "77466cf7cca59eb3",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "705292fa58d68dc7",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "e6e6fa2e626f1286",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "696a81e9e14e1aac",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "00977d554dae11c8",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -18509,6 +21864,11 @@
       "en": "019cc47ea74d0185",
       "out": "6a54ff3897e3baf1",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "a7130c097cc5d00d",
+      "human": false
     }
   },
   "zh-Hans": {
@@ -18637,6 +21997,26 @@
       "out": "31df150d098f137d",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "9f81649b48ea19ba",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "b53ef52417f94aef",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "c116d12f9e6aa1fe",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "89a44a0dd5633e23",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "230a92209cfcce24",
@@ -18742,6 +22122,26 @@
       "out": "ed8e769ae86ad10d",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "983c21b0c073817b",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "738af2fc4fefacb8",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "4a4fcf677309895c",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "0e9d74f968f73ec5",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "204836aa63e3389b",
@@ -18750,6 +22150,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0004705cedf526d4",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "4af4f48a3e600daf",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "b48801d54c1481d1",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "e88657d606eb6058",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "48dfc86a7b8aefc5",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "47c57c479f5a6693",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -18852,6 +22277,26 @@
       "out": "3337b7d5d6dd166c",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "5f1e6b75cb800029",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "a94d75fd12afb86b",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "a177c1ea0044bfc2",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "21ee37c283c027de",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "b9ec918762661f07",
@@ -18935,6 +22380,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "ab9c866327a76d1f",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "df25538046a9365e",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "079d4342a79d457c",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "3f90e1047d105a59",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "d29cbf7f95ef4961",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "4e8f9be932a7dc2a",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -19322,6 +22792,81 @@
       "out": "b1d5b344958a9876",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "b555107ec04a2b17",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "835e3b7add57d5f0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "76f12a4e2d757719",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "a3e0728a25ccd61e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "933be7c681b84072",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "3d084929818421a4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "b4cdda9c7629177e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "ec722c250293023f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "67d9f9f3bb75c81e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "a718ab07509c5174",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "0163c8f25aafd001",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "2f23959ec65acb8d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "b33312d9dc2d48e9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "00725dbcacc746ef",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d5b344958a9876",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6cc7d918da643d5",
@@ -19385,6 +22930,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "58119294c1fb684e",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "e25366c984ffb244",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "c3399160765a2445",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "8e95337d586c7e32",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "0f0bb5f95990d254",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -19666,6 +23231,11 @@
       "en": "019cc47ea74d0185",
       "out": "5022d10d0df7ccec",
       "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "7f2f1edc4f6c1e28",
+      "human": false
     }
   },
   "zh-Hant": {
@@ -19794,6 +23364,26 @@
       "out": "7fac0226c446abdb",
       "human": false
     },
+    "entries.a-steadier-tuner.p1": {
+      "en": "8f6dcb33e2d7aceb",
+      "out": "646a8776ff25249b",
+      "human": false
+    },
+    "entries.a-steadier-tuner.p2": {
+      "en": "aa97df868c543373",
+      "out": "ef9cfc4b35d4a41e",
+      "human": false
+    },
+    "entries.a-steadier-tuner.summary": {
+      "en": "aca254f1a6bdf1da",
+      "out": "bdfc7c2c4144e8f7",
+      "human": false
+    },
+    "entries.a-steadier-tuner.title": {
+      "en": "9a85d4b992a09500",
+      "out": "504cbaba6bf0a69d",
+      "human": false
+    },
     "entries.a-take-restarted-early-is-not-kept.p1": {
       "en": "759ff8226c750174",
       "out": "0eb1f610c740ce07",
@@ -19899,6 +23489,26 @@
       "out": "8120e6b6a031b343",
       "human": false
     },
+    "entries.check-for-updates-in-the-menu.p1": {
+      "en": "e6486795aaeecfb4",
+      "out": "46ab8e519c096e43",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.p2": {
+      "en": "2725aa29bc865817",
+      "out": "698251677be3950a",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.summary": {
+      "en": "6bf0444baa9206a6",
+      "out": "b042d3c2eb072764",
+      "human": false
+    },
+    "entries.check-for-updates-in-the-menu.title": {
+      "en": "15b6fd4e6485e23c",
+      "out": "fd0c9e2bb7ebe1f7",
+      "human": false
+    },
     "entries.fade-the-guide.summary": {
       "en": "5f2dbf98cbc647ff",
       "out": "194b5f05765f6e0d",
@@ -19907,6 +23517,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "950486e553e2f3b0",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p1": {
+      "en": "11842018c5fd78d6",
+      "out": "1c5e68758ca010ec",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p2": {
+      "en": "9940654cdcfa34d0",
+      "out": "1d7d8564a014d656",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.p3": {
+      "en": "c8042bb6b933fa39",
+      "out": "335e75164526c6ae",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.summary": {
+      "en": "d1699c4ecf07d8ff",
+      "out": "de983736949899ff",
+      "human": false
+    },
+    "entries.finish-now-shows-your-score-at-once.title": {
+      "en": "f949d84b8bf7680e",
+      "out": "e3418f354119cfd7",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -20009,6 +23644,26 @@
       "out": "7aba8e3460c3ac62",
       "human": false
     },
+    "entries.live-score-then-your-score.p1": {
+      "en": "4abd27b088e3b4fd",
+      "out": "a07a5125a2738afd",
+      "human": false
+    },
+    "entries.live-score-then-your-score.p2": {
+      "en": "650ba0096fc8296e",
+      "out": "ea7b390ece94f807",
+      "human": false
+    },
+    "entries.live-score-then-your-score.summary": {
+      "en": "3da73f6aa812caf8",
+      "out": "f045c8124e1211e3",
+      "human": false
+    },
+    "entries.live-score-then-your-score.title": {
+      "en": "78d8364dd76c2168",
+      "out": "23c51e7e12aee832",
+      "human": false
+    },
     "entries.lyric-words-light-up-on-time.p1": {
       "en": "e2b3ae55b910fd20",
       "out": "1c39e683abd5f46a",
@@ -20092,6 +23747,31 @@
     "entries.lyrics-timed-for-another-version-of-the-song.title": {
       "en": "a2a3aab3e048f17d",
       "out": "1a0611c266acbb20",
+      "human": false
+    },
+    "entries.maybe-not-you.p1": {
+      "en": "04f271ef89c11a5c",
+      "out": "5230d3cdd36732b1",
+      "human": false
+    },
+    "entries.maybe-not-you.p2": {
+      "en": "e0a772911364cd6a",
+      "out": "73bb6b938da73048",
+      "human": false
+    },
+    "entries.maybe-not-you.p3": {
+      "en": "17abae8aacf6f9f5",
+      "out": "5684a7cb035ff1dd",
+      "human": false
+    },
+    "entries.maybe-not-you.summary": {
+      "en": "304400918a723ed3",
+      "out": "28497fef1e70eae1",
+      "human": false
+    },
+    "entries.maybe-not-you.title": {
+      "en": "81f8ff568715edc9",
+      "out": "4e8f9be932a7dc2a",
       "human": false
     },
     "entries.music-turned-right-down.p1": {
@@ -20479,6 +24159,81 @@
       "out": "0ba896daafff466c",
       "human": false
     },
+    "entries.small-fixes-0-3-5.p1": {
+      "en": "908c04c5c26884c7",
+      "out": "66d7f9067756f3a9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p10": {
+      "en": "9b711c67138a7121",
+      "out": "a7c908ef963874d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p11": {
+      "en": "6efdfa34f58c4a15",
+      "out": "ab49bb685230785c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p12": {
+      "en": "015977a4efe74050",
+      "out": "cff50feacec2d891",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p13": {
+      "en": "eadae257477a2e2b",
+      "out": "9fd493d3abfde4df",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p2": {
+      "en": "2432af00cba32bb2",
+      "out": "23425ab84fd4725f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p3": {
+      "en": "a3e9c5046e820fe6",
+      "out": "24f267a21d2afffa",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p4": {
+      "en": "0a7b7020a2a88eca",
+      "out": "b26b7176718fc5d9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p5": {
+      "en": "a52a1313c68466c5",
+      "out": "5baa5841e909bae6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p6": {
+      "en": "81a7d7f375d5438e",
+      "out": "43410f07d5ac776d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p7": {
+      "en": "5d7b13e589ecae10",
+      "out": "b01233e191d19629",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p8": {
+      "en": "427aac0b096156bb",
+      "out": "bf1ac600e885739b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.p9": {
+      "en": "3398fa45926fbd96",
+      "out": "305e43ca6a55d4c8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "186abb4a30758c04",
+      "human": false
+    },
+    "entries.small-fixes-0-3-5.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "0ba896daafff466c",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "081297cc0abcf450",
@@ -20542,6 +24297,26 @@
     "entries.songs-to-try-in-your-language.title": {
       "en": "a5188d540130fb39",
       "out": "516d3944a756edfa",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p1": {
+      "en": "af4d31843c30f9bf",
+      "out": "cc332e9e72c489ac",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.p2": {
+      "en": "93241685e0ddf02a",
+      "out": "76c9744d1295aa40",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.summary": {
+      "en": "087a9e4c3b6b6433",
+      "out": "a847a0bf5bb20194",
+      "human": false
+    },
+    "entries.the-end-card-no-longer-moves-you.title": {
+      "en": "9a79b63cd725850c",
+      "out": "0f59f0364ddf83d4",
       "human": false
     },
     "entries.the-next-lyric-line-is-larger.summary": {
@@ -20822,6 +24597,11 @@
     "releases.0-3-4.note": {
       "en": "019cc47ea74d0185",
       "out": "6ffc736573f1789f",
+      "human": false
+    },
+    "releases.0-3-5.note": {
+      "en": "859e33bb601493fa",
+      "out": "c0548f06277826b2",
       "human": false
     }
   }

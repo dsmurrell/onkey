@@ -1,6 +1,8 @@
 "use client";
 // The end card: you sang a learned song to its end and the music app moved on to the next one, which OnKey paused at
-// its start (src-tauri/src/endcard.rs decides when; Settings' "At the end of a song you sang" turns it off). Your
+// its start (src-tauri/src/endcard.rs decides when; Settings' "At the end of a song you sang" turns it off). Or you
+// finished its take (Finish now): the card shows at once, over the song as it plays on, with no next song until the
+// song has played out. Your
 // score (with your best and last time on the song, from History), and what's next, three ways: sing it again, the
 // song the app moved on to (new to OnKey: an invitation to discover it; or learned already, with why, as the library's
 // picks say it), and up to three songs from your library, each with why. One purple button, the default: the next
@@ -11,8 +13,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Cover from "@/components/Cover";
 import { Icon, ICONS } from "@/components/LiveBits";
+import { MaybeNotYou, doubtWhy } from "@/components/TakeTags";
+import { counts } from "@/lib/counts";
 import { cardScore, localNow, nextReason, sinceSung, songStanding, type EndCard as Card, type Suggestion } from "@/lib/endCard";
-import { control, getLibrary, getTakes, live, playTrack, singAgainPrevious, useSession, type LibrarySong, type TakeSummary, type Track } from "@/lib/session";
+import { control, getLibrary, getTakes, live, playTrack, singAgainPrevious, takeIsMine, useSession, type LibrarySong, type TakeSummary, type Track } from "@/lib/session";
 import { useT, type Translator } from "@/lib/i18n";
 
 export default function EndCard({ card }: { card: Card }) {
@@ -24,7 +28,17 @@ export default function EndCard({ card }: { card: Card }) {
   const suggestions = card.suggestions;
   // History and the Library, as their pages read them: for how this take stands on its song, and why the next song.
   // Read as the card goes up and again once the take is scored (it's in History then). Unread: those lines are left out
-  const scored = score.state === "done" ? score.report ?? "" : null;
+  // A take kept as "Maybe not you" (lib/counts.ts): the card says so and why, beside the score, and "It was me"
+  // settles it here as on the take's page. Until then it has no standing on the song: no best, no line.
+  const doubt = score.state === "done" ? score.doubt : null;
+  const [mineErr, setMineErr] = useState(false);
+  const itWasMe = async () => {
+    if (score.state !== "done" || !score.report) return;
+    setMineErr(false);
+    // (the engine sends the session's takes again without the doubt: the card follows)
+    if (!await takeIsMine(score.report).catch(() => false)) setMineErr(true);
+  };
+  const scored = score.state === "done" ? `${score.report ?? ""}${doubt ? " in doubt" : ""}` : null;
   const [past, setPast] = useState<{ takes: TakeSummary[]; library: LibrarySong[] } | null>(null);
   useEffect(() => {
     let on = true;
@@ -32,8 +46,10 @@ export default function EndCard({ card }: { card: Card }) {
       .then(([takes, library]) => { if (on && Array.isArray(takes)) setPast({ takes, library: Array.isArray(library) ? library : [] }); }).catch(() => {});
     return () => { on = false; };
   }, [scored]);
-  const standing = past && score.state === "done" ? songStanding(past.takes, card.track.id, score.report, score.score) : null;
+  const standing = past && score.state === "done" ? songStanding(past.takes, card.track.id, score.report, score.score, !!doubt) : null;
   const newBest = standing?.kind === "best";
+  // your plays of the song (History's count, this one included once scored): the link to its page
+  const plays = past ? past.takes.filter(tk => tk.track.id === card.track.id && counts(tk)).length : 0;
 
   const sing = async (track: Track) => {
     if (going) return;
@@ -43,11 +59,13 @@ export default function EndCard({ card }: { card: Card }) {
     try { await playTrack(track.id, true, track.name); } catch {}
   };
   // Sing it again. With the next song waiting at its start, the music app's previous track is the song just sung,
-  // and going back to it keeps the playlist (started by its id, it would play on its own): tried first
+  // and going back to it keeps the playlist (started by its id, it would play on its own); with no next song yet
+  // (a take you finished, its song playing on; the app stopped at the song's end), the app is asked to start the
+  // song over where it is: tried first
   const again = async () => {
     if (going) return;
     setGoing(card.track.id);
-    if (card.next?.paused && await singAgainPrevious(card.track.id)) return;     // (the engine takes the card down as it plays)
+    if ((card.next?.paused || !card.next) && await singAgainPrevious(card.track.id)) return;     // (the engine takes the card down as it plays)
     setGoing(null);
     await sing(card.track);
   };
@@ -109,7 +127,7 @@ export default function EndCard({ card }: { card: Card }) {
             <div className={`${label} text-ink-400`}>{t("live.score.label")}</div>
             {score.state === "done" ? (
               <div className="flex items-baseline justify-end gap-3">
-                <span className={`tabular text-5xl font-bold leading-none tracking-tight ${newBest ? "text-good" : ""}`}>{score.score ?? "–"}</span>
+                <span className={`tabular text-5xl font-bold leading-none tracking-tight ${newBest ? "text-good" : doubt ? "text-ink-300" : ""}`}>{score.score ?? "–"}</span>
                 {score.report && <Link href={`/take?id=${encodeURIComponent(score.report)}`} className="text-sm text-accent-300 outline-none hover:text-white focus-visible:underline">{t("live.toast.view")}</Link>}
               </div>
             ) : score.state === "scoring" ? (
@@ -130,6 +148,15 @@ export default function EndCard({ card }: { card: Card }) {
           </div>
         </div>
 
+        {doubt && (
+          <div className="mx-auto mt-4 flex w-full max-w-2xl flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-notice-fill/8 px-3 py-2 text-sm text-ink-200">
+            <MaybeNotYou doubt={doubt} className="shrink-0 px-2 py-0.5 text-xs" />
+            <span className="min-w-0 flex-1 basis-64">{doubtWhy(t, doubt)} {t("take.doubt.note")}</span>
+            {mineErr && <span role="alert" className="text-off">{t("take.doubt.mineFailed")}</span>}
+            <button onClick={itWasMe} className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 font-medium text-white outline-none transition hover:bg-white/16 focus-visible:ring-2 focus-visible:ring-accent-400/60">{t("take.doubt.mine")}</button>
+          </div>
+        )}
+
         <h2 className="mt-6 mb-2.5 text-center text-sm font-medium text-ink-200">{t("endCard.title")}</h2>
         <div className={`grid gap-3 ${next || card.skip ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {/* once more */}
@@ -145,9 +172,18 @@ export default function EndCard({ card }: { card: Card }) {
             <p className={`text-sm text-ink-300 ${standing ? "mt-1" : "mt-3"}`}>{t("endCard.again.sub")}</p>
             {standing && standing.scores.length >= 2 && <Scores pts={standing.scores} best={newBest} label={t("history.card.scores", { list: standing.scores.join(", ") })} />}
             <div className="min-h-4 flex-1" />
-            <button onClick={again} disabled={!!going} className={againMain ? main : quiet}>
-              <Icon d={ICONS.restart} size={15} />{t("recent.sing")}<Key onAccent={againMain}>R</Key>
-            </button>
+            <div className={againMain ? "" : "flex items-center justify-between gap-3"}>
+              <button onClick={again} disabled={!!going} className={againMain ? main : quiet}>
+                <Icon d={ICONS.restart} size={15} />{t("recent.sing")}<Key onAccent={againMain}>R</Key>
+              </button>
+              {/* the song's own page: its line, best and every play */}
+              {plays > 0 && (
+                <Link href={`/song?id=${encodeURIComponent(card.track.id)}`} title={t("library.card.playsTitle")}
+                      className={`text-sm text-ink-400 underline-offset-2 transition hover:text-ink-100 hover:underline ${againMain ? "mt-2 block text-center" : ""}`}>
+                  {t("library.card.plays", { count: plays })} ›
+                </Link>
+              )}
+            </div>
           </section>
 
           {/* the song the music app moved on to: something new to discover, or one learned already */}

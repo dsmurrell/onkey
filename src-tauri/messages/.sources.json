@@ -20,6 +20,11 @@
       "out": "cad2db0aae94f5ae",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "803dad0209252c24",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "340698119ecbb5ab",
@@ -170,6 +175,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "a8b710c72c237a70",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "b23f540278bfb202",
       "human": false
     },
     "menu.app.hide": {
@@ -324,6 +334,11 @@
       "out": "a8b710c72c237a70",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "b23f540278bfb202",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "f6164f478ec42e53",
@@ -474,6 +489,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "c6107eff40944ffb",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "f295ad2f4820bd66",
       "human": false
     },
     "menu.app.hide": {
@@ -628,6 +648,11 @@
       "out": "5194332a95637d71",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "6dadd030d283d21e",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "fb8e15e3b3a9b282",
@@ -778,6 +803,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "458d0f8ea94211e8",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "0f5f094a75f9ff22",
       "human": false
     },
     "menu.app.hide": {
@@ -932,6 +962,11 @@
       "out": "1dc80c74fbf943dc",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "def74d09c65a5ec2",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "ec4704db6e623829",
@@ -1082,6 +1117,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "ee37a29c96b5ebe5",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "992cc3aa2ba303cd",
       "human": false
     },
     "menu.app.hide": {
@@ -1236,6 +1276,11 @@
       "out": "f089e3da1de818ac",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "69ebbb76a2c9cfff",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "5220abef01561094",
@@ -1386,6 +1431,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "f92c4bffab919fb2",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "55448183b5b5d543",
       "human": false
     },
     "menu.app.hide": {
@@ -1540,6 +1590,11 @@
       "out": "c2a6619d18ecbbfe",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "e6784b284c04e023",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "8071d249dbbf304b",
@@ -1690,6 +1745,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "ddb0ce42ffbcaca5",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "f4f8b6791b700770",
       "human": false
     },
     "menu.app.hide": {
@@ -1844,6 +1904,11 @@
       "out": "11d6633fb3490d0d",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "963a2efaa2c1bdf4",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "a2f1e26fd39a89fa",
@@ -1994,6 +2059,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "4f757c295553d7a7",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "090ed68f7b1471e8",
       "human": false
     },
     "menu.app.hide": {
@@ -2148,6 +2218,11 @@
       "out": "384688273a0b85b0",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "51a13f3da440f5a4",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "f38f7ded1531b667",
@@ -2298,6 +2373,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "3b26296a5ed641ab",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "bc381beba8cb5f82",
       "human": false
     },
     "menu.app.hide": {
@@ -2452,6 +2532,11 @@
       "out": "9cc09611700b71e5",
       "human": false
     },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "2ba74de12dbb974a",
+      "human": false
+    },
     "menu.app.hide": {
       "en": "30bbd08c0dddfefc",
       "out": "3e415175e64428fb",
@@ -2602,6 +2687,11 @@
     "menu.app.about": {
       "en": "e761cd92a368d01f",
       "out": "13ae7e4fdbe3ff0a",
+      "human": false
+    },
+    "menu.app.checkForUpdates": {
+      "en": "c372f825b04edac5",
+      "out": "0207a8b05b3cd113",
       "human": false
     },
     "menu.app.hide": {

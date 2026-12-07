@@ -177,7 +177,7 @@
       "again": "Rimettilo. Le note restano attenuate (“Allineamento con il brano…”) per qualche secondo, finché OnKey non sa dove sei. Poi scorrono verso di te con le parole sopra, e la tua intonazione è disegnata dal vivo.",
       "score": "Quando finisce, ricevi un punteggio, un resoconto di ogni nota e riga, e la tua registrazione da riascoltare con il brano.",
       "learned": "Un brano conta come imparato quando OnKey ne ha sentito circa il 70%. Se salti qua e là, il resto viene imparato la prossima volta che ascolti quelle parti.",
-      "rest": "Canti molto? Dai un’occhiata a <link>cantare senza sforzo</link>. Dopo circa 35 minuti, OnKey ti ricorda di far riposare la voce.",
+      "rest": "Canti molto? Dai un’occhiata a <link>cantare senza sforzo</link>. Dopo circa 20 minuti, OnKey ti ricorda di far riposare la voce.",
       "next": "E poi: <how>come funziona OnKey</how>, <scoring>come funziona il punteggio</scoring> o <troubleshooting>risoluzione dei problemi</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Riscaldati e fai pause",
         "easy": "Comincia con qualche brano facile, o canticchia dolcemente su e giù per la tua estensione per un minuto o due.",
         "water": "Tieni dell’acqua a portata di mano.",
-        "rest": "Dopo circa 35 minuti di canto, OnKey ti ricorda di riposare (puoi disattivarlo in <strong>Impostazioni → La tua voce</strong>).",
+        "rest": "Dopo circa 20 minuti di canto, OnKey ti ricorda di riposare (puoi disattivarlo in <strong>Impostazioni → La tua voce</strong>).",
         "gradually": "Aumenta gradualmente. Qualche ora il primo giorno è molto più di quanto la maggior parte delle voci sia abituata a fare."
       },
       "pain": {

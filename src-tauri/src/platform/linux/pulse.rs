@@ -463,6 +463,7 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
     let forced = std::env::var("ONKEY_LINUX_CAPTURE").is_ok_and(|v| v == "system");
     let mut system = forced;
     let mut said_waiting = false;
+    let mut refused = 0u32;
     let name = super::procs::exes_for(bundle).first().copied().unwrap_or(if super::procs::own(bundle) { "OnKey itself" } else { "the app" });
     while !stop.load(Ordering::SeqCst) {
         if system {
@@ -474,7 +475,10 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
             };
             crate::engine::log(&format!("capture (Linux): hearing everything the default output plays ({monitor}), other apps and OnKey's own sounds too{}",
                                         if forced { " (ONKEY_LINUX_CAPTURE=system)" } else { "" }));
-            match record(&Target::Source(monitor), 2, rate, out, stop, |_| false) {
+            // (a new default output, headphones connected say: the old one's monitor goes on giving silence, so
+            // it's left for the new one's)
+            let now = monitor.clone();
+            match record(&Target::Source(monitor), 2, rate, out, stop, |_| default_monitor().is_some_and(|m| m != now)) {
                 Ended::Stopped => return,
                 Ended::Refused(e) | Ended::Lost(e) => crate::engine::log(&format!("capture (Linux): the output's monitor stopped: {e}")),
                 Ended::Killed => {}
@@ -506,10 +510,25 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
         };
         match record(&target, 2, rate, out, stop, check) {
             Ended::Stopped => return,
-            Ended::Killed => crate::engine::log(&format!("capture (Linux): {name}'s stream #{} ended; looking for its next", first.index)),
+            Ended::Killed => {
+                crate::engine::log(&format!("capture (Linux): {name}'s stream #{} ended; looking for its next", first.index));
+                // (asked afresh: the list kept for a second still has the stream that just ended)
+                *INPUTS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                refused = 0;
+            }
             Ended::Lost(e) => {
                 crate::engine::log(&format!("capture (Linux): lost {name}'s stream: {e}"));
+                refused = 0;
                 std::thread::sleep(Duration::from_millis(500));
+            }
+            // refused once or twice: most likely a stream that had just ended (a browser between two videos)
+            // and was still in the list. That used to send the capture to the whole output, every app and
+            // OnKey's own sounds, for as long as it ran; now only a third refusal in a row does
+            Ended::Refused(e) if refused < 2 => {
+                refused += 1;
+                *INPUTS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                crate::engine::log(&format!("capture (Linux): {name}'s stream #{} couldn't be recorded ({e}); looking again", first.index));
+                std::thread::sleep(Duration::from_millis(300));
             }
             Ended::Refused(e) => {
                 crate::engine::log(&format!("capture (Linux): the sound server won't record one app's stream ({e}): hearing the whole output instead"));

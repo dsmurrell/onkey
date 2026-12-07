@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-5": {
+      "note": "„Jetzt beenden“ zeigt deine Punktzahl sofort, Takes, die vielleicht nicht von dir sind, werden beiseitegelegt, und viele Fixes aus einer gründlichen Durchsicht der App."
+    },
     "0-3-4": {
       "note": "Wenn du einen Song bis zum Ende gesungen hast, pausiert OnKey den nächsten und zeigt dir, wie es lief und was du als Nächstes singen kannst. Die Bibliothek zeigt, welche Songs gerade gelernt werden."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "„Jetzt beenden“ zeigt deine Punktzahl nun sofort",
+      "summary": "Wenn du bei einem gelernten Song auf „Jetzt beenden“ gedrückt hast, erschien bisher eine alte Liste „Sitzung beendet“, und die Karte „Wie geht’s weiter?“ kam nur, wenn der Song bis zum Ende lief. Jetzt kommt die Karte sofort.",
+      "p1": "„Jetzt beenden“ bei einem gelernten Song, den du gesungen hast: Die Karte „Wie geht’s weiter?“ öffnet sich sofort mit deiner Punktzahl, über dem Song, der weiterläuft",
+      "p2": "Noch mal singen startet den Song an Ort und Stelle von vorn, wenn deine Musik-App noch bei ihm ist",
+      "p3": "Der alte Bildschirm „Sitzung beendet“ ist weg: Es gibt jetzt nur noch einen Endbildschirm"
+    },
+    "maybe-not-you": {
+      "title": "Vielleicht nicht du",
+      "summary": "Ein Song, der weiterlief, während Leute sich unterhielten, konnte so bewertet werden, als hättest du ihn gesungen, und diese Punktzahl konnte dein Bestwert werden. OnKey legt solche Takes jetzt beiseite.",
+      "p1": "Ein Take, bei dem OnKey nicht sicher ist, ob du das warst, bleibt erhalten und wird im Verlauf, beim Take und auf der Endkarte mit „Vielleicht nicht du“ markiert",
+      "p2": "Er zählt nicht für deinen Bestwert, deinen Stimmumfang oder Notenhilfe ausblenden und wird nie als neuer Bestwert bezeichnet",
+      "p3": "Mit „Das war ich“ zählt er von da an. „Entfernen“ löscht ihn, nach einer Rückfrage"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Die Endkarte holt dich nicht mehr weg",
+      "summary": "Endete ein Song, den du gesungen hast, während du in der Bibliothek, im Verlauf oder in den Einstellungen warst, sprang das Fenster für die Karte „Wie geht’s weiter?“ zur Seite Singen.",
+      "p1": "Du bleibst, wo du bist: Eine kleine Leiste unten zeigt deine Punktzahl und den Song, mit einem Button „Wie geht’s weiter?“, der die Karte öffnet",
+      "p2": "× auf der Leiste schließt die Karte"
+    },
+    "live-score-then-your-score": {
+      "title": "Live-Punkte, dann deine Punktzahl",
+      "summary": "Die Zahl oben rechts beim Singen ist eine Schätzung, und die Punktzahl, die du danach bekommst, kann abweichen. Jetzt steht dabei, welche von beiden du siehst.",
+      "p1": "Während du singst, steht dort „Live-Punkte“",
+      "p2": "Ist der Durchlauf bewertet, steht dort die Punktzahl dieses Durchlaufs"
+    },
+    "a-steadier-tuner": {
+      "title": "Ein ruhigeres Stimmgerät",
+      "summary": "Der Notenname im Stimmgerät konnte zwischen zwei Namen flackern oder kurz eine Oktave springen.",
+      "p1": "Nahe der Mitte zwischen zwei Noten bleibt der Name bei der Note, die er gerade zeigte",
+      "p2": "Ein Moment, der eine Oktave daneben gelesen wird, ändert die angezeigte Oktave nicht mehr"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "„Nach Updates suchen“ im Menü",
+      "summary": "Nach einer neuen Version suchen ging nur in den Einstellungen, und der Button „Jetzt prüfen“ dort konnte wirkungslos bleiben.",
+      "p1": "OnKey-Menü → „Nach Updates suchen …“ startet die Suche und zeigt das Ergebnis in den Einstellungen",
+      "p2": "„Jetzt prüfen“ in den Einstellungen funktioniert wieder"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Kleine Fixes",
+      "summary": "Dinge, die ein bisschen daneben waren, jetzt richtig.",
+      "p1": "Das Fenster von OnKey öffnet sich schneller: Es wartet beim Start nicht mehr auf die ganze Bibliothek",
+      "p2": "Die Erinnerung, deine Stimme zu schonen, kommt nach etwa 20 Minuten Singen und zählt Songs, die gerade gelernt werden, nicht mehr als Singen",
+      "p3": "Kopfhörer, die mitten im Song verbunden werden, schalten die Echounterdrückung aus, wie am Anfang auch",
+      "p4": "Wird der Mac aufgeweckt, während ein Song pausiert ist, verschiebt sich der Rest des Takes nicht mehr nach hinten",
+      "p5": "Eine Textzeile mit einer verirrten schließenden Klammer verliert die Wörter danach nicht mehr",
+      "p6": "Deine Linie im Diagramm eines Takes wird durch die Lücken gezogen, in denen der Gesang pausiert",
+      "p7": "Eine Karte in der Bibliothek zählt Takes mit, die unter der anderen ID des Songs gespeichert sind, sodass Durchläufe und Bestwert vollständig sind",
+      "p8": "Dialoge übernehmen die Tastatur: Tab bleibt im Dialog, und der Fokus kehrt beim Schließen dorthin zurück, wo er war",
+      "p9": "Text, den du in Feedback senden oder Problem melden getippt hast, bleibt erhalten, wenn ein versehentlicher Klick den Dialog schließt",
+      "p10": "Die Einrichtung macht nach „Beenden & erneut öffnen“ bei ihrem Schritt weiter und schließt sich von selbst, sobald Musik läuft",
+      "p11": "Der Songtext nutzt mehr von der Fensterbreite, und die Taste für die Note, die du singen sollst, bleibt ruhig und leuchtet sanft grün, solange du sie triffst",
+      "p12": "Die Zeile „4 mehr als die 10 davor“ im Verlauf erscheint in deiner Sprache",
+      "p13": "Die YouTube-Karte auf der Seite Singen ist für Neulinge: Sie verschwindet nach „Nicht jetzt“ oder nach drei Songs, die du woanders gesungen hast"
+    },
     "what-to-sing-next": {
       "title": "Was du als Nächstes singen kannst",
       "summary": "Bisher ging deine Musik-App am Ende eines Songs direkt zum nächsten weiter, und den hast du dann als Nächstes gesungen. Jetzt pausiert OnKey den nächsten Song am Anfang, wenn ein gelernter Song, den du gesungen hast, bis zum Ende gelaufen ist, und die Seite Singen zeigt deine Punktzahl und wie es weitergeht.",

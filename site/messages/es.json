@@ -177,7 +177,7 @@
       "again": "Reprodúcela otra vez. Las notas se quedan atenuadas (\"Sincronizando con la canción…\") durante unos segundos, hasta que OnKey sabe dónde vas. Después se deslizan hacia ti con las palabras encima, y tu afinación se dibuja en vivo.",
       "score": "Cuando termina, recibes una puntuación, un informe de cada nota y cada línea, y tu grabación para escucharla con la canción.",
       "learned": "Una canción cuenta como aprendida cuando OnKey ha oído alrededor del 70 % de ella. Si saltas de un lado a otro, el resto se aprende la próxima vez que reproduzcas esas partes.",
-      "rest": "¿Cantas mucho? Échale un ojo a <link>cantar con comodidad</link>. Tras unos 35 minutos, OnKey te recuerda descansar la voz.",
+      "rest": "¿Cantas mucho? Échale un ojo a <link>cantar con comodidad</link>. Tras unos 20 minutos, OnKey te recuerda descansar la voz.",
       "next": "Siguiente: <how>cómo funciona OnKey</how>, <scoring>cómo funciona la puntuación</scoring> o <troubleshooting>solución de problemas</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Calienta y haz pausas",
         "easy": "Empieza con unas cuantas canciones fáciles, o tararea suavemente subiendo y bajando por tu rango durante uno o dos minutos.",
         "water": "Ten agua a mano.",
-        "rest": "Tras unos 35 minutos cantando, OnKey te recuerda descansar (puedes desactivarlo en <strong>Ajustes → Tu voz</strong>).",
+        "rest": "Tras unos 20 minutos cantando, OnKey te recuerda descansar (puedes desactivarlo en <strong>Ajustes → Tu voz</strong>).",
         "gradually": "Ve poco a poco. Unas horas el primer día es mucho más de lo que la mayoría de las voces están acostumbradas."
       },
       "pain": {

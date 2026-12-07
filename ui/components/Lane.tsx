@@ -15,6 +15,7 @@ import { BLACK_KEYS, centreAt, COLORS, credit, creditAt, fold, grade, LEVELS, NO
 import { drawRibbon, grain, paletteFor, ribbonLive } from "@/components/Ribbon";
 import { guide, pitchAlpha } from "@/lib/guideFade";
 import { ballCalm, barVerdict, hideStray, singable, softSnap } from "@/lib/line";
+import { STICK } from "@/lib/tuner";
 import { getLocale, t, useT } from "@/lib/i18n";
 
 export const KEYS_W = 54;     // keyboard strip on the left
@@ -209,6 +210,8 @@ export default function Lane() {
     // the "you" ball: where it is, where it's gliding from/to and since when, how loud and what colour
     // (speed: how fast it's moving, semitones a second; calm: how solid that leaves it; lastT: when it last moved)
     const ball = { y: 0, r: 3.5, a: 0, level: 8, col: INK[100] as string, seen: -1e9, on: false, okAt: -1e9, fade: 1, speed: 0, calm: 1, lastT: 0 };
+    // the key lit for your note, kept from frame to frame (see youRow)
+    const keyLit = { row: null as number | null };
     // first play: where the wrapped octave starts, set once per take from your first phrase
     const wrap = { song: null as unknown, lo: WRAP_DEFAULT, set: false, scanned: -1, sung: new Array(12).fill(0), n: 0 };
     const resize = () => {
@@ -612,6 +615,7 @@ export default function Lane() {
       for (let f = youF; f > youF - 10; f--) if (!Number.isNaN(live.youAt(f))) voiced++;
       if (!Number.isNaN(youNowRaw) && (ball.on ? voiced >= 1 : voiced >= 9)) ball.okAt = perf;
       ball.on = perf - ball.okAt < 250;
+      if (!ball.on) keyLit.row = null;
       if (!Number.isNaN(youNowRaw) && ball.on) {
         // steadier than one frame: the median of the newest few arrived frames
         const vals: number[] = [];
@@ -621,8 +625,11 @@ export default function Lane() {
         const bmNow = barAt(youF);
         const sv = Number.isNaN(bmNow) ? singerIn8va(youF) : bmNow, anc = Number.isNaN(sv) ? anchor : sv;
         // (under a note, where the line is: on the bar when you're close, pulled away gradually as you drift)
-        const pm = !show ? v : !Number.isNaN(bmNow) && !Number.isNaN(errNow) ? bmNow + softSnap(errNow) / 100 : anc + fold(100 * (v - anc)) / 100;
-        youRow = Math.round(pm);
+        // (no notes shown: your note on the keys, in its phrase's octave as the line would be: see firstPlayFold)
+        const pm = !show ? v + (fp.v.get(youF) ?? 0) : !Number.isNaN(bmNow) && !Number.isNaN(errNow) ? bmNow + softSnap(errNow) / 100 : anc + fold(100 * (v - anc)) / 100;
+        // the key lit holds its note a little past the half-way point to the next (lib/tuner.ts STICK): a voice
+        // near the half-way point lit the two keys in turn, flashing
+        youRow = keyLit.row != null && Math.abs(pm - keyLit.row) <= 0.5 + STICK ? keyLit.row : Math.round(pm);
         if (live.level != null) ball.level = live.level;
       }
       {
@@ -657,14 +664,23 @@ export default function Lane() {
         }
       }
 
+      if (youRow != null) keyLit.row = youRow;
       // keyboard strip: the target note lit (green while you're on it), your note marked
       for (let m = mLo; m <= mHi; m++) {
         const pc = ((m % 12) + 12) % 12, black = BLACK_KEYS.has(pc);
         const isTarget = m === target;
         // wrapped: rows are notes in any octave; yours is lit, with its real octave
         const isYou = wrapped && youRow != null && ((youRow % 12) + 12) % 12 === pc;
-        g.fillStyle = isTarget ? (hitting ? COLORS.good : ACCENT[400]) : isYou ? "rgba(230,233,240,.85)" : black ? "#1a1f2b" : INK[600];
+        // (the target stays purple; while you're on it a faint green glow along its right-hand edge, not the whole
+        // key turning green, which flashed as you hit and missed)
+        g.fillStyle = isTarget ? ACCENT[400] : isYou ? "rgba(230,233,240,.85)" : black ? "#1a1f2b" : INK[600];
         g.fillRect(6, y(m) - rowH / 2 + 0.5, black ? KEYS_W - 26 : KEYS_W - 12, rowH - 1);
+        if (isTarget && hitting) {
+          const right = 6 + (black ? KEYS_W - 26 : KEYS_W - 12);
+          g.save(); g.fillStyle = COLORS.good; g.shadowColor = COLORS.good; g.shadowBlur = 8; g.globalAlpha = 0.75;
+          g.fillRect(right - 2, y(m) - rowH / 2 + 2, 2, rowH - 4);
+          g.restore();
+        }
         if (wrapped) {
           g.textBaseline = "middle";
           g.font = `${isYou ? 650 : 500} ${Math.min(12, rowH * 0.5)}px ${FONT}`;

@@ -148,7 +148,7 @@
       "title": "Votre voix",
       "breaks": {
         "title": "Me rappeler de reposer ma voix",
-        "sub": "Un rappel discret pour faire une pause après environ 35 minutes de chant.",
+        "sub": "Un rappel discret pour faire une pause après environ 20 minutes de chant.",
         "more": "Une pause de 20 minutes sans chanter remet le compteur à zéro."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Fermer",
       "never": "Ne plus afficher"
     },
-    "ended": {
-      "title": "Session terminée",
-      "howYouDid": "Voici comment ça s’est passé.",
-      "noTakes": "Aucune prise assez longue pour être notée cette fois."
-    },
     "permission": {
       "yourApp": "votre appli musique",
       "title": "OnKey n’entend pas encore {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Score",
+      "live": "Score en direct",
+      "liveTitle": "Une estimation pendant que tu chantes. Ton score est calculé juste après la fin de la chanson et s’affiche ici.",
       "afterSong": "après la chanson",
       "onPitch": "✓ Juste",
       "higher": "▲ Plus haut",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Toutes les prises",
     "notFound": "Cette prise est introuvable.",
+    "doubt": {
+      "note": "Elle ne compte pas pour votre record tant que vous n’avez pas dit que c’était vous.",
+      "mine": "C’était moi",
+      "mineFailed": "Impossible d’enregistrer.",
+      "remove": "Retirer"
+    },
     "header": {
       "singAgainBlocked": "Elle pourra être chantée une fois apprise",
       "singAgain": "La rechanter",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Première lecture",
-    "blind": "À l’aveugle"
+    "blind": "À l’aveugle",
+    "maybeNotYou": "Peut-être pas vous",
+    "talk": "OnKey a aussi entendu une voix entre les phrases de la voix principale, comme une conversation.",
+    "speaker": "Presque tout ce qu’OnKey a entendu correspondait à la voix de la chanson elle-même, sortie de vos enceintes."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Prises",
       "average": "Moyenne, 10 dernières",
+      "averageUp": "{change} de plus que les 10 précédentes",
+      "averageDown": "{change} de moins que les 10 précédentes",
+      "averageSame": "comme les 10 précédentes",
       "best": "Record",
       "songs": "Chansons chantées"
     },
@@ -1356,6 +1365,7 @@
       "search": "Aucune chanson ne correspond à « {q} ».",
       "favourites": "Touchez ♥ sur une chanson pour la garder ici.",
       "filters": "Aucune chanson ne correspond à ces filtres.",
+      "onlyDoubted": "Pas encore de chansons : OnKey n’est pas sûr que tes prises jusqu’ici venaient de toi.",
       "clear": "Effacer"
     },
     "col": {

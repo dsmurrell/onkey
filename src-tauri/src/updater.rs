@@ -38,6 +38,13 @@ pub const SETTING: &str = "auto_update";
 const FIRST_CHECK: Duration = Duration::from_secs(60);
 /// How often after that.
 const EVERY: Duration = Duration::from_secs(24 * 3600);
+/// A check or download that failed (offline, a captive Wi-Fi, a dropped connection) is tried again after this
+/// long, not a day later.
+const RETRY: Duration = Duration::from_secs(3600);
+/// The longest the check's one small request may take, and the longest the download may: without a limit a
+/// connection that stalls (Wi-Fi dropped, the lid closed) holds the check for as long as OnKey runs.
+const CHECK_TIMEOUT: Duration = Duration::from_secs(30);
+const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(6 * 3600);
 /// A restart waiting for the song to end waits at most this long for takes still being learned.
 const LEARN_WAIT: Duration = Duration::from_secs(180);
 
@@ -55,6 +62,8 @@ static LAST_CHECK: Mutex<Option<SystemTime>> = Mutex::new(None);
 static RESTART_WANTED: AtomicBool = AtomicBool::new(false);
 /// One check at a time (the daily one and "Check now").
 static CHECKING: Mutex<()> = Mutex::new(());
+/// The last check failed: the next is due after `RETRY`. (Not a failed download: see where it's logged.)
+static FAILED: AtomicBool = AtomicBool::new(false);
 
 /// An official build: made by scripts/release.sh, which sets ONKEY_OFFICIAL=1 for the build. Only an official
 /// build installs updates. Any other release build (a fork's, or one built from source) checks too, but only says
@@ -178,25 +187,46 @@ pub fn status(app: &AppHandle) -> Value {
 }
 
 /// Is a check due? Wall-clock time, so a Mac asleep overnight checks when it wakes.
-fn due(last: Option<SystemTime>, now: SystemTime) -> bool {
-    last.map_or(true, |t| now.duration_since(t).map_or(true, |d| d >= EVERY))
+fn due(last: Option<SystemTime>, now: SystemTime, failed: bool) -> bool {
+    let every = if failed { RETRY } else { EVERY };
+    last.map_or(true, |t| now.duration_since(t).map_or(true, |d| d >= every))
 }
 
-/// Check now, and download what's new (quietly). The version found, if any.
+/// Run `f` on a thread of its own and wait for it. `check` waits on the network with `block_on`, which the async
+/// runtime refuses on its own worker threads ("Cannot start a runtime from within a runtime"), and that is where
+/// an async command such as "Check now" runs. None if `f` panicked.
+fn off_runtime<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> Option<T> {
+    std::thread::Builder::new().name("onkey-update-check".into()).spawn(f).ok()?.join().ok()
+}
+
+/// Settings' "Check now", from its async command.
+pub fn check_now(app: &AppHandle) {
+    let a = app.clone();
+    if off_runtime(move || check(&a)).is_none() {
+        engine::log("update: the check stopped unexpectedly");
+        FAILED.store(true, Ordering::SeqCst);
+        set_state(app, json!({"state": "error", "code": "check_failed", "error": "the check stopped unexpectedly"}));
+    }
+}
+
+/// Check now, and download what's new (quietly). The version found, if any. Never called on one of the async
+/// runtime's threads (see `off_runtime`).
 pub fn check(app: &AppHandle) -> Result<Option<String>, String> {
     if !supported(app) {
         return Err("this build doesn't update itself".into());
     }
-    let _one = CHECKING.lock().unwrap();
+    // (a check that panicked must not stop every later one)
+    let _one = CHECKING.lock().unwrap_or_else(|e| e.into_inner());
     *LAST_CHECK.lock().unwrap() = Some(SystemTime::now());
+    FAILED.store(false, Ordering::SeqCst);
     if let Some(r) = READY.lock().unwrap().as_ref() {
         return Ok(Some(r.update.version.clone()));       // downloaded already: installed on restart or quit
     }
     set_state(app, json!({"state": "checking"}));
     let found = tauri::async_runtime::block_on(async {
-        app.updater().map_err(|e| e.to_string())?.check().await.map_err(|e| e.to_string())
+        app.updater_builder().timeout(CHECK_TIMEOUT).build().map_err(|e| e.to_string())?.check().await.map_err(|e| e.to_string())
     });
-    let update = match found {
+    let mut update = match found {
         Ok(Some(u)) => u,
         Ok(None) => {
             set_state(app, json!({"state": "current"}));
@@ -204,6 +234,7 @@ pub fn check(app: &AppHandle) -> Result<Option<String>, String> {
         }
         Err(e) => {
             engine::log(&format!("update: couldn't check: {e}"));
+            FAILED.store(true, Ordering::SeqCst);
             set_state(app, json!({"state": "error", "code": "check_failed", "error": e}));
             return Err(e);
         }
@@ -217,6 +248,7 @@ pub fn check(app: &AppHandle) -> Result<Option<String>, String> {
     }
     engine::log(&format!("update: OnKey {version} is out (this is {}): downloading", update.current_version));
     set_state(app, json!({"state": "downloading", "available": version}));
+    update.timeout = Some(DOWNLOAD_TIMEOUT);
     match tauri::async_runtime::block_on(update.download(|_, _| {}, || {})) {
         Ok(bytes) => {
             engine::log(&format!("update: {version} downloaded and verified ({:.1} MB)", bytes.len() as f64 / 1e6));
@@ -226,6 +258,9 @@ pub fn check(app: &AppHandle) -> Result<Option<String>, String> {
         }
         Err(e) => {
             let e = e.to_string();
+            // (tried again with the next day's check, or Check now: not within the hour as a failed check is. The
+            // download starts from nothing each time, so on a slow line an hourly retry would never finish, and
+            // one that fails its signature would be fetched whole every hour by every install)
             engine::log(&format!("update: download of {version} failed: {e}"));
             set_state(app, json!({"state": "error", "code": "download_failed", "error": e, "available": version}));
             Err(e)
@@ -241,7 +276,7 @@ pub fn start(app: AppHandle) {
     std::thread::Builder::new().name("onkey-update".into()).spawn(move || {
         std::thread::sleep(FIRST_CHECK);
         loop {
-            if auto() && !engine::quitting() && due(*LAST_CHECK.lock().unwrap(), SystemTime::now()) {
+            if auto() && !engine::quitting() && due(*LAST_CHECK.lock().unwrap(), SystemTime::now(), FAILED.load(Ordering::SeqCst)) {
                 let _ = check(&app);
             }
             std::thread::sleep(Duration::from_secs(600));
@@ -369,13 +404,37 @@ mod tests {
         assert!(song_over(Some("spotify:track:a"), None));
     }
 
+    /// "Check now" is an async command, so its body runs on one of the async runtime's threads, where `block_on`
+    /// panics. (Until 0.3.4 `check` was called there directly: Settings stayed on "Checking…" and the poisoned
+    /// lock stopped the daily check too.)
+    #[test]
+    fn a_check_from_an_async_command_runs_off_the_runtime() {
+        let direct = tauri::async_runtime::block_on(tauri::async_runtime::spawn(async {
+            std::panic::catch_unwind(|| tauri::async_runtime::block_on(async { 1 })).is_ok()
+        })).unwrap();
+        assert!(!direct, "block_on on a runtime thread no longer panics: off_runtime may not be needed");
+        let moved = tauri::async_runtime::block_on(tauri::async_runtime::spawn(async {
+            off_runtime(|| tauri::async_runtime::block_on(async { 1 }))
+        })).unwrap();
+        assert_eq!(moved, Some(1));
+        assert_eq!(off_runtime(|| -> u8 { panic!("a check that panics") }), None, "and a panic in it is contained");
+    }
+
+    #[test]
+    fn a_failed_check_is_tried_again_within_the_hour() {
+        let t = SystemTime::UNIX_EPOCH + Duration::from_secs(1_800_000_000);
+        assert!(!due(Some(t), t + Duration::from_secs(600), true), "not at once: the 10-minute loop would hammer a dead network");
+        assert!(due(Some(t), t + RETRY, true));
+        assert!(!due(Some(t), t + RETRY, false), "a check that worked waits the day");
+    }
+
     #[test]
     fn checks_are_daily_by_the_clock() {
         let t = SystemTime::UNIX_EPOCH + Duration::from_secs(1_800_000_000);
-        assert!(due(None, t), "the first check");
-        assert!(!due(Some(t), t + Duration::from_secs(3600)));
-        assert!(due(Some(t), t + EVERY));
-        assert!(due(Some(t + Duration::from_secs(60)), t), "a clock set back checks rather than never again");
+        assert!(due(None, t, false), "the first check");
+        assert!(!due(Some(t), t + Duration::from_secs(3600), false));
+        assert!(due(Some(t), t + EVERY, false));
+        assert!(due(Some(t + Duration::from_secs(60)), t, false), "a clock set back checks rather than never again");
     }
 
     #[test]

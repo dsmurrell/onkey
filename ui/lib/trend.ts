@@ -20,10 +20,6 @@ export function vsBefore(newestFirst: number[], n = 10): { now: number; change: 
   return { now, change: now - then };
 }
 
-/** In words: "up 4 on the 10 before", "down 3 …", "same as …". */
-export const changeWords = (change: number, n = 10) =>
-  change > 0 ? `up ${change} on the ${n} before` : change < 0 ? `down ${-change} on the ${n} before` : `same as the ${n} before`;
-
 /** A song's plays (oldest first): the average of the last `n` against the first `n`, rounded, once there are 2n;
  *  before that the latest against the first. `both`: averages were used. null with no plays. */
 export function lastVsFirst(oldestFirst: number[], n = 3): { from: number; to: number; change: number; both: boolean } | null {

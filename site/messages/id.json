@@ -177,7 +177,7 @@
       "again": "Putar lagi. Not-notnya tetap redup (“Menyelaraskan dengan lagu…”) selama beberapa detik sampai OnKey tahu posisi Anda. Lalu not-not bergulir ke arah Anda dengan liriknya, dan nada Anda digambar langsung.",
       "score": "Saat selesai, Anda mendapat skor, laporan untuk setiap not dan baris, dan rekaman Anda untuk diputar ulang bersama lagunya.",
       "learned": "Sebuah lagu dianggap sudah dipelajari setelah OnKey mendengar sekitar 70% darinya. Jika Anda melompat-lompat, sisanya dipelajari saat Anda memutar bagian itu lagi.",
-      "rest": "Banyak bernyanyi? Bacalah <link>bernyanyi dengan nyaman</link>. Setelah sekitar 35 menit, OnKey mengingatkan Anda untuk mengistirahatkan suara.",
+      "rest": "Banyak bernyanyi? Bacalah <link>bernyanyi dengan nyaman</link>. Setelah sekitar 20 menit, OnKey mengingatkan Anda untuk mengistirahatkan suara.",
       "next": "Berikutnya: <how>cara kerja OnKey</how>, <scoring>cara kerja skor</scoring>, atau <troubleshooting>mengatasi masalah</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Pemanasan dan istirahat",
         "easy": "Mulailah dengan beberapa lagu yang mudah, atau bersenandung pelan naik turun rentang suara Anda selama satu dua menit.",
         "water": "Sediakan air minum di dekat Anda.",
-        "rest": "Setelah sekitar 35 menit bernyanyi, OnKey mengingatkan Anda untuk beristirahat (Anda dapat mematikannya di <strong>Pengaturan → Suara Anda</strong>).",
+        "rest": "Setelah sekitar 20 menit bernyanyi, OnKey mengingatkan Anda untuk beristirahat (Anda dapat mematikannya di <strong>Pengaturan → Suara Anda</strong>).",
         "gradually": "Tingkatkan sedikit demi sedikit. Beberapa jam pada hari pertama jauh lebih banyak daripada yang biasa dialami kebanyakan suara."
       },
       "pain": {

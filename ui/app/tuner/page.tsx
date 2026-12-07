@@ -46,6 +46,7 @@ export default function TunerPage() {
   const [played, setPlayed] = useState(false);                    // a note has been played: the speakers hint shows
   const canvas = useRef<HTMLCanvasElement>(null);
   const notes = useRef<(number | null)[]>([]);
+  const named = useRef<number | null>(null);
   const view = useRef<View>({ lo: 52, hi: 52 + SPAN });           // E3 up, until your range or your voice says otherwise
   const range = useRef<{ lo: number; hi: number }>({ lo: 55, hi: 67 });
   const practice = useRef<Practice | null>(null);
@@ -244,7 +245,9 @@ export default function TunerPage() {
   };
 
   const target = shown == null ? null : shown.kind === "note" ? shown.target : shown.done ? null : shown.notes[shown.at];
-  const r = now == null ? null : reading(now);
+  // (the name holds its note a little past the half-way point, so it doesn't flash between two: lib/tuner.ts STICK)
+  const r = now == null ? null : reading(now, named.current);
+  named.current = r?.note ?? named.current;
   const off = r == null ? null : target != null ? Math.round((now! - target) * 100) : r.cents;
   const onIt = off != null && Math.abs(off) <= tolerance;
   const pill = (on: boolean) => `rounded-full px-3 py-1.5 text-xs font-medium transition ${on ? "bg-white/10 text-white" : "text-ink-300 hover:text-white"}`;
@@ -283,7 +286,7 @@ export default function TunerPage() {
                 <div className="relative h-3 rounded-full bg-white/6">
                   <div className="absolute inset-y-0 rounded-full bg-good/25" style={{ left: `${50 - tolerance}%`, width: `${2 * tolerance}%` }} />
                   <div className="absolute inset-y-[-3px] left-1/2 w-px bg-white/30" />
-                  {off != null && <div className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full shadow ${onIt ? "bg-good" : "bg-close"}`} style={{ left: `${Math.max(0, Math.min(100, 50 + off))}%` }} />}
+                  {off != null && <div className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full shadow transition-[left] duration-100 ease-out ${onIt ? "bg-good" : "bg-close"}`} style={{ left: `${Math.max(0, Math.min(100, 50 + off))}%` }} />}
                 </div>
                 <div className="mt-2 flex h-4 justify-between text-xs text-ink-400">
                   <span>{t("tuner.flat")}</span>

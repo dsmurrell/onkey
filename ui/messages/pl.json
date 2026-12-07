@@ -148,7 +148,7 @@
       "title": "Twój głos",
       "breaks": {
         "title": "Przypominaj o odpoczynku dla głosu",
-        "sub": "Dyskretne przypomnienie o przerwie po około 35 minutach śpiewania.",
+        "sub": "Dyskretne przypomnienie o przerwie po około 20 minutach śpiewania.",
         "more": "Dwudziestominutowa przerwa od śpiewania zaczyna liczenie od nowa."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Zamknij",
       "never": "Nie pokazuj ponownie"
     },
-    "ended": {
-      "title": "Sesja zakończona",
-      "howYouDid": "Tak Ci poszło.",
-      "noTakes": "Tym razem żadne podejście nie było dość długie, aby je ocenić."
-    },
     "permission": {
       "yourApp": "Twojej aplikacji muzycznej",
       "title": "OnKey jeszcze nie słyszy {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Wynik",
+      "live": "Wynik na żywo",
+      "liveTitle": "Szacunek w trakcie śpiewania. Twój wynik jest liczony chwilę po końcu piosenki i pojawia się tutaj.",
       "afterSong": "po piosence",
       "onPitch": "✓ Czysto",
       "higher": "▲ Śpiewaj wyżej",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Wszystkie podejścia",
     "notFound": "Nie udało się znaleźć tego podejścia.",
+    "doubt": {
+      "note": "Nie liczy się do Twojego najlepszego wyniku, dopóki nie potwierdzisz, że to Ty.",
+      "mine": "To ja",
+      "mineFailed": "Nie udało się zapisać.",
+      "remove": "Usuń"
+    },
     "header": {
       "singAgainBlocked": "Będzie do zaśpiewania, gdy OnKey się jej nauczy",
       "singAgain": "Zaśpiewaj jeszcze raz",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Pierwsze odtworzenie",
-    "blind": "Na ślepo"
+    "blind": "Na ślepo",
+    "maybeNotYou": "Może to nie Ty",
+    "talk": "OnKey słyszał głos także między wersami wokalisty, jak rozmowę.",
+    "speaker": "Większość tego, co słyszał OnKey, pasowała do wokalu samej piosenki z Twoich głośników."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Podejścia",
       "average": "Średnia z ostatnich 10",
+      "averageUp": "o {change} więcej niż poprzednie 10",
+      "averageDown": "o {change} mniej niż poprzednie 10",
+      "averageSame": "tyle samo co poprzednie 10",
       "best": "Najlepszy",
       "songs": "Zaśpiewane piosenki"
     },
@@ -1356,6 +1365,7 @@
       "search": "Żadna piosenka nie pasuje do „{q}”.",
       "favourites": "Stuknij ♥ przy piosence, aby ją tutaj zachować.",
       "filters": "Żadna piosenka nie pasuje do tych filtrów.",
+      "onlyDoubted": "Na razie brak piosenek: OnKey nie jest pewien, czy dotychczasowe nagrania były twoje.",
       "clear": "Wyczyść"
     },
     "col": {

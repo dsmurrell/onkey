@@ -3,6 +3,7 @@
 // control (start a song, skip to the singing, pause from OnKey) for an app you haven't allowed, this asks:
 // allow control of that app (macOS then asks once too), or open the song there and press play yourself.
 import { useEffect, useState } from "react";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import { useWindows } from "@/lib/platform";
 import { useT } from "@/lib/i18n";
 import { allowControl, goHome, openInApp, type ControlNeeded } from "@/lib/session";
@@ -23,6 +24,7 @@ export default function ControlPrompt() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [ask]);
+  const dialog = useDialogFocus(!!ask);
   if (!ask) return null;
   const browser = ask.key === "youtube";
   const canAllow = ask.key !== "";
@@ -45,7 +47,7 @@ export default function ControlPrompt() {
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6" onClick={() => setAsk(null)}>
-      <div role="dialog" aria-modal="true" aria-labelledby="control-title" onClick={e => e.stopPropagation()}
+      <div role="dialog" ref={dialog} tabIndex={-1} aria-modal="true" aria-labelledby="control-title" onClick={e => e.stopPropagation()}
            className="glass w-full max-w-md rounded-3xl p-6 shadow-2xl animate-rise">
         <h2 id="control-title" className="text-lg font-semibold tracking-tight">
           {canAllow ? t("controlPrompt.titleAllow", { app: ask.app }) : t("controlPrompt.titleCant", { app: ask.app })}

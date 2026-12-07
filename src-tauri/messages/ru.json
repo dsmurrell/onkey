@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "О программе OnKey",
+      "checkForUpdates": "Проверить наличие обновлений…",
       "services": "Службы",
       "pauseListening": "Приостановить прослушивание",
       "resumeListening": "Продолжить прослушивание",

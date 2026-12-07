@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.5 · 2026-12-07
+
+Finish shows your score at once, takes that may not be you are set aside, and many fixes from a full review of the app.
+
+- Finish on a learned song opens the What's next card straight away, over the song as it plays on. The old "Session finished" screen is gone, and Sing it again starts the song over in place.
+- When a song you sang ends while you're on another page, OnKey no longer jumps to the Sing page: a small bar shows your score and leads to the card.
+- Maybe not you: a take OnKey isn't sure was you (a song left playing while people talk, say) is kept and marked "Maybe not you". It doesn't count towards your best, your vocal range or Fade the guide until you press "It was me".
+- The score at the top right says "Live score" while you sing, then shows the play's own score.
+- The Tuner's note name no longer flashes between two notes or jumps an octave for a moment.
+- "Check for Updates…" is in the OnKey menu, and "Check now" in Settings works again.
+- Fixes: the window opens sooner at launch; the rest-your-voice reminder comes after about 20 minutes of singing and no longer counts songs being learned; headphones connected mid-song switch echo cancelling off; waking the Mac while a song is paused no longer shifts the take; a stray closing bracket in a lyric line no longer drops words; dialogs take the keyboard; History's trend line is in your language.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.4 · 2026-12-05
 
 When you've sung a song to its end, OnKey pauses the next one and shows how you did and what to sing next.

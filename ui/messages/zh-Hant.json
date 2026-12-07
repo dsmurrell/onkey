@@ -148,7 +148,7 @@
       "title": "你的聲音",
       "breaks": {
         "title": "提醒我讓喉嚨休息",
-        "sub": "唱了大約 35 分鐘後，輕聲提醒你休息一下。",
+        "sub": "唱了大約 20 分鐘後，輕聲提醒你休息一下。",
         "more": "停唱 20 分鐘後重新計時。"
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "關閉",
       "never": "不再顯示"
     },
-    "ended": {
-      "title": "這一場結束了",
-      "howYouDid": "看看你唱得怎麼樣。",
-      "noTakes": "這次沒有長度足夠、可以評分的演唱。"
-    },
     "permission": {
       "yourApp": "你的音樂 App",
       "title": "OnKey 還聽不到 {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "分數",
+      "live": "即時分數",
+      "liveTitle": "演唱時的估算。歌曲結束片刻後會算出你的分數，並顯示在這裡。",
       "afterSong": "歌曲結束後",
       "onPitch": "✓ 音準到位",
       "higher": "▲ 唱高一點",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← 全部演唱",
     "notFound": "找不到這次演唱。",
+    "doubt": {
+      "note": "在你確認是你之前，不計入你的最高分。",
+      "mine": "是我唱的",
+      "mineFailed": "無法儲存。",
+      "remove": "移除"
+    },
     "header": {
       "singAgainBlocked": "學會之後就可以唱",
       "singAgain": "再唱一次",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "首次播放",
-    "blind": "盲唱"
+    "blind": "盲唱",
+    "maybeNotYou": "可能不是你",
+    "talk": "在主唱的樂句之間，OnKey 也聽到了人聲，像是在說話。",
+    "speaker": "OnKey 聽到的大部分聲音，與揚聲器裡歌曲本身的主唱相符。"
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "演唱次數",
       "average": "最近 10 次平均",
+      "averageUp": "比之前 10 次高 {change}",
+      "averageDown": "比之前 10 次低 {change}",
+      "averageSame": "與之前 10 次持平",
       "best": "最高",
       "songs": "唱過的歌"
     },
@@ -1356,6 +1365,7 @@
       "search": "沒有歌曲符合「{q}」。",
       "favourites": "點一下歌曲上的 ♥，把它留在這裡。",
       "filters": "沒有歌曲符合這些篩選條件。",
+      "onlyDoubted": "還沒有歌曲：OnKey 不確定你目前的演唱是不是你本人。",
       "clear": "清除"
     },
     "col": {

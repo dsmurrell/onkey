@@ -129,14 +129,15 @@ PUBLISH=(gh release edit "$TAG" --repo "$REPO" --draft=false --latest)
 q() { printf '%q ' "$@"; }
 if [ $DRY = 1 ]; then
   echo "dry run: would run"
-  for n in "${NOTES[@]}"; do echo "  $(q "${DROP[@]}") $n"; done
   echo "  $(q "${UPLOAD[@]}")"
+  for n in "${NOTES[@]}"; do echo "  $(q "${DROP[@]}") $n"; done
   echo "  $(q "${PUBLISH[@]}")"
   echo "latest.json and SHA256SUMS written to $DIST"
   exit 0
 fi
-for n in "${NOTES[@]}"; do "${DROP[@]}" "$n"; done
+# (the upload first: it's the step that fails, and a rerun needs the notes still on the draft)
 "${UPLOAD[@]}"
+for n in "${NOTES[@]}"; do "${DROP[@]}" "$n"; done
 "${PUBLISH[@]}"
 echo "published $TAG: https://github.com/$REPO/releases/tag/$TAG"
 # what every OnKey, on every platform, will read within a day

@@ -10,8 +10,9 @@ import { OpenTake } from "@/components/LiveBits";
 import { deleteTake, getLibrary, getTakes, learnLabel, learnOf, live, playTrack, setFavorite, useLearn, useSession, type TakeSummary } from "@/lib/session";
 import { levelAbout, levelName, levelOf, scoreWord, when } from "@/lib/music";
 import Trend from "@/components/Trend";
+import { counts, kept } from "@/lib/counts";
 import { bestAtLatestLevel } from "@/components/LevelTag";
-import { changeWords, vsBefore } from "@/lib/trend";
+import { vsBefore } from "@/lib/trend";
 import VoiceRange from "@/components/VoiceRange";
 import { deleteEach, readList } from "@/lib/dataSafety";
 import ReadError from "@/components/ReadError";
@@ -95,7 +96,10 @@ export default function History() {
     setHearts(h => new Map(h).set(tk.id, on).set(songKey(tk), on));
     void setFavorite(tk, on);
   }
-  const real = useMemo(() => (takes ?? []).filter(tk => tk.coverage >= 0.1), [takes]);
+  // every take kept is listed; the ones that count (not "Maybe not you": lib/counts.ts) make the songs, their bests
+  // and plays, the averages and the trend
+  const real = useMemo(() => (takes ?? []).filter(kept), [takes]);
+  const counted = useMemo(() => real.filter(counts), [real]);
   // deleted one by one; if one can't go to the Trash it stops there (the error shows by the button) and only those
   // deleted leave the list
   async function remove(ids: string[]) {
@@ -104,13 +108,13 @@ export default function History() {
 
   const allSongs = useMemo(() => {
     const by = new Map<string, TakeSummary[]>();
-    for (const tk of real) by.set(tk.track.id, [...(by.get(tk.track.id) ?? []), tk]);
+    for (const tk of counted) by.set(tk.track.id, [...(by.get(tk.track.id) ?? []), tk]);
     return [...by.values()].map(ts => {
       const asc = ts.slice().sort((a, b) => a.recorded.localeCompare(b.recorded));
       const b = bestAtLatestLevel(ts)!;   // like with like: the best at the level of your latest take
       return { track: ts[0].track, takes: asc, best: b.best, bestLevel: b.level, last: asc[asc.length - 1] };
     }).sort((a, b) => b.last.recorded.localeCompare(a.last.recorded));
-  }, [real]);
+  }, [counted]);
   // a song shown: matches the search, hearted (Favourites), at a difficulty picked
   const keep = (tk: TakeSummary["track"]) => {
     const d = difficulty(tk);
@@ -147,11 +151,11 @@ export default function History() {
     return m;
   }, [allSongs]);
 
-  const recent10 = real.slice(0, 10);
+  const recent10 = counted.slice(0, 10);
   const avg = recent10.length ? Math.round(recent10.reduce((s, tk) => s + tk.score, 0) / recent10.length) : null;
-  const vs = vsBefore(real.map(tk => tk.score));   // your last 10 against the 10 before (with 20 takes or more)
+  const vs = vsBefore(counted.map(tk => tk.score));   // your last 10 against the 10 before (with 20 takes or more)
   const level = levelOf(real[0]?.level);   // every score is shown at the level chosen in Settings
-  const best = real.length ? Math.max(...real.map(tk => tk.score)) : null;
+  const best = counted.length ? Math.max(...counted.map(tk => tk.score)) : null;
 
   return (
     <div className="min-h-dvh bg-[radial-gradient(1200px_500px_at_50%_-10%,rgba(124,108,246,.10),transparent)]">
@@ -195,8 +199,8 @@ export default function History() {
           <>
             <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <Stat label={t("history.stat.takes")} value={real.length} />
-              <Stat label={t("history.stat.average")} value={avg ?? "–"} sub={vs ? changeWords(vs.change) : avg != null ? scoreWord(avg) : ""} />
-              <Stat label={t("history.stat.best")} value={best ?? "–"} sub={best != null ? real.find(tk => tk.score === best)?.track.name : ""} />
+              <Stat label={t("history.stat.average")} value={avg ?? "–"} sub={vs ? t(vs.change > 0 ? "history.stat.averageUp" : vs.change < 0 ? "history.stat.averageDown" : "history.stat.averageSame", { change: Math.abs(vs.change) }) : avg != null ? scoreWord(avg) : ""} />
+              <Stat label={t("history.stat.best")} value={best ?? "–"} sub={best != null ? counted.find(tk => tk.score === best)?.track.name : ""} />
               <Stat label={t("history.stat.songs")} value={allSongs.length} />
             </section>
 
@@ -207,7 +211,7 @@ export default function History() {
                 <h2 className="text-sm font-medium text-ink-200">{t("history.chart.title")}</h2>
                 <span className="text-xs text-ink-400">{t("history.chart.axis")}</span>
               </div>
-              <Trend takes={real.slice().reverse()} />
+              <Trend takes={counted.slice().reverse()} />
             </section>
 
             <div role="radiogroup" aria-label={t("history.view.label")} className="mt-8 inline-flex rounded-full border border-white/8 bg-white/4 p-1 text-sm">
@@ -234,7 +238,14 @@ export default function History() {
               <SortMenu sorts={SORTS.map(k => [k, t(`history.sort.${k}`)] as [Sort, string])} sort={sort} onSort={setSort} />
               <span className="tabular text-sm text-ink-500">{t("history.counts", { songs: songs.length, takes: rows.length })}</span>
             </div>
-            {songs.length === 0 && (
+            {/* no song to show only because every take so far is "Maybe not you" (they make no songs: lib/counts.ts) */}
+            {songs.length === 0 && !narrowed && rows.length > 0 && view === "songs" && (
+              <p className="px-1 py-10 text-center text-ink-400">
+                {t("history.none.onlyDoubted")}
+                <button onClick={() => setView("takes")} className="ml-2 text-accent-300 underline-offset-2 hover:underline">{t("history.view.takes")}</button>
+              </p>
+            )}
+            {songs.length === 0 && (narrowed || rows.length === 0) && (
               <p className="px-1 py-10 text-center text-ink-400">
                 {q.trim() ? t("history.none.search", { q: q.trim() }) : show === "favorites" && !levels.length ? t("history.none.favourites") : t("history.none.filters")}
                 <button onClick={clearAll} className="ml-2 text-accent-300 underline-offset-2 hover:underline">{t("history.none.clear")}</button>
@@ -251,7 +262,7 @@ export default function History() {
             </section>
             )}
 
-            {songs.length > 0 && view === "takes" && (
+            {rows.length > 0 && view === "takes" && (
             <section className="mt-4">
               <h2 className="sr-only">{t("history.view.takes")}</h2>
               <div className="glass overflow-hidden rounded-3xl">
@@ -269,7 +280,7 @@ export default function History() {
                     {rows.slice(0, pages * PAGE.takes).map(tk => (
                       <tr key={tk.id} className="group border-b border-white/4 transition last:border-0 hover:bg-white/3">
                         <td className="px-5 py-3"><Link href={`/take?id=${encodeURIComponent(tk.id)}`} className="block">
-                          <div className="font-medium">{tk.track.name} <span className="tabular text-xs font-normal text-ink-400">#{playNo.get(tk.id)}</span></div>
+                          <div className="font-medium">{tk.track.name} {playNo.has(tk.id) && <span className="tabular text-xs font-normal text-ink-400">#{playNo.get(tk.id)}</span>}</div>
                           <div className="flex items-center gap-2 text-xs text-ink-400">{tk.track.artist}
                             <TakeTags t={tk} />
                             {tk.rescored && <span className="rounded-full bg-white/6 px-1.5 py-px text-[10px] font-medium text-ink-300"

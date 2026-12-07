@@ -5,6 +5,7 @@ import ControlPrompt from "@/components/ControlPrompt";
 import ReportProblem from "@/components/ReportProblem";
 import Feedback from "@/components/Feedback";
 import MirrorBadge from "@/components/MirrorBadge";
+import EndCardBar from "@/components/EndCardBar";
 import UpdatePill from "@/components/UpdatePill";
 import GoHome from "@/components/GoHome";
 import DevDrive from "@/components/DevDrive";
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script dangerouslySetInnerHTML={{ __html: "if ('__TAURI_INTERNALS__' in window) { document.documentElement.classList.add('in-app'); const log = m => { try { window.__TAURI_INTERNALS__.invoke('ui_log', { msg: String(m).slice(0, 2000) }); } catch (e) {} }; window.addEventListener('error', e => log(e.message + ' at ' + e.filename + ':' + e.lineno)); window.addEventListener('unhandledrejection', e => log('unhandled: ' + (e.reason && (e.reason.stack || e.reason)))); const ce = console.error; console.error = (...a) => { log(a.join(' ')); ce(...a); }; window.addEventListener('load', () => log('window loaded')); }" }} />
+        <script dangerouslySetInnerHTML={{ __html: "if ('__TAURI_INTERNALS__' in window) { document.documentElement.classList.add('in-app'); if (/Windows|Linux|X11/.test(navigator.userAgent)) document.documentElement.classList.add('pc'); const log = m => { try { window.__TAURI_INTERNALS__.invoke('ui_log', { msg: String(m).slice(0, 2000) }); } catch (e) {} }; window.addEventListener('error', e => log(e.message + ' at ' + e.filename + ':' + e.lineno)); window.addEventListener('unhandledrejection', e => log('unhandled: ' + (e.reason && (e.reason.stack || e.reason)))); const ce = console.error; console.error = (...a) => { log(a.join(' ')); ce(...a); }; window.addEventListener('load', () => log('window loaded')); }" }} />
         <LanguageSync />
         <I18n>
           {children}
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Feedback />
           <MirrorBadge />
           <UpdatePill />
+          <EndCardBar />
           <GoHome />
           <DevDrive />
           <OpenLinks />

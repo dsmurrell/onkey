@@ -8,12 +8,13 @@ pub fn exes_for(bundle: &str) -> &'static [&'static str] {
         ("com.spotify.client", &["spotify"]),
         ("com.google.Chrome", &["chrome", "google-chrome", "chromium", "chromium-browse", "chromium-browser"]),
         ("com.microsoft.edgemac", &["msedge", "microsoft-edge"]),
-        ("org.mozilla.firefox", &["firefox", "firefox-bin", "firefox-esr"]),
+        ("org.mozilla.firefox", &["firefox", "firefox-bin", "firefox-esr", "librewolf", "zen", "zen-bin", "floorp", "waterfox"]),
         ("com.brave.Browser", &["brave", "brave-browser"]),
         ("com.operasoftware.Opera", &["opera"]),
         ("com.vivaldi.Vivaldi", &["vivaldi-bin", "vivaldi"]),
     ];
-    MAP.iter().find(|(b, _)| b.starts_with(bundle) || bundle.starts_with(b)).map_or(&[], |(_, e)| e)
+    // (no bundle id is no app: "" is the start of every id, and read as Spotify)
+    MAP.iter().find(|(b, _)| !bundle.is_empty() && (b.starts_with(bundle) || bundle.starts_with(b))).map_or(&[], |(_, e)| e)
 }
 
 /// Whether a bundle id is OnKey's own: the demo song plays in OnKey's process (src/demo.rs `bundle`).
@@ -56,6 +57,8 @@ mod tests {
         assert_eq!(super::exes_for("com.spotify.client"), &["spotify"]);
         assert!(super::exes_for("com.google.Chrome").contains(&"chrome"));
         assert!(super::exes_for("com.example.nothing").is_empty());
+        assert!(super::exes_for("").is_empty(), "no bundle id is no app");
+        assert!(super::exes_for("org.mozilla.firefox").contains(&"librewolf"), "Firefox's forks say they're Firefox to MPRIS");
     }
 
     #[test]

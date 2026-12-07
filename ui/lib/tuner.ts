@@ -13,8 +13,13 @@ export const hzOf = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
 export type Reading = { note: number; name: string; cents: number; hz: number };
 
 /** What a pitch is: its nearest note, and how many cents above (+) or below (-) that note it is (-50..50). */
-export function reading(midi: number): Reading {
-  const note = Math.round(midi);
+/** How far past the half-way point between two notes the name holds on to the note it shows (in semitones): a voice
+ *  sitting near the half-way point named the two notes in turn, flashing between them. Hardware tuners do the same. */
+export const STICK = 0.2;
+
+/** `named`: the note shown just before, kept until the pitch is half a semitone and `STICK` away from it. */
+export function reading(midi: number, named?: number | null): Reading {
+  const note = named != null && Math.abs(midi - named) <= 0.5 + STICK ? named : Math.round(midi);
   return { note, name: noteName(note), cents: Math.round((midi - note) * 100), hz: hzOf(midi) };
 }
 

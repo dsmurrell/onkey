@@ -15,6 +15,9 @@
     "github": "Toda mudança está no <link>GitHub</link>, onde o OnKey é código aberto."
   },
   "releases": {
+    "0-3-5": {
+      "note": "Terminar mostra sua pontuação na hora, os takes que talvez não sejam seus ficam separados, e muitas correções vindas de uma revisão completa do app."
+    },
     "0-3-4": {
       "note": "Quando você canta uma música até o fim, o OnKey pausa a próxima e mostra sua pontuação e o que cantar em seguida. A Biblioteca mostra quais músicas estão sendo aprendidas."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "Terminar já mostra sua pontuação na hora",
+      "summary": "Clicar em Terminar em uma música aprendida mostrava uma lista antiga de “Sessão terminada”, e o card E agora? só vinha se a música tocasse até o fim. Agora o card vem na hora.",
+      "p1": "Terminar em uma música aprendida que você cantou: o card E agora? abre na hora com sua pontuação, por cima da música, que continua tocando",
+      "p2": "Cantar de novo recomeça a música ali mesmo quando seu app de música ainda está nela",
+      "p3": "A antiga tela “Sessão terminada” saiu: agora há uma só tela final"
+    },
+    "maybe-not-you": {
+      "title": "Talvez não seja você",
+      "summary": "Uma música deixada tocando enquanto as pessoas conversam podia ser pontuada como se você a tivesse cantado, e essa pontuação podia virar a sua melhor. Agora o OnKey separa esses takes.",
+      "p1": "Um take que o OnKey não tem certeza de que era você é mantido e marcado como “Talvez não seja você” no Histórico, no take e no card final",
+      "p2": "Ele não conta para a sua melhor pontuação, a sua extensão vocal nem para Esmaecer o guia, e nunca é chamado de novo recorde",
+      "p3": "“Era eu” faz o take contar dali em diante. “Remover” o apaga, depois de perguntar"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "O card final não tira mais você do lugar",
+      "summary": "Quando uma música que você cantou terminava enquanto você estava na Biblioteca, no Histórico ou nos Ajustes, a janela pulava para a página Cantar para mostrar o card E agora?",
+      "p1": "Você fica onde está: uma barra pequena embaixo mostra sua pontuação e a música, com um botão “E agora?” que abre o card",
+      "p2": "× na barra fecha o card"
+    },
+    "live-score-then-your-score": {
+      "title": "Pontuação ao vivo, depois a sua pontuação",
+      "summary": "O número no canto superior direito enquanto você canta é uma estimativa, e a pontuação que você recebe depois pode ser diferente. Agora ele diz qual das duas você está vendo.",
+      "p1": "Enquanto você canta, o rótulo é “Pontuação ao vivo”",
+      "p2": "Quando a reprodução é pontuada, ele mostra a pontuação dessa reprodução"
+    },
+    "a-steadier-tuner": {
+      "title": "Um Afinador mais estável",
+      "summary": "O nome da nota no Afinador podia piscar entre dois nomes, ou pular uma oitava por um instante.",
+      "p1": "Perto do meio do caminho entre duas notas, o nome fica na que estava mostrando",
+      "p2": "Um instante lido com uma oitava de diferença não muda mais a oitava mostrada"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Verificar atualizações, no menu",
+      "summary": "Verificar se há uma versão nova só existia em Ajustes, e o botão “Verificar agora” de lá podia não fazer nada.",
+      "p1": "Menu OnKey → “Verificar atualizações…” faz a verificação e mostra o resultado em Ajustes",
+      "p2": "“Verificar agora” em Ajustes voltou a funcionar"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Pequenas correções",
+      "summary": "Coisas que estavam um pouco fora do lugar, agora no lugar.",
+      "p1": "A janela do OnKey abre mais cedo: ela não espera mais a biblioteca inteira ao iniciar",
+      "p2": "O lembrete para descansar a voz vem depois de uns 20 minutos cantando, e não conta mais como canto as músicas que estão sendo aprendidas",
+      "p3": "Fones conectados no meio de uma música desligam o cancelamento de eco, como acontece no começo",
+      "p4": "Despertar o Mac com uma música pausada não atrasa mais o resto do take",
+      "p5": "Uma linha da letra com um colchete de fechamento solto não perde mais as palavras depois dele",
+      "p6": "Sua linha no gráfico de um take é desenhada passando pelas pausas de quem canta",
+      "p7": "Um card da Biblioteca conta os takes salvos com o outro id da música, então as reproduções e a melhor pontuação ficam completas",
+      "p8": "Os diálogos assumem o teclado: Tab fica dentro deles, e o foco volta para onde estava quando fecham",
+      "p9": "O texto digitado em Enviar feedback ou Relatar um problema fica guardado se o diálogo for fechado por um clique sem querer",
+      "p10": "A configuração continua da etapa em que estava depois de Encerrar e Reabrir, e fecha sozinha quando a música toca",
+      "p11": "A letra usa mais da largura da janela, e a tecla da nota a cantar fica firme, com um brilho verde suave enquanto você está nela",
+      "p12": "A linha “4 a mais que os 10 anteriores” do Histórico aparece no seu idioma",
+      "p13": "O card do YouTube na página Cantar é para quem está chegando: ele some depois de “Agora não” ou de três músicas cantadas em outro lugar"
+    },
     "what-to-sing-next": {
       "title": "O que cantar em seguida",
       "summary": "Até agora, quando uma música terminava, seu app de música ia direto para a próxima, e era ela que você cantava em seguida. Agora, depois que uma música aprendida que você cantou toca até o fim, o OnKey pausa a próxima música no começo e a página Cantar mostra sua pontuação e o que vem a seguir.",

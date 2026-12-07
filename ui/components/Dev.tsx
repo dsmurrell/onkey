@@ -3,16 +3,59 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { inApp, setEchoCancel } from "@/lib/session";
 
-/** Development tools: shown only in a development build started by `./run` (ONKEY_DEV_TOOLS), never in a release.
- *  Each is marked in purple (dashed, "dev") so it's never mistaken for the app itself. */
+/** Whether this is a development build started by `./run` (ONKEY_DEV_TOOLS), never a release. Tools nobody sees
+ *  (DevDrive, for coding agents) need only this; the ones in the window also wait for the dev dot. */
 let known: boolean | null = null;
-export function useDevTools(): boolean {
+export function useDevBuild(): boolean {
   const [on, setOn] = useState(known ?? false);
   useEffect(() => {
     if (known !== null || !inApp()) return;
     invoke<boolean>("dev_tools").then(v => { known = v; setOn(v); }).catch(() => { known = false; });
   }, []);
   return on;
+}
+
+/** The dev dot by the logo (DevTag) shows or hides the tools: hidden by default, so the dev app looks like a release
+ *  apart from the dot. Kept in this window's storage; every open tool follows a change. */
+const SHOWN_KEY = "onkey.devTools.shown";
+const SHOWN_EVENT = "onkey-dev-tools-shown";
+const readShown = () => { try { return localStorage.getItem(SHOWN_KEY) === "1"; } catch { return false; } };
+export function setDevToolsShown(on: boolean) {
+  try { localStorage.setItem(SHOWN_KEY, on ? "1" : "0"); } catch { /* storage refused: shown for this page only */ }
+  window.dispatchEvent(new CustomEvent(SHOWN_EVENT, { detail: on }));
+}
+export function useDevToolsShown(): boolean {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    setShown(readShown());
+    const on = (e: Event) => setShown(!!(e as CustomEvent<boolean>).detail);
+    window.addEventListener(SHOWN_EVENT, on);
+    return () => window.removeEventListener(SHOWN_EVENT, on);
+  }, []);
+  return shown;
+}
+
+/** Development tools in the window: a development build with the dev dot on. Each is marked in purple
+ *  (dashed, "dev") so it's never mistaken for the app itself. */
+export function useDevTools(): boolean {
+  const build = useDevBuild();
+  const shown = useDevToolsShown();
+  return build && shown;
+}
+
+/** The dev dot beside the logo: there in every development build, so it can't be taken for a release, and the one
+ *  switch for the purple tools (a ring while they're hidden, filled purple while they show). */
+export function DevTag() {
+  const build = useDevBuild();
+  const shown = useDevToolsShown();
+  if (!build) return null;
+  return (
+    <button onClick={() => setDevToolsShown(!shown)} aria-pressed={shown}
+            title={shown ? "Development build: dev tools shown (click to hide)" : "Development build: dev tools hidden (click to show)"}
+            className="grid h-5 w-5 place-items-center rounded-full transition hover:bg-white/8">
+      <span className={`h-2 w-2 rounded-full transition ${shown ? "bg-fuchsia-400 shadow-[0_0_6px] shadow-fuchsia-400/70" : "border border-fuchsia-300/60"}`} />
+    </button>
+  );
 }
 
 /** Development tools: the ear (src-tauri/src/ear.rs) measures the gap heard between the song and the voice while

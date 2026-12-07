@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "Tentang OnKey",
+      "checkForUpdates": "Periksa Pembaruan…",
       "services": "Layanan",
       "pauseListening": "Jeda Mendengarkan",
       "resumeListening": "Lanjutkan Mendengarkan",

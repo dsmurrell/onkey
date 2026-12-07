@@ -5,6 +5,7 @@
 // reopened from the "Setup" link on the waiting screen. On Windows: welcome, the mic check (with Windows' microphone
 // switch when it's off) and ready (lib/platform.ts `setupSteps`).
 import SystemAudioGuide from "@/components/guides/SystemAudioGuide";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import MusicAppsGuide, { type GuideApp } from "@/components/guides/MusicAppsGuide";
 import LearnSongGuide from "@/components/guides/LearnSongGuide";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -15,7 +16,9 @@ import { setupStepLabel, setupSteps, usePc, useWindows, type SetupStep } from "@
 import { languageSetting, useLocale, useT } from "@/lib/i18n";
 import { updateStatus } from "@/lib/update";
 import { markFreshInstall } from "@/lib/whatsNew";
-import { getMics, openLink, setLanguage, setupControl, setupDone, setupLevel, setupMeter, setupOpenSettings, setupRequest, setupStatus, type AppPerm, type AskAnswer, type Perm, type SetupStatus } from "@/lib/session";
+import { getMics, openLink, setLanguage, setupControl, setupDone, setupLevel, setupMeter, setupOpenSettings, setupRequest, setupStatus, useSession, type AppPerm, type AskAnswer, type Perm, type SetupStatus } from "@/lib/session";
+
+const STEP_KEY = "onkey-setup-step";
 
 export default function Setup({ onClose }: { onClose: () => void }) {
   const t = useT();
@@ -23,8 +26,26 @@ export default function Setup({ onClose }: { onClose: () => void }) {
   const win = useWindows();
   const steps: readonly SetupStep[] = setupSteps(win);
   const at = steps[step];
-  const go = (s: SetupStep) => setStep(Math.max(0, steps.indexOf(s)));
-  const next = () => setStep(i => Math.min(i + 1, steps.length - 1));
+  // the step is remembered until the setup is closed: "Quit & Reopen" on the permissions step says it carries on
+  // from there, and it started again at Welcome
+  const to = (i: number) => { setStep(i); try { localStorage.setItem(STEP_KEY, steps[i]); } catch {} };
+  const go = (s: SetupStep) => to(Math.max(0, steps.indexOf(s)));
+  const next = () => to(Math.min(step + 1, steps.length - 1));
+  // (only a setup not yet finished: "Set up again" from Settings always starts at Welcome)
+  useEffect(() => {
+    let off = false;
+    setupStatus().then(s => {
+      if (off) return;
+      try {
+        if (s.done) { localStorage.removeItem(STEP_KEY); return; }
+        const i = steps.indexOf(localStorage.getItem(STEP_KEY) as SetupStep);
+        if (i > 0) setStep(i);
+      } catch {}
+    }).catch(() => {});
+    return () => { off = true; };
+  }, [win]);     // eslint-disable-line react-hooks/exhaustive-deps
+  const close = () => { try { localStorage.removeItem(STEP_KEY); } catch {} onClose(); };
+  const dialog = useDialogFocus(true);
   const [st, setSt] = useState<SetupStatus | null>(null);
   const [audioOk, setAudioOk] = useState(false);        // the tap was allowed when we asked (status may say "unknown")
 
@@ -40,15 +61,25 @@ export default function Setup({ onClose }: { onClose: () => void }) {
     await setupDone(true);
     // a fresh install has nothing to catch up on: What's new's dot only after an update (lib/whatsNew.ts)
     try { markFreshInstall((await updateStatus()).version); } catch {}
-    onClose();
+    close();
   };
+  // on the last step, a song starting is the setup done: straight to singing (a song already playing when the step
+  // came up isn't: its tips are still to be read). "Play in Spotify" there finishes it too (Ready)
+  const { song } = useSession();
+  const readyFrom = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (at !== "Ready") { readyFrom.current = undefined; return; }
+    if (readyFrom.current === undefined) { readyFrom.current = song?.version ?? null; return; }
+    if (song && song.version !== readyFrom.current) void finish();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [at, song?.version]);
   const audio: Perm = audioOk && st?.audio !== "denied" ? "granted" : st?.audio ?? "unknown";
   const both = st?.mic === "granted" && audio === "granted";
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-ink-950/90 px-6">
       <div className="flex min-h-full items-center justify-center py-6">
-      <div className="glass w-full max-w-lg animate-rise rounded-3xl px-8 pt-7 pb-6 shadow-2xl shadow-black/50" role="dialog" aria-label={t("setup.dialogLabel")}>
+      <div className="glass w-full max-w-lg animate-rise rounded-3xl px-8 pt-7 pb-6 shadow-2xl shadow-black/50" role="dialog" ref={dialog} tabIndex={-1} aria-modal="true" aria-label={t("setup.dialogLabel")}>
         <ol className="mb-6 flex items-start gap-2" aria-label={t("setup.stepsLabel")}>   {/* bars level when a label takes two lines */}
           {steps.map((s, i) => (
             <li key={s} className="flex flex-1 flex-col gap-1.5">
@@ -58,7 +89,7 @@ export default function Setup({ onClose }: { onClose: () => void }) {
           ))}
         </ol>
 
-        {at === "Welcome" && <Welcome win={win} macosOk={st?.macos_ok ?? true} onNext={next} onLater={onClose} />}
+        {at === "Welcome" && <Welcome win={win} macosOk={st?.macos_ok ?? true} onNext={next} onLater={close} />}
         {at === "Permissions" && st && (
           <Permissions mic={st.mic} audio={audio} onAudioAllowed={() => setAudioOk(true)} refresh={refresh}
                        onNext={next} canContinue={both} />
@@ -73,9 +104,10 @@ export default function Setup({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Primary({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+function Primary({ children, onClick, disabled, first }: { children: React.ReactNode; onClick: () => void; disabled?: boolean;
+                    /** the control the dialog's focus starts on (useDialogFocus) */ first?: boolean }) {
   return (
-    <button onClick={onClick} disabled={disabled}
+    <button onClick={onClick} disabled={disabled} data-autofocus={first || undefined}
             className="rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-400 disabled:cursor-not-allowed disabled:opacity-40">
       {children}
     </button>
@@ -119,7 +151,7 @@ function Welcome({ win, macosOk, onNext, onLater }: { win: boolean; macosOk: boo
       )}
       <div className="mt-7 flex items-center justify-between">
         <Quiet onClick={onLater}>{t("setup.welcome.later")}</Quiet>
-        <Primary onClick={onNext} disabled={!macosOk}>{t("setup.welcome.start")}</Primary>
+        <Primary onClick={onNext} disabled={!macosOk} first>{t("setup.welcome.start")}</Primary>
       </div>
     </>
   );
@@ -426,7 +458,7 @@ function Ready({ win, onFinish }: { win: boolean; onFinish: () => void }) {
           <span className="min-w-0 flex-1 text-sm text-ink-200">
             {t.rich("setup.ready.quickest", { b: c => <b className="font-medium text-ink-100">{c}</b> })}
           </span>
-          <button onClick={() => void openLink(playlist)} title={t("setup.ready.openPlaylist", { app })}
+          <button onClick={() => { void openLink(playlist); onFinish(); }} title={t("setup.ready.openPlaylist", { app })}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-sm font-medium text-ink-100 transition hover:bg-white/15">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M7 4.5v15l13-7.5z" /></svg>
             {t("setup.ready.playIn", { app })}

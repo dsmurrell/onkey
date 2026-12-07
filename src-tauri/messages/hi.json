@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "OnKey परिचय",
+      "checkForUpdates": "अपडेट जाँचें…",
       "services": "सेवाएँ",
       "pauseListening": "सुनना रोकें",
       "resumeListening": "सुनना फिर से शुरू करें",

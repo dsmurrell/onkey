@@ -8,6 +8,7 @@ import { markSeen, seenRelease, showWhatsNewDot } from "@/lib/whatsNew";
 import { useLanguageSetting, useT } from "@/lib/i18n";
 import LanguageSelect from "@/components/LanguageSelect";
 import { openFeedback } from "@/components/Feedback";
+import { DevTag } from "@/components/Dev";
 
 export function Logo() {
   const t = useT();
@@ -23,6 +24,7 @@ export function Logo() {
     if (path === "/") { e.preventDefault(); window.dispatchEvent(new CustomEvent("onkey-songs-to-try")); }
   };
   return (
+    <span className="flex items-center gap-2">
     <Link href="/" onClick={onClick} title={path === "/" ? t("nav.songsToTry") : t("nav.sing")} className="flex items-center gap-2.5 rounded-xl transition hover:opacity-80">
       <span className="relative grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg shadow-accent-600/30">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
@@ -32,6 +34,8 @@ export function Logo() {
       <span className="text-[15px] font-semibold tracking-tight">{t("nav.appName")}</span>
       {(preview || testBuild) && <span title={preview ? t("nav.testBuildTitle") : t("nav.testBuildOfRelease")} className="rounded-full bg-notice-fill/12 px-2 py-0.5 text-[11px] font-medium text-notice">{t("nav.testBuild")}</span>}
     </Link>
+    <DevTag />
+    </span>
   );
 }
 

@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-5": {
+      "note": "“Şimdi bitir” puanınızı hemen gösteriyor, siz olmayabilecek denemeler ayrı tutuluyor ve uygulamanın baştan sona gözden geçirilmesinden çıkan birçok düzeltme var."
+    },
     "0-3-4": {
       "note": "Bir şarkıyı sonuna kadar söylediğinizde OnKey sonraki şarkıyı duraklatır, puanınızı ve sırada ne söyleyebileceğinizi gösterir. Arşiv, hangi şarkıların öğrenilmekte olduğunu gösterir."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "“Şimdi bitir” artık puanınızı hemen gösteriyor",
+      "summary": "Öğrenilmiş bir şarkıda “Şimdi bitir”e basmak eskiden eski bir “Oturum bitti” listesi gösteriyordu; “Sırada ne var?” kartı ise yalnızca şarkı sonuna kadar çalarsa geliyordu. Artık kart hemen geliyor.",
+      "p1": "Söylediğiniz öğrenilmiş bir şarkıda “Şimdi bitir”: “Sırada ne var?” kartı, çalmaya devam eden şarkının üstünde puanınızla birlikte hemen açılır",
+      "p2": "“Yeniden söyle”, müzik uygulamanız hâlâ o şarkıdaysa şarkıyı olduğu yerde baştan başlatır",
+      "p3": "Eski “Oturum bitti” ekranı kalktı: artık tek bir bitiş ekranı var"
+    },
+    "maybe-not-you": {
+      "title": "Belki siz değilsiniz",
+      "summary": "İnsanlar konuşurken çalmaya bırakılan bir şarkı, siz söylemişsiniz gibi puanlanabiliyor ve bu puan en iyi puanınız olabiliyordu. OnKey artık böyle denemeleri ayrı tutuyor.",
+      "p1": "OnKey’in size ait olduğundan emin olmadığı bir deneme saklanır ve Geçmiş’te, denemede ve bitiş kartında “Belki siz değilsiniz” diye işaretlenir",
+      "p2": "En iyi puanınıza, ses aralığınıza veya “Rehberi azalt”a sayılmaz ve hiçbir zaman yeni rekor olarak anılmaz",
+      "p3": "“Bendim” onu o andan itibaren saydırır. “Kaldır” ise sorduktan sonra siler"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Bitiş kartı artık sizi başka yere götürmüyor",
+      "summary": "Söylediğiniz bir şarkı siz Arşiv, Geçmiş veya Ayarlar’dayken bittiğinde pencere, “Sırada ne var?” kartı için Söyle sayfasına atlıyordu.",
+      "p1": "Olduğunuz yerde kalırsınız: alttaki küçük bir çubuk puanınızı ve şarkıyı gösterir; üzerindeki “Sırada ne var?” düğmesi kartı açar",
+      "p2": "Çubuktaki × kartı kapatır"
+    },
+    "live-score-then-your-score": {
+      "title": "Önce canlı puan, sonra puanınız",
+      "summary": "Şarkı söylerken sağ üstte görünen sayı bir tahmindir ve sonradan aldığınız puan farklı olabilir. Artık hangisine baktığınız yazıyor.",
+      "p1": "Siz söylerken “Canlı puan” etiketini taşır",
+      "p2": "Çalma puanlandığında o çalmanın kendi puanını gösterir"
+    },
+    "a-steadier-tuner": {
+      "title": "Daha kararlı bir Akort",
+      "summary": "Akort’taki nota adı iki ad arasında gidip gelebiliyor veya bir anlığına bir oktav atlayabiliyordu.",
+      "p1": "İki notanın tam ortasına yakınken ad, o sırada gösterdiği notada kalır",
+      "p2": "Bir oktav kaymış okunan bir an, gösterilen oktavı artık değiştirmez"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Menüde Güncellemeleri Denetle",
+      "summary": "Yeni sürüm denetimi yalnızca Ayarlar’daydı ve oradaki “Şimdi denetle” düğmesi hiçbir şey yapmayabiliyordu.",
+      "p1": "OnKey menüsü → “Güncellemeleri Denetle…” denetimi çalıştırır ve sonucu Ayarlar’da gösterir",
+      "p2": "Ayarlar’daki “Şimdi denetle” yeniden çalışıyor"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Küçük düzeltmeler",
+      "summary": "Biraz yanlış olan şeyler, artık yerli yerinde.",
+      "p1": "OnKey penceresi daha çabuk açılıyor: açılışta artık tüm arşivi beklemiyor",
+      "p2": "Sesinizi dinlendirme hatırlatması yaklaşık 20 dakika şarkı söyledikten sonra gelir ve öğrenilmekte olan şarkıları artık söyleme olarak saymaz",
+      "p3": "Şarkının ortasında bağlanan kulaklık, baştaki gibi yankı engellemeyi kapatır",
+      "p4": "Şarkı duraklatılmışken Mac’i uyandırmak artık denemenin kalanını geciktirip kaydırmıyor",
+      "p5": "Fazladan bir kapama parantezi olan şarkı sözü satırı, artık ondan sonraki sözcükleri kaybetmiyor",
+      "p6": "Bir denemenin grafiğindeki çizginiz, şarkıcının sustuğu boşluklar boyunca da çizilir",
+      "p7": "Arşiv kartı, şarkının diğer kimliği altında kaydedilen denemeleri de sayar; böylece çalma sayısı ve en iyi puanı eksiksiz olur",
+      "p8": "İletişim kutuları klavyeyi devralır: Tab içeride kalır ve kutu kapanınca odak eski yerine döner",
+      "p9": "“Geri bildirim gönder” veya “Sorun bildir”e yazılan metin, iletişim kutusu yanlışlıkla yapılan bir tıklamayla kapansa da kalır",
+      "p10": "Kurulum, “Çık ve Yeniden Aç”tan sonra kaldığı adımdan devam eder ve müzik çalınca kendiliğinden kapanır",
+      "p11": "Şarkı sözleri pencere genişliğinin daha fazlasını kullanır; söylenecek notanın tuşu sabit durur ve o notadayken yumuşak yeşil bir ışıkla parlar",
+      "p12": "Geçmiş’teki “önceki 10’dan 4 fazla” satırı kendi dilinizde gösterilir",
+      "p13": "Söyle sayfasındaki YouTube kartı yeni başlayanlar içindir: “Şimdi değil”den veya başka yerde söylenen üç şarkıdan sonra kalkar"
+    },
     "what-to-sing-next": {
       "title": "Sırada ne söylenir",
       "summary": "Şimdiye kadar bir şarkı bittiğinde müzik uygulamanız doğrudan sonrakine geçiyordu ve sırada onu söylüyordunuz. Artık söylediğiniz öğrenilmiş bir şarkı sonuna kadar çaldığında OnKey sonraki şarkıyı başında duraklatıyor, Söyle sayfası da puanınızı ve sırada ne olduğunu gösteriyor.",

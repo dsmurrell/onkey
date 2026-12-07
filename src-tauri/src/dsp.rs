@@ -229,6 +229,49 @@ pub fn singing_gate(db: &[f32]) -> f32 {
     (noise + 10.0).max(top - 40.0)
 }
 
+/// A frame the echo canceller took this much (dB) or more out of was mostly the song from the speakers (about two
+/// thirds of what the mic heard there was the music OnKey itself was playing), however loud. The singing check's
+/// bar assumes the leak is about as loud all through; a song with quiet and loud parts isn't, and its own singer
+/// goes over the bar from the speakers with nobody singing. On 137 recorded speaker takes the frames counted as
+/// sung lost 0-2 dB where someone sang (the median of each take), 4-19 dB where it was the song alone.
+pub const ECHO_REMOVED_DB: f32 = 4.5;
+
+/// Of the frames counted as sung (`sung`), the share that were mostly the song's echo: the echo-cancelled mic
+/// (`clean_db`) `ECHO_REMOVED_DB` or more under the raw mic (`mic_db`) there. With headphones nothing is cancelled:
+/// 0. None when nothing counted as sung. Never changes a score: it's for the take's doubt (take.rs `doubt`).
+pub fn echo_share(mic_db: &[f32], clean_db: &[f32], sung: &[bool]) -> Option<f32> {
+    let n = mic_db.len().min(clean_db.len()).min(sung.len());
+    let all = (0..n).filter(|&i| sung[i]).count();
+    let echo = (0..n).filter(|&i| sung[i] && mic_db[i] - clean_db[i] >= ECHO_REMOVED_DB).count();
+    (all > 0).then(|| echo as f32 / all as f32)
+}
+
+/// A whole take's question, for its doubt (take.rs `doubt`): was a voice heard where the singer isn't singing too?
+/// The share of the take's frames away from the singer's part (over `AWAY_S` from any of its notes) where `you`
+/// counted as singing. Someone singing along keeps to the singer's phrases; people talking over the music, or an
+/// instrument leaking in, are heard as often between them. None when under `AWAY_MIN_S` of the take
+/// is away from the singer's part: too little to tell by.
+pub fn sung_elsewhere(singer: &[bool], you: &[bool]) -> Option<f32> {
+    let n = singer.len().min(you.len());
+    let reach = (AWAY_S / FRAME_S) as usize;
+    let mut edge = vec![0i32; n + 1];
+    for i in (0..n).filter(|&i| singer[i]) {
+        edge[i.saturating_sub(reach)] += 1;
+        edge[(i + reach + 1).min(n)] -= 1;
+    }
+    let (mut near, mut away, mut heard) = (0i32, 0usize, 0usize);
+    for i in 0..n {
+        near += edge[i];
+        if near == 0 {
+            away += 1;
+            heard += you[i] as usize;
+        }
+    }
+    (away as f64 * FRAME_S >= AWAY_MIN_S).then(|| heard as f32 / away as f32)
+}
+const AWAY_S: f64 = 0.5;
+const AWAY_MIN_S: f64 = 10.0;
+
 /// A take's score (0-100) from how in tune you were (`accuracy`, 0-1) and how much of the singer's part you sang
 /// (`coverage`, 0-1). Singing 40% of the part earns full credit: some of the part is backing vocals, ad-libs or
 /// bars that aren't really there, and the singing check is strict over speakers, so asking for more marked people
@@ -430,6 +473,19 @@ mod tests {
         db.extend(std::iter::repeat(frame_db(&[], 0)).take(1000));
         assert_eq!(singing_gate(&db), bar);
         assert_eq!(singing_gate(&db[3000..]), f32::INFINITY, "nothing heard: nothing passes");
+    }
+
+    #[test]
+    fn the_share_of_a_take_that_was_the_songs_echo() {
+        // 100 frames counted as sung: the canceller took 10 dB out of 60 of them (the song), 1 dB out of the rest (you)
+        let mic = vec![-20.0f32; 200];
+        let clean: Vec<f32> = (0..200).map(|i| if i < 60 || i >= 100 { -30.0 } else { -21.0 }).collect();
+        let sung: Vec<bool> = (0..200).map(|i| i < 100).collect();
+        assert_eq!(echo_share(&mic, &clean, &sung), Some(0.6));
+        assert_eq!(echo_share(&mic, &mic, &sung), Some(0.0), "headphones: nothing cancelled");
+        assert_eq!(echo_share(&mic, &clean, &vec![false; 200]), None, "nothing sung");
+        // just under 4.5 dB out isn't echo; 4.5 is
+        assert_eq!(echo_share(&[-20.0, -20.0], &[-24.4, -24.5], &[true, true]), Some(0.5));
     }
 
     #[test]

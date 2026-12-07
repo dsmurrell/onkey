@@ -141,9 +141,9 @@ fn lead_words(text: &str) -> Vec<String> {
 
 fn lead_words_with(text: &str, fold: bool) -> Vec<String> {
     let mut clean = String::new();
-    let mut depth = 0;
+    let mut depth = 0usize;
     for c in text.chars() {
-        match c { '(' => depth += 1, ')' => { depth = 0usize.max(depth - 1) }, _ if depth == 0 => clean.push(c), _ => {} }
+        match c { '(' => depth += 1, ')' => depth = depth.saturating_sub(1), _ if depth == 0 => clean.push(c), _ => {} }
     }
     clean.split_whitespace().filter(|w| w.chars().any(|c| c.is_ascii_alphabetic()) || (fold && fold_upper(w).chars().any(|c| c.is_ascii_uppercase())))
         .map(str::to_string).collect()
@@ -1268,6 +1268,18 @@ mod tests {
         assert_eq!(lead_words_with("voy à la mer (ó)", true), vec!["voy", "à", "la", "mer"]);
         assert_eq!(lead_words_with("¡Óyeme tiburón!", true), vec!["¡Óyeme", "tiburón!"]);
         assert_eq!(lead_words_with("- 123 é", true), vec!["é"]);
+    }
+
+    /// A `)` with no `(` before it on the line (a bracket opened on the line above, a ":)", a "1)") closes
+    /// nothing. It used to wrap the bracket depth round to its maximum, so the rest of the line's words were
+    /// dropped as if bracketed (and a debug build panicked).
+    #[test]
+    fn a_closing_bracket_alone_drops_no_words() {
+        use super::lead_words_with;
+        assert_eq!(lead_words_with("you) all my life (ooh)", false), vec!["you", "all", "my", "life"]);
+        assert_eq!(lead_words_with("1) one :) two", false), vec!["one", "two"]);
+        assert_eq!(lead_words_with("(waiting for", false), Vec::<String>::new());
+        assert_eq!(lead_words_with("a (b (c) d) e", false), vec!["a", "e"]);
     }
 
     #[test]

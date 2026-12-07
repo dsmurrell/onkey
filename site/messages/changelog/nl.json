@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-5": {
+      "note": "‘Rond nu af’ toont meteen je score, takes die misschien niet van jou zijn worden apart gezet, en veel fixes uit een volledige controle van de app."
+    },
     "0-3-4": {
       "note": "Als je een nummer tot het einde hebt gezongen, pauzeert OnKey het volgende en toont je score en wat je hierna kunt zingen. De Bibliotheek toont welke nummers OnKey aan het leren is."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "‘Rond nu af’ toont nu meteen je score",
+      "summary": "Als je bij een geleerd nummer op ‘Rond nu af’ drukte, kreeg je een oude lijst ‘Sessie afgerond’, en de kaart ‘Wat nu?’ kwam alleen als het nummer tot het einde speelde. Nu komt de kaart meteen.",
+      "p1": "‘Rond nu af’ bij een geleerd nummer dat je hebt gezongen: de kaart ‘Wat nu?’ opent meteen met je score, over het nummer heen terwijl het doorspeelt",
+      "p2": "Zing het opnieuw start het nummer ter plekke opnieuw als je muziekapp er nog op staat",
+      "p3": "Het oude scherm ‘Sessie afgerond’ is weg: er is nu één eindscherm"
+    },
+    "maybe-not-you": {
+      "title": "Misschien niet jij",
+      "summary": "Een nummer dat bleef spelen terwijl mensen praatten, kon een score krijgen alsof jij het had gezongen, en die score kon je beste worden. OnKey zet zulke takes nu apart.",
+      "p1": "Een take waarvan OnKey niet zeker weet of jij het was, blijft bewaard en krijgt het label ‘Misschien niet jij’ in Geschiedenis, bij de take en op de eindkaart",
+      "p2": "Hij telt niet mee voor je beste score, je stembereik of Notenhulp afbouwen, en wordt nooit een nieuw record genoemd",
+      "p3": "Met ‘Dat was ik’ telt hij vanaf dan mee. ‘Verwijder’ wist hem, na een vraag om bevestiging"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "De eindkaart verplaatst je niet meer",
+      "summary": "Als een nummer dat je had gezongen eindigde terwijl je in de Bibliotheek, Geschiedenis of Instellingen was, sprong het venster naar de pagina Zingen voor de kaart ‘Wat nu?’.",
+      "p1": "Je blijft waar je bent: een kleine balk onderaan toont je score en het nummer, met een knop ‘Wat nu?’ die de kaart opent",
+      "p2": "× op de balk sluit de kaart"
+    },
+    "live-score-then-your-score": {
+      "title": "Live score, daarna je score",
+      "summary": "Het getal rechtsboven terwijl je zingt is een schatting, en de score die je daarna krijgt kan anders zijn. Er staat nu bij welke van de twee je ziet.",
+      "p1": "Terwijl je zingt staat er ‘Live score’ bij",
+      "p2": "Heeft de beurt een score gekregen, dan staat er de score van die beurt"
+    },
+    "a-steadier-tuner": {
+      "title": "Een rustigere Tuner",
+      "summary": "De nootnaam in de Tuner kon tussen twee namen flikkeren, of even een octaaf verspringen.",
+      "p1": "Dicht bij het midden tussen twee noten blijft de naam op de noot die hij toonde",
+      "p2": "Een moment dat een octaaf ernaast wordt gelezen, verandert het getoonde octaaf niet meer"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Zoek naar updates in het menu",
+      "summary": "Zoeken naar een nieuwe versie kon alleen in Instellingen, en de knop ‘Controleer nu’ daar deed soms niets.",
+      "p1": "OnKey-menu → ‘Zoek naar updates…’ voert de controle uit en toont het resultaat in Instellingen",
+      "p2": "‘Controleer nu’ in Instellingen werkt weer"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Het venster van OnKey opent sneller: het wacht bij het starten niet meer op de hele bibliotheek",
+      "p2": "De herinnering om je stem rust te geven komt na ongeveer 20 minuten zingen, en telt nummers die geleerd worden niet meer mee als zingen",
+      "p3": "Een koptelefoon die je midden in een nummer aansluit, zet echo-onderdrukking uit, net als aan het begin",
+      "p4": "Als je de Mac wekt terwijl een nummer gepauzeerd is, schuift de rest van de take niet meer naar achteren",
+      "p5": "Een tekstregel met een verdwaald sluithaakje raakt de woorden erna niet meer kwijt",
+      "p6": "Je lijn in de grafiek van een take loopt door in de stiltes waar de zanger rust",
+      "p7": "Een kaart in de Bibliotheek telt takes mee die onder de andere id van het nummer zijn bewaard, zodat het aantal keer gespeeld en je beste score compleet zijn",
+      "p8": "Dialoogvensters nemen het toetsenbord over: Tab blijft erbinnen, en de focus gaat bij het sluiten terug naar waar hij was",
+      "p9": "Tekst die je in Stuur feedback of Meld een probleem hebt getypt, blijft staan als het venster door een verdwaalde klik sluit",
+      "p10": "De configuratie gaat na ‘Stop en open opnieuw’ verder bij haar stap, en sluit vanzelf zodra er muziek speelt",
+      "p11": "De songtekst gebruikt meer van de vensterbreedte, en de toets voor de noot die je moet zingen blijft rustig, met een zachte groene gloed zolang je erop zit",
+      "p12": "De regel ‘4 hoger dan de 10 daarvoor’ in Geschiedenis wordt in je taal getoond",
+      "p13": "De YouTube-kaart op de pagina Zingen is voor nieuwkomers: hij verdwijnt na ‘Niet nu’ of na drie nummers die je ergens anders hebt gezongen"
+    },
     "what-to-sing-next": {
       "title": "Wat je hierna kunt zingen",
       "summary": "Tot nu toe ging je muziekapp aan het einde van een nummer meteen door naar het volgende, en dat zong je dan daarna. Nu pauzeert OnKey het volgende nummer aan het begin zodra een geleerd nummer dat je hebt gezongen tot het einde is gespeeld, en de pagina Zingen toont je score en wat er hierna kan.",

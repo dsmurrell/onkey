@@ -8,6 +8,7 @@ import Cover, { AppleMusicLink } from "@/components/Cover";
 import DeleteButton from "@/components/DeleteButton";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import Trend from "@/components/Trend";
+import { counts, kept } from "@/lib/counts";
 import LearnBar from "@/components/LearnBar";
 import TakeTags, { BIN } from "@/components/TakeTags";
 import NoLyrics from "@/components/NoLyrics";
@@ -33,9 +34,11 @@ function Song() {
     readList(getTakes, "takes").then(r => { if ("items" in r) { setTakes(r.items); setReadErr(null); } else setReadErr(r); });
   }, [tries]);
   // oldest first: play 1 is the first time you sang it
-  const plays = useMemo(() => (takes ?? []).filter(tk => tk.track.id === id && tk.coverage >= 0.1)
+  const all = useMemo(() => (takes ?? []).filter(tk => tk.track.id === id && kept(tk))
     .sort((a, b) => a.recorded.localeCompare(b.recorded)), [takes, id]);
-  const track = plays[0]?.track;
+  // the plays that count: a take kept as "Maybe not you" is listed below, but isn't a play (lib/counts.ts)
+  const plays = useMemo(() => all.filter(counts), [all]);
+  const track = all[0]?.track;
   const job = useLearn(track);     // still being learned: it can be sung again once that's done
   // like with like: the best and the first play to compare with are of the plays at your latest play's level
   const level = levelOf(plays[plays.length - 1]?.level);
@@ -131,12 +134,12 @@ function Song() {
                     </tr>
                   </thead>
                   <tbody>
-                    {plays.slice().reverse().map(tk => {
+                    {all.slice().reverse().map(tk => {
                       const n = plays.indexOf(tk) + 1;
                       return (
                         <tr key={tk.id} className="group border-b border-white/4 transition last:border-0 hover:bg-white/3">
                           <td className="px-5 py-3"><Link href={`/take?id=${encodeURIComponent(tk.id)}`} className="flex items-center gap-2">
-                            <span className="tabular font-medium">#{n}</span>
+                            {n > 0 && <span className="tabular font-medium">#{n}</span>}
                             <TakeTags t={tk} /></Link></td>
                           <td className="px-3 py-3 text-ink-300"><Link href={`/take?id=${encodeURIComponent(tk.id)}`}>{when(tk.recorded)}</Link></td>
                           <td className="tabular px-3 py-3 text-right text-ink-200">{Math.round(100 * tk.coverage)}%</td>

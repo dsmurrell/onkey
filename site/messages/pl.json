@@ -177,7 +177,7 @@
       "again": "Włącz ją jeszcze raz. Nuty są przyciemnione („Dopasowywanie do piosenki…”) przez kilka sekund, aż OnKey wie, w którym miejscu jesteś. Potem przesuwają się w Twoją stronę ze słowami na nich, a Twój głos jest rysowany na żywo.",
       "score": "Gdy się skończy, dostajesz wynik, raport o każdej nucie i wersie oraz swoje nagranie do odsłuchania razem z piosenką.",
       "learned": "Piosenka liczy się jako nauczona, gdy OnKey usłyszy około 70% z niej. Jeśli przeskakujesz po piosence, resztę nauczy się, gdy następnym razem zagrasz te fragmenty.",
-      "rest": "Dużo śpiewasz? Przeczytaj o <link>dbaniu o głos</link>. Po około 35 minutach OnKey przypomina o odpoczynku dla głosu.",
+      "rest": "Dużo śpiewasz? Przeczytaj o <link>dbaniu o głos</link>. Po około 20 minutach OnKey przypomina o odpoczynku dla głosu.",
       "next": "Dalej: <how>jak działa OnKey</how>, <scoring>jak liczony jest wynik</scoring> lub <troubleshooting>rozwiązywanie problemów</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Rozgrzej się i rób przerwy",
         "easy": "Zacznij od kilku łatwych piosenek albo przez minutę lub dwie delikatnie nuć w górę i w dół swojej skali.",
         "water": "Miej wodę pod ręką.",
-        "rest": "Po około 35 minutach śpiewania OnKey przypomina o odpoczynku (można to wyłączyć w <strong>Ustawienia → Twój głos</strong>).",
+        "rest": "Po około 20 minutach śpiewania OnKey przypomina o odpoczynku (można to wyłączyć w <strong>Ustawienia → Twój głos</strong>).",
         "gradually": "Zwiększaj obciążenie stopniowo. Kilka godzin pierwszego dnia to znacznie więcej, niż większość głosów jest przyzwyczajona."
       },
       "pain": {

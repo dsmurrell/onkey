@@ -7,6 +7,10 @@
 //! playlist is learned straight through), that you sang (`take::sung`: an unsung play-through also carries on), that
 //! reached the song's end by itself (`played_out`), not by a skip OnKey was asked for.
 //!
+//! And at once when you finish a take you sang (Finish now: `finished_shows`), over the song as it plays on: with no
+//! next song yet. Finished after its lyrics, the same card gets its next song when the song has played out
+//! (`finished_follows`, `at_end`), unless you closed it (`close`); finished mid-song, it stays until another take starts.
+//!
 //! The songs suggested (`pick`) come from the Library's own rows and History's takes, by three plain rules: no model.
 use std::sync::Mutex;
 use std::time::Instant;
@@ -110,18 +114,19 @@ pub fn lyrics_over(song_time: Option<f64>, last_line: Option<f64>, last_note_end
         && last_line.map_or(true, |l| t >= l + LAST_LINE_S) && last_note_end.map_or(true, |n| t >= n)
 }
 
-/// Does the end card follow a take finished early (Finish now), now that its song has played out and the music app
-/// moved on by itself? Only a learned song's, finished after its lyrics were over (`lyrics_over`), that you sang.
-pub fn finished_follows(mode: Mode, sung: bool, after_lyrics: bool, duration: f64, last_pos: f64, asked: bool) -> bool {
-    after_lyrics && follows(mode, sung, duration, last_pos, asked)
+/// Is the song's end the end card's, for a take finished early (Finish now), now that its song has played out and
+/// the music app moved on by itself: the next song paused at its start and named on the card (the one up since you
+/// finished: `at_end`)? Only a learned song's, finished after its lyrics were over (`lyrics_over`), that you sang;
+/// and not when you `closed` its card meanwhile (nobody is waiting on what's next: the music plays on).
+pub fn finished_follows(mode: Mode, sung: bool, after_lyrics: bool, duration: f64, last_pos: f64, asked: bool, closed: bool) -> bool {
+    after_lyrics && !closed && follows(mode, sung, duration, last_pos, asked)
 }
 
-/// Does the end card follow a take you finished (Finish now) while the music was paused on its song? A learned
-/// song's that you sang: you stopped there, nothing is playing, so the card shows at once (with no next song to
-/// name: the music app's next one is offered unseen). Finished while the song still plays, there's no card over
-/// the playing song (but see `finished_follows`, for the outro).
-pub fn finished_paused_follows(mode: Mode, sung: bool, paused_on_it: bool) -> bool {
-    mode == Mode::Sing && sung && paused_on_it
+/// Does the end card show for a take you finished (Finish now)? A learned song's that you sang, wherever in the
+/// song and whether it plays on or is paused: you asked for your score, so the card shows at once, over the song
+/// as it plays out (with no next song to name yet). A first play, or a take not sung, has no score to show: no card.
+pub fn finished_shows(mode: Mode, sung: bool) -> bool {
+    mode == Mode::Sing && sung
 }
 
 /// OnKey's own next, previous or "play this song" counts as the reason a song changed for this long after it was
@@ -249,7 +254,7 @@ pub fn rows(library: &[Value], takes: &[Value]) -> Vec<Row> {
     for t in takes {
         let (Some(id), Some(at)) = (t["track"]["id"].as_str(), t["recorded"].as_str()) else { continue };
         let coverage = t["coverage"].as_f64().unwrap_or(0.0);
-        if !crate::take::sung(coverage, 0.0, 1.0) {
+        if !crate::store::counts(t) {
             continue;
         }
         let e = sung.entry(id).or_insert(at);
@@ -307,13 +312,67 @@ pub fn card(version: u64, sung: &crate::source::Track, next: Option<(&crate::sou
            "suggestions": Value::Null})
 }
 
-/// The card for a take finished while the music was paused (`finished_paused_follows`): no next song is known, so
+/// The card for a take you finished (`finished_shows`): no next song is known. Finished while the music was paused,
 /// the music app's next one is offered unseen ("Play the next song in Spotify") when OnKey may control `app`;
-/// None: an app it can't skip in, and the card has no such offer.
-pub fn card_paused(version: u64, sung: &crate::source::Track, app: Option<&str>) -> Value {
+/// None: the song plays on (nothing to skip: its next song follows by itself), or an app OnKey can't skip in, and
+/// the card has no such offer.
+pub fn card_finished(version: u64, sung: &crate::source::Track, app: Option<&str>) -> Value {
     let mut c = card(version, sung, None);
     c["skip"] = json!(app.map(|a| json!({"app": a})));
     c
+}
+
+/// The song a take was finished on, paused, is played on: the card stays over it, without its offer of the app's
+/// next song (that one follows by itself now).
+pub fn played_on(card: &mut Option<Value>) {
+    if let Some(c) = card.as_mut().filter(|c| c["next"].is_null()) {
+        c["skip"] = Value::Null;
+    }
+}
+
+/// A take's song has ended, and `new` is its card (as `card` makes it, with the next song if there is one). When that take's card is up already (since Finish now), it's that card still: its next song is filled in,
+/// and what it has (the songs suggested) stays. Else `new` goes up.
+pub fn at_end(card: &mut Option<Value>, new: Value) {
+    match card.as_mut().filter(|c| c["version"] == new["version"]) {
+        Some(c) => {
+            c["next"] = new["next"].clone();
+            c["skip"] = Value::Null;
+        }
+        None => *card = Some(new),
+    }
+}
+
+/// The card's "Sing it again", done in the music app as it is (so your playlist stays as it was), and how: what
+/// to ask the app (source.rs `control`), or None when it can't be done there and the song is started by its id.
+/// `now`: what the app says (is it on the song just sung, is it playing, where: s). On that song still (a take you
+/// finished, its song playing on or paused there; or the app stopped on it at its end): "restart", it's started
+/// over. On another song, waiting at its start (the next one, paused for the card: further in, "previous" would
+/// start that song over): "previous_play", in an app that has a previous track (`has_previous`).
+pub fn again_in_app(now: Option<(bool, bool, f64)>, has_previous: bool) -> Option<&'static str> {
+    match now? {
+        (true, _, _) => Some("restart"),
+        (false, false, pos) if pos < 2.0 && has_previous => Some("previous_play"),
+        _ => None,
+    }
+}
+
+/// The take whose card you last closed (the window's ×, Esc, or a choice made on it).
+static CLOSED: Mutex<Option<u64>> = Mutex::new(None);
+
+/// You closed the card for take `version` (lib.rs end_card_closed): it comes down, and nothing more is done for
+/// it (the song after one still playing out isn't paused: `finished_follows`; `closed`).
+pub fn close(app: &tauri::AppHandle, version: u64) {
+    *CLOSED.lock().unwrap_or_else(|e| e.into_inner()) = Some(version);
+    change(app, |c| {
+        if c.as_ref().is_some_and(|c| c["version"] == version) {
+            *c = None;
+        }
+    });
+}
+
+/// Did you close the card for take `version`?
+pub fn closed(version: u64) -> bool {
+    *CLOSED.lock().unwrap_or_else(|e| e.into_inner()) == Some(version)
 }
 
 /// Put a card up, change the one that's up, or take it down (`change` leaves None): the window is told, when
@@ -356,8 +415,11 @@ pub fn up() -> bool {
 }
 
 /// Find the songs to suggest on the card for take `version` and add them to it, off the engine's thread (History
-/// is read from disk), if that card is still the one up.
+/// is read from disk), if that card is still the one up. A card that has its songs keeps them (`at_end`).
 pub fn suggest(app: &tauri::AppHandle, store: &crate::store::Store, version: u64, just_sang: &str) {
+    if CARD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|c| c["version"] == version && !c["suggestions"].is_null()) {
+        return;
+    }
     let (app, store, id) = (app.clone(), store.clone(), just_sang.to_string());
     std::thread::spawn(move || {
         let found = suggestions(&store, &id);
@@ -431,7 +493,7 @@ mod tests {
     }
 
     #[test]
-    fn a_take_finished_in_the_outro_still_gets_its_card_one_finished_mid_song_doesnt() {
+    fn a_take_finished_in_the_outro_gets_its_next_song_at_the_songs_end_one_finished_mid_song_doesnt() {
         // the last lyric line began at 180 s, the last note ends at 186 s: Finish is offered from 188 s
         assert!(lyrics_over(Some(190.0), Some(180.0), Some(186.0)));
         assert!(!lyrics_over(Some(120.0), Some(180.0), Some(186.0)), "mid-song");
@@ -439,29 +501,85 @@ mod tests {
         assert!(!lyrics_over(Some(189.0), Some(180.0), Some(195.0)), "notes still to come");
         assert!(lyrics_over(Some(190.0), None, Some(186.0)), "no lyrics: by its notes");
         assert!(!lyrics_over(Some(190.0), None, None) && !lyrics_over(None, Some(180.0), None));
-        // finished in the outro and sung: when the song has played out and the app moves on, the card follows
-        assert!(finished_follows(Mode::Sing, true, true, 200.0, 199.5, false));
-        // Finish pressed mid-song: you stopped. No card
-        assert!(!finished_follows(Mode::Sing, true, false, 200.0, 199.5, false));
+        // finished in the outro and sung: when the song has played out and the app moves on, the next song is
+        // paused for the card
+        assert!(finished_follows(Mode::Sing, true, true, 200.0, 199.5, false, false));
+        // Finish pressed mid-song: you stopped. The card is up, but the song's end isn't its business
+        assert!(!finished_follows(Mode::Sing, true, false, 200.0, 199.5, false, false));
         // not sung; skipped on before the song's end; skipped by OnKey's own next
-        assert!(!finished_follows(Mode::Sing, false, true, 200.0, 199.5, false));
-        assert!(!finished_follows(Mode::Sing, true, true, 200.0, 192.0, false));
-        assert!(!finished_follows(Mode::Sing, true, true, 200.0, 199.5, true));
+        assert!(!finished_follows(Mode::Sing, false, true, 200.0, 199.5, false, false));
+        assert!(!finished_follows(Mode::Sing, true, true, 200.0, 192.0, false, false));
+        assert!(!finished_follows(Mode::Sing, true, true, 200.0, 199.5, true, false));
+        // you closed the card while the song played out: the next song just plays
+        assert!(!finished_follows(Mode::Sing, true, true, 200.0, 199.5, false, true));
     }
 
     #[test]
-    fn a_sung_take_finished_while_paused_gets_the_card_at_once() {
-        assert!(finished_paused_follows(Mode::Sing, true, true));
-        // finished while the song still plays: no card over a playing song
-        assert!(!finished_paused_follows(Mode::Sing, true, false));
-        // not sung, or a first play
-        assert!(!finished_paused_follows(Mode::Sing, false, true));
-        assert!(!finished_paused_follows(Mode::Learn, true, true));
+    fn a_sung_take_you_finish_gets_the_card_at_once() {
+        // paused on it or playing on, in the outro or mid-song
+        assert!(finished_shows(Mode::Sing, true));
+        // not sung, or a first play: nothing to show
+        assert!(!finished_shows(Mode::Sing, false));
+        assert!(!finished_shows(Mode::Learn, true));
         let t = crate::source::Track { id: "a".into(), name: "A".into(), ..Default::default() };
-        let c = card_paused(7, &t, Some("Spotify"));
+        // finished while paused: the app's next song is offered unseen
+        let c = card_finished(7, &t, Some("Spotify"));
         assert!(c["next"].is_null(), "no next song is known");
         assert_eq!(c["skip"]["app"].as_str(), Some("Spotify"));
-        assert!(card_paused(7, &t, None)["skip"].is_null(), "an app OnKey can't skip in: no offer");
+        // the song plays on (or an app OnKey can't skip in): no offer
+        assert!(card_finished(7, &t, None)["skip"].is_null());
+        // played on from the pause: the card stays, its offer goes
+        let mut up = Some(c);
+        played_on(&mut up);
+        assert!(up.as_ref().is_some_and(|c| c["skip"].is_null() && c["version"] == 7));
+    }
+
+    #[test]
+    fn the_card_up_since_you_finished_gets_its_next_song_at_the_songs_end() {
+        let t = |id: &str| crate::source::Track { id: id.into(), name: id.into(), ..Default::default() };
+        // up since Finish now, its songs found
+        let mut up = Some(card_finished(7, &t("a"), None));
+        up.as_mut().unwrap()["suggestions"] = json!([{"track": {"id": "x"}, "reason": "favourite"}]);
+        // the song ends, the next one is paused: the same card, with its next song and the songs it had
+        at_end(&mut up, card(7, &t("a"), Some((&t("b"), true, true))));
+        let c = up.as_ref().unwrap();
+        assert_eq!((c["version"].as_u64(), c["next"]["track"]["id"].as_str(), c["next"]["paused"].as_bool()), (Some(7), Some("b"), Some(true)));
+        assert_eq!(c["suggestions"][0]["track"]["id"].as_str(), Some("x"), "kept");
+        // finished while paused, played on, and the app stopped at the song's end: no next song, and no offer left
+        let mut up = Some(card_finished(7, &t("a"), Some("Spotify")));
+        at_end(&mut up, card(7, &t("a"), None));
+        assert!(up.as_ref().is_some_and(|c| c["next"].is_null() && c["skip"].is_null()));
+        // no card up (a song sung to its end), or another take's: the new card
+        let mut none = None;
+        at_end(&mut none, card(8, &t("c"), Some((&t("d"), false, true))));
+        assert_eq!(none.as_ref().unwrap()["version"].as_u64(), Some(8));
+        let mut other = Some(card(7, &t("a"), None));
+        other.as_mut().unwrap()["suggestions"] = json!([]);
+        at_end(&mut other, card(8, &t("c"), None));
+        assert!(other.as_ref().is_some_and(|c| c["version"] == 8 && c["suggestions"].is_null()));
+    }
+
+    #[test]
+    fn sing_it_again_starts_the_song_over_where_the_app_is() {
+        // the next song waits at its start: the app's previous track
+        assert_eq!(again_in_app(Some((false, false, 0.0)), true), Some("previous_play"));
+        // you finished the take and its song plays on (or is paused there, or the app stopped on it): started over,
+        // not "previous" (which would be the song before it)
+        assert_eq!(again_in_app(Some((true, true, 171.0)), true), Some("restart"));
+        assert_eq!(again_in_app(Some((true, false, 171.0)), true), Some("restart"));
+        assert_eq!(again_in_app(Some((true, false, 0.0)), false), Some("restart"), "YouTube too");
+        // the next song plays on (not paused for the card), or is further in; an app with no previous track; no app
+        assert_eq!(again_in_app(Some((false, true, 0.5)), true), None);
+        assert_eq!(again_in_app(Some((false, false, 12.0)), true), None);
+        assert_eq!(again_in_app(Some((false, false, 0.0)), false), None);
+        assert_eq!(again_in_app(None, true), None);
+    }
+
+    #[test]
+    fn a_card_you_closed_is_remembered_until_you_close_another() {
+        // (`close` itself tells the window: here, what it remembers)
+        *CLOSED.lock().unwrap() = Some(41);
+        assert!(closed(41) && !closed(42));
     }
 
     #[test]
@@ -493,7 +611,7 @@ mod tests {
         assert!(play_asked_since(before), "Space pressed while the next song's pause was landing");
         // a song that starts by itself after the app had stopped becomes the card's next song
         let t = |id: &str| crate::source::Track { id: id.into(), name: id.into(), ..Default::default() };
-        let mut up = Some(card_paused(7, &t("a"), Some("YouTube")));
+        let mut up = Some(card_finished(7, &t("a"), Some("YouTube")));
         set_next(&mut up, &t("b"), false, true);
         let c = up.unwrap();
         assert_eq!((c["next"]["track"]["id"].as_str(), c["next"]["paused"].as_bool(), c["skip"].is_null()), (Some("b"), Some(true), true));

@@ -29,6 +29,50 @@ struct Tuner {
     /// pitch frames found so far
     done: usize,
     live: LivePitch,
+    octave: OctaveHold,
+}
+
+/// CREPE-tiny now and then reads a low voice an octave out (most often up: a laptop mic hears a low voice's second
+/// harmonic louder than the note itself), and the tuner showed each such 10 ms reading, so a held A2 flickered to A3
+/// and back. A reading an octave from the note being held is moved back into its octave until it has lasted
+/// `HOLD` frames, so a real jump (Octave jump) shows after a fifth of a second. After a silence of `GAP` frames any
+/// octave goes, since a new note can start anywhere. The tuner's only: a take's pitch is as found.
+#[derive(Default)]
+struct OctaveHold {
+    held: Option<f32>,
+    /// frames in a row read an octave (or two) from `held`, and frames of no note in a row
+    away: usize,
+    quiet: usize,
+}
+const HOLD: usize = 20;
+const GAP: usize = 30;
+
+impl OctaveHold {
+    fn push(&mut self, p: f32) -> f32 {
+        if p.is_nan() {
+            self.quiet += 1;
+            if self.quiet >= GAP {
+                self.held = None;
+                self.away = 0;
+            }
+            return p;
+        }
+        self.quiet = 0;
+        let Some(h) = self.held else {
+            self.held = Some(p);
+            return p;
+        };
+        let octaves = ((p - h) / 12.0).round();
+        if octaves != 0.0 && (p - h - 12.0 * octaves).abs() < 1.5 {
+            self.away += 1;
+            if self.away < HOLD {
+                return p - 12.0 * octaves;
+            }
+        }
+        self.away = 0;
+        self.held = Some(p);
+        p
+    }
 }
 
 static TUNER: Mutex<Option<Tuner>> = Mutex::new(None);
@@ -54,7 +98,7 @@ pub fn start() -> Result<(), &'static str> {
         unsafe { onkey_mic_meter(0) };
         "model"
     })?;
-    *t = Some(Tuner { crepe, rs: None, x16: Vec::new(), before: 0, done: 0, live: LivePitch::default() });
+    *t = Some(Tuner { crepe, rs: None, x16: Vec::new(), before: 0, done: 0, live: LivePitch::default(), octave: OctaveHold::default() });
     ON.store(true, std::sync::atomic::Ordering::Relaxed);
     crate::engine::log("tuner: listening to the mic");
     Ok(())
@@ -104,6 +148,9 @@ impl Tuner {
             let tail = &self.x16[self.x16.len().saturating_sub(SR)..];
             if let Ok(fs) = self.crepe.frames(tail, k) {
                 out = self.live.push(&fs, false);      // (no song playing: nothing but you in the mic)
+                for p in &mut out {
+                    *p = self.octave.push(*p);
+                }
             }
             self.done = newest;
         }
@@ -130,7 +177,30 @@ mod tests {
     }
 
     fn tuner() -> Tuner {
-        Tuner { crepe: Crepe::tiny_with(|b| b.with_intra_threads(1)).unwrap(), rs: None, x16: Vec::new(), before: 0, done: 0, live: LivePitch::default() }
+        Tuner { crepe: Crepe::tiny_with(|b| b.with_intra_threads(1)).unwrap(), rs: None, x16: Vec::new(), before: 0, done: 0, live: LivePitch::default(), octave: OctaveHold::default() }
+    }
+
+    #[test]
+    fn a_held_note_read_an_octave_out_for_a_moment_stays_in_its_octave() {
+        let mut o = OctaveHold::default();
+        let mut shown = Vec::new();
+        for p in [45.0; 10].into_iter().chain([57.1; 8]).chain([45.0; 10]).chain([33.0; 3]) {
+            shown.push(o.push(p));
+        }
+        assert!(shown.iter().all(|p| (p - 45.0).abs() < 0.2), "{shown:?}");
+    }
+
+    #[test]
+    fn a_real_octave_jump_shows_once_held_and_a_new_note_after_a_silence_at_once() {
+        let mut o = OctaveHold::default();
+        for _ in 0..10 { o.push(45.0); }
+        let up: Vec<f32> = (0..30).map(|_| o.push(57.0)).collect();
+        assert_eq!(up[HOLD - 2], 45.0);
+        assert_eq!(up[29], 57.0);
+        assert_eq!(o.push(45.0), 57.0, "back down an octave: held at first again");
+        for _ in 0..GAP { o.push(f32::NAN); }
+        assert_eq!(o.push(45.0), 45.0);
+        assert_eq!(o.push(50.0), 50.0, "not an octave: shown as it is");
     }
 
     #[test]

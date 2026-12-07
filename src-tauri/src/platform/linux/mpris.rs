@@ -210,7 +210,11 @@ pub fn seek_app(app: &str, seconds: f64) {
 /// Spotify's player's bus name, if Spotify is running ("org.mpris.MediaPlayer2.spotify"; a second copy adds
 /// ".instance<pid>").
 fn spotify_bus() -> Option<String> {
-    players().into_iter().find(|n| n[PREFIX.len()..].to_lowercase().starts_with("spotify"))
+    // (not spotifyd or spotify-player, which aren't the app whose sound is heard)
+    players().into_iter().find(|n| {
+        let s = n[PREFIX.len()..].to_lowercase();
+        s == "spotify" || s.starts_with("spotify.instance")
+    })
 }
 
 /// Spotify's own id for what it plays, as macOS's AppleScript gives it ("spotify:track:<id>", "spotify:ad:<id>",

@@ -28,6 +28,9 @@ pub struct Input {
     /// your pitch for the whole take: (midi, periodicity, rms) from pitch::track
     pub usr: (Vec<f32>, Vec<f32>),
     pub mic16: Vec<f32>,
+    /// the mic with the song's echo from the speakers taken out (Take::clean16), for the take's doubt only
+    /// (dsp::echo_share: no score changes by it); empty: nothing was cancelled (headphones)
+    pub clean16: Vec<f32>,
     /// when you were singing, as judged live (on the echo-cancelled microphone); None: judged here from
     /// mic16's loudness (the Python prototype's rule, for comparisons)
     pub voiced: Option<Vec<bool>>,
@@ -99,6 +102,10 @@ pub fn analyze(inp: Input) -> Output {
     }
     roll(&mut usr_m, best_lag);
     roll(&mut usr_v, best_lag);
+    // (the mic's loudness, raw and echo-cancelled, moved with it: for the take's doubt)
+    let mut echo_db = (usr_db.clone(), if inp.clean16.is_empty() { usr_db.clone() } else { frame_rms_db(&inp.clean16, n) });
+    roll(&mut echo_db.0, best_lag);
+    roll(&mut echo_db.1, best_lag);
     // (a take with fewer frames than the lag: none of it lines up)
     if best_lag > 0 {
         usr_v[n.saturating_sub(best_lag as usize)..].iter_mut().for_each(|v| *v = false);
@@ -133,6 +140,11 @@ pub fn analyze(inp: Input) -> Output {
     let accuracy = mean_over(&|i| level.credit(err[i]));
     let coverage = nb as f32 / nr.max(1) as f32;
     let score = dsp::score(accuracy, coverage);
+    // may it not be you? A voice between the singer's phrases too (talk over the song), or the song's own singer
+    // from the speakers (take::doubt). The take is kept and scored all the same.
+    let elsewhere = dsp::sung_elsewhere(ref_v, &usr_v);
+    let echo = dsp::echo_share(&echo_db.0, &echo_db.1, &both);
+    let doubt = crate::take::doubt(coverage as f64, elsewhere.map(|e| e as f64), echo.map(|e| e as f64));
     let mut eb: Vec<f32> = (0..n).filter(|&i| both[i]).map(|i| err[i]).collect();
     let bias = if nb > 0 { dsp::median(&mut eb) } else { 0.0 };
     let within50 = mean_over(&|i| if err[i].abs() <= 50.0 { 1.0 } else { 0.0 });
@@ -183,6 +195,7 @@ pub fn analyze(inp: Input) -> Output {
         "track": inp.track, "recorded": inp.recorded, "mode": inp.mode, "blind": inp.blind,
         "notes": notes, "notes_hit": notes_hit, "notes_total": notes.len(),
         "score": score.round() as i64, "accuracy": accuracy, "coverage": coverage,
+        "doubt": doubt, "elsewhere": elsewhere, "echo": echo,
         "within50": within50, "bias_cents": bias, "latency_ms": best_lag * 10,
         "frame_s": FRAME_S, "lines": lines, "level": level.name(),
         "ref": (0..n).map(|i| ref_v[i].then(|| r2(ref_m[i]))).collect::<Vec<_>>(),
@@ -190,7 +203,9 @@ pub fn analyze(inp: Input) -> Output {
         // shows it: the singer's line can sit an octave off the bars, which put you an octave away from them
         "usr": (0..n).map(|i| usr_v[i].then(|| {
             let b = bar_ext[i + TOL];
-            let base = if b.is_nan() { ref_m[i] } else { b };
+            // (no bar and the singer silent: yours as it was. A learned line holds 0 there, not NaN, which folded
+            // your pitch to around MIDI 0, off the graph)
+            let base = if !b.is_nan() { b } else if ref_v[i] { ref_m[i] } else { f32::NAN };
             r2(if base.is_nan() { usr_m[i] } else { base + fold(100.0 * (usr_m[i] - base)) / 100.0 })
         })).collect::<Vec<_>>(),
         "err": (0..n).map(|i| both[i].then(|| err[i].round())).collect::<Vec<_>>(),
@@ -423,7 +438,7 @@ mod tests {
         let out = analyze(Input {
             track: Track { id: "test".into(), name: "test".into(), duration: n as f64 * FRAME_S, ..Default::default() },
             recorded: "test".into(), mode: "sing", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
-            reference: Reference::Learned(line), usr: (usr, vec![0.9; n]), mic16, voiced: Some(vec![true; n]),
+            reference: Reference::Learned(line), usr: (usr, vec![0.9; n]), mic16, clean16: Vec::new(), voiced: Some(vec![true; n]),
             live: Value::Null, fingerprint: None, audible: None, bars: None, level,
         });
         assert_eq!(out.result["level"], level.name());
@@ -435,6 +450,23 @@ mod tests {
     }
 
     #[test]
+    fn your_pitch_between_the_singers_notes_is_kept_where_you_sang_it() {
+        // the singer rests a quarter of the time; you hold a 55 throughout
+        let n = 3000;
+        let line: Vec<f32> = (0..n).map(|i| if (i / 50) % 4 == 3 { f32::NAN } else { 62.0 }).collect();
+        let mic16: Vec<f32> = (0..n * 160).map(|k| 0.1 * (k as f32 * 0.05).sin()).collect();
+        let out = analyze(Input {
+            track: Track { id: "test".into(), name: "test".into(), duration: n as f64 * FRAME_S, ..Default::default() },
+            recorded: "test".into(), mode: "sing", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
+            reference: Reference::Learned(line), usr: (vec![55.0; n], vec![0.9; n]), mic16, clean16: Vec::new(), voiced: Some(vec![true; n]),
+            live: Value::Null, fingerprint: None, audible: None, bars: None, level: Level::Relaxed,
+        });
+        let usr: Vec<f64> = out.result["usr"].as_array().unwrap().iter().filter_map(|v| v.as_f64()).collect();
+        assert!(usr.len() > 2000);
+        assert!(usr.iter().all(|u| *u > 40.0), "none folded to around 0: lowest {:?}", usr.iter().cloned().fold(f64::MAX, f64::min));
+    }
+
+    #[test]
     fn a_take_shorter_than_the_assumed_lag_is_analysed_without_a_panic() {
         // under 20 frames tracked (0.2 s): no lag found, 20 assumed, more than the take has
         for n in [0usize, 5, 19] {
@@ -442,7 +474,7 @@ mod tests {
             let out = analyze(Input {
                 track: Track { id: "test".into(), name: "test".into(), duration: 1.0, ..Default::default() },
                 recorded: "test".into(), mode: "sing", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
-                reference: Reference::Learned(line.clone()), usr: (line, vec![0.9; n]), mic16: vec![0.1; n * 160], voiced: Some(vec![true; n]),
+                reference: Reference::Learned(line.clone()), usr: (line, vec![0.9; n]), mic16: vec![0.1; n * 160], clean16: Vec::new(), voiced: Some(vec![true; n]),
                 live: Value::Null, fingerprint: None, audible: None, bars: None, level: Level::Relaxed,
             });
             assert!(out.result.is_object());
@@ -547,7 +579,7 @@ mod tests {
         let out = analyze(Input {
             track: Track::default(), recorded: String::new(), mode: "sing", blind: false, lyrics: vec![(0.0, "one".into()), (12.0, "two".into())],
             song_offset: 0.0, places: Vec::new(), reference: Reference::Learned(line), usr: (usr.iter().map(|u| if u.is_nan() { 0.0 } else { *u }).collect(),
-            usr.iter().map(|u| if u.is_nan() { 0.0 } else { 0.9 }).collect()), mic16: vec![0.0; n * 160], voiced: Some(usr.iter().map(|u| !u.is_nan()).collect()),
+            usr.iter().map(|u| if u.is_nan() { 0.0 } else { 0.9 }).collect()), mic16: vec![0.0; n * 160], clean16: Vec::new(), voiced: Some(usr.iter().map(|u| !u.is_nan()).collect()),
             live: Value::Null, fingerprint: None, audible: None, bars: None, level: Level::Relaxed,
         });
         let mut r = out.result.clone();
@@ -583,7 +615,7 @@ mod tests {
             track: Track { id: "test".into(), name: "test".into(), duration: n as f64 * FRAME_S, ..Default::default() },
             recorded: "test".into(), mode: "sing", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
             reference: Reference::Learned(line.clone()), usr: (usr.clone(), vec![0.9; n]),
-            mic16: (0..n * 160).map(|k| 0.1 * (k as f32 * 0.05).sin()).collect(), voiced: Some(vec![true; n]),
+            mic16: (0..n * 160).map(|k| 0.1 * (k as f32 * 0.05).sin()).collect(), clean16: Vec::new(), voiced: Some(vec![true; n]),
             live: Value::Null, fingerprint: None, audible: None, bars: None, level,
         }).result;
         let relaxed = sung(Level::Relaxed);
@@ -613,7 +645,7 @@ mod tests {
                 track: Track { id: "test".into(), name: "test".into(), duration: n as f64 * FRAME_S, ..Default::default() },
                 recorded: "test".into(), mode: "sing", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
                 reference: Reference::Learned(line.clone()), usr: (usr.clone(), vec![0.9; n]),
-                mic16: (0..n * 160).map(|k| 0.1 * (k as f32 * 0.05).sin()).collect(), voiced: Some(vec![true; n]),
+                mic16: (0..n * 160).map(|k| 0.1 * (k as f32 * 0.05).sin()).collect(), clean16: Vec::new(), voiced: Some(vec![true; n]),
                 live: Value::Null, fingerprint: None, audible: None, bars: None, level,
             });
             let first = out.result["score"].as_i64().unwrap();

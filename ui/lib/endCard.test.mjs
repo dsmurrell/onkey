@@ -16,7 +16,9 @@ test("not sung for: days, then weeks, then months", () => {
 test("the card's score follows the take just sung", () => {
   const take = (version, status, extra = {}) => ({ name: "S", artist: "A", status, score: null, live: null, report: null, version, ...extra });
   assert.deepEqual(cardScore([take(3, "done", { score: 50 }), take(4, "scoring", { live: 71 })], 4), { state: "scoring", live: 71 });
-  assert.deepEqual(cardScore([take(4, "done", { score: 74, report: "t1" })], 4), { state: "done", score: 74, report: "t1" });
+  assert.deepEqual(cardScore([take(4, "done", { score: 74, report: "t1" })], 4), { state: "done", score: 74, report: "t1", doubt: null });
+  // kept as "Maybe not you": the card is told, so it can say so and offer "It was me"
+  assert.deepEqual(cardScore([take(4, "done", { score: 95, report: "t1", doubt: "speaker" })], 4), { state: "done", score: 95, report: "t1", doubt: "speaker" });
   // scored unsung after all: such takes aren't listed, and there's no score to show
   assert.deepEqual(cardScore([take(3, "done", { score: 50 })], 4), { state: "none" });
   assert.deepEqual(cardScore([take(4, "failed")], 4), { state: "none" });
@@ -40,6 +42,20 @@ test("a card is read as the engine sent it", () => {
 });
 
 const sung = (id, song, recorded, score, more = {}) => ({ id, track: { id: song, name: song, artist: "", album: "", duration: 200 }, recorded, score, coverage: 0.8, level: "relaxed", ...more });
+
+test("a take that may not be you has no standing on its song until it's yours", () => {
+  const earlier = [sung("t2", "paper-kites", "2026-12-01T10:00:00", 80), sung("t1", "paper-kites", "2026-11-20T10:00:00", 70)];
+  // the song's own singer through the speakers scored 95: not a new best, not "95 · your best 80", no dot on the line
+  assert.equal(songStanding(earlier, "paper-kites", "t3", 95, true), null, "the session says it's in doubt (History hasn't it yet)");
+  assert.equal(songStanding([sung("t3", "paper-kites", "2026-12-05T10:00:00", 95, { doubt: "speaker" }), ...earlier], "paper-kites", "t3", 95), null, "History says so");
+  assert.equal(songStanding([sung("t3", "first-light", "2026-12-05T10:00:00", 95, { doubt: "talk" })], "first-light", "t3", 95), null, "nor \"your first score on it\"");
+  // "It was me": it stands like any other
+  assert.deepEqual(songStanding([sung("t3", "paper-kites", "2026-12-05T10:00:00", 95), ...earlier], "paper-kites", "t3", 95),
+                   { kind: "best", best: 80, last: 80, scores: [70, 80, 95] });
+  // and an earlier take still in doubt isn't one of your scores
+  assert.deepEqual(songStanding([sung("t4", "paper-kites", "2026-12-06T10:00:00", 60), sung("t3", "paper-kites", "2026-12-05T10:00:00", 95, { doubt: "speaker" }), ...earlier], "paper-kites", "t4", 60),
+                   { kind: "under", best: 80, last: 80, scores: [70, 80, 60] });
+});
 
 test("how the take just sung stands on its song", () => {
   const history = [sung("t4", "paper-kites", "2026-12-05T10:00:00", 36), sung("t3", "paper-kites", "2026-12-01T10:00:00", 45),

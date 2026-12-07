@@ -3,6 +3,7 @@
 // what goes, and the window says it too). Opened from the top bar's speech bubble (components/Nav.tsx), Settings →
 // About and the take page's "How's OnKey working for you?" card (after the 3rd sung take, then the 20th), with the thumb already chosen there.
 import { useEffect, useState } from "react";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import { sendFeedback, type Mood } from "@/lib/session";
 import { useLocale, useT } from "@/lib/i18n";
 
@@ -34,12 +35,15 @@ export default function Feedback() {
     return () => window.removeEventListener("onkey-feedback", on);
   }, []);
   useEffect(() => {
-    if (!open) return;
-    setMood(open.mood); setText(""); setEmail(""); setState("idle");
+    // (closed: back to the form for next time, so it opens with its text box, not on "sent")
+    if (!open) { setState(s => s === "sending" ? s : "idle"); return; }
+    // what was typed stays until it's sent: a click beside the dialog or Escape closed it, and the words were gone
+    setMood(open.mood);
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
+  const dialog = useDialogFocus(!!open);
   if (!open) return null;
 
   const canSend = (mood !== null || text.trim() !== "") && state !== "sending";
@@ -48,13 +52,13 @@ export default function Feedback() {
     setState("sending");
     try {
       await sendFeedback({ mood, text, email, from: open.from, language: locale });
-      setState("sent");
+      setState("sent"); setText(""); setEmail("");
     } catch { setState("failed"); }
   }
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6" onClick={() => setOpen(null)}>
-      <div role="dialog" aria-modal="true" aria-labelledby="feedback-title" onClick={e => e.stopPropagation()}
+      <div role="dialog" ref={dialog} tabIndex={-1} aria-modal="true" aria-labelledby="feedback-title" onClick={e => e.stopPropagation()}
            className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-y-auto rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-2xl animate-rise">
         <h2 id="feedback-title" className="text-lg font-semibold tracking-tight">{t("feedback.title")}</h2>
         {state === "sent" ? (
@@ -79,7 +83,7 @@ export default function Feedback() {
             <label htmlFor="feedback-text" className="mt-4 text-sm font-medium text-ink-100">
               {t.rich("feedback.label", { muted: c => <span className="font-normal text-ink-400">{c}</span> })}
             </label>
-            <textarea id="feedback-text" value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={4000} autoFocus
+            <textarea id="feedback-text" value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={4000} data-autofocus
                       placeholder={t("feedback.placeholder")}
                       className="mt-1.5 resize-none rounded-xl border border-white/8 bg-white/4 px-3 py-2 text-sm text-ink-100 outline-none placeholder:text-ink-500 focus:border-accent-400" />
             <label htmlFor="feedback-email" className="mt-4 text-sm font-medium text-ink-100">

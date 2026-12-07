@@ -1255,6 +1255,11 @@
       "out": "0dc31cbc4b597355",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "db487cef19349746",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "5f76d196581c4d4f",
@@ -1348,6 +1353,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "38670691cc2a3a9a",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "013f25d31f86be7c",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "0f6e8e9b3ee316dd",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "5954b7031fa2a444",
       "human": false
     },
     "history.stat.best": {
@@ -2123,6 +2143,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "867ecbb11273a0c4",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "3f38c0e5a6071be4",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "6f27914aa797ba07",
       "human": false
     },
     "live.score.lower": {
@@ -3351,8 +3381,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "b7986db9d60ecd32",
+      "en": "f1539671b2fbb2df",
+      "out": "8973a765b1b19a48",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -3843,21 +3873,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "e28d77fef832017d",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "f6290c090525a637",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "de10f7da78d47117",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "0c01f677ba64eb58",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -4950,6 +4965,26 @@
       "out": "dea6c55ebd2234b1",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "4f4174595a9014d1",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "aac58b5918b7b56d",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "04da9aac88072fc4",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "3828375a2d45384b",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "8abc7083bed4ec5d",
@@ -5363,6 +5398,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "ff9bec474d6ecd28",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "a6ef42d1af65c1e3",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "59f4b38f76e0f801",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "76df3bbaa03ec26f",
       "human": false
     },
     "timingCheck.cancel": {
@@ -7102,6 +7152,11 @@
       "out": "ceb40cf75c38c7b2",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "82b7faf60e5f4fcc",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "0bc7e467be78e491",
@@ -7195,6 +7250,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "7023db17a0b39538",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "69acc1a32b2a34ed",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "f8f406f468f5942d",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "4709aa7138fbd68c",
       "human": false
     },
     "history.stat.best": {
@@ -7970,6 +8040,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "f5f03ac15d19e8c0",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "a079d32304966aea",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "5fe7d02406e69041",
       "human": false
     },
     "live.score.lower": {
@@ -9198,8 +9278,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "d59bd8b94aa2afe9",
+      "en": "f1539671b2fbb2df",
+      "out": "0c82d64893b04b1d",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -9690,21 +9770,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "746883759e31e086",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "a14935d3d467e2f2",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "977bcb1eecac6871",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "197d57fc1c4ddb70",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -10797,6 +10862,26 @@
       "out": "beb6ff565fd1bbc6",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "eae5c49f5e1f67a8",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "836c7b54cf4d3c85",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "314e2b8758121ef9",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "f039f4a8c9759318",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "056bab033b41a63c",
@@ -11210,6 +11295,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "fc58fe64d0c7500d",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "433f3189501c307b",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "b2da17b8923e2d95",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "63e6b10885a33681",
       "human": false
     },
     "timingCheck.cancel": {
@@ -12949,6 +13049,11 @@
       "out": "ceb40cf75c38c7b2",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "6121a1ad43e25df9",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "0bc7e467be78e491",
@@ -13042,6 +13147,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "460c7bbfa5678b22",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "69acc1a32b2a34ed",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "f8f406f468f5942d",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "4709aa7138fbd68c",
       "human": false
     },
     "history.stat.best": {
@@ -13817,6 +13937,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "f5f03ac15d19e8c0",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "e81a9627facb97e0",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "ae0ced7e9776be5e",
       "human": false
     },
     "live.score.lower": {
@@ -15045,8 +15175,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "d59bd8b94aa2afe9",
+      "en": "f1539671b2fbb2df",
+      "out": "0c82d64893b04b1d",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -15537,21 +15667,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "746883759e31e086",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "a14935d3d467e2f2",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "977bcb1eecac6871",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "197d57fc1c4ddb70",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -16644,6 +16759,26 @@
       "out": "beb6ff565fd1bbc6",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "eae5c49f5e1f67a8",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "836c7b54cf4d3c85",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "314e2b8758121ef9",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "f039f4a8c9759318",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "056bab033b41a63c",
@@ -17057,6 +17192,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "fc58fe64d0c7500d",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "433f3189501c307b",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "b2da17b8923e2d95",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "63e6b10885a33681",
       "human": false
     },
     "timingCheck.cancel": {
@@ -18796,6 +18946,11 @@
       "out": "6e47fac75cf37a88",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "756506a3a42e5571",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "9e39d60126f3aff1",
@@ -18889,6 +19044,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "87a7f39eeef044d1",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "70a4b186c7e29ad5",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "25b6e54c71f89410",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "1775c010e53c992b",
       "human": false
     },
     "history.stat.best": {
@@ -19664,6 +19834,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "38e5a46cbc5ad328",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "7d4dd25926c0070f",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "9a24e6bb7ea7a1fa",
       "human": false
     },
     "live.score.lower": {
@@ -20892,8 +21072,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "19a8a47f93a6e39e",
+      "en": "f1539671b2fbb2df",
+      "out": "7c0dbead00b5cd41",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -21384,21 +21564,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "f8a9b74db53f503d",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "92e9fb7ffdfb12fb",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "aea62f57dae32fe7",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "6c3d7fd9aa3d7feb",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -22491,6 +22656,26 @@
       "out": "94f91d81807cd384",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "eeb556a575e95418",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "63567168ea820011",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "bf8de4734baebbf8",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "41e22ed93372748e",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "826b4218cab6dd6b",
@@ -22904,6 +23089,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "27328734c7de02c4",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "1a9e2c2ab714b4fd",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "6bb105e397195a98",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "89897ac2e9083390",
       "human": false
     },
     "timingCheck.cancel": {
@@ -24643,6 +24843,11 @@
       "out": "d5274638d25ec7fc",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "15d3be58a0dcf0f8",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "6af38efdbe5d4ebf",
@@ -24736,6 +24941,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "7c379dbdcdd272cc",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "68363ad95222d62c",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "c0f8de96e88fc9f3",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "e736540b351cc7bd",
       "human": false
     },
     "history.stat.best": {
@@ -25511,6 +25731,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "c60db52d5d4f9633",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "28baa6654baf8de7",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "000b257ca6ca5ed9",
       "human": false
     },
     "live.score.lower": {
@@ -26739,8 +26969,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "43e51cef2aeda4d4",
+      "en": "f1539671b2fbb2df",
+      "out": "3881bba67101117c",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -27231,21 +27461,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "14c3a1fedd63b801",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "f5e0987fd91fc59e",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "33572a6086370d57",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "0c805396ec5d6892",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -28338,6 +28553,26 @@
       "out": "5b70d664f20c0d7e",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "baa9f0601cc2dbf2",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "02ad7881a3d5fca2",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "7186a79bd03b9f9f",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "6d369f710cb65b73",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "5ae5150e36b03860",
@@ -28751,6 +28986,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "0a09c590a2af1e9a",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "b929698e5cb0265e",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "fb930a89f6ce05b8",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "ea533e52c6d95d47",
       "human": false
     },
     "timingCheck.cancel": {
@@ -30490,6 +30740,11 @@
       "out": "a2fe748095b0798c",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "5dd18fa92438cdd3",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "9241d3ea49f74628",
@@ -30583,6 +30838,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "1f0cb5b31036629a",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "827d97aadfb3f49b",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "db187163310ac2a8",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "0271cbe5f32a2d9d",
       "human": false
     },
     "history.stat.best": {
@@ -31358,6 +31628,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "34ceddc126373411",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "b87fe1eee805c835",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "7d90d4db213fca5e",
       "human": false
     },
     "live.score.lower": {
@@ -32586,8 +32866,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "e03d4eb41de1ad47",
+      "en": "f1539671b2fbb2df",
+      "out": "93b27f87aa00694d",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -33078,21 +33358,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "26c0b10e367f14c0",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "875f403066c01099",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "57c45183a84c1941",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "32b2ed0814054add",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -34185,6 +34450,26 @@
       "out": "ca2dc6f4d5f3626b",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "fa3edaff9e37ddde",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "73f8fffef2d8d28f",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "4f1caf9a2a73a2e0",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "10725a56892ea5b3",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "97987e91e4577c98",
@@ -34598,6 +34883,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "e81c31a695c60b2d",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "5860c9ed26ca7fb1",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "eaaf7925589b7d76",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "a24e9e6794d35873",
       "human": false
     },
     "timingCheck.cancel": {
@@ -36337,6 +36637,11 @@
       "out": "5b6929430725fc88",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "e6b08fec1fdc10cc",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "82842756d872fb70",
@@ -36430,6 +36735,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "da42122fede6e123",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "8918dcda64c56b14",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "03eab40c801b3dfe",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "7cf4578b3bf90079",
       "human": false
     },
     "history.stat.best": {
@@ -37205,6 +37525,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "0b984d58dec985e1",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "715246afdba77d27",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "e5bd0b09937047ea",
       "human": false
     },
     "live.score.lower": {
@@ -38433,8 +38763,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "c8f58798619ac1de",
+      "en": "f1539671b2fbb2df",
+      "out": "48c74289e6ea4bcb",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -38925,21 +39255,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "5cd310502efd2a5f",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "25f434a3b2fd0271",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "c13bf6c523377183",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "634e8d1a037497d4",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -40032,6 +40347,26 @@
       "out": "067abd4df9710a4b",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "efca8d25178362e3",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "d77cbe49e7629dfe",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "9d20f6adb98481dc",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "fd69f0d7f2635fc3",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "c23ac6ff9d9aedff",
@@ -40445,6 +40780,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "212a28e9cc3f44d8",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "56f35c1cebdaeac5",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "2a1ee9211d0e18b1",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "aa660380c3c326b4",
       "human": false
     },
     "timingCheck.cancel": {
@@ -42184,6 +42534,11 @@
       "out": "486603d9949af043",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "64f70157f569eb78",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "cf5b7fdb7ee5f855",
@@ -42277,6 +42632,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "1fd507487503d7a8",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "4de3a6cd34383a1d",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "b4626e6264e9d319",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "73b4a69bbac76009",
       "human": false
     },
     "history.stat.best": {
@@ -43052,6 +43422,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "05a76b2eb609fb57",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "51245b708222a64b",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "973f1f5634601584",
       "human": false
     },
     "live.score.lower": {
@@ -44280,8 +44660,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "0051eba62b838d94",
+      "en": "f1539671b2fbb2df",
+      "out": "e839f19f2d0e0c36",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -44772,21 +45152,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "01a9150c655f10ec",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "0332ed97bb731c6d",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "c787bf78745a80c3",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "df9c849e7558bd8a",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -45879,6 +46244,26 @@
       "out": "214fdf71bccdc356",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "76cd47c7e7ab24de",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "7806e5bb59b4312c",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "1eeb86456377dcb2",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "e9653dc3edcbc072",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "e5ba1f8b6f3eca74",
@@ -46292,6 +46677,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "ab4d61defa238784",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "f2670d1778baa2e8",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "8019827af54fcd62",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "b1c75482f183ea86",
       "human": false
     },
     "timingCheck.cancel": {
@@ -48031,6 +48431,11 @@
       "out": "ff10b85edf807bac",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "803b1f6e714fda5c",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "197754a742626c30",
@@ -48124,6 +48529,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "c916664c16e6777c",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "fee8698d56ebb587",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "c71e8fe759a53e7f",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "0097b98ef47d38b5",
       "human": false
     },
     "history.stat.best": {
@@ -48899,6 +49319,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "276516218c1cd127",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "2f52213e5f1a2aba",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "8c3f085e11df9db4",
       "human": false
     },
     "live.score.lower": {
@@ -50127,8 +50557,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "fbe2b00867582fed",
+      "en": "f1539671b2fbb2df",
+      "out": "30fb7c03260a38d1",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -50619,21 +51049,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "15459f6e94bd3050",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "a936aa031ec89d25",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "5f4c7a3661be53fe",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "c9cb2b72002e8e76",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -51726,6 +52141,26 @@
       "out": "c83f1f6e70fe93da",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "7aafb32ea8f8263d",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "527f85e779f5fb82",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "2531e43b4517f612",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "ab6625092d13f484",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "68fdf14f89ff8058",
@@ -52139,6 +52574,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "fae5ad68938e3d38",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "90c5d9eca7952009",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "cfbb829cb6a95910",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "4a14c079059ccb9b",
       "human": false
     },
     "timingCheck.cancel": {
@@ -53878,6 +54328,11 @@
       "out": "cea80c6bb1ca1a0a",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "832672aaffdbfff0",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "e79719723ed3dd77",
@@ -53971,6 +54426,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "c480eb0434a27a26",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "5f7d2727b9525c70",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "60221426a1907a5a",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "f3b9ce5844358a6f",
       "human": false
     },
     "history.stat.best": {
@@ -54746,6 +55216,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "38e5a46cbc5ad328",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "e340d62781001a95",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "64a54c3e9fe49102",
       "human": false
     },
     "live.score.lower": {
@@ -55974,8 +56454,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "86994e0b629858cf",
+      "en": "f1539671b2fbb2df",
+      "out": "9e4ee3ea39b0f8ee",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -56466,21 +56946,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "bae34ae98ee72dd6",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "32128d517e681182",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "47d9441580e91376",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "e01125d41137f858",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -57573,6 +58038,26 @@
       "out": "6a68286abb45e995",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "5c8ab2919075d0cc",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "8ab2320f2a9280be",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "3a712727a3c54c44",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "61b373e808a5d17d",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "f71f9e5ac59fcae3",
@@ -57986,6 +58471,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "dee40a7e2a872039",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "d1a6fa61c81d749d",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "ff1d5041867ae3bc",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "d4382170abf407bd",
       "human": false
     },
     "timingCheck.cancel": {
@@ -59725,6 +60225,11 @@
       "out": "2c7f75d65e8d7a75",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "97d4cf685c1bd852",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "887e486caee990ef",
@@ -59818,6 +60323,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "baf7fed6d8b44f5f",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "cd96475b09a21a5d",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "5fa1075e5a3c64fd",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "23104051a89f82da",
       "human": false
     },
     "history.stat.best": {
@@ -60593,6 +61113,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "931647da0d5b88f2",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "278bc3382393f6f2",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "ccbf9431798fe820",
       "human": false
     },
     "live.score.lower": {
@@ -61821,8 +62351,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "6661299521448472",
+      "en": "f1539671b2fbb2df",
+      "out": "db108a84976cc32e",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -62313,21 +62843,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "41a07483cc605433",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "d303f85785b8cd79",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "9a06507d8f977664",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "45bc1e2a73be78ae",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -63420,6 +63935,26 @@
       "out": "789e02c9c89b5a18",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "552399c4f5df2b7b",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "e67278ad6eeda9b5",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "e16dc747e3b46151",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "ae2d7e6c046a5b00",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "ce3fcea873754e43",
@@ -63833,6 +64368,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "d64621b6dc0d095a",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "a6096c5ad2d68956",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "15701d27fde09d3f",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "2b2d11472df2c68e",
       "human": false
     },
     "timingCheck.cancel": {
@@ -65572,6 +66122,11 @@
       "out": "a73abf3aac30eead",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "2a496cb08121a8e0",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "6efa2a42a24e1886",
@@ -65665,6 +66220,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "a8b6a7e345c10f7e",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "4ae99f5b4d56411b",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "b9a3ac3c6de0fee4",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "cf0ee2ecfa121cec",
       "human": false
     },
     "history.stat.best": {
@@ -66440,6 +67010,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "b60e4b3dcf0768af",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "edfbef77893d50f8",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "db74112db803aed3",
       "human": false
     },
     "live.score.lower": {
@@ -67668,8 +68248,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "f65fe069569ea90e",
+      "en": "f1539671b2fbb2df",
+      "out": "8c9bb04e71ae3611",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -68160,21 +68740,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "424d5b6388c16740",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "1092467cfe70afe1",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "ae6114ad095e9b14",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "a1caef02eecd599d",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -69267,6 +69832,26 @@
       "out": "cd7e286f06d7e819",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "4ffa0ef0d6ef91e6",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "e85a62613f7f0aff",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "de1807d1e6b06346",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "a3037dc71a43fa40",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "f4957a415e9673a4",
@@ -69680,6 +70265,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "d9df07bcc5bc334f",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "279199670b3e369d",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "54a044f543fe659f",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "a334c15f1421019d",
       "human": false
     },
     "timingCheck.cancel": {
@@ -71419,6 +72019,11 @@
       "out": "f9d275ea8157686d",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "33bce2d984b0e252",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "b50e2e0c95a009c4",
@@ -71512,6 +72117,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "32b991beeffbab33",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "f5e648ffe5e40516",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "67e332422c75594b",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "818659bb2df772f1",
       "human": false
     },
     "history.stat.best": {
@@ -72287,6 +72907,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "82b701dc3fc21e59",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "0666ae0f10458365",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "1cb571eed1ab73fa",
       "human": false
     },
     "live.score.lower": {
@@ -73515,8 +74145,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "9229f139a79ea3ca",
+      "en": "f1539671b2fbb2df",
+      "out": "a7f555c61caf15e3",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -74007,21 +74637,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "53a06cce6f9167cb",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "7aa59a98f21e6582",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "03f715da11bf6e17",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "8f4ba2c79997f5d6",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -75114,6 +75729,26 @@
       "out": "9fb659f88e81b3c7",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "ad9b60da0bd0d809",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "993726dd1cc1b5fa",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "7cbb9b678a32fde1",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "07cb650874778867",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "b978692775a5ad94",
@@ -75527,6 +76162,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "1809897e9aab009c",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "b4241bfd082e1954",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "7a1401b0c4f1e185",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "b5c243d924308abb",
       "human": false
     },
     "timingCheck.cancel": {
@@ -77266,6 +77916,11 @@
       "out": "d94cd7c4ac286f96",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "227c137e084c9d78",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "1be84fc49a71f3fe",
@@ -77359,6 +78014,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "de2ca777d6c3fc35",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "508f9cfc54b5c198",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "240d658a34279ce9",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "87fe0d672aef920e",
       "human": false
     },
     "history.stat.best": {
@@ -78134,6 +78804,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "342343f6c7ebda5a",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "8da6e877cda88f88",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "9d14ade379f4d6e3",
       "human": false
     },
     "live.score.lower": {
@@ -79362,8 +80042,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "ccf048ab619fe27a",
+      "en": "f1539671b2fbb2df",
+      "out": "d74f062b7aa4c7fa",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -79854,21 +80534,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "df89ef81baa18d3d",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "3bc8065c67338113",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "99227e9fe82bdce0",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "71fd71eb1dfb50af",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -80961,6 +81626,26 @@
       "out": "702b5abed8bae3ee",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "32e6c324d3d5944a",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "15659363b63859b5",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "f42d424c8111a66e",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "3bf1f050e68df86f",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "df1254462159aa67",
@@ -81374,6 +82059,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "5caf870c1c3b3968",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "01d24293c1d0d271",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "7f4634c048920d44",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "cf3cdb58a14c8c92",
       "human": false
     },
     "timingCheck.cancel": {
@@ -83113,6 +83813,11 @@
       "out": "c633217453dc773e",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "b04292efff40f9a1",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "c106905ad180fb39",
@@ -83206,6 +83911,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "6ce7c2caa6831c6d",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "41a89d9c98263894",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "18da7fdbea3ee0bc",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "b2e37088f4be8a30",
       "human": false
     },
     "history.stat.best": {
@@ -83981,6 +84701,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "63da5e101298db1a",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "93abe504ca25fddb",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "2e387a769636d05d",
       "human": false
     },
     "live.score.lower": {
@@ -85209,8 +85939,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "c5e6b7111ff62d18",
+      "en": "f1539671b2fbb2df",
+      "out": "f2a2e8552135cddb",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -85701,21 +86431,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "ea03924e1e16f59b",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "f5ef5d536ac54a7d",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "1d147699fbfe8fa3",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "1b5846d67a42b8bd",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -86808,6 +87523,26 @@
       "out": "8b2adfd156e0f50c",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "ae540c112b4d7609",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "a0360ecc2b556809",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "56f7d53ce74e74b5",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "b88019aa289e7800",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "a3d268155c74f6f2",
@@ -87221,6 +87956,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "fd19f1cb9e82d4f2",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "5ff7d734b6cd6d58",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "0422599a9823edde",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "4d3146a094c20ec5",
       "human": false
     },
     "timingCheck.cancel": {
@@ -88960,6 +89710,11 @@
       "out": "bf6d0a2eb82e0777",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "d6c4c5e1cbdc58a4",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "635802fdedb732e8",
@@ -89053,6 +89808,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "ba3326b7b066fb77",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "e7cabd6dc9994608",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "96c8698b3a5aca07",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "1a6c1f03e73d85b0",
       "human": false
     },
     "history.stat.best": {
@@ -89828,6 +90598,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "19a81d3f2ab22559",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "d455722647c7a678",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "de3999596267856f",
       "human": false
     },
     "live.score.lower": {
@@ -91056,8 +91836,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "181da03c806e2984",
+      "en": "f1539671b2fbb2df",
+      "out": "164eb206d5287039",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -91548,21 +92328,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "5419767c741202f6",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "ec1199c52b263066",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "4e4a531c616398c5",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "8ae5aba1de869da4",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -92655,6 +93420,26 @@
       "out": "b3a9d9dc2d4a5ab6",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "93fe15eeb7513696",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "dfe7c92f54ad874c",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "90a97499fc37e96a",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "57435a5c84449ce3",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "9ef5959d1654eec2",
@@ -93068,6 +93853,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "28395dcf63cfac16",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "e7d7989f14601937",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "3351b6330bf77470",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "8da9f475b0fbdae8",
       "human": false
     },
     "timingCheck.cancel": {
@@ -94807,6 +95607,11 @@
       "out": "6256b4a34d053a23",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "211a4eb97243cb35",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "79e61a6f0ff81505",
@@ -94900,6 +95705,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "7f63ed2ff285b080",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "f2ebeac4fef5dd93",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "bb4ad8b44127b09e",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "d0cae619adcd2da6",
       "human": false
     },
     "history.stat.best": {
@@ -95675,6 +96495,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "1251e35c137ac764",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "02e019659372f687",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "158dce28ed3b21ed",
       "human": false
     },
     "live.score.lower": {
@@ -96903,8 +97733,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "69279dcd9c14516c",
+      "en": "f1539671b2fbb2df",
+      "out": "3491bbddd960de38",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -97395,21 +98225,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "c5e9037f656770e2",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "9c34fd23556c0d12",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "b6513bc379249f48",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "338570d78a05eaaf",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -98502,6 +99317,26 @@
       "out": "c9c2b6f8e3801ed7",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "dd54a6cc7021ef47",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "00115eeef2127de7",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "6e0ecac8f9b2fb49",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "6135d4159e892541",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "6e2de50e397a1ee9",
@@ -98915,6 +99750,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "5301e7909f45ee7f",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "4e8f9be932a7dc2a",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "d3cbb28984961ddb",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "5945d117f7d8328a",
       "human": false
     },
     "timingCheck.cancel": {
@@ -100654,6 +101504,11 @@
       "out": "db812cc71d7162ea",
       "human": false
     },
+    "history.none.onlyDoubted": {
+      "en": "75e895c2442c9dc2",
+      "out": "af939f0076068a99",
+      "human": false
+    },
     "history.none.search": {
       "en": "a2b3ff62a0d07b88",
       "out": "5b701264155f171a",
@@ -100747,6 +101602,21 @@
     "history.stat.average": {
       "en": "ab0bd583037c8f30",
       "out": "7f63ed2ff285b080",
+      "human": false
+    },
+    "history.stat.averageDown": {
+      "en": "c0cdd32caecf3425",
+      "out": "f2ebeac4fef5dd93",
+      "human": false
+    },
+    "history.stat.averageSame": {
+      "en": "f61c6c24da1f371b",
+      "out": "72c8e1d345010b0b",
+      "human": false
+    },
+    "history.stat.averageUp": {
+      "en": "ad07ee290c4e02e3",
+      "out": "d0cae619adcd2da6",
       "human": false
     },
     "history.stat.best": {
@@ -101522,6 +102392,16 @@
     "live.score.label": {
       "en": "38e5a46cbc5ad328",
       "out": "6d0de2c0dead0ffc",
+      "human": false
+    },
+    "live.score.live": {
+      "en": "e340d62781001a95",
+      "out": "5a43212ca34cfeea",
+      "human": false
+    },
+    "live.score.liveTitle": {
+      "en": "518d7dabc3ac6362",
+      "out": "843669eb6a4b5edc",
       "human": false
     },
     "live.score.lower": {
@@ -102750,8 +103630,8 @@
       "human": false
     },
     "settings.voice.breaks.sub": {
-      "en": "d11a104283a5eaf7",
-      "out": "f0d25f55ce4db54a",
+      "en": "f1539671b2fbb2df",
+      "out": "a2fdc82a4bf4f110",
       "human": false
     },
     "settings.voice.breaks.title": {
@@ -103242,21 +104122,6 @@
     "share.which": {
       "en": "e174e1d5720e8b8e",
       "out": "64e5ea298149bfda",
-      "human": false
-    },
-    "sing.ended.howYouDid": {
-      "en": "c123950de9635a6f",
-      "out": "bed8e76220c9b57a",
-      "human": false
-    },
-    "sing.ended.noTakes": {
-      "en": "2cf1c253dbac953a",
-      "out": "7fd537f28d844d81",
-      "human": false
-    },
-    "sing.ended.title": {
-      "en": "ad28fe4ccd5dfdcc",
-      "out": "811a3ff959d8cbba",
       "human": false
     },
     "sing.header.miniTitle": {
@@ -104349,6 +105214,26 @@
       "out": "c9c2b6f8e3801ed7",
       "human": false
     },
+    "take.doubt.mine": {
+      "en": "c5d2fbfe07327e54",
+      "out": "dd54a6cc7021ef47",
+      "human": false
+    },
+    "take.doubt.mineFailed": {
+      "en": "71f18c0a53b24388",
+      "out": "9db516527ad21a7b",
+      "human": false
+    },
+    "take.doubt.note": {
+      "en": "ae28a60a20cea0ac",
+      "out": "5fd74e85087d4bba",
+      "human": false
+    },
+    "take.doubt.remove": {
+      "en": "c3812fc4acb861d5",
+      "out": "6135d4159e892541",
+      "human": false
+    },
     "take.feedback.ask": {
       "en": "c006fdf75d80fe27",
       "out": "3e5a0cec9159e85e",
@@ -104762,6 +105647,21 @@
     "takeTags.firstPlay": {
       "en": "c091456f0cb6f48d",
       "out": "5301e7909f45ee7f",
+      "human": false
+    },
+    "takeTags.maybeNotYou": {
+      "en": "81f8ff568715edc9",
+      "out": "4e8f9be932a7dc2a",
+      "human": false
+    },
+    "takeTags.speaker": {
+      "en": "21c594082635714b",
+      "out": "4adf05057699f88b",
+      "human": false
+    },
+    "takeTags.talk": {
+      "en": "dfd3eaa1799374ca",
+      "out": "9366ad9cc2aa5e45",
       "human": false
     },
     "timingCheck.cancel": {

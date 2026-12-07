@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "OnKey Hakkında",
+      "checkForUpdates": "Güncellemeleri Denetle…",
       "services": "Servisler",
       "pauseListening": "Dinlemeyi Duraklat",
       "resumeListening": "Dinlemeye Devam Et",

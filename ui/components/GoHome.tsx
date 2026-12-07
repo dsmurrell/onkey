@@ -11,7 +11,13 @@ export default function GoHome() {
     const on = () => router.push("/");
     window.addEventListener("onkey-go-home", on);
     (window as unknown as { __onkeyGoHome?: boolean }).__onkeyGoHome = true;
-    return () => window.removeEventListener("onkey-go-home", on);
+    // the menu's "Check for Updates…": to Settings' Updates, where the check (started by the menu) shows
+    let alive = true, unlisten: (() => void) | undefined;
+    if ("__TAURI_INTERNALS__" in window) {
+      import("@tauri-apps/api/event").then(({ listen }) => listen("onkey-menu", e => { if (e.payload === "update") { router.push("/settings#updates"); window.dispatchEvent(new Event("onkey-show-updates")); } }))
+        .then(u => { if (alive) unlisten = u; else u(); }).catch(() => {});
+    }
+    return () => { alive = false; unlisten?.(); window.removeEventListener("onkey-go-home", on); };
   }, [router]);
   return null;
 }

@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "Over OnKey",
+      "checkForUpdates": "Zoek naar updates…",
       "services": "Voorzieningen",
       "pauseListening": "Pauzeer luisteren",
       "resumeListening": "Hervat luisteren",

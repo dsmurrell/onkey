@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-5": {
+      "note": "Finish shows your score at once, takes that may not be you are set aside, and many fixes from a full review of the app."
+    },
     "0-3-4": {
       "note": "When you've sung a song to its end, OnKey pauses the next one and shows how you did and what to sing next. The Library shows which songs are being learned."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "Finish now shows your score at once",
+      "summary": "Pressing Finish on a learned song used to show an old “Session finished” list, and the What’s next card came only if the song played out. Now the card comes straight away.",
+      "p1": "Finish on a learned song you sang: the What’s next card opens at once with your score, over the song as it plays on",
+      "p2": "Sing it again starts the song over in place when your music app is still on it",
+      "p3": "The old “Session finished” screen is gone: there is one end screen now"
+    },
+    "maybe-not-you": {
+      "title": "Maybe not you",
+      "summary": "A song left playing while people talk could be scored as if you had sung it, and that score could become your best. OnKey now sets such takes aside.",
+      "p1": "A take OnKey isn’t sure was you is kept and marked “Maybe not you” in History, on the take and on the end card",
+      "p2": "It doesn’t count towards your best, your vocal range or Fade the guide, and is never called a new best",
+      "p3": "“It was me” counts it from then on. “Remove” deletes it, after asking"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "The end card no longer moves you",
+      "summary": "When a song you sang ended while you were in the Library, History or Settings, the window jumped to the Sing page for the What’s next card.",
+      "p1": "You stay where you are: a small bar at the bottom shows your score and the song, with a “What’s next?” button that opens the card",
+      "p2": "× on the bar closes the card"
+    },
+    "live-score-then-your-score": {
+      "title": "Live score, then your score",
+      "summary": "The number at the top right while you sing is an estimate, and the score you get afterwards can differ. It now says which one you’re looking at.",
+      "p1": "While you sing it’s labelled “Live score”",
+      "p2": "When the play is scored, it shows that play’s own score"
+    },
+    "a-steadier-tuner": {
+      "title": "A steadier Tuner",
+      "summary": "The Tuner’s note name could flash between two names, or jump an octave for a moment.",
+      "p1": "Near the half-way point between two notes, the name holds on the one it was showing",
+      "p2": "A moment read an octave out no longer changes the octave shown"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Check for Updates in the menu",
+      "summary": "Checking for a new version was only in Settings, and its “Check now” button could do nothing.",
+      "p1": "OnKey menu → “Check for Updates…” runs the check and shows the result in Settings",
+      "p2": "“Check now” in Settings works again"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "OnKey’s window opens sooner: it no longer waits for the whole library at launch",
+      "p2": "The reminder to rest your voice comes after about 20 minutes of singing, and no longer counts songs being learned as singing",
+      "p3": "Headphones connected in the middle of a song switch echo cancelling off, as they do at the start",
+      "p4": "Waking the Mac while a song is paused no longer shifts the rest of the take late",
+      "p5": "A lyric line with a stray closing bracket no longer loses the words after it",
+      "p6": "Your line on a take’s graph is drawn through the gaps where the singer rests",
+      "p7": "A Library card counts takes saved under the song’s other id, so its plays and best are complete",
+      "p8": "Dialogs take the keyboard: Tab stays inside, and focus goes back where it was when they close",
+      "p9": "Text typed into Send feedback or Report a problem stays if the dialog is closed by a stray click",
+      "p10": "Setup carries on from its step after Quit & Reopen, and closes by itself once music plays",
+      "p11": "Lyrics use more of the window’s width, and the key for the note to sing stays steady, with a soft green glow while you’re on it",
+      "p12": "History’s “up 4 on the 10 before” line is shown in your language",
+      "p13": "The YouTube card on the Sing page is for newcomers: it goes after “Not now” or three songs sung elsewhere"
+    },
     "what-to-sing-next": {
       "title": "What to sing next",
       "summary": "Until now, when a song ended your music app went straight on to the next one, and that was what you sang next. Now, after a learned song you sang plays to its end, OnKey pauses the next song at its start and the Sing page shows your score and what's next.",

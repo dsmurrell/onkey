@@ -14,6 +14,13 @@ pub fn menu(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
                 use tauri::Emitter;
                 let _ = app.emit("onkey-menu", "report");
             }
+            // "Check for Updates…": Settings' "Check now", shown where Settings shows it
+            if ev.id() == "update" {
+                use tauri::Emitter;
+                let _ = app.emit("onkey-menu", "update");
+                let a = app.clone();
+                std::thread::spawn(move || crate::updater::check_now(&a));
+            }
             if ev.id() == "listening" {
                 let _ = crate::set_listening_paused(!crate::settings::listening_paused());
             }
@@ -51,6 +58,7 @@ fn build(handle: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     *crate::LISTENING_ITEM.lock().unwrap() = Some(listening.clone());
     let app_menu = Submenu::with_items(handle, pkg.name.clone(), true, &[
         &P::about(handle, Some(&t("menu.app.about")), Some(about))?,
+        &MenuItem::with_id(handle, "update", t("menu.app.checkForUpdates"), true, None::<&str>)?,
         &P::separator(handle)?,
         &listening,
         &P::separator(handle)?,

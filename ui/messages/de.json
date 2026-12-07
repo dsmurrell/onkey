@@ -148,7 +148,7 @@
       "title": "Deine Stimme",
       "breaks": {
         "title": "An Stimmpausen erinnern",
-        "sub": "Eine leise Erinnerung an eine Pause nach etwa 35 Minuten Singen.",
+        "sub": "Eine leise Erinnerung an eine Pause nach etwa 20 Minuten Singen.",
         "more": "Nach 20 Minuten ohne Singen beginnt die Zählung von vorn."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Schließen",
       "never": "Nicht mehr anzeigen"
     },
-    "ended": {
-      "title": "Session beendet",
-      "howYouDid": "So ist es gelaufen.",
-      "noTakes": "Diesmal kein Take lang genug für eine Bewertung."
-    },
     "permission": {
       "yourApp": "deine Musik-App",
       "title": "OnKey hört {app} noch nicht",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Punkte",
+      "live": "Live-Punkte",
+      "liveTitle": "Eine Schätzung, während du singst. Deine Punkte werden kurz nach dem Ende des Songs berechnet und erscheinen hier.",
       "afterSong": "nach dem Song",
       "onPitch": "✓ Ton getroffen",
       "higher": "▲ Höher singen",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Alle Takes",
     "notFound": "Dieser Take wurde nicht gefunden.",
+    "doubt": {
+      "note": "Zählt nicht für deinen Bestwert, bis du sagst, dass du es warst.",
+      "mine": "Das war ich",
+      "mineFailed": "Das konnte nicht gesichert werden.",
+      "remove": "Entfernen"
+    },
     "header": {
       "singAgainBlocked": "Kann gesungen werden, sobald er gelernt ist",
       "singAgain": "Noch mal singen",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Erster Durchlauf",
-    "blind": "Blind"
+    "blind": "Blind",
+    "maybeNotYou": "Vielleicht nicht du",
+    "talk": "OnKey hat auch zwischen den Zeilen der Gesangsstimme eine Stimme gehört, wie beim Reden.",
+    "speaker": "Das meiste, was OnKey gehört hat, passte zur Gesangsstimme des Songs selbst, aus deinen Lautsprechern."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Takes",
       "average": "Schnitt, letzte 10",
+      "averageUp": "{change} mehr als die 10 davor",
+      "averageDown": "{change} weniger als die 10 davor",
+      "averageSame": "wie die 10 davor",
       "best": "Bestwert",
       "songs": "Songs gesungen"
     },
@@ -1356,6 +1365,7 @@
       "search": "Keine Songs passen zu „{q}“.",
       "favourites": "Tipp bei einem Song auf ♥, um ihn hier zu behalten.",
       "filters": "Keine Songs passen zu diesen Filtern.",
+      "onlyDoubted": "Noch keine Songs: OnKey ist nicht sicher, ob deine bisherigen Takes von dir waren.",
       "clear": "Zurücksetzen"
     },
     "col": {

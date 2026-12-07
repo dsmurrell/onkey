@@ -98,6 +98,29 @@ pub type LearnerFactory = Arc<dyn Fn(f64) -> Option<Learner> + Send + Sync>;
 /// Where the word-alignment model for syllable bars is (None: no syllable bars, the pitch-based ones are used).
 pub static WORD_MODEL: Mutex<Option<std::path::PathBuf>> = Mutex::new(None);
 
+/// A learning model's lock, also after a panic while it was held. (A panic in a song's bars is caught where the
+/// take is saved, but it left these locks poisoned: every later first play of the session then failed at the lock,
+/// the live line-up read "busy" for whole songs, and the models were never let go.) The model it held then is
+/// dropped, half-used as it may be, and loaded afresh when next wanted.
+fn model<T>(m: &'static Mutex<Option<T>>) -> std::sync::MutexGuard<'static, Option<T>> {
+    m.lock().unwrap_or_else(|e| unpoisoned(m, e.into_inner()))
+}
+
+/// The same without waiting: None when it's busy now.
+fn model_if_free<T>(m: &'static Mutex<Option<T>>) -> Option<std::sync::MutexGuard<'static, Option<T>>> {
+    match m.try_lock() {
+        Ok(g) => Some(g),
+        Err(std::sync::TryLockError::Poisoned(e)) => Some(unpoisoned(m, e.into_inner())),
+        Err(std::sync::TryLockError::WouldBlock) => None,
+    }
+}
+
+fn unpoisoned<'a, T>(m: &Mutex<Option<T>>, mut g: std::sync::MutexGuard<'a, Option<T>>) -> std::sync::MutexGuard<'a, Option<T>> {
+    *g = None;
+    m.clear_poison();
+    g
+}
+
 /// The word-alignment model, loaded once (its lock taken: `WORD_ALIGNER.lock()`, or `try_lock()` not to wait):
 /// for the syllable bars and for lining up a first play's lyrics while it plays. None without the model.
 static WORD_ALIGNER: Mutex<Option<crate::syllables::WordAligner>> = Mutex::new(None);
@@ -113,10 +136,10 @@ pub fn release_learning_models(always: bool) {
         return;
     }
     let mut freed = Vec::new();
-    if let Ok(mut g) = WORD_ALIGNER.try_lock() {
+    if let Some(mut g) = model_if_free(&WORD_ALIGNER) {
         if g.take().is_some() { freed.push("the word timer"); }
     }
-    if let Ok(mut g) = GAME.try_lock() {
+    if let Some(mut g) = model_if_free(&GAME) {
         if g.take().is_some() { freed.push("GAME"); }
     }
     if !freed.is_empty() {
@@ -139,7 +162,7 @@ fn word_aligner(mut g: std::sync::MutexGuard<'static, Option<crate::syllables::W
 /// shared with the syllable bars (one copy in memory). (None, true): it's busy making the last song's; later.
 pub fn line_up_now(vocal: &[f32], off: f64, given: &[(f64, String)], shown: &[(f64, String)], now: f64, prior: f64)
                    -> (Option<crate::syllables::LiveLineUp>, bool) {
-    let Ok(g) = WORD_ALIGNER.try_lock() else { return (None, true) };
+    let Some(g) = model_if_free(&WORD_ALIGNER) else { return (None, true) };
     (word_aligner(g).as_mut().and_then(|a| crate::syllables::line_up_live(a, vocal, off, given, shown, now, prior)), false)
 }
 
@@ -208,9 +231,9 @@ pub fn syllable_bars(store: &Store, track: &crate::source::Track, given: &[(f64,
         return none(&format!("the lyrics aren't in Latin letters ({:?}): the word timer hears English letters only; LRCLIB's lines are shown as they are",
                              crate::lang::song_script(given)));
     }
-    let mut models = word_aligner(WORD_ALIGNER.lock().unwrap());
+    let mut models = word_aligner(model(&WORD_ALIGNER));
     let Some(aligner) = models.as_mut() else { return none("the word-alignment model didn't load") };
-    let mut syl = SYLLABIFIER.lock().unwrap();
+    let mut syl = model(&SYLLABIFIER);
     let syl = syl.get_or_insert_with(crate::syllables::Syllabifier::new);
     let line = crate::notes::clean_line(&song.midi);
     let t = Instant::now();
@@ -249,7 +272,7 @@ pub fn syllable_bars(store: &Store, track: &crate::source::Track, given: &[(f64,
         raw_midi: &learnt.1, raw_per: &learnt.2, heard: (!heard.is_empty()).then_some(&heard[..]) });
     let made = bars.len();
     // each syllable's note (and runs split into notes) from GAME's transcription of the singer
-    let mut game = GAME.lock().unwrap();
+    let mut game = model(&GAME);
     if game.is_none() {
         if let Some(dir) = path.parent().map(|d| d.join("game")) {
             *game = crate::game::Game::load(&dir, 2).map_err(|e| log(&e)).ok();
@@ -389,6 +412,14 @@ mod catch_up_tests {
     }
 }
 
+/// Whether a lyrics answer of `lines` lines is taken up by the take now. Lines always are. "None" is once: the
+/// take's lyrics stay empty after it, so the same answer was taken up again on every pass of the loop, 33 times a
+/// second, each one an event in the flight recorder (8,000 for a four-minute song with no lyrics, of the 20,000
+/// it holds: placement and capture events were pushed out).
+fn adopt_lyrics(lines: usize, none_said: &mut bool) -> bool {
+    lines > 0 || !std::mem::replace(none_said, true)
+}
+
 struct Current {
     take: Take,
     version: u64,
@@ -409,6 +440,8 @@ struct Current {
     line_ups: crate::syllables::LineUps,
     /// a learned song keeps only its lyrics' times (and a check of the words): the words come from LRCLIB
     lyric_times: Option<store::Kept>,
+    /// "no lyrics" (none found, or Show lyrics off) has been taken as this take's answer: see `adopt_lyrics`
+    lyrics_none_said: bool,
     /// how sure its place was, as last told to the window (logged when it changes)
     place_said: &'static str,
     /// the last update sent to the window, since when it's been the same (paused) and when it was last sent
@@ -746,7 +779,8 @@ fn show_stopped_card(app: &AppHandle, store: &Store, card: Option<(u64, source::
     let next = s.filter(|s| s.track.id != sung.id).map(|s| (&s.track, store.load_song(&s.track.id).is_some_and(|l| l.ready(s.track.duration)), true));
     log(&format!("{}: sung to its end, and the app stopped there: the end card", sung.name));
     *card_over = None;
-    crate::endcard::change(app, |c| *c = Some(crate::endcard::card(v, &sung, next)));
+    // (a take you finished in its outro has its card up already: the same card, with its next song now)
+    crate::endcard::change(app, |c| crate::endcard::at_end(c, crate::endcard::card(v, &sung, next)));
     crate::endcard::suggest(app, store, v, &sung.id);
     true
 }
@@ -764,6 +798,24 @@ pub fn forgotten(id: &str) {
 /// Was any of `ids` forgotten after take `version` began?
 fn forgotten_during(ids: &[&str], version: u64) -> bool {
     FORGOTTEN.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|(id, v)| version <= *v && ids.contains(&id.as_str()))
+}
+
+/// "It was me" on a take of this session (by its id in History): its entry in the session's takes, which the toast
+/// and the end card read, is no longer in doubt.
+pub fn take_is_mine(app: &AppHandle, shared: &Arc<Mutex<Shared>>, id: &str) {
+    let found = clear_doubt(&mut shared.lock().unwrap().takes, id);
+    if found {
+        takes_changed(app, shared);
+    }
+}
+
+fn clear_doubt(takes: &mut [Value], id: &str) -> bool {
+    let mut found = false;
+    for t in takes.iter_mut().filter(|t| t["report"] == json!(id) && !t["doubt"].is_null()) {
+        t["doubt"] = Value::Null;
+        found = true;
+    }
+    found
 }
 
 fn takes_changed(app: &AppHandle, shared: &Arc<Mutex<Shared>>) {
@@ -894,15 +946,16 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
     // the end card is up over a song that plays on (its app couldn't be paused): that song's take starting doesn't
     // take the card down
     let mut card_over: Option<String> = None;
-    // the take you finished early (Finish now), while its song plays on: its version and song, and whether the end
-    // card follows it when the song has played out (finished after its lyrics were over, and sung: endcard.rs)
+    // the take you finished early (Finish now), while its song plays on: its version and song, and whether the
+    // song's end is the end card's when it has played out (the next song paused and named on the card, which is up
+    // since you finished: finished after its lyrics were over, and sung: endcard.rs)
     let mut finished_take: Option<(u64, source::Track, bool, Source)> = None;
     // a song that played out is back at its start: since when (waited on for the next song: endcard::came_round)
     let mut round_since: Option<Instant> = None;
     // the take whose song's end was looked at for muting (endmute.rs): asked once per take whether the card will follow
     let mut mute_tried: Option<u64> = None;
-    // the end card is up for a take finished while paused on this song: it goes if the song is played on (no card
-    // over a playing song)
+    // the end card is up for a take finished while paused on this song, offering the app's next song: the offer
+    // goes if the song is played on (the card stays over it)
     let mut paused_card: Option<String> = None;
     let mut lost_since: Option<Instant> = None;
     // the sound while the song under way is thought paused, and which take's (see RESUME_HOLD_S)
@@ -1053,7 +1106,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                         c.take.lag = heard.max(5);     // not yet learned from your singing: follow the device
                     }
                     c.take.heard = heard;
-                    c.take.speakers = reported < 10;
+                    c.take.set_speakers(reported < 10);     // (headphones now: the echo canceller goes too)
                 }
             }
             // the microphone changed (one plugged in or out, the Mac's input changed, another chosen in Settings):
@@ -1167,7 +1220,11 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                         // stays the song's (a long one ends it: the song may have moved on)
                         if let Some(lost) = capture_lost.take().filter(|_| bundle == capture_from) {
                             let gap = lost.elapsed().as_secs_f64();
-                            if gap > MAX_CAPTURE_GAP_S {
+                            if paused_since.is_some() {
+                                // (the song stood still meanwhile, as after a wake from sleep while paused:
+                                // silence put in here moved everything sung after it late by the gap)
+                                log(&format!("{gap:.2} s without capture while paused: nothing added to the take"));
+                            } else if gap > MAX_CAPTURE_GAP_S {
                                 end_take(cur.take(), &shared, "the capture was down too long");
                             } else if let Some(c) = cur.as_mut() {
                                 c.take.gap(gap);
@@ -1224,26 +1281,32 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                     last_pos = s.position;
                     last_run = s.position;
                 }
-                // finished in the outro, having sung it: the end card still follows when the song has played out
-                let sung = crate::settings::end_card() && !crate::demo::is_demo(&c.take.track.id) && c.take.mode == Mode::Sing && c.take.sung_so_far();
-                let card = sung && c.take.lyrics_over();
-                // finished while the music is paused on it: the end card at once (no next song to name: the app's
-                // next one is offered unseen, where OnKey may skip in the app)
-                let paused = st.as_ref().filter(|(s, _)| !s.playing && s.track.id == c.take.track.id).map(|(s, _)| s.source)
-                    .filter(|_| crate::endcard::finished_paused_follows(c.take.mode, sung, true));
+                // a learned song's take that you sang: the end card at once (endcard::finished_shows), over the song as
+                // it plays on. Also with "Keep playing" chosen in Settings: that's for a song's end, and here you asked
+                // for your score
+                let shows = !crate::demo::is_demo(&c.take.track.id) && c.take.mode == Mode::Sing
+                    && crate::endcard::finished_shows(c.take.mode, c.take.sung_so_far());
+                // finished in the outro: the song's end is still the card's when it has played out (the next song
+                // paused at its start, and named on the card)
+                let card = shows && crate::settings::end_card() && c.take.lyrics_over();
+                // finished while the music is paused on it: the app's next song is offered unseen, where OnKey may
+                // skip in the app
+                let paused = st.as_ref().filter(|(s, _)| !s.playing && s.track.id == c.take.track.id).map(|(s, _)| s.source);
                 let (v, track) = (c.version, c.take.track.clone());
                 finished_take = Some((c.version, c.take.track.clone(), card, c.take.app));
-                log(&format!("finished {} early{}", c.take.track.name, if card { " (after its lyrics, sung: the end card follows when it has played out)" } else { "" }));
+                log(&format!("finished {} early{}", c.take.track.name, if card { " (after its lyrics, sung: the end card gets its next song when it has played out)" } else { "" }));
                 end_take(Some(c), &shared, "finished early");
-                emit(&app, json!({"type": "phase", "phase": "ended"}));
-                if let Some(src) = paused {
-                    let skip = (!matches!(src, Source::Other | Source::Demo) && source::controllable(src) && !crate::devtest::sim_player_on()).then(|| src.name());
-                    log(&format!("{}: sung and finished while paused: the end card", track.name));
+                // (the card before the window is told the take ended: it never shows the page without either)
+                if shows {
+                    let skip = paused.filter(|src| !matches!(src, Source::Other | Source::Demo) && source::controllable(*src) && !crate::devtest::sim_player_on())
+                        .map(|src| src.name());
+                    log(&format!("{}: sung and finished {}: the end card", track.name, if paused.is_some() { "while paused" } else { "while it plays on" }));
                     card_over = None;
-                    paused_card = Some(track.id.clone());
-                    crate::endcard::change(&app, |c| *c = Some(crate::endcard::card_paused(v, &track, skip)));
+                    paused_card = paused.map(|_| track.id.clone());
+                    crate::endcard::change(&app, |c| *c = Some(crate::endcard::card_finished(v, &track, skip)));
                     crate::endcard::suggest(&app, &store, v, &track.id);
                 }
+                emit(&app, json!({"type": "phase", "phase": "ended"}));
             }
         }
 
@@ -1305,6 +1368,11 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             // take's clock stops with the song and carries on when you resume
             if s.playing {
                 if paused_since.is_some() {
+                    // (capture still down, as when its restart failed once after a wake: the time without it
+                    // counts from here, not from when it was lost during the pause)
+                    if capture_lost.is_some() {
+                        capture_lost = Some(Instant::now());
+                    }
                     state_changed = Instant::now();
                     // silence from before the pause was noticed can slip into the take: re-check the place
                     if let Some(c) = cur.as_mut().filter(|c| c.take.track.id == s.track.id) {
@@ -1324,14 +1392,15 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 // sung to its end: the end card, with the song the app stopped on (if it moved on before stopping)
                 let card = cur.as_ref().filter(|c| end_card_follows(c, last_pos)).map(|c| (c.version, c.take.track.clone()));
                 end_take(cur.take(), &shared, "the song came to its end");
-                emit(&app, json!({"type": "phase", "phase": "ended"}));
                 if show_stopped_card(&app, &store, card, Some(s), &mut card_over) {
                     stopped_card = Some(Instant::now());
                 }
+                emit(&app, json!({"type": "phase", "phase": "ended"}));
             }
             // the same, for a take you finished in its outro: its song has now played out and the app stopped there
-            if !s.playing && cur.is_none() && finished_take.as_ref().is_some_and(|(_, t, card, _)| came_to_end(t, s, last_pos) && crate::settings::end_card()
-                    && crate::endcard::finished_follows(Mode::Sing, true, *card, t.duration, last_pos, crate::endcard::move_just_asked())) {
+            // (its card, up since you finished, names the song the app stopped on; not a card you closed)
+            if !s.playing && cur.is_none() && finished_take.as_ref().is_some_and(|(v, t, card, _)| came_to_end(t, s, last_pos) && crate::settings::end_card()
+                    && crate::endcard::finished_follows(Mode::Sing, true, *card, t.duration, last_pos, crate::endcard::move_just_asked(), crate::endcard::closed(*v))) {
                 let card = finished_take.take().map(|(v, t, _, _)| (v, t));
                 if show_stopped_card(&app, &store, card, Some(s), &mut card_over) {
                     stopped_card = Some(Instant::now());
@@ -1353,7 +1422,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             }
             if s.playing && paused_card.as_deref() == Some(s.track.id.as_str()) {
                 paused_card = None;
-                crate::endcard::change(&app, |c| *c = None);
+                crate::endcard::change(&app, crate::endcard::played_on);
             }
             // the next song was asked to pause at its start (the end card): no take of it while it plays on for the
             // moment that takes. Seen paused (or another song there): a play from now on is yours, and starts a take
@@ -1382,15 +1451,16 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             // song is paused at once and put back to its start, so at most a blip of it is heard, the take is scored
             // as ever, and the window shows the end card: your score and what's next, the song waiting among them.
             // An app OnKey may not control plays on: the card shows over it, and its take starts as always (below)
-            // (also for a take you finished in its outro, once its song has played out: `finished_take`)
+            // (also for a take you finished in its outro, once its song has played out: `finished_take`. Its card is
+            // up since you finished, and gets its next song here; closed meanwhile, the next song just plays)
             // Only when the song ended by itself (the app's position, run on, within 1.5 s of its end: not a skip in its
             // last seconds, nor a crossfade), the next one plays in the same app, and OnKey's window can be seen
             // (endcard::moved_on_follows): else the music plays on, with no card
             let moved_on = |t: &source::Track, app: Source| crate::endcard::natural_end(t.duration, last_run) && (app == s.source || app == Source::Other) && window_seen();
             let ended: Option<(u64, source::Track)> = if !(new_song && s.playing && !hold) { None } else { match &cur {
                 Some(c) => (c.take.track.id != s.track.id && moved_on(&c.take.track, c.take.app) && end_card_follows(c, last_pos)).then(|| (c.version, c.take.track.clone())),
-                None => finished_take.as_ref().filter(|(_, t, card, app)| t.id != s.track.id && crate::settings::end_card() && moved_on(t, *app)
-                        && crate::endcard::finished_follows(Mode::Sing, true, *card, t.duration, last_pos, crate::endcard::move_just_asked()))
+                None => finished_take.as_ref().filter(|(v, t, card, app)| t.id != s.track.id && crate::settings::end_card() && moved_on(t, *app)
+                        && crate::endcard::finished_follows(Mode::Sing, true, *card, t.duration, last_pos, crate::endcard::move_just_asked(), crate::endcard::closed(*v)))
                     .map(|(v, t, _, _)| (*v, t.clone())),
             } };
             // the card went up with the app stopped, and a song starts by itself just after (the "paused" was one read
@@ -1419,13 +1489,13 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 }
                 end_take(cur.take(), &shared, &format!("sung to its end; the song is now {}{}", s.track.name,
                                                        if pause { ", paused at its start for the end card" } else { ", playing on under the end card" }));
+                card_over = (!pause).then(|| s.track.id.clone());
+                let learned = store.load_song(&s.track.id).is_some_and(|l| l.ready(s.track.duration));
+                crate::endcard::change(&app, |c| crate::endcard::at_end(c, crate::endcard::card(v, &sung, Some((&s.track, learned, pause)))));
+                crate::endcard::suggest(&app, &store, v, &sung.id);
                 if pause {
                     emit(&app, json!({"type": "phase", "phase": "ended"}));
                 }
-                card_over = (!pause).then(|| s.track.id.clone());
-                let learned = store.load_song(&s.track.id).is_some_and(|l| l.ready(s.track.duration));
-                crate::endcard::change(&app, |c| *c = Some(crate::endcard::card(v, &sung, Some((&s.track, learned, pause)))));
-                crate::endcard::suggest(&app, &store, v, &sung.id);
             }
             // no blip of the next song (endmute.rs): the very end of a song the end card will follow, in Spotify or Apple
             // Music, is muted. In its last seconds the app's volume is read (once per take, if the card will follow:
@@ -1434,9 +1504,11 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             // (above); anything else that happens puts it back too (`must_restore`)
             {
                 let pos = s.position + read.elapsed().as_secs_f64();
-                // the take whose song is playing out: the one under way, or one finished in its outro (the card follows it)
+                // the take whose song is playing out: the one under way, or one finished in its outro (its card, unless
+                // you closed it, gets the next song)
                 let ending: Option<(u64, String, f64)> = cur.as_ref().map(|c| (c.version, c.take.track.id.clone(), c.take.track.duration))
-                    .or_else(|| finished_take.as_ref().filter(|f| f.2 && finished.as_deref() == Some(f.1.id.as_str())).map(|f| (f.0, f.1.id.clone(), f.1.duration)));
+                    .or_else(|| finished_take.as_ref().filter(|f| f.2 && finished.as_deref() == Some(f.1.id.as_str()) && !crate::endcard::closed(f.0))
+                        .map(|f| (f.0, f.1.id.clone(), f.1.duration)));
                 // (where the song has got to, for `natural_end`: the app's word, run on by at most a second)
                 if ending.as_ref().is_some_and(|e| e.1 == s.track.id) && s.playing && !waiting {
                     last_run = last_run.max(s.position + read.elapsed().as_secs_f64().min(1.0));
@@ -1652,7 +1724,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 }
                 *CURRENT_TRACK.lock().unwrap() = Some((version, take.track.clone()));
                 cur = Some(Current { take, version, learner, score: None, score_at: Instant::now(), viz_at: Instant::now(),
-                                     lyrics_fixed, lyrics_job: None, lyrics_tried_at: 0.0, lyrics_retry: Instant::now(),
+                                     lyrics_fixed, lyrics_none_said: false, lyrics_job: None, lyrics_tried_at: 0.0, lyrics_retry: Instant::now(),
                                      line_ups: Default::default(), lyric_times, place_said: "", said: String::new(),
                                      same_since: Instant::now(), said_at: Instant::now(), talk_checked: false, talk_job: None, restarted: false });
             } else if s.playing {
@@ -1845,8 +1917,8 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 // (sung to its end, as Apple Music stops at the end of its queue: the end card)
                 let card = cur.as_ref().filter(|c| end_card_follows(c, last_pos)).map(|c| (c.version, c.take.track.clone()));
                 end_take(cur.take(), &shared, "the music app stopped");
-                emit(&app, json!({"type": "phase", "phase": "ended"}));
                 show_stopped_card(&app, &store, card, None, &mut card_over);
+                emit(&app, json!({"type": "phase", "phase": "ended"}));
             }
         } else if !listening {
             lost_since = None;
@@ -1993,7 +2065,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                     (None, kept) => { c.lyric_times = kept; fetched }
                     (Some(_), None) => None,
                 };
-                if let Some(l) = shown {
+                if let Some(l) = shown.filter(|l| adopt_lyrics(l.len(), &mut c.lyrics_none_said)) {
                     crate::records::note_for(c.version, "lyric_events", json!({"what": "shown", "check": store::lyrics_check(&l), "lines": l.len(),
                         "at_song_s": c.take.song_time().map(|t| (t * 100.0).round() / 100.0),
                         "times": l.iter().map(|x| (x.0 * 100.0).round() / 100.0).collect::<Vec<_>>()}));
@@ -2647,7 +2719,7 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
         let out = analysis::analyze(analysis::Input {
             track: take.track.clone(), recorded: recorded.clone(), mode: take.mode.name(), blind: take.blind,
             lyrics: take.lyrics.clone(), song_offset: take.song_offset.unwrap_or(0.0), places: take.stretches(), reference,
-            usr: (usr.0, usr.1), mic16: take.mic16.clone(), voiced: take.own_voiced(),
+            usr: (usr.0, usr.1), mic16: take.mic16.clone(), clean16: take.clean16.clone(), voiced: take.own_voiced(),
             live: json!({"score": live, "lag_ms": take.lag * 10, "cached": take.mode == Mode::Sing, "aligned": take.aligned}),
             fingerprint, audible,
             bars: (take.mode == Mode::Sing && !take.bar_text.is_empty()).then(|| take.bars_in_take()),
@@ -2731,6 +2803,16 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
             log(&format!("{}: restarted before half of it had played: learned from, not kept as a take", take.track.name));
         }
         let sang = crate::take::sung(r["coverage"].as_f64().unwrap_or(0.0), take.quiet_s, take.seconds()) && !unscored;
+        // the development singer's takes are never in doubt (its voice comes from the speakers on purpose)
+        if take.own_sung() {
+            r["doubt"] = Value::Null;
+        }
+        if let (true, Some(why)) = (sang, r["doubt"].as_str()) {
+            log(&format!("{}: kept as a take that may not be you ({why}): a voice on {:.0}% of the singer's notes, {} of the rest of the song; {} of what counted was the song's echo",
+                         take.track.name, 100.0 * r["coverage"].as_f64().unwrap_or(0.0),
+                         r["elsewhere"].as_f64().map_or("too little to tell".into(), |e| format!("{:.0}%", 100.0 * e)),
+                         r["echo"].as_f64().map_or("none".into(), |e| format!("{:.0}%", 100.0 * e))));
+        }
         let song = store.load_song(&take.track.id);
         let ready = song.as_ref().is_some_and(|s| s.ready(take.track.duration));
         let fraction = song.as_ref().map_or(0.0, |s| s.fraction(take.track.duration));
@@ -2758,10 +2840,11 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
                      ended.elapsed().as_secs_f64(), take.seconds()));
         outcome = json!({"status": status, "score": if sang { r["score"].clone() } else { Value::Null }, "take_id": report,
             "notes_hit": r["notes_hit"], "notes_total": r["notes_total"], "coverage": r["coverage"], "latency_ms": r["latency_ms"],
+            "doubt": r["doubt"], "elsewhere": r["elsewhere"], "echo": r["echo"],
             "learned": (fraction * 1000.0).round() / 1000.0, "this_play_covered": this_play.map(|p| (p * 1000.0).round() / 1000.0),
             "too_quiet": too_quiet, "kept_as": take.track.id});
         update(json!({"status": status, "score": if sang { r["score"].clone() } else { Value::Null }, "report": report,
-            "notes_hit": r["notes_hit"], "notes_total": r["notes_total"], "ready": ready, "learned": fraction}));
+            "doubt": r["doubt"], "notes_hit": r["notes_hit"], "notes_total": r["notes_total"], "ready": ready, "learned": fraction}));
         Ok(())
     })();
     drop(watch);
@@ -2844,6 +2927,34 @@ pub fn write_wav(path: &std::path::Path, samples: &[i16], rate: u32) -> std::io:
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn no_lyrics_is_taken_as_a_takes_answer_once() {
+        let mut said = false;
+        assert!(super::adopt_lyrics(0, &mut said), "the first time: recorded");
+        assert!(!super::adopt_lyrics(0, &mut said) && !super::adopt_lyrics(0, &mut said), "not on every pass of the loop");
+        assert!(super::adopt_lyrics(12, &mut said), "lines found later (Look again) are taken up");
+    }
+
+    /// A panic while a learning model's lock was held (caught where the take is saved) used to leave the lock
+    /// poisoned: every later song's bars failed there. Now the lock is taken again, with the model dropped.
+    #[test]
+    fn a_learning_models_lock_survives_a_panic_while_held() {
+        static M: Mutex<Option<u32>> = Mutex::new(None);
+        *super::model(&M) = Some(7);
+        let _ = std::panic::catch_unwind(|| {
+            let _held = super::model(&M);
+            panic!("the model panicked on odd input");
+        });
+        assert!(M.is_poisoned());
+        assert_eq!(*super::model_if_free(&M).expect("not busy: free again"), None, "the half-used model is dropped");
+        assert!(!M.is_poisoned());
+        *super::model(&M) = Some(8);
+        let held = super::model(&M);
+        assert!(super::model_if_free(&M).is_none(), "and busy still reads as busy");
+        drop(held);
+        assert_eq!(*super::model(&M), Some(8));
+    }
+
     #[test]
     fn a_take_with_silent_music_is_kept_only_when_the_development_singer_sang_it() {
         // anyone's take: dropped when short, when its music was silent, when never placed, as ever

@@ -13,6 +13,7 @@ import Cover from "@/components/Cover";
 import NoLyrics from "@/components/NoLyrics";
 import { useT } from "@/lib/i18n";
 import { lineEnd, lineWords, shownLine, syllableFills } from "@/lib/lyricFill";
+import { cardScore } from "@/lib/endCard";
 
 /** Re-render a component every `ms` (for things derived from the live clock), only while the clock runs (see
  *  live.playing): paused, finished, nothing playing or the window hidden, once more and then no timer at all. */
@@ -55,7 +56,7 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // the place in the song isn't settled yet: a calm wait rather than words that then jump (see live.placeReady)
   const perf = perfNow();
   if (!live.placeReady(perf)) return (
-    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-4xl px-6 text-center"}>
+    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"}>
       <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
         <p className={`font-medium tracking-tight text-ink-500 ${compact ? "text-sm" : "text-[0.7em]"}`}>{t("live.lyrics.findingPlace")}</p>
       </div>
@@ -77,7 +78,7 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   if (brk) {
     const upcoming = next[1] || "♪";
     return (
-      <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-4xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
+      <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
         <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
           {wait <= 3 ? (
             <p className={`flex items-center gap-3 font-semibold tracking-tight text-ink-500 ${compact ? "" : "justify-center"}`}
@@ -97,10 +98,11 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
     );
   }
   return (
-    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-4xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
+    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
       {/* room for two lines always, a one-line lyric at its foot: the lane above never changes size mid-song */}
       <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
-      <p className={compact ? "font-semibold leading-snug tracking-tight" : "font-semibold tracking-tight"}
+      {/* (wide enough for most lines on one row; a line that still wraps is split evenly, not one word left over) */}
+      <p className={compact ? "font-semibold leading-snug tracking-tight" : "font-semibold tracking-tight text-balance"}
          style={compact ? { fontSize: compactSize(cur?.[1] ?? "") } : undefined}>
         {/* no word fill: the line whole and bright, free to wrap anywhere (a Japanese or Chinese line has no spaces) */}
         {!fills ? <span className={cur ? "text-ink-100 [overflow-wrap:anywhere]" : "text-ink-500"}>{words.join(" ")}</span> : words.map((w, k) => {
@@ -130,7 +132,11 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
 // ------------------------------------------------------------------ score + hint
 export function ScoreAndHint() {
   const t = useT();
-  const { score, song, blind } = useSession();
+  const { score, song, blind, takes } = useSession();
+  // the play's own score once it's worked out (a moment after it ends: History's, the end card's): until then the
+  // number is the live estimate, and says so
+  const final = song ? cardScore(takes, song.version) : null;
+  const scored = final?.state === "done" && final.score != null ? final.score : null;
   const said = useHint();
   // the guide faded (lib/guideFade.ts): "✓ On pitch" isn't said, only when you're off
   const level = useSyncExternalStore(onGuideLevel, () => guide.level, () => 0 as const);
@@ -149,9 +155,9 @@ export function ScoreAndHint() {
         hint === "ok" ? "bg-good/12 text-good" : hint ? "bg-off/12 text-off" : "opacity-0"}`}>
         {hint === "ok" ? t("live.score.onPitch") : hint === "up" ? t("live.score.higher") : hint === "down" ? t("live.score.lower") : "·"}
       </div>
-      <div className="text-right">
-        <div className="text-[10px] font-medium uppercase tracking-[.14em] text-ink-400">{t("live.score.label")}</div>
-        <div className="tabular text-3xl font-bold leading-none tracking-tight">{score ?? "–"}</div>
+      <div className="text-right" title={scored == null ? t("live.score.liveTitle") : undefined}>
+        <div className="text-[10px] font-medium uppercase tracking-[.14em] text-ink-400">{scored == null ? t("live.score.live") : t("live.score.label")}</div>
+        <div className="tabular text-3xl font-bold leading-none tracking-tight">{scored ?? score ?? "–"}</div>
       </div>
     </div>
   );
@@ -578,8 +584,9 @@ export function TakeToast() {
     return () => clearTimeout(id);
   }, [shown]);
   if (!shown) return null;
+  // a take that may not be you ("Maybe not you": lib/counts.ts) says so instead of its score
   const body = shown.status === "done"
-    ? <><span className="tabular text-lg font-bold text-white">{shown.score}</span>
+    ? <>{shown.doubt ? <span className="text-notice">{t("takeTags.maybeNotYou")}</span> : <span className="tabular text-lg font-bold text-white">{shown.score}</span>}
         {shown.report && <Link href={`/take?id=${encodeURIComponent(shown.report)}`} className="shrink-0 whitespace-nowrap text-accent-300 hover:text-white">{t("live.toast.view")}</Link>}</>
     : <span className="text-good">{t("live.toast.learned")}</span>;
   return (

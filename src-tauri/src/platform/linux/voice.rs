@@ -91,7 +91,7 @@ static VOICE: Mutex<Option<Stream<Voice>>> = Mutex::new(None);
 
 /// Open a take's recording: its length (s), or -1 if it can't be opened (or there's no output to play it on).
 pub fn open(path: &Path) -> f64 {
-    let mut v = VOICE.lock().unwrap();
+    let mut v = VOICE.lock().unwrap_or_else(|e| e.into_inner());
     *v = None;
     let kind = path.extension().map(|x| x.to_string_lossy().to_uppercase()).unwrap_or_default();
     let t = Instant::now();
@@ -145,7 +145,7 @@ fn check_position(pos: f64) {
 
 /// Louder or quieter (dB, -40 to 40): the limiter's pre-gain, so it never clips.
 pub fn gain(db: f64) {
-    if let Some(s) = VOICE.lock().unwrap().as_ref() {
+    if let Some(s) = VOICE.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         s.with(|v| v.pre = 10f64.powf(db.clamp(-40.0, 40.0) / 20.0) as f32);
     }
 }
@@ -173,7 +173,7 @@ fn fade_out(s: &Stream<Voice>) {
 /// Play from `seconds` into the recording, as heard now (a move if it plays already: a short fade out, then in).
 /// It begins exactly LEAD from now, that much further on, and HANDOFF further still.
 pub fn play(seconds: f64) {
-    let v = VOICE.lock().unwrap();
+    let v = VOICE.lock().unwrap_or_else(|e| e.into_inner());
     let Some(s) = v.as_ref() else { return };
     let at = Instant::now() + Duration::from_secs_f64(LEAD);
     fade_out(s);
@@ -189,7 +189,7 @@ pub fn play(seconds: f64) {
 /// Stop (a short fade out).
 pub fn stop() {
     *CHECK.lock().unwrap_or_else(|e| e.into_inner()) = None;
-    if let Some(s) = VOICE.lock().unwrap().as_ref() {
+    if let Some(s) = VOICE.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         fade_out(s);
     }
 }
@@ -197,7 +197,7 @@ pub fn stop() {
 /// Let the recording go.
 pub fn close() {
     *CHECK.lock().unwrap_or_else(|e| e.into_inner()) = None;
-    *VOICE.lock().unwrap() = None;
+    *VOICE.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 /// Where in the recording the sound heard now is (s, less HANDOFF), or -1 when it isn't playing (stopped, not begun
@@ -209,7 +209,7 @@ pub fn position() -> f64 {
 }
 
 fn heard() -> f64 {
-    let v = VOICE.lock().unwrap();
+    let v = VOICE.lock().unwrap_or_else(|e| e.into_inner());
     let Some(s) = v.as_ref() else { return -1.0 };
     let Some(played) = s.played() else { return -1.0 };
     s.with(|v| match v.mode {

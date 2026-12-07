@@ -177,7 +177,7 @@
       "again": "Phát lại bài đó. Các nốt còn mờ (“Đang khớp với bài hát…”) trong vài giây cho đến khi OnKey biết bạn đang ở đâu. Rồi chúng trôi về phía bạn kèm lời trên đó, và cao độ của bạn được vẽ trực tiếp.",
       "score": "Khi bài kết thúc, bạn nhận được điểm số, báo cáo cho từng nốt và từng dòng, cùng bản ghi giọng để nghe lại cùng bài hát.",
       "learned": "Một bài được tính là đã học xong khi OnKey nghe được khoảng 70% bài đó. Nếu bạn tua lung tung, phần còn lại sẽ được học lần sau bạn phát những đoạn đó.",
-      "rest": "Hát nhiều? Hãy đọc <link>hát sao cho thoải mái</link>. Sau khoảng 35 phút, OnKey nhắc bạn cho giọng nghỉ.",
+      "rest": "Hát nhiều? Hãy đọc <link>hát sao cho thoải mái</link>. Sau khoảng 20 phút, OnKey nhắc bạn cho giọng nghỉ.",
       "next": "Tiếp theo: <how>OnKey hoạt động thế nào</how>, <scoring>cách tính điểm</scoring>, hoặc <troubleshooting>khắc phục sự cố</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Khởi động và nghỉ giữa chừng",
         "easy": "Bắt đầu với vài bài dễ, hoặc ngân nhẹ lên xuống quãng giọng của bạn một hai phút.",
         "water": "Để nước gần bên.",
-        "rest": "Sau khoảng 35 phút hát, OnKey nhắc bạn nghỉ (bạn có thể tắt trong <strong>Cài đặt → Giọng của bạn</strong>).",
+        "rest": "Sau khoảng 20 phút hát, OnKey nhắc bạn nghỉ (bạn có thể tắt trong <strong>Cài đặt → Giọng của bạn</strong>).",
         "gradually": "Tăng dần. Vài giờ trong ngày đầu là nhiều hơn hẳn so với mức hầu hết giọng quen chịu."
       },
       "pain": {

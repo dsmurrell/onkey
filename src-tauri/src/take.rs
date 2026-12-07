@@ -38,6 +38,30 @@ pub fn sung(coverage: f64, quiet_s: f64, seconds: f64) -> bool {
     coverage >= SUNG_COVERAGE && quiet_s <= 0.5 * seconds
 }
 
+/// A kept take that may not be you singing, and why: nothing is dropped or scored differently for it. It's kept with
+/// the reason (`doubt` in its result), shown as "Maybe not you" until you say it was, and meanwhile doesn't count
+/// towards your bests. Reported 6 Dec 2026: an album left playing over a MacBook's speakers while people talked,
+/// five first plays kept as takes scoring 14-33.
+///
+/// "talk": a voice was heard between the singer's phrases too. `elsewhere` (`dsp::sung_elsewhere`: the share of the
+/// take away from the singer's part with a voice in it; None: too little of the take is away from it to tell) is over
+/// 0.4 times the `coverage`, and the coverage under `SUNG_COVERAGE` more than it. Those five plays: coverage 10-29%,
+/// elsewhere 6-26%; the two takes really sung that evening: 85% and 55% against 1% and 4%.
+///
+/// "speaker": `echo` (`dsp::echo_share`), the share of the frames counted as sung that were mostly the song's own
+/// echo from the speakers, is `ECHO_SHARE` or more. On 137 recorded speaker takes: 0-29% where someone sang,
+/// 45-100% where it was the song alone.
+pub fn doubt(coverage: f64, elsewhere: Option<f64>, echo: Option<f64>) -> Option<&'static str> {
+    if elsewhere.is_some_and(|e| coverage - e < SUNG_COVERAGE && e > 0.4 * coverage) {
+        Some("talk")
+    } else if echo.is_some_and(|e| e >= ECHO_SHARE) {
+        Some("speaker")
+    } else {
+        None
+    }
+}
+pub const ECHO_SHARE: f64 = 0.4;
+
 /// One move of a take's place by the music's fingerprint (`Take::moves`): song offsets before and after (s), the
 /// check's confidence, the rule that allowed it, whether two checks 4 s apart agreed, whether the music matched was
 /// short, and where the place came from (the music app's own position, listening's settled place).
@@ -1449,6 +1473,52 @@ mod tests {
         assert!(take.sung_so_far(), "sang the first third");
         take.quiet_s = 0.6 * take.seconds();
         assert!(!take.sung_so_far(), "the music was too quiet for most of it");
+    }
+
+    #[test]
+    fn a_take_that_may_not_be_you_is_doubted_and_why() {
+        // 6 Dec 2026, an album left playing over a MacBook's speakers while people talked: each first play's share
+        // of the singer's notes "sung", and of the take away from the singer's part with a voice in it too
+        for (song, coverage, elsewhere) in [("Across the Lines", 0.136, 0.116), ("Behind the Wall", 0.293, 0.263),
+                                            ("Baby Can I Hold You", 0.107, 0.108), ("Mountains O' Things", 0.103, 0.057),
+                                            ("Wonderwall", 0.117, 0.101)] {
+            assert_eq!(doubt(coverage, Some(elsewhere), Some(0.1)), Some("talk"), "{song}: nobody sang it");
+            assert!(sung(coverage, 0.0, 200.0), "{song}: kept all the same");
+        }
+        // the two takes sung that evening, same room and mic
+        assert_eq!(doubt(0.846, Some(0.008), Some(0.02)), None, "Baby Can I Hold You, sung");
+        assert_eq!(doubt(0.547, Some(0.043), Some(0.09)), None, "Wonderwall, sung");
+        // singing through the breaks as well (ad-libs, a part the learned line doesn't have) is singing along, when
+        // the singer's part got a tenth more of it than the rest did; so is a little, sung where the singer sings
+        assert_eq!(doubt(0.76, Some(0.48), None), None);
+        assert_eq!(doubt(0.12, Some(0.045), None), None);
+        // a song with hardly a break in the singing: nothing to tell by
+        assert_eq!(doubt(0.12, None, None), None);
+        // the song's own singer from the speakers: Fast Car, 18 Oct (11% "sung", 92% of that the song's echo);
+        // someone singing over speakers: 29% at most
+        assert_eq!(doubt(0.11, Some(0.008), Some(0.92)), Some("speaker"));
+        assert_eq!(doubt(0.65, Some(0.2), Some(0.29)), None);
+        assert_eq!(doubt(0.5, None, Some(0.4)), Some("speaker"));
+    }
+
+    #[test]
+    fn a_voice_between_the_singers_phrases_is_counted_away_from_them() {
+        // the singer: 2 s phrases with 4 s between them; away from the singer's part = over 0.5 s from any note
+        let n = 6000;
+        let singer: Vec<bool> = (0..n).map(|i| i % 600 < 200).collect();
+        // someone singing along, a little late and holding each phrase 0.3 s longer: nothing away from the part
+        let along: Vec<bool> = (0..n).map(|i| (20..230).contains(&(i % 600))).collect();
+        assert_eq!(dsp::sung_elsewhere(&singer, &along), Some(0.0));
+        // talk: a voice in a third of the frames, wherever the singer is
+        let talk: Vec<bool> = (0..n).map(|i| i % 90 < 30).collect();
+        let e = dsp::sung_elsewhere(&singer, &talk).unwrap();
+        assert!((e - 1.0 / 3.0).abs() < 0.02, "{e}");
+        let on = (0..n).filter(|&i| singer[i] && talk[i]).count() as f64 / singer.iter().filter(|s| **s).count() as f64;
+        assert_eq!(doubt(on, Some(e as f64), None), Some("talk"));
+        assert_eq!(doubt(1.0, dsp::sung_elsewhere(&singer, &along).map(|e| e as f64), None), None);
+        // singing nearly all through (1.2 s breaks: 2 s of the minute away from the part): too little to tell by
+        let busy: Vec<bool> = (0..n).map(|i| i % 600 < 480).collect();
+        assert_eq!(dsp::sung_elsewhere(&busy, &talk), None);
     }
 
     #[test]

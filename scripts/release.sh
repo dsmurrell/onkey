@@ -235,6 +235,8 @@ npx tauri signer sign -f "$KEY" -p "$PW" "$DIST/$TARBALL" > /dev/null
 # checked as OnKey will check it, against the public key in tauri.conf.json (a wrong key: every install refuses it)
 rc=0; python3 scripts/verify-update-sig.py "$DIST/$TARBALL" || rc=$?
 [ $rc = 1 ] && die "the updater bundle's signature doesn't match the public key OnKey trusts"
+# (not checked is not passed: a release whose signature nobody looked at once went out as far as this line)
+[ $rc = 0 ] || die "the updater bundle's signature couldn't be checked (python3 -m pip install cryptography), so it isn't published"
 echo "  $TARBALL ($(du -h "$DIST/$TARBALL" | cut -f1)) + .sig ($ARCHS)"
 cp "$ENTRY" "$DIST/notes.md"
 python3 - "$V" "$DIST" "$TARBALL" "$REPO" "$TAG" "$ARCHS" <<'EOF'

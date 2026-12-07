@@ -4,7 +4,8 @@
 // wrong. Opened from Settings, the Help menu, and a take's page ("Report a problem with this take"). Nothing is
 // uploaded: the issue page opens in your browser and you attach the zip yourself. On Windows it's saved straight to
 // the Desktop and shown selected in File Explorer (one click for a tester), with a summary.txt of the logs inside.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import { fileName, savedFolder, usePc, useWindows } from "@/lib/platform";
 import { openReportFolder, openReportIssue, prepareReport, saveReport, showInFinder, type ReportContents } from "@/lib/session";
 import { useT, type Translator } from "@/lib/i18n";
@@ -25,6 +26,7 @@ export default function ReportProblem() {
   const [text, setText] = useState("");
   const [saved, setSaved] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const textFor = useRef<string | null | undefined>(undefined);     // the take (or none) the typed text is about
   const win = useWindows();
   const pc = usePc();
   useEffect(() => {
@@ -39,20 +41,27 @@ export default function ReportProblem() {
     return () => { window.removeEventListener("onkey-report", on); off?.(); };
   }, []);
   useEffect(() => {
-    if (!open) return;
-    setContents(null); setError(""); setSaved(null); setText("");
+    // (closed: back to the form for next time, so it opens with its text box, not on "saved")
+    if (!open) { setSaved(null); return; }
+    // what was typed stays until a report with it is saved: a click beside the dialog or Escape closed it, and
+    // the words were gone
+    // (words about one take aren't carried into a report about another)
+    if (textFor.current !== open.take) setText("");
+    textFor.current = open.take;
+    setContents(null); setError("");
     prepareReport(open.take).then(setContents).catch(e => setError(String(e)));
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
+  const dialog = useDialogFocus(!!open);
   if (!open) return null;
 
   async function save() {
     setBusy(true); setError("");
     try {
       const path = await saveReport(text);
-      if (path) setSaved(path);
+      if (path) { setSaved(path); setText(""); }
     } catch (e) { setError(String(e)); }
     setBusy(false);
   }
@@ -62,7 +71,7 @@ export default function ReportProblem() {
   const other = contents?.files.filter(f => !f.name.startsWith("takes/") && !f.name.startsWith("logs/")) ?? [];
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6" onClick={() => setOpen(null)}>
-      <div role="dialog" aria-modal="true" aria-labelledby="report-title" onClick={e => e.stopPropagation()}
+      <div role="dialog" ref={dialog} tabIndex={-1} aria-modal="true" aria-labelledby="report-title" onClick={e => e.stopPropagation()}
            className="flex max-h-[85vh] w-full max-w-xl flex-col rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-2xl animate-rise [&>*]:shrink-0">
         <h2 id="report-title" className="text-lg font-semibold tracking-tight">
           {open.take ? t("report.titleTake") : t("report.title")}

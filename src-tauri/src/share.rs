@@ -184,10 +184,25 @@ fn voice(samples: &[f32], rate: f64, rec0: f64, secs: f64) -> Vec<i16> {
     out
 }
 
+/// A song's title as part of a file name on any of the three systems: none of the characters Windows refuses
+/// (a title with a question mark made no video there), no dot or space at its end (Windows again), and at most
+/// 80 bytes, cut between letters (a long title in Japanese or Chinese went past the 255 a name may have).
+fn file_title(song: &str) -> String {
+    let clean: String = song.chars().map(|c| if matches!(c, '/' | ':' | '\\' | '?' | '*' | '"' | '<' | '>' | '|') || c.is_control() { ' ' } else { c }).collect();
+    let mut out = String::new();
+    for c in clean.trim().chars() {
+        if out.len() + c.len_utf8() > 80 {
+            break;
+        }
+        out.push(c);
+    }
+    let out = out.trim_end_matches(['.', ' ']).trim_start();
+    if out.is_empty() { "song".into() } else { out.to_string() }
+}
+
 /// A file name for the clip in `dir` that isn't taken: "OnKey - <song> - 1m05s.mp4", then " 2", " 3"…
 fn out_path(dir: &Path, song: &str, start: i64) -> PathBuf {
-    let clean: String = song.chars().map(|c| if matches!(c, '/' | ':' | '\\') || c.is_control() { ' ' } else { c }).collect();
-    let base = format!("OnKey - {} - {}m{:02}s", clean.trim(), start / 60, start % 60);
+    let base = format!("OnKey - {} - {}m{:02}s", file_title(song), start / 60, start % 60);
     (1..).map(|n| dir.join(if n == 1 { format!("{base}.mp4") } else { format!("{base} {n}.mp4") }))
         .find(|p| !p.exists()).unwrap()
 }
@@ -204,7 +219,9 @@ pub fn render(r: &Value, take_dir: &Path, start: i64, dir: &Path) -> Result<Path
     let rec0 = start as f64 - take.song_offset + take.latency_s;
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let out = out_path(dir, title, start);
-    let tmp_audio = dir.join(format!(".onkey-share-{}.m4a", std::process::id()));
+    // (the voice on its own, for the moment of the render: in the temp folder, under a name no other render has)
+    static RENDERS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let tmp_audio = std::env::temp_dir().join(format!("onkey-share-{}-{}.m4a", std::process::id(), RENDERS.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
     crate::takeaudio::write_m4a(&tmp_audio, &voice(&samples, rate, rec0, secs), rate, BIT_RATE).map_err(|e| format!("couldn't write the voice ({e})"))?;
     let spec = CString::new(take.spec(start, title, artist).to_string()).map_err(|e| e.to_string())?;
     let c = |p: &Path| CString::new(p.to_string_lossy().as_bytes()).map_err(|e| e.to_string());
@@ -271,7 +288,7 @@ pub fn prompt(store: &crate::store::Store, id: &str) -> Option<Value> {
     if r["song_offset"].as_f64().is_none() || r["audio_kept"] == json!(false) {
         return None;
     }
-    let sung = |t: &Value| t["coverage"].as_f64().unwrap_or(0.0) >= 0.1;
+    let sung = |t: &Value| crate::store::counts(t);
     let key = |t: &Value| {
         let s = |k: &str| t["track"][k].as_str().unwrap_or("").to_string();
         store.song_key(&crate::source::Track { id: s("id"), name: s("name"), artist: s("artist"), ..Default::default() })
@@ -299,6 +316,18 @@ pub fn prompt_seen(store: &crate::store::Store, id: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_clips_file_name_is_one_every_system_takes() {
+        assert_eq!(file_title("What's Up?"), "What's Up");
+        assert_eq!(file_title("AC/DC: Back <in> \"Black\" | *live*"), "AC DC  Back  in   Black     live");
+        assert_eq!(file_title("Stand By Me"), "Stand By Me", "an ordinary title is as it was");
+        assert_eq!(file_title("Mr. Blue Sky..."), "Mr. Blue Sky");
+        assert_eq!(file_title("???"), "song");
+        let long = file_title(&"群青日和".repeat(30));
+        assert!(long.len() <= 80 && long.chars().all(|c| "群青日和".contains(c)), "cut between letters: {long}");
+        assert_eq!(long.chars().count(), 26);
+    }
 
     /// A take 60 s long starting 10.4 s into the song, at 100 frames a second, with hit notes where asked.
     fn take(hit_at: &[f64]) -> Take {

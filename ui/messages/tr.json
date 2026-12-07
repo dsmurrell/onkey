@@ -148,7 +148,7 @@
       "title": "Sesiniz",
       "breaks": {
         "title": "Sesimi dinlendirmemi hatırlat",
-        "sub": "Yaklaşık 35 dakika şarkı söyledikten sonra sessiz bir mola hatırlatması.",
+        "sub": "Yaklaşık 20 dakika şarkı söyledikten sonra sessiz bir mola hatırlatması.",
         "more": "20 dakikalık bir şarkı arası sayacı yeniden başlatır."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Kapat",
       "never": "Bir daha gösterme"
     },
-    "ended": {
-      "title": "Oturum bitti",
-      "howYouDid": "İşte nasıl yaptığınız.",
-      "noTakes": "Bu sefer puanlanacak kadar uzun deneme yok."
-    },
     "permission": {
       "yourApp": "müzik uygulamanızın",
       "title": "OnKey henüz {app} sesini duyamıyor",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Puan",
+      "live": "Canlı puan",
+      "liveTitle": "Sen şarkı söylerken bir tahmin. Puanın şarkı bittikten kısa süre sonra hesaplanır ve burada görünür.",
       "afterSong": "şarkıdan sonra",
       "onPitch": "✓ Tam perdesinde",
       "higher": "▲ Daha tiz söyleyin",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Tüm denemeler",
     "notFound": "Bu deneme bulunamadı.",
+    "doubt": {
+      "note": "Siz olduğunuzu söyleyene kadar en iyinize sayılmaz.",
+      "mine": "Bendim",
+      "mineFailed": "Kaydedilemedi.",
+      "remove": "Kaldır"
+    },
     "header": {
       "singAgainBlocked": "Öğrenildikten sonra söylenebilir",
       "singAgain": "Yeniden söyle",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "İlk çalma",
-    "blind": "Notasız"
+    "blind": "Notasız",
+    "maybeNotYou": "Belki siz değilsiniz",
+    "talk": "OnKey, şarkıcının dizeleri arasında da konuşma gibi bir ses duydu.",
+    "speaker": "OnKey’in duyduklarının çoğu, hoparlörünüzden gelen şarkının kendi şarkıcısıyla eşleşti."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Denemeler",
       "average": "Ortalama, son 10",
+      "averageUp": "önceki 10'dan {change} fazla",
+      "averageDown": "önceki 10'dan {change} az",
+      "averageSame": "önceki 10 ile aynı",
       "best": "En iyi",
       "songs": "Söylenen şarkılar"
     },
@@ -1356,6 +1365,7 @@
       "search": "“{q}” ile eşleşen şarkı yok.",
       "favourites": "Bir şarkıda ♥ simgesine dokunun, burada kalsın.",
       "filters": "Bu filtrelerle eşleşen şarkı yok.",
+      "onlyDoubted": "Henüz şarkı yok: OnKey şimdiye kadarki kayıtların sana ait olduğundan emin değil.",
       "clear": "Temizle"
     },
     "col": {

@@ -6,7 +6,7 @@
 
 /** What a past take of the song gives us (TakeSummary's fields). `recorded`: local time, 2026-10-13T09:15:00. */
 export type PastTake = { track: { id: string; name: string; artist: string }; recorded: string; score: number | null;
-                         coverage?: number | null };
+                         coverage?: number | null; doubt?: string | null };
 
 /** 0: the full guide. 1-3: fainter and fainter (see FADE_LEVELS). */
 export type FadeLevel = 0 | 1 | 2 | 3;
@@ -30,11 +30,12 @@ const sameSong = (a: { name: string; artist: string }, b: { name: string; artist
   a.name.trim().toLowerCase() === b.name.trim().toLowerCase() && a.artist.trim().toLowerCase() === b.artist.trim().toLowerCase();
 
 /** Scores of the takes sung of this song (by its id, or the same artist and title: a take may be under Spotify's
- *  id, the song kept by its ISRC), newest first. Takes with hardly any singing, or no score, are left out. */
+ *  id, the song kept by its ISRC), newest first. Takes with hardly any singing, no score, or that may not be you
+ *  ("Maybe not you": lib/counts.ts) are left out: a talked-over 95 isn't knowing the song. */
 export function songScores(takes: PastTake[], song: { id: string; name: string; artist: string }): number[] {
   return takes
     .filter(t => (t.track.id === song.id || sameSong(t.track, song)) && t.score != null && Number.isFinite(t.score)
-                 && (t.coverage == null || t.coverage >= MIN_COVERAGE))
+                 && (t.coverage == null || t.coverage >= MIN_COVERAGE) && !t.doubt)
     .sort((a, b) => (a.recorded < b.recorded ? 1 : a.recorded > b.recorded ? -1 : 0))
     .map(t => t.score as number);
 }

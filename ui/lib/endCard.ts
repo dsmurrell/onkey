@@ -2,6 +2,7 @@
 // the music app moved on. The engine decides when, pauses the next song and sends the card (src-tauri/src/endcard.rs,
 // the "end_card" event); here are its shape and the small decisions the window makes about it.
 import type { LibrarySong, Take, TakeSummary, Track } from "./session";
+import { counts } from "./counts";
 
 /** Why a learned song is suggested (endcard.rs `pick`): "practise" (your lowest recent score: `score`), "while" (not
  *  sung for `days`), "never" (learned, not sung yet), "favourite". */
@@ -29,11 +30,12 @@ export function sinceSung(days: number): { unit: "days" | "weeks" | "months"; n:
 /** The card's score: the take just sung, as the session's takes have it. "scoring" (with the live score, if any)
  *  until it's scored; "done" with the score and the take's page; "none" when it wasn't kept (too little singing
  *  heard after all: such takes aren't listed). */
-export function cardScore(takes: Take[], version: number): { state: "scoring"; live: number | null } | { state: "done"; score: number | null; report: string | null } | { state: "none" } {
+export function cardScore(takes: Take[], version: number): { state: "scoring"; live: number | null } | { state: "done"; score: number | null; report: string | null; doubt: NonNullable<Take["doubt"]> | null } | { state: "none" } {
   const tk = takes.find(t => t.version === version);
   if (!tk) return { state: "none" };
   if (tk.status === "scoring" || tk.status === "learning") return { state: "scoring", live: tk.live ?? null };
-  if (tk.status === "done") return { state: "done", score: tk.score, report: tk.report };
+  // (kept as "Maybe not you": the card says so and why, and how it stands on the song waits for "It was me")
+  if (tk.status === "done") return { state: "done", score: tk.score, report: tk.report, doubt: tk.doubt ?? null };
   return { state: "none" };
 }
 
@@ -47,18 +49,19 @@ export function readCard(card: unknown): EndCard | null {
 }
 
 /** A take as History lists it: the parts the card reads. */
-export type Sung = Pick<TakeSummary, "id" | "track" | "recorded" | "score" | "coverage" | "level">;
+export type Sung = Pick<TakeSummary, "id" | "track" | "recorded" | "score" | "coverage" | "level" | "doubt">;
 
-/** How the take just sung stands among your earlier takes of the song, as History counts them (sung takes, like with
- *  like: those at this take's level). `kind`: "first" (no earlier score on it), "best" (above every earlier one),
+/** How the take just sung stands among your earlier takes of the song, as History counts them (sung takes that
+ *  aren't in doubt: lib/counts.ts; like with like: those at this take's level). `kind`: "first" (no earlier score on it), "best" (above every earlier one),
  *  "under" (your best or below it). `best` and `last`: the earlier takes' best and latest score. `scores`: the last
  *  dozen, oldest first, ending with this one. Null without a score. `history`: History's takes, with or without the
- *  take itself (`takeId`: its id, when it has one). */
-export function songStanding(history: Sung[], trackId: string, takeId: string | null, score: number | null):
+ *  take itself (`takeId`: its id, when it has one). Null too for a take in doubt (`doubted`, or as History has it):
+ *  it isn't one of your scores on the song until you say it was you. */
+export function songStanding(history: Sung[], trackId: string, takeId: string | null, score: number | null, doubted = false):
     null | { kind: "first" | "best" | "under"; best: number | null; last: number | null; scores: number[] } {
-  if (score == null) return null;
+  if (score == null || doubted || (takeId != null && !!history.find(t => t.id === takeId)?.doubt)) return null;
   const level = (l: Sung["level"]) => (l === "steady" || l === "pro" ? l : "relaxed");
-  const of = history.filter(t => t.track.id === trackId && t.coverage >= SUNG_COVERAGE).sort((a, b) => a.recorded.localeCompare(b.recorded));
+  const of = history.filter(t => t.track.id === trackId && counts(t)).sort((a, b) => a.recorded.localeCompare(b.recorded));
   const own = takeId == null ? undefined : of.find(t => t.id === takeId);
   const earlier = of.filter(t => t !== own);
   const at = level((own ?? earlier[earlier.length - 1])?.level);
@@ -68,10 +71,10 @@ export function songStanding(history: Sung[], trackId: string, takeId: string | 
   return { kind: score > best ? "best" : "under", best, last: before[before.length - 1], scores: [...before, score].slice(-12) };
 }
 
-/** History's and the engine's line between a take sung and a play-through (take.rs `SUNG_COVERAGE`), the share of a
+/** The share of a
  *  song sung from which its score says how you sing it (endcard.rs `PRACTISE_COVERAGE`), the lowest such score
  *  (`PRACTISE_FROM`), "recently" (`RECENT_DAYS`) and "a while" (`WHILE_DAYS`). */
-const SUNG_COVERAGE = 0.1, PRACTISE_COVERAGE = 0.5, PRACTISE_FROM = 20, RECENT_DAYS = 30, WHILE_DAYS = 7;
+const PRACTISE_COVERAGE = 0.5, PRACTISE_FROM = 20, RECENT_DAYS = 30, WHILE_DAYS = 7;
 
 /** A date's day number from a local time as takes are dated ("2026-10-13T09:15:00"); null if it isn't one. */
 function dayNumber(iso: string): number | null {
@@ -86,7 +89,7 @@ function dayNumber(iso: string): number | null {
 export function nextReason(history: Sung[], library: Pick<LibrarySong, "track" | "favorite">[], track: Track, now: string): Suggestion | null {
   const today = dayNumber(now);
   const since = (at: string | undefined) => { const d = at == null ? null : dayNumber(at); return today == null || d == null ? null : Math.max(0, today - d); };
-  const sung = history.filter(t => t.track.id === track.id && t.coverage >= SUNG_COVERAGE).sort((a, b) => b.recorded.localeCompare(a.recorded));
+  const sung = history.filter(t => t.track.id === track.id && counts(t)).sort((a, b) => b.recorded.localeCompare(a.recorded));
   const scored = sung.find(t => t.coverage >= PRACTISE_COVERAGE);
   const scoredAgo = since(scored?.recorded), ago = since(sung[0]?.recorded);
   if (scored && scoredAgo != null && scoredAgo <= RECENT_DAYS && scored.score >= PRACTISE_FROM) return { track, reason: "practise", score: scored.score };

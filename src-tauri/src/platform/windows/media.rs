@@ -57,7 +57,14 @@ fn session(name: &str) -> Option<Session> {
 /// Every app's session now.
 fn all() -> Vec<Session> {
     super::com();
-    let Some(list) = within("media sessions", Manager::RequestAsync()).and_then(|m| m.GetSessions().ok()) else { return Vec::new() };
+    let asked = Manager::RequestAsync();
+    if let Err(e) = &asked {
+        // (said once: without it, a PC whose media sessions can't be asked showed "Play a song…" for ever with
+        // nothing in the log)
+        static SAID: std::sync::Once = std::sync::Once::new();
+        SAID.call_once(|| crate::engine::log(&format!("media session: Windows' media sessions can't be asked ({e:?}): no music app can be followed")));
+    }
+    let Some(list) = within("media sessions", asked).and_then(|m| m.GetSessions().ok()) else { return Vec::new() };
     (0..list.Size().unwrap_or(0)).filter_map(|i| list.GetAt(i).ok()).collect()
 }
 

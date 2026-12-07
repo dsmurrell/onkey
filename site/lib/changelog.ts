@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.5", date: "2026-12-07" },
   { version: "0.3.4", date: "2026-12-05" },
   { version: "0.3.3", date: "2026-12-03" },
   { version: "0.3.2", date: "2026-12-01" },
@@ -44,6 +45,13 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "finish-now-shows-your-score-at-once", date: "2026-12-05", version: "0.3.5", kind: "better" },
+  { id: "maybe-not-you", date: "2026-12-06", version: "0.3.5", kind: "new" },
+  { id: "the-end-card-no-longer-moves-you", date: "2026-12-07", version: "0.3.5", kind: "better" },
+  { id: "live-score-then-your-score", date: "2026-12-05", version: "0.3.5", kind: "better" },
+  { id: "a-steadier-tuner", date: "2026-12-06", version: "0.3.5", kind: "better" },
+  { id: "check-for-updates-in-the-menu", date: "2026-12-07", version: "0.3.5", kind: "new" },
+  { id: "small-fixes-0-3-5", date: "2026-12-07", version: "0.3.5", kind: "fix" },
   { id: "what-to-sing-next", date: "2026-12-04", version: "0.3.4", kind: "new" },
   { id: "no-blip-of-the-next-song", date: "2026-12-04", version: "0.3.4", kind: "new" },
   { id: "learning-now-in-the-library", date: "2026-12-05", version: "0.3.4", kind: "new" },

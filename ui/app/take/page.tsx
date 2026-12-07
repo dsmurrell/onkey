@@ -4,10 +4,12 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 /** the take page's "Your voice" level (dB), kept on this Mac */
 const VOICE_DB_KEY = "onkey.take.voiceDb";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import LearnBar from "@/components/LearnBar";
 import LevelTag from "@/components/LevelTag";
+import { MaybeNotYou, doubtWhy } from "@/components/TakeTags";
+import { runDelete } from "@/lib/dataSafety";
 import { reportProblem } from "@/components/ReportProblem";
 import { openFeedback } from "@/components/Feedback";
 import SharePanel from "@/components/SharePanel";
@@ -17,7 +19,7 @@ import { DevCopy, devEar, takeLink, useDevTools } from "@/components/Dev";
 import { driveGraphAt } from "@/lib/devDrive";
 import { alongTiming } from "@/lib/alongTiming";
 import { songAtTake, takeAtSong, type Place } from "@/lib/places";
-import { allowControl, alongMode, type AlongMode, feedbackAsk, feedbackAsked, getSettings, getTake, joinAlong, sendFeedback, type Mood, setNotMelody, sharePrompt, sharePromptSeen, type SharePrompt, learnLabel, playAlong, playTrack, playerNow, type PlayerNow, stopPlayAlong, voiceClose, voiceGain, voiceOpen, voicePlay, voiceStop as voiceStopNative, takeAudioUrl, takePlaying, type Track, useLearn, useSession } from "@/lib/session";
+import { deleteTake, takeIsMine, allowControl, alongMode, type AlongMode, feedbackAsk, feedbackAsked, getSettings, getTake, joinAlong, sendFeedback, type Mood, setNotMelody, sharePrompt, sharePromptSeen, type SharePrompt, learnLabel, playAlong, playTrack, playerNow, type PlayerNow, stopPlayAlong, voiceClose, voiceGain, voiceOpen, voicePlay, voiceStop as voiceStopNative, takeAudioUrl, takePlaying, type Track, useLearn, useSession } from "@/lib/session";
 import { ACCENT, INK } from "@/lib/colors";
 import { COLORS, clock, creditAt, grade, levelName, levelOf, lineGrade, noteName, offBy, scoreWord, sourceName, when } from "@/lib/music";
 import { useLocale, useT, type Translator } from "@/lib/i18n";
@@ -29,6 +31,8 @@ type Result = {
   latency_ms: number; frame_s: number; song_offset?: number | null; places?: Place[] | null; lines: Line[]; ref: (number | null)[]; usr: (number | null)[]; err: (number | null)[];
   notes?: [number, number, number, number][]; notes_hit?: number; notes_total?: number; live?: { score: number | null; cached: boolean } | null;
   mode?: "learn" | "sing"; blind?: boolean;
+  /** kept as "Maybe not you" (lib/counts.ts), until "It was me" */
+  doubt?: "talk" | "speaker" | null;
   /** the level it was scored at (none: from before levels, Relaxed) */
   level?: string;
   /** sung at another level than Settings' now: that level and its score then (store::take_summary) */
@@ -107,6 +111,19 @@ function TakeOf() {
   const [sel, setSel] = useState<Span | null>(null);
   const [saving, setSaving] = useState(false);
   const [rescoredNote, setRescoredNote] = useState("");
+  // a take kept as "Maybe not you": "It was me" clears that for good; "Remove" is History's delete (to the Trash)
+  const router = useRouter();
+  const [doubtErr, setDoubtErr] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
+  const itWasMe = async () => {
+    setDoubtErr(null);
+    if (await takeIsMine(id).catch(() => false)) setR(now => now ? { ...now, doubt: null } : now);
+    else setDoubtErr(t("take.doubt.mineFailed"));     // (the take's result couldn't be written: it stays in doubt)
+  };
+  const removeTake = async () => {
+    const failed = await runDelete(() => deleteTake(id));
+    if (failed) setDoubtErr(failed); else router.push("/history");
+  };
   const job = useLearn(r?.track);     // the song still being learned: it can be sung again once that's done
   const [src, setSrc] = useState("");
   // the recording, loaded into memory once (a few MB), so jumping around in it is instant
@@ -445,7 +462,7 @@ function TakeOf() {
       <audio ref={audio} src={src || undefined} preload="auto"
              onLoadedMetadata={() => { if (startAt.current != null) { seek(startAt.current); startAt.current = null; } }}
              onTimeUpdate={() => setHead(heardPos())} onPlay={() => { route(); setPlaying(true); }}
-             onPause={() => { setHead(heardPos()); setPlaying(false); }} onEnded={() => setPlaying(false)} />
+             onPause={() => { window.clearTimeout(clipStop.current); setHead(heardPos()); setPlaying(false); }} onEnded={() => setPlaying(false)} />
       {/* the ring stays beside the title at every width (smaller when narrow), so the graph stays on the first screen */}
       <section className="mt-6 grid grid-cols-[auto_1fr] items-start gap-4 md:items-center md:gap-6">
         <ScoreRing score={r.score} />
@@ -459,6 +476,7 @@ function TakeOf() {
                 <span className="text-sm text-ink-400">{when(r.recorded)}</span>
                 <ModeBadge mode={r.mode} blind={!!r.blind} />
                 <LevelTag level={r.level} />
+                <MaybeNotYou doubt={r.doubt} className="px-2 py-0.5 text-xs" />
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -476,7 +494,8 @@ function TakeOf() {
                   {t("take.header.share")}
                 </button>
               )}
-              {!job && <Challenge song={r.track.name} artist={r.track.artist} score={r.score} />}
+              {/* (a take that may not be you isn't a score to challenge a friend with, until you say it was) */}
+              {!job && !r.doubt && <Challenge song={r.track.name} artist={r.track.artist} score={r.score} />}
             </div>
           </div>
           <p className="mt-3 max-w-2xl text-ink-200">{verdict(t, r)}</p>
@@ -493,6 +512,21 @@ function TakeOf() {
               {t("take.header.leftOut", { count: r.left_out.length, changed: r.scored_first.score !== r.score ? "yes" : "no", first: r.scored_first.score })}
             </p>
           ) : null}
+          {r.doubt && (
+            <div className="mt-3 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-notice-fill/8 px-3 py-2 text-sm text-ink-200">
+              <span className="min-w-0 flex-1 basis-64">{doubtWhy(t, r.doubt)} {t("take.doubt.note")}</span>
+              {doubtErr && <span role="alert" className="text-off">{doubtErr}</span>}
+              {/* Remove asks first, as the bins in History do (it goes to the Trash) */}
+              {removing ? <>
+                <span className="shrink-0 text-ink-300">{t("history.deleteConfirm")}</span>
+                <button onClick={removeTake} className="shrink-0 rounded-lg bg-off/20 px-3 py-1.5 font-medium text-off transition hover:bg-off/30">{t("deleteButton.delete")}</button>
+                <button onClick={() => setRemoving(false)} className="shrink-0 rounded-lg px-3 py-1.5 text-ink-300 transition hover:bg-white/8">{t("deleteButton.cancel")}</button>
+              </> : <>
+                <button onClick={itWasMe} className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 font-medium text-white transition hover:bg-white/16">{t("take.doubt.mine")}</button>
+                <button onClick={() => setRemoving(true)} className="shrink-0 rounded-lg px-3 py-1.5 text-ink-200 transition hover:bg-white/8 hover:text-off">{t("take.doubt.remove")}</button>
+              </>}
+            </div>
+          )}
           {job && <LearnBar job={job} className="mt-3 max-w-sm" />}
           {proud && !sharing && r.song_offset != null && r.audio_kept !== false && (
             <div className="mt-4 inline-flex max-w-full items-center gap-3 rounded-xl bg-accent-500/10 py-1.5 pl-3 pr-1.5 text-sm text-accent-100">

@@ -148,7 +148,7 @@
       "title": "La tua voce",
       "breaks": {
         "title": "Ricordami di far riposare la voce",
-        "sub": "Un promemoria discreto per fare una pausa dopo circa 35 minuti di canto.",
+        "sub": "Un promemoria discreto per fare una pausa dopo circa 20 minuti di canto.",
         "more": "Una pausa di 20 minuti dal canto fa ripartire il conteggio."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Chiudi",
       "never": "Non mostrare più"
     },
-    "ended": {
-      "title": "Sessione terminata",
-      "howYouDid": "Ecco com’è andata.",
-      "noTakes": "Stavolta nessuna esibizione abbastanza lunga da valutare."
-    },
     "permission": {
       "yourApp": "la tua app musicale",
       "title": "OnKey non sente ancora {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Punteggio",
+      "live": "Punteggio live",
+      "liveTitle": "Una stima mentre canti. Il tuo punteggio viene calcolato un attimo dopo la fine del brano e compare qui.",
       "afterSong": "a fine brano",
       "onPitch": "✓ Intonato",
       "higher": "▲ Canta più alto",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Tutte le esibizioni",
     "notFound": "Questa esibizione non è stata trovata.",
+    "doubt": {
+      "note": "Non conta per il tuo migliore finché non dici che eri tu.",
+      "mine": "Ero io",
+      "mineFailed": "Impossibile salvare.",
+      "remove": "Rimuovi"
+    },
     "header": {
       "singAgainBlocked": "Si potrà cantare quando sarà imparato",
       "singAgain": "Cantalo di nuovo",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Primo ascolto",
-    "blind": "Alla cieca"
+    "blind": "Alla cieca",
+    "maybeNotYou": "Forse non eri tu",
+    "talk": "OnKey ha sentito una voce anche tra i versi della voce originale, come qualcuno che parla.",
+    "speaker": "Quasi tutto ciò che OnKey ha sentito corrispondeva alla voce del brano stesso, dalle tue casse."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Esibizioni",
       "average": "Media, ultime 10",
+      "averageUp": "{change} in più delle 10 precedenti",
+      "averageDown": "{change} in meno delle 10 precedenti",
+      "averageSame": "come le 10 precedenti",
       "best": "Migliore",
       "songs": "Brani cantati"
     },
@@ -1356,6 +1365,7 @@
       "search": "Nessun brano corrisponde a “{q}”.",
       "favourites": "Tocca ♥ su un brano per tenerlo qui.",
       "filters": "Nessun brano corrisponde a questi filtri.",
+      "onlyDoubted": "Ancora nessun brano: OnKey non è sicuro che le tue registrazioni finora fossero tue.",
       "clear": "Azzera"
     },
     "col": {

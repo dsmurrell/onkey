@@ -177,7 +177,7 @@
       "again": "Play it again. The notes stay dimmed (\"Lining up with the song…\") for a few seconds until OnKey knows where you are. Then they scroll towards you with the words on them, and your pitch is drawn live.",
       "score": "When it ends, you get a score, a report on every note and line, and your recording to play back with the song.",
       "learned": "A song counts as learned once OnKey has heard about 70% of it. If you skip around, the rest is learned the next time you play those parts.",
-      "rest": "Singing a lot? Have a read of <link>singing comfortably</link>. After about 35 minutes, OnKey reminds you to rest your voice.",
+      "rest": "Singing a lot? Have a read of <link>singing comfortably</link>. After about 20 minutes, OnKey reminds you to rest your voice.",
       "next": "Next: <how>how OnKey works</how>, <scoring>how the score works</scoring>, or <troubleshooting>troubleshooting</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Warm up and take breaks",
         "easy": "Start with a few easy songs, or hum gently up and down your range for a minute or two.",
         "water": "Keep water nearby.",
-        "rest": "After about 35 minutes of singing, OnKey reminds you to rest (you can turn this off in <strong>Settings → Your voice</strong>).",
+        "rest": "After about 20 minutes of singing, OnKey reminds you to rest (you can turn this off in <strong>Settings → Your voice</strong>).",
         "gradually": "Build up gradually. A few hours on your first day is a lot more than most voices are used to."
       },
       "pain": {

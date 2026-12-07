@@ -20,9 +20,12 @@ use crate::source::{Source, State, Track};
 
 /// The browsers, by a word in what their player says of itself (lower case): (that, bundle id OnKey names it by,
 /// name). Checked in order: Edge, Brave, Vivaldi and Opera before Chrome, as their players may say "chromium" too.
-const BROWSERS: [(&str, &str, &str); 9] = [
+const BROWSERS: [(&str, &str, &str); 11] = [
     ("msedge", "com.microsoft.edgemac", "Edge"),
     ("microsoft-edge", "com.microsoft.edgemac", "Edge"),
+    // (the Flatpak says "Microsoft Edge", desktop entry com.microsoft.Edge: it was taken for Chrome, never heard)
+    ("microsoft edge", "com.microsoft.edgemac", "Edge"),
+    ("com.microsoft.edge", "com.microsoft.edgemac", "Edge"),
     ("brave", "com.brave.Browser", "Brave"),
     ("vivaldi", "com.vivaldi.Vivaldi", "Vivaldi"),
     ("opera", "com.operasoftware.Opera", "Opera"),

@@ -4,7 +4,7 @@ import { getSettings, live } from "@/lib/session";
 import { useT } from "@/lib/i18n";
 
 /** After this much singing in one sitting, a reminder to rest your voice; again after each further REPEAT_S. */
-const BREAK_AFTER_S = 35 * 60;
+const BREAK_AFTER_S = 20 * 60;
 const REPEAT_S = 30 * 60;
 
 /** A quiet reminder to rest your voice after a long stretch of singing (the singing time is counted in

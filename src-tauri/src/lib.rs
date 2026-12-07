@@ -110,30 +110,38 @@ fn player_control(action: String) -> Value {
     serde_json::json!({"ok": true})
 }
 
-/// The end card's "Sing it again" while the next song waits, paused at its start: Spotify or Apple Music is asked for
-/// the previous track, and to play, which keeps your playlist as it was (starting the song by its id plays it on
-/// its own). True once the app plays song `id`; false when that isn't possible here, or the app went somewhere
-/// else (shuffle, a queue): the window then starts the song by its id, as History's "Sing it again" does.
+/// The end card's "Sing it again", in the music app as it is, so your playlist stays as it was (starting the song
+/// by its id plays it on its own). The app is still on song `id` (you finished its take and it plays on, or is
+/// paused there; or the app stopped on it at its end): it's started over. The next song waits, paused at its
+/// start: Spotify or Apple Music is asked for the previous track, and to play. True once the app plays song `id`
+/// from its start; false when that isn't possible here, or the app went somewhere else (shuffle, a queue): the
+/// window then starts the song by its id, as History's "Sing it again" does.
 #[tauri::command(async)]
 fn sing_again_previous(id: String, shared: State<Shared>) -> bool {
     let app = following();
-    if !matches!(app, source::Source::Spotify | source::Source::Music) || !source::controllable(app) || devtest::sim_player_on() {
+    if !source::controllable(app) || devtest::sim_player_on() {
         return false;
     }
-    // (only from a song waiting at its start: further in, "previous" starts that song over)
-    let waiting = shared.lock().unwrap().player_now.as_ref().is_some_and(|(_, playing, pos, _)| !*playing && *pos < 2.0);
-    if !waiting {
-        return false;
-    }
-    app.control("previous_play");
+    let now = shared.lock().unwrap().player_now.as_ref().map(|(t, playing, pos, _)| (t == &id, *playing, *pos));
+    let Some(how) = endcard::again_in_app(now, matches!(app, source::Source::Spotify | source::Source::Music)) else { return false };
+    app.control(how);
     for _ in 0..25 {
         std::thread::sleep(std::time::Duration::from_millis(100));
-        if shared.lock().unwrap().player_now.as_ref().is_some_and(|(t, playing, _, _)| *playing && *t == id) {
+        // (started over: playing, and back near its start, not still where it was)
+        if shared.lock().unwrap().player_now.as_ref().is_some_and(|(t, playing, pos, _)| *playing && *t == id && (how != "restart" || *pos < 10.0)) {
             return true;
         }
     }
-    engine::log("the previous track wasn't the song just sung: started by its id instead");
+    engine::log(if how == "restart" { "the song just sung didn't start over in its app: started by its id instead" }
+                else { "the previous track wasn't the song just sung: started by its id instead" });
     false
+}
+
+/// The end card for take `version` was closed in the window (its ×, Esc, or a choice made on it): it's down, and
+/// the engine does nothing more for it (endcard.rs `close`).
+#[tauri::command]
+fn end_card_closed(version: u64, app: tauri::AppHandle) {
+    endcard::close(&app, version);
 }
 
 /// OnKey's window can be seen, or can't (hidden, minimised, covered: the window's own word, lib/session.ts): a
@@ -204,7 +212,7 @@ fn open_in_app(id: String, store: State<store::Store>) {
 }
 
 /// The app a song opens in ("Spotify", "Apple Music", "YouTube"), for its "in Spotify ↗" link.
-#[tauri::command]
+#[tauri::command(async)]
 fn open_app(id: String, store: State<store::Store>) -> &'static str {
     store.open_pick(&id, running_app()).0.app.name()
 }
@@ -604,7 +612,7 @@ fn set_youtube(on: bool) {
 /// A setting saved across restarts (see settings.rs for the keys).
 #[tauri::command]
 fn set_setting(key: String, on: bool) -> Result<(), String> {
-    if matches!(key.as_str(), "listening" | "control_spotify" | "control_music" | "hide_starters" | "shazam" | "show_lyrics" | "fade_guide" | "end_card") {
+    if matches!(key.as_str(), "listening" | "control_spotify" | "control_music" | "hide_starters" | "hide_youtube_offer" | "shazam" | "show_lyrics" | "fade_guide" | "end_card") {
         settings::try_set(&key, on)?;
     }
     if key == "battery_30fps" || key == "voice_breaks" {
@@ -735,7 +743,7 @@ fn output_timing_dismiss(uid: String) {
 fn settings_now() -> Value {
     serde_json::json!({"listening": settings::listening(), "control_spotify": settings::control("control_spotify"),
         "control_music": settings::control("control_music"), "youtube": youtube::enabled(), "listen_only": settings::listen_only(),
-        "hide_starters": settings::get("hide_starters"), "shazam": settings::shazam(), "show_lyrics": settings::show_lyrics(),
+        "hide_starters": settings::get("hide_starters"), "hide_youtube_offer": settings::get("hide_youtube_offer"), "shazam": settings::shazam(), "show_lyrics": settings::show_lyrics(),
         "fade_guide": settings::fade_guide(), "end_card": settings::end_card(),
         "keep_models": lowmem::keep_learning_models(), "keep_models_default": lowmem::keep_by_default(), "small_mac": lowmem::low_memory(),
         "battery_30fps": settings::get_opt("battery_30fps").unwrap_or(true),
@@ -762,6 +770,18 @@ fn skip_to(seconds: f64, shared: State<Shared>) -> Value {
 #[tauri::command]
 fn delete_take(id: String, store: State<store::Store>) -> Result<(), String> {
     store.delete_take(&id)
+}
+
+/// "It was me", on a take kept as maybe not you: it counts as yours from now on.
+// (not async: it reads a take's result, changes it and writes it back, one at a time on the main thread)
+#[tauri::command]
+fn take_is_mine(id: String, app: tauri::AppHandle, shared: State<Shared>, store: State<store::Store>) -> bool {
+    let done = store.set_mine(&id);
+    if done {
+        engine::take_is_mine(&app, &shared, &id);
+    }
+    engine::log(&format!("{id}: \"It was me\"{}", if done { "" } else { " (no such take)" }));
+    done
 }
 
 #[tauri::command]
@@ -822,14 +842,14 @@ fn is_favorite(id: String, name: Option<String>, artist: Option<String>, store: 
     store.is_favorite(&source::Track { id, name: name.unwrap_or_default(), artist: artist.unwrap_or_default(), ..Default::default() })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn takes(store: State<store::Store>) -> Result<Vec<Value>, String> {
     store.readable(false)?;
     Ok(store.takes())
 }
 
 /// Learned songs (an error, not an empty list, if their folder or the takes' can't be read: see Store::readable).
-#[tauri::command]
+#[tauri::command(async)]
 fn library(store: State<store::Store>) -> Result<Vec<Value>, String> {
     store.readable(true)?;
     let mut rows = store.library();
@@ -838,12 +858,12 @@ fn library(store: State<store::Store>) -> Result<Vec<Value>, String> {
 }
 
 /// Your vocal range from your takes (range.rs): null until there's enough singing.
-#[tauri::command]
+#[tauri::command(async)]
 fn voice_range(store: State<store::Store>) -> Value {
     range::summary(&store.root)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn take(id: String, store: State<store::Store>) -> Option<Value> {
     let mut r = store.take_result(&id)?;
     // at the level chosen in Settings, as every score shown is (store::take_summary)
@@ -861,6 +881,7 @@ fn take(id: String, store: State<store::Store>) -> Option<Value> {
 /// vocal or a harmony, kept with the song (all of them, as they are now: none puts every one back), and every take
 /// of it scored again with them left out. Returns the stretches as kept and how many takes' scores changed; None
 /// when the song isn't learned.
+// (not async: it reads a take's result, changes it and writes it back, one at a time on the main thread)
 #[tauri::command]
 fn set_not_melody(id: String, stretches: Vec<(f64, f64)>, store: State<store::Store>) -> Option<Value> {
     let kept = store.set_not_melody(&id, &stretches)?;
@@ -873,7 +894,7 @@ fn set_not_melody(id: String, stretches: Vec<(f64, f64)>, store: State<store::St
 
 /// "Share this take": the clip to make, from the playhead `t` (s into the take, snapped down to a whole second of
 /// the song), or with no `t` the take's best bit (the 20 s with the most notes hit). Song seconds: start, end.
-#[tauri::command]
+#[tauri::command(async)]
 fn share_window(id: String, t: Option<f64>, store: State<store::Store>) -> Option<Value> {
     let take = share::Take::from_result(&store.take_result(&id)?)?;
     let start = match t {
@@ -887,7 +908,7 @@ fn share_window(id: String, t: Option<f64>, store: State<store::Store>) -> Optio
 }
 
 /// The take page's "Share this take" ask, at a proud moment (share::prompt): {"kind", "params", "reason"}, or null.
-#[tauri::command]
+#[tauri::command(async)]
 fn share_prompt(id: String, store: State<store::Store>) -> Option<Value> {
     share::prompt(&store, &id)
 }
@@ -899,7 +920,7 @@ fn share_prompt_seen(id: String, store: State<store::Store>) {
 }
 
 /// The take page's "How's OnKey working for you?" card (feedback::ask): the ask stage, or null.
-#[tauri::command]
+#[tauri::command(async)]
 fn feedback_ask(id: String, store: State<store::Store>) -> Option<usize> {
     feedback::ask(&store, &id)
 }
@@ -1209,7 +1230,7 @@ fn update_status(app: tauri::AppHandle) -> Value {
 /// Settings' "Check now".
 #[tauri::command(async)]
 fn update_check(app: tauri::AppHandle) -> Value {
-    let _ = updater::check(&app);
+    updater::check_now(&app);
     updater::status(&app)
 }
 
@@ -1239,7 +1260,7 @@ pub fn run() {
     // the menu bar: the Mac's standard menus with "Report a Problem…" in Help; none on Windows (it would sit inside
     // the window: Report a problem is in Settings)
     platform::app::menu(builder)
-        .invoke_handler(tauri::generate_handler![catch_up, player_control, sing_again_previous, ui_visible, play_track, set_blind, takes, library, voice_range, take, set_not_melody, take_audio, share_window, share_take, share_prompt, share_prompt_seen, feedback_ask, feedback_asked, feedback_send, open_privacy_settings, ui_log, ui_moving, skip_to, set_mini, forget_song, learn_again, lyrics_look_again, dev_hook, stop_learning, learn_anyway, delete_take, set_echo_cancel, set_youtube, set_setting, set_listening_paused, set_scoring_level, set_language, ui_locale, ui_region, settings_now, allow_control, open_in_app, along_mode, join_along, finish_take, play_along, stop_play_along, player_now, voice_open, voice_play, voice_stop, voice_close, voice_gain, links::link_take, dev_tools, dev_ear, dev_copy, copy_challenge, sign_challenge, tuner_start, tuner_stop, tuner_read, rename_track, take_playing, demo_info,
+        .invoke_handler(tauri::generate_handler![catch_up, player_control, sing_again_previous, end_card_closed, ui_visible, play_track, set_blind, takes, library, voice_range, take, set_not_melody, take_audio, share_window, share_take, share_prompt, share_prompt_seen, feedback_ask, feedback_asked, feedback_send, open_privacy_settings, ui_log, ui_moving, skip_to, set_mini, forget_song, learn_again, lyrics_look_again, dev_hook, stop_learning, learn_anyway, delete_take, take_is_mine, set_echo_cancel, set_youtube, set_setting, set_listening_paused, set_scoring_level, set_language, ui_locale, ui_region, settings_now, allow_control, open_in_app, along_mode, join_along, finish_take, play_along, stop_play_along, player_now, voice_open, voice_play, voice_stop, voice_close, voice_gain, links::link_take, dev_tools, dev_ear, dev_copy, copy_challenge, sign_challenge, tuner_start, tuner_stop, tuner_read, rename_track, take_playing, demo_info,
             setup_status, setup_request, setup_open_settings, setup_meter, setup_level, setup_done, setup_control, third_party_notices, perf_frames, report_prepare, report_save, report_open_folder, report_show, report_issue, open_link, starter_cover, set_favorite, is_favorite, open_app, mics, set_mic, output_timing, output_timing_check, output_timing_reset, output_timing_dismiss,
             update_status, update_check, update_set_auto, update_restart])
         .setup(move |app| {
@@ -1292,10 +1313,17 @@ pub fn run() {
                     Err(e) => engine::log(&format!("library: {} ({}) isn't a song, but stays: {e}", t.name, t.id)),
                 }
             }
-            // the apps' ids and the app played in, for songs learned before they were kept (once each)
-            let filled = store.backfill_sources();
-            if filled > 0 {
-                engine::log(&format!("library: where {filled} song{} played found from History", if filled == 1 { "" } else { "s" }));
+            // the apps' ids and the app played in, for songs learned before they were kept (once each). Off the
+            // main thread: it reads every take (a third of a gigabyte of results with 900 takes), which held the
+            // window back at every launch. What it finds is only read when a song is next opened in its app.
+            {
+                let store = store.clone();
+                std::thread::spawn(move || {
+                    let filled = store.backfill_sources();
+                    if filled > 0 {
+                        engine::log(&format!("library: where {filled} song{} played found from History", if filled == 1 { "" } else { "s" }));
+                    }
+                });
             }
             listen::init(store.clone());
             // the demo song ("Try it now"), if this build has one: installed into the store when first played

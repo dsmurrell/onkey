@@ -177,7 +177,7 @@
       "again": "Speel het opnieuw af. De noten blijven een paar seconden gedimd (‘Gelijkzetten met het nummer…’) tot OnKey weet waar je bent. Dan schuiven ze naar je toe met de woorden erop, en wordt je toonhoogte live getekend.",
       "score": "Als het afloopt, krijg je een score, een rapport over elke noot en regel, en je opname om terug te luisteren met het nummer.",
       "learned": "Een nummer geldt als geleerd zodra OnKey ongeveer 70% ervan heeft gehoord. Als je heen en weer springt, wordt de rest geleerd de volgende keer dat je die delen afspeelt.",
-      "rest": "Zing je veel? Lees dan <link>comfortabel zingen</link>. Na ongeveer 35 minuten herinnert OnKey je eraan je stem te laten rusten.",
+      "rest": "Zing je veel? Lees dan <link>comfortabel zingen</link>. Na ongeveer 20 minuten herinnert OnKey je eraan je stem te laten rusten.",
       "next": "Volgende: <how>hoe OnKey werkt</how>, <scoring>hoe de score werkt</scoring>, of <troubleshooting>problemen oplossen</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Warm op en neem pauzes",
         "easy": "Begin met een paar makkelijke nummers, of neurie een minuut of twee zachtjes op en neer door je bereik.",
         "water": "Houd water bij de hand.",
-        "rest": "Na ongeveer 35 minuten zingen herinnert OnKey je eraan om te rusten (uit te zetten in <strong>Instellingen → Je stem</strong>).",
+        "rest": "Na ongeveer 20 minuten zingen herinnert OnKey je eraan om te rusten (uit te zetten in <strong>Instellingen → Je stem</strong>).",
         "gradually": "Bouw het geleidelijk op. Een paar uur op je eerste dag is veel meer dan de meeste stemmen gewend zijn."
       },
       "pain": {

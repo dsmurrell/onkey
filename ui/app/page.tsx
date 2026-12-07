@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Lane, { KEYS_W, NOW_AT } from "@/components/Lane";
 import Dancer, { useDancer } from "@/components/Dancer";
 import Cover, { SourceLinks } from "@/components/Cover";
@@ -20,7 +19,7 @@ import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import { FinishSong, PausedFinish, SingSwitches, Icon, ICONS, Lyrics, ScoreAndHint, SkipToSinging, SongClock, StatusChips, TakeToast, Transport, useTick } from "@/components/LiveBits";
 import { errorText } from "@/lib/dataSafety";
 import { appText, lineText, modelsError, youtubeSetting } from "@/lib/engineText";
-import { control, getLibrary, inApp, learnAnyway, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
+import { control, getLibrary, getSettings, getTakes, setSetting, inApp, learnAnyway, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
 import type { StartingView } from "@/lib/starting";
 import { typing } from "@/lib/keys";
 import { cardScore } from "@/lib/endCard";
@@ -31,16 +30,21 @@ import { useT, type Translator } from "@/lib/i18n";
 export default function Sing() {
   const t = useT();
   useEffect(() => { live.start(); }, []);
-  const { song: playing, connected, status, ended, takes, problem, score, line, learning, drowned, notSong, blind, endCard } = useSession();
+  const { song: playing, connected, status, ended, problem, score, line, learning, drowned, notSong, blind, endCard } = useSession();
   // listening mode, the song changed (or isn't named yet): the old one goes at once, the status line says what's happening
   const finding = !!line && line.kind !== "learning";
   // a song just started from the Library, History or a take: shown as starting in its app at once, until it plays
   // (never the song before: its lane, or its score once it ended), or why the app couldn't start it
   const start = useStarting(playing?.version ?? null, finding);
-  // listening paused: nothing is followed, so the page shows the pause (Waiting), not the song that was open, its
-  // lane or "Session finished"
+  // listening paused: nothing is followed, so the page shows the pause (Waiting), not the song that was open or
+  // its lane
   const paused = !!status.listening_paused;
-  const song = finding || start || paused ? null : playing;
+  // the end card (components/EndCard.tsx), when it shows
+  const card = endCard && !start && !paused ? endCard : null;
+  // a play that's over (it came to its end, was paused for a minute, stopped from the Library…) with no end card:
+  // the page as it is with no song (Waiting), not the song that was open
+  const over = ended && !card;
+  const song = finding || start || paused || over ? null : playing;
   // the app the song plays in (listening mode: the one heard; a Shazam match's id doesn't say)
   // the app it opens in when it was kept by its ISRC (as "Open in your music app" does), else its id's
   const [opensIn, setOpensIn] = useState<{ id: string; app: string } | null>(null);
@@ -143,7 +147,7 @@ export default function Sing() {
       </header>
 
       <main className="relative mx-4 min-h-0 flex-1 overflow-clip rounded-3xl border border-white/6 bg-ink-900 shadow-2xl shadow-black/40">
-        {!finding && !start && !paused && <Lane />}
+        {!finding && !start && !paused && !over && <Lane />}
         {!ended && !finding && !start && !paused && <Dancer />}
         {song && !ended && <SkipToSinging />}
         {song && !ended && <FinishSong />}
@@ -156,14 +160,13 @@ export default function Sing() {
             <MicMeter className="frost rounded-full px-3 py-1.5" />
           </div>
         )}
-        {!song && <Waiting start={start} connected={connected} line={line} player={status.player} youtube={!!status.youtube} listening={!!status.listening} paused={!!status.listening_paused} />}
+        {!song && <Waiting start={start} connected={connected} line={line} player={status.player} youtube={!!status.youtube} listening={!!status.listening} paused={!!status.listening_paused} over={over && !finding} />}
         {!setup && <Notices status={status} song={song} />}
         {!setup && song?.mode === "sing" && !ended && drowned && <SpeakerHint key={song.version} id={song.track.id} />}
         {!setup && notSong && <NotASong key={notSong.track_id} id={notSong.track_id} name={notSong.name} />}
         {/* a learned song sung to its end, the music app moved on: your score and what's next (the next song waits,
-            paused, or plays on under it). Else, with nothing playing, the session's takes */}
-        {endCard && !start && !paused && !setup ? <EndCard key={endCard.version} card={endCard} />
-          : ended && !finding && !start && !paused && <Ended takes={takes} />}
+            paused, or plays on under it); or a take you finished, its song playing on under it */}
+        {card && !setup && <EndCard key={card.version} card={card} />}
         {(problem === "permission" || status.audio === "denied") && !setup && <NeedsPermission app={status.player?.app ?? t("sing.permission.yourApp")} />}
       </main>
       {setup && <Setup onClose={() => setSetup(false)} />}
@@ -262,7 +265,9 @@ const pcSub = (k: Line["kind"]): k is typeof PC_SUB[number] => (PC_SUB as readon
 /** First run (nothing learned yet) and still no song after this long: suggest songs to try, whatever the line says. */
 const STARTERS_AFTER_MS = 45_000;
 
-function Waiting({ start, connected, line, player, youtube, listening, paused }: { start: StartingView | null; connected: boolean; line: Line | null; player: null | { state: string; name: string; artist: string }; youtube: boolean; listening: boolean; paused: boolean }) {
+function Waiting({ start, connected, line, player, youtube, listening, paused, over = false }: { start: StartingView | null; connected: boolean; line: Line | null; player: null | { state: string; name: string; artist: string }; youtube: boolean; listening: boolean; paused: boolean;
+    /** the play of the song that was open is over (finished, stopped), though its song may play on: no lane is coming for it */
+    over?: boolean }) {
   const t = useT();
   const [busy, setBusy] = useState(false);
   const win = useWindows();
@@ -270,6 +275,18 @@ function Waiting({ start, connected, line, player, youtube, listening, paused }:
   const said = line && line.kind !== "learning" ? line : null;
   // songs to try: while nothing plays, and on a first run when OnKey has heard no song for a while
   const [startersHidden, hideStarters] = useStartersHidden();
+  // the YouTube offer: for someone who hasn't settled on an app yet. Gone once "Not now" is pressed (Settings keeps
+  // the switch), or once three songs have been sung outside a browser (History's takes, not YouTube's)
+  const [ytOffer, setYtOffer] = useState<"show" | "hide" | null>(null);
+  useEffect(() => {
+    let on = true;
+    void Promise.all([getSettings().catch(() => null), getTakes().catch(() => [])]).then(([s, takes]) => {
+      if (!on) return;
+      const settled = Array.isArray(takes) && takes.filter(tk => !tk.track.id.startsWith("youtube:")).length >= 3;
+      setYtOffer(s?.hide_youtube_offer || settled ? "hide" : "show");
+    });
+    return () => { on = false; };
+  }, []);
   const [firstRun, setFirstRun] = useState(false);
   // the demo song ("Try it now"), while you have no songs of your own
   const [demo, setDemo] = useState(false);
@@ -281,9 +298,11 @@ function Waiting({ start, connected, line, player, youtube, listening, paused }:
     return () => { gone = true; clearTimeout(timer); };
   }, []);
   if (connected && paused) return <ListeningPaused />;
-  const idle = !said && player?.state !== "playing" && !start;
+  // (the rest of a song whose play is over isn't followed: as when nothing plays)
+  const playing = player?.state === "playing" && !over;
+  const idle = !said && !playing && !start;
   const starters = connected && startersHidden === false && (idle || (firstRun && waited && !start));
-  const title = !connected ? t("sing.waiting.title.starting") : start ? start.title : said ? (said.kind === "finding" || said.kind === "new_song" ? t("sing.waiting.title.gettingReady") : said.kind === "podcast" ? t("sing.waiting.title.notASong") : said.kind === "elsewhere" || said.kind === "stopped" ? lineText(t, said) : t("sing.waiting.title.stillListening")) : player?.state === "playing" ? t("sing.waiting.title.gettingReady")
+  const title = !connected ? t("sing.waiting.title.starting") : start ? start.title : said ? (said.kind === "finding" || said.kind === "new_song" ? t("sing.waiting.title.gettingReady") : said.kind === "podcast" ? t("sing.waiting.title.notASong") : said.kind === "elsewhere" || said.kind === "stopped" ? lineText(t, said) : t("sing.waiting.title.stillListening")) : playing ? t("sing.waiting.title.gettingReady")
     : t("sing.waiting.title.idle");
   const sub = !connected
     ? t("sing.waiting.sub.connecting", { os: win ? "pc" : "mac" })
@@ -291,8 +310,8 @@ function Waiting({ start, connected, line, player, youtube, listening, paused }:
       ? start.sub
     : said
       ? lineSub(t, said.kind, win ? pc : null)
-      : player?.state === "playing"
-        ? t("sing.waiting.sub.listeningTo", { name: player.name })
+      : playing
+        ? t("sing.waiting.sub.listeningTo", { name: player?.name ?? "" })
         : t("sing.waiting.sub.idle", { youtube: youtube ? "yes" : "no" });
   return (
     // my-auto, not place-items-center: when it's taller than the frame it scrolls from its top, never cut off there
@@ -325,14 +344,21 @@ function Waiting({ start, connected, line, player, youtube, listening, paused }:
       {connected && idle && startersHidden && (
         <button onClick={() => hideStarters(false)} className="mt-6 text-xs text-ink-500 transition hover:text-ink-200">{t("sing.waiting.songsToTry")}</button>
       )}
-      {/* the YouTube switch; when listening, only while it's off (songs in a browser aren't picked up until it's on) */}
-      {connected && (!listening || !youtube) && (
+      {/* the YouTube switch; when listening, only while it's off (songs in a browser aren't picked up until it's on).
+          Off, it's an offer only until you've settled on an app or said "Not now" (above); on, it stays to turn off */}
+      {connected && (!listening || !youtube) && (youtube || ytOffer === "show") && (
         <div className="mt-8 w-full max-w-sm rounded-xl border border-white/6 px-4 py-3 text-left text-xs text-ink-400 animate-rise">
           <div className="flex items-center justify-between gap-3">
             <span className="font-medium text-ink-200">{t.rich("sing.waiting.youtube.title", { badge: c => <span className="ml-1 rounded-full bg-white/6 px-1.5 py-px text-[10px] font-normal text-ink-300">{c}</span> })}</span>
-            <button disabled={busy} onClick={async () => { setBusy(true); await setYouTube(!youtube); setBusy(false); }}
-                    className="shrink-0 rounded-lg bg-white/6 px-2.5 py-1 text-ink-100 transition hover:bg-white/10 disabled:opacity-50">
-              {youtube ? t("sing.waiting.youtube.turnOff") : t("sing.waiting.youtube.turnOn")}</button>
+            <div className="flex shrink-0 items-center gap-1">
+              {!youtube && (
+                <button onClick={() => { setYtOffer("hide"); void setSetting("hide_youtube_offer", true); }}
+                        className="rounded-lg px-2 py-1 text-ink-400 transition hover:text-ink-100">{t("sing.waiting.notNow")}</button>
+              )}
+              <button disabled={busy} onClick={async () => { setBusy(true); await setYouTube(!youtube); setBusy(false); }}
+                      className="rounded-lg bg-white/6 px-2.5 py-1 text-ink-100 transition hover:bg-white/10 disabled:opacity-50">
+                {youtube ? t("sing.waiting.youtube.turnOff") : t("sing.waiting.youtube.turnOn")}</button>
+            </div>
           </div>
           {/* (Windows: followed through the browser's media session, nothing for Windows to ask) */}
           <p className="mt-1.5">{win
@@ -579,27 +605,6 @@ function Notice({ title, action, onClose, children }: { title: string; action?: 
   );
 }
 
-function Ended({ takes }: { takes: { name: string; artist: string; score: number | null; report: string | null }[] }) {
-  const t = useT();
-  return (
-    <div className="absolute inset-0 grid place-items-center bg-ink-950/90 p-6">
-      <div className="w-full max-w-md animate-rise text-center">
-        <h2 className="text-2xl font-semibold tracking-tight">{t("sing.ended.title")}</h2>
-        <p className="mt-1 text-ink-300">{takes.length ? t("sing.ended.howYouDid") : t("sing.ended.noTakes")}</p>
-        <div className="mt-6 space-y-2 text-left">
-          {takes.map((tk, i) => (
-            <Link key={i} href={tk.report ? `/take?id=${encodeURIComponent(tk.report)}` : "/history"}
-                  className="glass flex items-center justify-between rounded-2xl px-4 py-3 transition hover:border-accent-400/40">
-              <div className="min-w-0"><div className="truncate font-medium">{tk.name}</div><div className="truncate text-sm text-ink-400">{tk.artist}</div></div>
-              <div className="tabular text-2xl font-bold">{tk.score ?? "–"}</div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const kbd = (c: React.ReactNode) => <Kbd>{c}</Kbd>;
 const b = (c: React.ReactNode) => <b>{c}</b>;
 function Kbd({ children }: { children: React.ReactNode }) {
@@ -668,7 +673,7 @@ function Mini({ onExpand }: { onExpand: () => void }) {
               ) : song ? <Lyrics compact /> : <p className="text-sm text-ink-400">{t("sing.mini.playASong")}</p>}
             </div>
             <div className="pointer-events-none text-right">
-              <div className="tabular text-xl font-bold leading-none">{sung?.state === "done" ? sung.score ?? "–" : song?.mode === "learn" ? "–" : score ?? "–"}</div>
+              <div className={`tabular text-xl font-bold leading-none ${sung?.state === "done" && sung.doubt ? "text-ink-400" : ""}`}>{sung?.state === "done" ? sung.score ?? "–" : song?.mode === "learn" ? "–" : score ?? "–"}</div>
               <div className="text-[9px] uppercase tracking-wider text-ink-500">{t("sing.mini.score")}</div>
             </div>
           </div>

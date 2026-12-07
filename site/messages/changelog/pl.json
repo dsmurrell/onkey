@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-5": {
+      "note": "„Zakończ teraz” od razu pokazuje Twój wynik, podejścia, w których może to nie Ty, są odkładane na bok, a do tego wiele poprawek po pełnym przeglądzie aplikacji."
+    },
     "0-3-4": {
       "note": "Gdy zaśpiewasz piosenkę do końca, OnKey wstrzymuje następną i pokazuje Twój wynik oraz co zaśpiewać dalej. Biblioteka pokazuje, których piosenek OnKey właśnie się uczy."
     },
@@ -39,6 +42,61 @@
     }
   },
   "entries": {
+    "finish-now-shows-your-score-at-once": {
+      "title": "„Zakończ teraz” pokazuje już wynik od razu",
+      "summary": "Naciśnięcie „Zakończ teraz” w nauczonej piosence pokazywało dotąd starą listę „Sesja zakończona”, a karta „Co dalej?” pojawiała się tylko wtedy, gdy piosenka dograła do końca. Teraz karta pojawia się od razu.",
+      "p1": "„Zakończ teraz” w nauczonej piosence, którą śpiewasz: karta „Co dalej?” otwiera się od razu z Twoim wynikiem, nad piosenką, która gra dalej",
+      "p2": "„Zaśpiewaj jeszcze raz” zaczyna piosenkę od początku na miejscu, jeśli Twoja aplikacja muzyczna nadal jest na tej piosence",
+      "p3": "Starego ekranu „Sesja zakończona” już nie ma: teraz jest jeden ekran końcowy"
+    },
+    "maybe-not-you": {
+      "title": "Może to nie Ty",
+      "summary": "Piosenka zostawiona włączona, gdy ludzie rozmawiają, mogła dostać wynik, jakby to był Twój śpiew, a ten wynik mógł stać się Twoim najlepszym. OnKey odkłada teraz takie podejścia na bok.",
+      "p1": "Podejście, co do którego OnKey nie ma pewności, że to Ty, zostaje zachowane i oznaczone „Może to nie Ty” w Historii, na podejściu i na karcie końcowej",
+      "p2": "Nie liczy się do Twojego najlepszego wyniku, skali głosu ani do opcji „Wygaszaj podpowiedzi” i nigdy nie jest nazywane nowym rekordem",
+      "p3": "„To ja” sprawia, że od tej chwili się liczy. „Usuń” usuwa je, ale najpierw pyta"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Karta końcowa już Cię nie przenosi",
+      "summary": "Gdy śpiewana przez Ciebie piosenka kończyła się podczas przeglądania Biblioteki, Historii lub Ustawień, okno przeskakiwało na stronę Śpiewaj, żeby pokazać kartę „Co dalej?”.",
+      "p1": "Zostajesz tam, gdzie jesteś: mały pasek na dole pokazuje Twój wynik i piosenkę, z przyciskiem „Co dalej?”, który otwiera kartę",
+      "p2": "× na pasku zamyka kartę"
+    },
+    "live-score-then-your-score": {
+      "title": "Wynik na żywo, potem Twój wynik",
+      "summary": "Liczba w prawym górnym rogu podczas śpiewania to szacunek, a wynik, który dostajesz potem, może być inny. Teraz jest napisane, na który z nich patrzysz.",
+      "p1": "Podczas śpiewania ma etykietę „Wynik na żywo”",
+      "p2": "Gdy odtworzenie zostanie ocenione, pokazuje wynik właśnie tego odtworzenia"
+    },
+    "a-steadier-tuner": {
+      "title": "Stabilniejszy Stroik",
+      "summary": "Nazwa dźwięku w Stroiku potrafiła migać między dwiema nazwami albo na chwilę przeskoczyć o oktawę.",
+      "p1": "W pobliżu połowy drogi między dwoma dźwiękami nazwa zostaje przy tym, który pokazywała",
+      "p2": "Chwila odczytana o oktawę obok nie zmienia już pokazywanej oktawy"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "„Sprawdź uaktualnienia” w menu",
+      "summary": "Sprawdzanie, czy jest nowa wersja, było tylko w Ustawieniach, a tamtejszy przycisk „Sprawdź teraz” potrafił nic nie robić.",
+      "p1": "Menu OnKey → „Sprawdź uaktualnienia…” uruchamia sprawdzanie i pokazuje wynik w Ustawieniach",
+      "p2": "„Sprawdź teraz” w Ustawieniach znowu działa"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Okno OnKey otwiera się szybciej: przy starcie nie czeka już na całą bibliotekę",
+      "p2": "Przypomnienie o odpoczynku dla głosu pojawia się po około 20 minutach śpiewania i nie liczy już jako śpiewania piosenek, których OnKey dopiero się uczy",
+      "p3": "Słuchawki podłączone w środku piosenki wyłączają usuwanie echa, tak jak na początku",
+      "p4": "Wybudzenie Maca, gdy piosenka jest wstrzymana, nie opóźnia już reszty podejścia",
+      "p5": "Linijka tekstu z zabłąkanym nawiasem zamykającym nie gubi już słów, które są po nim",
+      "p6": "Twoja linia na wykresie podejścia jest rysowana także przez przerwy, w których śpiewająca osoba odpoczywa",
+      "p7": "Karta w Bibliotece liczy też podejścia zapisane pod drugim identyfikatorem piosenki, więc jej odtworzenia i najlepszy wynik są kompletne",
+      "p8": "Okna dialogowe przejmują klawiaturę: Tab zostaje w środku, a po zamknięciu fokus wraca tam, gdzie był",
+      "p9": "Tekst wpisany w „Wyślij opinię” lub „Zgłoś problem” zostaje, jeśli okno zamknie przypadkowe kliknięcie",
+      "p10": "Konfiguracja wraca do swojego kroku po „Zakończ i otwórz ponownie” i sama się zamyka, gdy tylko zagra muzyka",
+      "p11": "Tekst piosenki zajmuje więcej szerokości okna, a klawisz nuty do zaśpiewania stoi w miejscu i delikatnie świeci na zielono, gdy w nią trafiasz",
+      "p12": "Linijka „o 4 więcej niż poprzednie 10” w Historii jest pokazywana w Twoim języku",
+      "p13": "Karta YouTube na stronie Śpiewaj jest dla nowych osób: znika po „Nie teraz” albo po trzech piosenkach zaśpiewanych gdzie indziej"
+    },
     "what-to-sing-next": {
       "title": "Co zaśpiewać dalej",
       "summary": "Do tej pory, gdy piosenka się kończyła, aplikacja muzyczna od razu przechodziła do następnej i to ją śpiewało się dalej. Teraz, gdy nauczona piosenka, którą śpiewasz, dogra do końca, OnKey wstrzymuje następną na początku, a strona Śpiewaj pokazuje Twój wynik i co dalej.",

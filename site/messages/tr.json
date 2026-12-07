@@ -177,7 +177,7 @@
       "again": "Tekrar çalın. OnKey nerede olduğunuzu anlayana kadar notalar birkaç saniye soluk kalır (“Şarkıyla hizalanıyor…”). Sonra üzerlerinde sözlerle size doğru kayar ve sesiniz anlık olarak çizilir.",
       "score": "Şarkı bitince bir puan, her nota ve satır için bir rapor, bir de şarkıyla birlikte dinleyebileceğiniz kaydınızı alırsınız.",
       "learned": "OnKey bir şarkının yaklaşık %70’ini duyduğunda şarkı öğrenilmiş sayılır. İleri geri atlarsanız kalanı o bölümleri bir sonraki çalmanızda öğrenilir.",
-      "rest": "Çok mu söylüyorsunuz? <link>Rahat şarkı söylemek</link> yazısına göz atın. Yaklaşık 35 dakika sonra OnKey sesinizi dinlendirmenizi hatırlatır.",
+      "rest": "Çok mu söylüyorsunuz? <link>Rahat şarkı söylemek</link> yazısına göz atın. Yaklaşık 20 dakika sonra OnKey sesinizi dinlendirmenizi hatırlatır.",
       "next": "Sonraki: <how>OnKey nasıl çalışır</how>, <scoring>puan nasıl hesaplanır</scoring> veya <troubleshooting>sorun giderme</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Isının ve ara verin",
         "easy": "Birkaç kolay şarkıyla başlayın ya da bir iki dakika aralığınızda yavaşça aşağı yukarı mırıldanın.",
         "water": "Yanınızda su bulundurun.",
-        "rest": "Yaklaşık 35 dakika söyledikten sonra OnKey dinlenmenizi hatırlatır (<strong>Ayarlar → Sesiniz</strong> altından kapatabilirsiniz).",
+        "rest": "Yaklaşık 20 dakika söyledikten sonra OnKey dinlenmenizi hatırlatır (<strong>Ayarlar → Sesiniz</strong> altından kapatabilirsiniz).",
         "gradually": "Yavaş yavaş artırın. İlk gününüzde birkaç saat, çoğu sesin alışık olduğundan çok daha fazlasıdır."
       },
       "pain": {

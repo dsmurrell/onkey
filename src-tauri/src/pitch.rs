@@ -99,7 +99,73 @@ fn coreml_cache(model: &std::path::Path) -> Option<std::path::PathBuf> {
     let dir = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"))
         .join(format!("{}-{}-{modified}", model.file_name()?.to_string_lossy(), meta.len()));
     std::fs::create_dir_all(&dir).ok()?;
+    let _ = std::fs::write(used_mark(&dir), b"");
+    let (n, bytes) = prune_coreml(&base, &dir, std::time::SystemTime::now());
+    if n > 0 {
+        crate::engine::log(&format!("Core ML cache: {n} compiled model{} no build has used for two weeks removed ({:.0} MB)", if n == 1 { "" } else { "s" }, bytes as f64 / 1e6));
+    }
     Some(dir)
+}
+
+/// A compiled model no build has loaded for this long is removed. Every build of the app has its own entries (a
+/// bundled model's date is the build's), and nothing else ever removed them: about 270 MB more for each update
+/// installed, for good (5 GB on the Mac OnKey is developed on, 6 Dec 2026). Not "every entry but this build's":
+/// two copies of OnKey in use on one Mac (a release and a build from source) would compile the models afresh at
+/// every switch.
+const COREML_KEEP: std::time::Duration = std::time::Duration::from_secs(14 * 24 * 3600);
+
+/// The file beside a cache entry whose date is when the entry was last loaded.
+fn used_mark(entry: &std::path::Path) -> std::path::PathBuf {
+    let mut name = entry.file_name().unwrap_or_default().to_os_string();
+    name.push(".used");
+    entry.with_file_name(name)
+}
+
+fn dir_bytes(dir: &std::path::Path) -> u64 {
+    std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| match e.file_type() {
+        Ok(t) if t.is_dir() => dir_bytes(&e.path()),
+        _ => e.metadata().map_or(0, |m| m.len()),
+    }).sum()
+}
+
+/// Removes from the cache under `base` every entry but `keep` not loaded for `COREML_KEEP` (by its mark's date;
+/// an entry with no mark yet is given one now, and so two weeks), and the folders of older cache layouts whole. How many
+/// entries went, and their bytes. Only ever touches folders named as this cache names them.
+fn prune_coreml(base: &std::path::Path, keep: &std::path::Path, now: std::time::SystemTime) -> (usize, u64) {
+    let (mut n, mut bytes) = (0, 0);
+    let mut remove = |dir: &std::path::Path| {
+        let size = dir_bytes(dir);
+        if std::fs::remove_dir_all(dir).is_ok() {
+            let _ = std::fs::remove_file(used_mark(dir));
+            n += 1;
+            bytes += size;
+        }
+    };
+    for e in std::fs::read_dir(base).into_iter().flatten().flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        let old_layout = name.strip_prefix("onkey-coreml-").and_then(|v| v.parse::<u32>().ok()).is_some_and(|v| v < COREML_CACHE_VERSION);
+        if old_layout && e.file_type().is_ok_and(|t| t.is_dir()) {
+            remove(&e.path());
+        }
+    }
+    let current = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"));
+    for e in std::fs::read_dir(&current).into_iter().flatten().flatten() {
+        let dir = e.path();
+        if dir == keep || !e.file_type().is_ok_and(|t| t.is_dir()) || !e.file_name().to_string_lossy().contains(".onnx-") {
+            continue;
+        }
+        // one with no mark yet (made before marks, or by a release that doesn't write them) is marked as used
+        // now: it has the two weeks from here, not from the day it was compiled
+        let mark = used_mark(&dir);
+        let Ok(used) = std::fs::metadata(&mark).and_then(|m| m.modified()) else {
+            let _ = std::fs::write(&mark, b"");
+            continue;
+        };
+        if now.duration_since(used).is_ok_and(|d| d >= COREML_KEEP) {
+            remove(&dir);
+        }
+    }
+    (n, bytes)
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -334,6 +400,46 @@ mod tests {
 
     fn sine(hz: f32, amp: f32) -> Vec<f32> {
         (0..WIN).map(|i| amp * (2.0 * std::f32::consts::PI * hz * i as f32 / SR as f32).sin()).collect()
+    }
+
+    /// Each build's compiled models were kept for good. Now one that no build has loaded for two weeks goes, the
+    /// one in use never does, and nothing that isn't a cache entry is touched.
+    #[test]
+    fn compiled_models_unused_for_two_weeks_are_removed() {
+        use std::time::{Duration, SystemTime};
+        let base = std::env::temp_dir().join(format!("onkey-coremlprune-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let cur = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"));
+        let entry = |name: &str, marked: bool| {
+            let d = cur.join(name);
+            std::fs::create_dir_all(d.join("piece")).unwrap();
+            std::fs::write(d.join("piece/model.bin"), [0u8; 1000]).unwrap();
+            if marked {
+                std::fs::write(used_mark(&d), b"").unwrap();
+            }
+            d
+        };
+        let mine = entry("crepe-full-b32.onnx-88991852-1796476196", true);
+        let other = entry("crepe-full-b32.onnx-88991852-1792411922", true);
+        let unmarked = entry("UVR_MDXNET_KARA_2.onnx-52786726-1792411922", false);
+        let stranger = cur.join("notes");
+        std::fs::create_dir_all(&stranger).unwrap();
+        let old_layout = base.join("onkey-coreml-1");
+        std::fs::create_dir_all(old_layout.join("x")).unwrap();
+        let beside = base.join("songs");
+        std::fs::create_dir_all(&beside).unwrap();
+
+        let now = SystemTime::now();
+        // used a day ago: all kept (but an older layout's folder goes at once)
+        assert_eq!(prune_coreml(&base, &mine, now + Duration::from_secs(24 * 3600)).0, 1);
+        assert!(!old_layout.exists() && other.exists() && unmarked.exists());
+        // two weeks on: the two not in use go, with their marks; this build's stays however old
+        let (n, bytes) = prune_coreml(&base, &mine, now + COREML_KEEP + Duration::from_secs(60));
+        assert_eq!((n, bytes), (2, 2000));
+        assert!(mine.exists() && used_mark(&mine).exists());
+        assert!(!other.exists() && !used_mark(&other).exists() && !unmarked.exists());
+        assert!(stranger.exists() && beside.exists(), "only cache entries are ever removed");
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

@@ -148,7 +148,7 @@
       "title": "Suara Anda",
       "breaks": {
         "title": "Ingatkan saya untuk mengistirahatkan suara",
-        "sub": "Pengingat halus untuk beristirahat setelah sekitar 35 menit bernyanyi.",
+        "sub": "Pengingat halus untuk beristirahat setelah sekitar 20 menit bernyanyi.",
         "more": "Jeda 20 menit tanpa bernyanyi memulai hitungan dari awal lagi."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Tutup",
       "never": "Jangan tampilkan lagi"
     },
-    "ended": {
-      "title": "Sesi selesai",
-      "howYouDid": "Ini hasil Anda.",
-      "noTakes": "Kali ini tidak ada take yang cukup panjang untuk dinilai."
-    },
     "permission": {
       "yourApp": "aplikasi musik Anda",
       "title": "OnKey belum dapat mendengar {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Skor",
+      "live": "Skor langsung",
+      "liveTitle": "Perkiraan selama kamu bernyanyi. Skormu dihitung sesaat setelah lagu selesai, lalu muncul di sini.",
       "afterSong": "setelah lagu selesai",
       "onPitch": "✓ Pas di nada",
       "higher": "▲ Naikkan nada",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Semua take",
     "notFound": "Take ini tidak ditemukan.",
+    "doubt": {
+      "note": "Tidak dihitung ke skor terbaik Anda sampai Anda mengatakan itu Anda.",
+      "mine": "Itu saya",
+      "mineFailed": "Tidak dapat disimpan.",
+      "remove": "Hapus"
+    },
     "header": {
       "singAgainBlocked": "Dapat dinyanyikan setelah dipelajari",
       "singAgain": "Nyanyikan lagi",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Putaran pertama",
-    "blind": "Tanpa not"
+    "blind": "Tanpa not",
+    "maybeNotYou": "Mungkin bukan Anda",
+    "talk": "OnKey juga mendengar suara di antara baris penyanyi, seperti percakapan.",
+    "speaker": "Sebagian besar yang didengar OnKey cocok dengan penyanyi lagu itu sendiri dari speaker Anda."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Take",
       "average": "Rata-rata, 10 terakhir",
+      "averageUp": "naik {change} dari 10 sebelumnya",
+      "averageDown": "turun {change} dari 10 sebelumnya",
+      "averageSame": "sama dengan 10 sebelumnya",
       "best": "Terbaik",
       "songs": "Lagu dinyanyikan"
     },
@@ -1356,6 +1365,7 @@
       "search": "Tidak ada lagu yang cocok dengan “{q}”.",
       "favourites": "Ketuk ♥ pada sebuah lagu untuk menyimpannya di sini.",
       "filters": "Tidak ada lagu yang cocok dengan filter ini.",
+      "onlyDoubted": "Belum ada lagu: OnKey belum yakin take-mu sejauh ini benar-benar kamu.",
       "clear": "Bersihkan"
     },
     "col": {

@@ -177,7 +177,7 @@
       "again": "Relancez-la. Les notes restent estompées (« Synchronisation avec la chanson… ») pendant quelques secondes, jusqu’à ce qu’OnKey sache où vous en êtes. Puis elles défilent vers vous avec les mots dessus, et votre voix est dessinée en direct.",
       "score": "À la fin, vous obtenez un score, un rapport sur chaque note et chaque ligne, et votre enregistrement à réécouter avec la chanson.",
       "learned": "Une chanson compte comme apprise une fois qu’OnKey en a entendu environ 70 %. Si vous sautez des passages, le reste est appris la prochaine fois que vous les jouez.",
-      "rest": "Vous chantez beaucoup ? Jetez un œil à <link>chanter sans se fatiguer</link>. Après environ 35 minutes, OnKey vous rappelle de reposer votre voix.",
+      "rest": "Vous chantez beaucoup ? Jetez un œil à <link>chanter sans se fatiguer</link>. Après environ 20 minutes, OnKey vous rappelle de reposer votre voix.",
       "next": "Ensuite : <how>comment OnKey fonctionne</how>, <scoring>comment le score est calculé</scoring>, ou <troubleshooting>la résolution des problèmes</troubleshooting>."
     }
   },
@@ -768,7 +768,7 @@
         "title": "Échauffez-vous et faites des pauses",
         "easy": "Commencez par quelques chansons faciles, ou fredonnez doucement de bas en haut de votre tessiture pendant une minute ou deux.",
         "water": "Gardez de l’eau à portée de main.",
-        "rest": "Après environ 35 minutes de chant, OnKey vous rappelle de vous reposer (vous pouvez le désactiver dans <strong>Réglages → Votre voix</strong>).",
+        "rest": "Après environ 20 minutes de chant, OnKey vous rappelle de vous reposer (vous pouvez le désactiver dans <strong>Réglages → Votre voix</strong>).",
         "gradually": "Allez-y progressivement. Quelques heures le premier jour, c’est bien plus que ce à quoi la plupart des voix sont habituées."
       },
       "pain": {

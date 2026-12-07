@@ -34,7 +34,11 @@ pub fn relaunch() {}
 pub fn report_destination(app: &tauri::AppHandle) -> Option<PathBuf> {
     use tauri::Manager;
     let name = format!("OnKey-report-{}.zip", crate::store::format_time(std::time::SystemTime::now(), "%Y-%m-%d-%H%M%S"));
-    Some(app.path().desktop_dir().ok()?.join(name))
+    // (a Desktop that isn't there, redirected to a OneDrive or a share since unlinked: the home folder, as on
+    // Linux. With neither, None read as a cancelled dialog and the tester had no report)
+    let dir = app.path().desktop_dir().ok().filter(|d| d.is_dir())
+        .or_else(|| Some(PathBuf::from(super::shell::home())).filter(|h| h.is_dir()))?;
+    Some(dir.join(name))
 }
 
 /// A report was saved to the Desktop with no dialog: shown selected in File Explorer, ready to attach.

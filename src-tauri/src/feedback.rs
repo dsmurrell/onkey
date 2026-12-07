@@ -14,9 +14,6 @@ pub const URL: &str = "https://feedback.singonkey.app/";
 /// The take page asks after this many sung takes, once each.
 pub const ASK_AT: [usize; 2] = [3, 20];
 
-/// A take counts as sung with a tenth of the singer's part sung (as share.rs counts it).
-const SUNG: f64 = 0.1;
-
 /// Only a take sung in the last hour is asked about, not one opened later from History.
 const FRESH_S: u64 = 3600;
 
@@ -45,7 +42,7 @@ pub fn ask(store: &crate::store::Store, id: &str) -> Option<usize> {
         return None;
     }
     let all = store.takes();
-    let sung = |t: &Value| t["coverage"].as_f64().unwrap_or(0.0) >= SUNG;
+    let sung = |t: &Value| crate::store::counts(t);
     all.iter().find(|t| t["id"] == id).filter(|t| sung(t))?;
     stage(all.iter().filter(|t| sung(t)).count(), &asked_stages(&store.root))
 }

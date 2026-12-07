@@ -2,6 +2,7 @@
   "menu": {
     "app": {
       "about": "OnKey에 관하여",
+      "checkForUpdates": "업데이트 확인…",
       "services": "서비스",
       "pauseListening": "듣기 일시정지",
       "resumeListening": "듣기 다시 시작",

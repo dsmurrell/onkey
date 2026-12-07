@@ -105,11 +105,12 @@ const SHORTCUTS: [string[], "pause" | "playPause" | "restart" | "previous" | "ne
 ];
 function Shortcuts() {
   const t = useT();
+  const win = useWindows();     // (⌘⇧P is the Mac's app menu's: Windows and Linux have no such key)
   return (
     <>
       <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.shortcuts.title")}</h2>
       <section className="glass overflow-hidden rounded-3xl px-5 py-2">
-        {SHORTCUTS.map(([keys, what]) => (
+        {SHORTCUTS.filter(([, what]) => !(win && what === "pause")).map(([keys, what]) => (
           <div key={what} className="flex items-center justify-between gap-6 py-2 text-sm text-ink-100">
             <span>{t(`settings.shortcuts.${what}`)}</span>
             <span className="shrink-0">{keys.map(k => (
@@ -128,12 +129,22 @@ function Updates() {
   const [u, setU] = useUpdate();
   const [busy, setBusy] = useState(false);
   const win = useWindows();
+  // the menu's "Check for Updates…" lands here (components/GoHome.tsx): from another page by the #updates in the
+  // address, on this page by the event
+  const shown = !!u;
+  useEffect(() => {
+    if (!shown) return;
+    const show = () => document.getElementById("updates")?.scrollIntoView({ block: "center" });
+    if (location.hash === "#updates") show();
+    window.addEventListener("onkey-show-updates", show);
+    return () => window.removeEventListener("onkey-show-updates", show);
+  }, [shown]);
   if (!u) return null;
   const check = async () => { setBusy(true); try { setU(await checkForUpdate()); } finally { setBusy(false); } };
   const line = updateLine(t, u, win);
   return (
     <>
-      <div className="flex items-start justify-between gap-6 border-b border-white/6 px-5 py-4">
+      <div id="updates" className="flex items-start justify-between gap-6 border-b border-white/6 px-5 py-4">
         <div className="min-w-0">
           <div className="text-sm font-medium text-ink-100">{t("settings.updates.version", { version: String(u.version) })}</div>
           {line && <p className="mt-1 text-xs text-ink-400">{line}</p>}
@@ -373,8 +384,9 @@ export default function SettingsPage() {
                    more={t("settings.voice.fadeGuide.more")}
                    extra={<SeeHow><FadeGuideDemo /></SeeHow>} />
             </section>
-            <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.performance.title")}</h2>
-            <section className="glass overflow-hidden rounded-3xl">
+            {/* (neither row on a Windows or Linux PC with little memory: no empty section) */}
+            {!(win && s.small_mac) && <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.performance.title")}</h2>}
+            <section className={win && s.small_mac ? "hidden" : "glass overflow-hidden rounded-3xl"}>
               {/* (not on Windows: the engine doesn't see the battery there yet) */}
               {!win && <Row id="set-battery-30" title={t("settings.performance.battery.title")} on={s.battery_30fps !== false} onChange={on => change("battery_30fps", on)}
                    sub={t("settings.performance.battery.sub")}

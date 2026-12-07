@@ -148,7 +148,7 @@
       "title": "Giọng của bạn",
       "breaks": {
         "title": "Nhắc tôi nghỉ giọng",
-        "sub": "Một lời nhắc nhẹ để nghỉ sau khoảng 35 phút hát.",
+        "sub": "Một lời nhắc nhẹ để nghỉ sau khoảng 20 phút hát.",
         "more": "Ngừng hát 20 phút thì đếm lại từ đầu."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Bỏ qua",
       "never": "Không hiện lại"
     },
-    "ended": {
-      "title": "Phiên hát đã kết thúc",
-      "howYouDid": "Đây là kết quả của bạn.",
-      "noTakes": "Lần này không có lượt hát nào đủ dài để chấm điểm."
-    },
     "permission": {
       "yourApp": "ứng dụng nhạc của bạn",
       "title": "OnKey chưa nghe được {app}",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Điểm",
+      "live": "Điểm trực tiếp",
+      "liveTitle": "Ước tính trong lúc bạn hát. Điểm của bạn được tính ngay sau khi bài kết thúc và hiện ở đây.",
       "afterSong": "sau khi bài kết thúc",
       "onPitch": "✓ Đúng cao độ",
       "higher": "▲ Hát cao lên",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Tất cả lượt hát",
     "notFound": "Không tìm thấy lượt hát này.",
+    "doubt": {
+      "note": "Không tính vào điểm cao nhất của bạn cho đến khi bạn xác nhận đó là bạn.",
+      "mine": "Đó là tôi",
+      "mineFailed": "Không lưu được.",
+      "remove": "Xóa"
+    },
     "header": {
       "singAgainBlocked": "Có thể hát khi đã học xong",
       "singAgain": "Hát lại",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Lần phát đầu",
-    "blind": "Không gợi ý"
+    "blind": "Không gợi ý",
+    "maybeNotYou": "Có thể không phải bạn",
+    "talk": "OnKey cũng nghe thấy một giọng giữa các câu của ca sĩ, như đang nói chuyện.",
+    "speaker": "Phần lớn những gì OnKey nghe được khớp với giọng ca sĩ của chính bài hát phát từ loa của bạn."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Lượt hát",
       "average": "Trung bình 10 lượt gần nhất",
+      "averageUp": "tăng {change} so với 10 lượt trước đó",
+      "averageDown": "giảm {change} so với 10 lượt trước đó",
+      "averageSame": "bằng 10 lượt trước đó",
       "best": "Cao nhất",
       "songs": "Bài đã hát"
     },
@@ -1356,6 +1365,7 @@
       "search": "Không có bài nào khớp “{q}”.",
       "favourites": "Chạm ♥ trên một bài để giữ ở đây.",
       "filters": "Không có bài nào khớp các bộ lọc này.",
+      "onlyDoubted": "Chưa có bài nào: OnKey chưa chắc các lượt hát đến giờ là của bạn.",
       "clear": "Xóa"
     },
     "col": {

@@ -148,7 +148,7 @@
       "title": "Je stem",
       "breaks": {
         "title": "Herinner me eraan mijn stem te laten rusten",
-        "sub": "Een rustige herinnering om pauze te nemen na ongeveer 35 minuten zingen.",
+        "sub": "Een rustige herinnering om pauze te nemen na ongeveer 20 minuten zingen.",
         "more": "Na 20 minuten niet zingen begint de teller opnieuw."
       },
       "fadeGuide": {
@@ -461,11 +461,6 @@
       "dismiss": "Sluit",
       "never": "Toon niet meer"
     },
-    "ended": {
-      "title": "Sessie afgelopen",
-      "howYouDid": "Zo ging het.",
-      "noTakes": "Deze keer geen takes die lang genoeg waren om te scoren."
-    },
     "permission": {
       "yourApp": "je muziekapp",
       "title": "OnKey hoort {app} nog niet",
@@ -493,6 +488,8 @@
     },
     "score": {
       "label": "Score",
+      "live": "Live score",
+      "liveTitle": "Een schatting terwijl je zingt. Je score wordt kort na het einde van het nummer berekend en verschijnt hier.",
       "afterSong": "na het nummer",
       "onPitch": "✓ Zuiver",
       "higher": "▲ Zing hoger",
@@ -588,6 +585,12 @@
   "take": {
     "allTakes": "← Alle takes",
     "notFound": "Deze take is niet gevonden.",
+    "doubt": {
+      "note": "Telt niet mee voor je beste tot je zegt dat jij het was.",
+      "mine": "Dat was ik",
+      "mineFailed": "Kon het niet bewaren.",
+      "remove": "Verwijder"
+    },
     "header": {
       "singAgainBlocked": "Je kunt het zingen zodra het geleerd is",
       "singAgain": "Zing het opnieuw",
@@ -735,7 +738,10 @@
   },
   "takeTags": {
     "firstPlay": "Eerste keer",
-    "blind": "Blind"
+    "blind": "Blind",
+    "maybeNotYou": "Misschien niet jij",
+    "talk": "OnKey hoorde ook een stem tussen de regels van de zangpartij, zoals praten.",
+    "speaker": "Het meeste van wat OnKey hoorde, kwam overeen met de zang van het nummer zelf, uit je speakers."
   },
   "timingCheck": {
     "macOs": "macOS",
@@ -1324,6 +1330,9 @@
     "stat": {
       "takes": "Takes",
       "average": "Gemiddelde, laatste 10",
+      "averageUp": "{change} hoger dan de 10 daarvoor",
+      "averageDown": "{change} lager dan de 10 daarvoor",
+      "averageSame": "gelijk aan de 10 daarvoor",
       "best": "Beste",
       "songs": "Nummers gezongen"
     },
@@ -1356,6 +1365,7 @@
       "search": "Geen nummers gevonden voor ‘{q}’.",
       "favourites": "Tik op ♥ bij een nummer om het hier te bewaren.",
       "filters": "Geen nummers passen bij deze filters.",
+      "onlyDoubted": "Nog geen nummers: OnKey weet niet zeker of je takes tot nu toe van jou waren.",
       "clear": "Wis"
     },
     "col": {

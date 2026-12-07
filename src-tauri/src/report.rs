@@ -278,7 +278,7 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
     let mut all_logs = String::new();
     for p in &logs {
         let Ok(text) = std::fs::read_to_string(p) else { continue };
-        let text = if text.len() > 8 << 20 { text[text.len() - (8 << 20)..].to_string() } else { text };
+        let text = log_tail(&text, 8 << 20).to_string();
         let mut out = String::with_capacity(text.len());
         for line in text.lines() {
             match r.line(line) {
@@ -423,9 +423,33 @@ fn dos_time() -> (u16, u16) {
     ((h << 11) | (mi << 5) | (s / 2), ((y.saturating_sub(1980)) << 9) | (mo << 5) | d)
 }
 
+/// The last `max` bytes of a log or so, from the start of a line. (Cut at the byte itself, a cut inside an
+/// accented or CJK letter of a song's title panicked, and Report a problem never answered.)
+fn log_tail(text: &str, max: usize) -> &str {
+    if text.len() <= max {
+        return text;
+    }
+    let from = text.len() - max;
+    match text.as_bytes()[from..].iter().position(|b| *b == b'\n') {
+        Some(i) => &text[from + i + 1..],
+        None => "",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_long_log_is_cut_at_a_line_never_inside_a_letter() {
+        let log = "12:00 Beyoncé: Halo\n12:01 東京事変: 群青日和\n12:02 done\n";
+        assert_eq!(log_tail(log, 1000), log, "short enough: whole");
+        for max in 1..log.len() {
+            let t = log_tail(log, max);     // (any of these cuts inside é or a kanji panicked before)
+            assert!(t.len() <= max && log.ends_with(t) && (t.is_empty() || log[..log.len() - t.len()].ends_with('\n')), "{max}: {t:?}");
+        }
+        assert_eq!(log_tail(log, 12), "12:02 done\n");
+    }
 
     const LYRICS: [&str; 4] = ["Where is the moon tonight my darling", "Under the silver bridge we wander slowly",
                                "Paper lanterns drifting down the river", "Short line"];

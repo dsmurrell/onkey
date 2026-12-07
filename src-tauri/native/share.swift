@@ -226,7 +226,8 @@ private func writeVideo(_ spec: Spec, icon: CGImage?, to url: URL) -> Int32 {
     writer.startSession(atSourceTime: .zero)
     let frames = Int(spec.seconds * Double(FPS))
     for k in 0..<frames {
-        while !input.isReadyForMoreMediaData { usleep(1000) }
+        // (a writer that failed is never ready again: this waited for ever)
+        while !input.isReadyForMoreMediaData { if writer.status != .writing { return -7 }; usleep(1000) }
         guard let pool = adaptor.pixelBufferPool else { return -5 }
         var pb: CVPixelBuffer?
         CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb)

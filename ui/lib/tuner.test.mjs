@@ -91,3 +91,13 @@ test("singing a pattern: each note held in turn, a skipped one counted as missed
   assert.equal(q.hit, 2);
   assert.equal(q.push(64), false);
 });
+
+test("a voice near the half-way point between two notes keeps the name it has, so it doesn't flash", async () => {
+  const { reading } = await import("./tuner.ts");
+  assert.equal(reading(61.55, 61).note, 61);
+  assert.equal(reading(61.45, 62).note, 62);
+  assert.equal(reading(61.75, 61).note, 62);
+  assert.equal(reading(61.55).note, 62);
+  assert.equal(reading(61.6, 61).cents, 60);
+});
+
