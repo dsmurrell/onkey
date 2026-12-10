@@ -279,6 +279,7 @@ impl Watchdog {
     pub const QUIET_S: u64 = 5;
     /// Seconds of nothing at all from the tap while Core Audio says the app sounds (nothing recognised yet).
     pub const DEAD_S: u64 = 10;
+    const SILENT_S: u64 = 3;
     const MIN_GAP_S: u64 = 10;
     const MAX_GAP_S: u64 = 300;
     /// restarts for a silent tap before it's judged by whether the app sends sound here at all
@@ -385,6 +386,12 @@ impl Watchdog {
             self.here = true;
             set_elsewhere(None);
         }
+    }
+
+    /// Core Audio says the app is sending sound, nothing says it's playing, and not one non-zero sample has come
+    /// from it for SILENT_S: it isn't really playing (listen::pick lets another app that sounds be followed).
+    pub fn silent(&self) -> bool {
+        self.sounding && self.dead_since.is_some_and(|t| t.elapsed() >= std::time::Duration::from_secs(Self::SILENT_S))
     }
 
     /// The app says it plays, but sends no sound on this Mac (see `Watchdog`).

@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-6": {
+      "note": "Sonraki söz satırı kendi sırasında bekliyor, öğrenmesini durdurduğunuz bir şarkı yeniden öğrenilebiliyor, “Arkadaşına meydan oku” bitiş kartında ve geri bildirime sorun raporu eklenebiliyor."
+    },
     "0-3-5": {
       "note": "“Şimdi bitir” puanınızı hemen gösteriyor, siz olmayabilecek denemeler ayrı tutuluyor ve uygulamanın baştan sona gözden geçirilmesinden çıkan birçok düzeltme var."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Sonraki söz satırı kendi sırasında bekliyor",
+      "summary": "Sırada söylenecek satır, geçerli satırın altında küçük, gri ve kesikti; ilk kelimesi söylenince yukarı sıçrıyordu. Okumaya vakit kalmıyordu.",
+      "p1": "Söyle sayfasındaki sözler artık, karaoke makinelerindeki gibi, satırların dönüşümlü kullandığı iki sıra hâlinde",
+      "p2": "Siz bir sırayı söylerken sonraki satır öbür sırada hazırdır; eksiksiz ve tam boyutta",
+      "p3": "Sırası gelince okuduğunuz yerde kalır ve kelimeleri söylendikçe yanar. Söylenecek sırayı yumuşak bir ışık gösterir",
+      "p4": "Uzun bir satır, sırasına sığması için küçültülür. Mini moddaki söz çubuğu değişmedi"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Öğrenmesini durdurduğunuz şarkı yeniden öğrenilebiliyor",
+      "summary": "“Öğrenmeyi durdur ve sil”den sonra aynı şarkıyı yeniden çalmak hiçbir işe yaramıyordu; ekranda da nedenini ya da ne yapılacağını söyleyen bir şey yoktu.",
+      "p1": "O şarkı çalarken Söyle sayfası şarkının adıyla birlikte “öğrenilmiyor” yazar ve bir “Öğren” düğmesi gösterir",
+      "p2": "“Öğren” şarkıyı baştan başlatır; böylece tek çalınışta tamamı öğrenilir",
+      "p3": "Durdurduğunuz bir YouTube videosu, siz “Öğren”e basana kadar durdurulmuş kalır. Bir Spotify veya Apple Music şarkısı ise, önceden olduğu gibi, başka bir şarkı çaldıktan sonra da yeniden öğrenilir"
+    },
+    "attach-a-problem-report": {
+      "title": "Sorun raporu ekle",
+      "summary": "Bir şeylerin ters gittiğini söyleyen geri bildirimle, OnKey’in ne gördüğünü bilmeden bir şey yapmak zor. Artık bunu da gönderebilirsiniz.",
+      "p1": "Geri bildirim gönder penceresinde “bir sorun raporu ekle” kutusu var; her seferinde işaretsiz gelir",
+      "p2": "İşaretlerseniz rapor geri bildiriminizle birlikte gider: OnKey’in son üç günlük günlüğü, bu günlerdeki her çalmanın özeti (hangi şarkılar, puanlarınız, zamanlamalar, hangi bilgisayar) ve ayarlarınız",
+      "p3": "Sözler, ses veya şarkı dosyaları asla gitmez; kullanıcı adı ya da ev klasörü de. Kutu, siz Gönder’e basmadan önce neyin gönderileceğini söyler"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Bitiş kartından arkadaşınıza meydan okuyun",
+      "summary": "“Arkadaşına meydan oku” yalnızca denemenin kendi sayfasındaydı; orası da kolayca gözden kaçıyor.",
+      "p1": "Şarkı bitince puanınızı gösteren kartta artık bu düğme var, puanın altında",
+      "p2": "Yeni rekorda yeşil görünür",
+      "p3": "Bağlantı öncekiyle aynı: yalnızca şarkının adını, sanatçıyı, puanınızı ve yazarsanız adınızı içerir",
+      "p4": "Bir sohbete yapıştırılan meydan okuma bağlantısı artık kendi resmini gösteriyor: “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "Spotify’dan sonra YouTube ve çalma listeleri",
+      "summary": "Bir YouTube videosunun takip edilmediği ya da yanlış takip edildiği üç durum.",
+      "p1": "Bir Spotify şarkısının bitiş kartından sonra başlatılan video takip edilir: OnKey artık, takip ettiği uygulamadan ses gelmediğinde çalmakta olan uygulamaya geçer",
+      "p2": "İki Chrome profili varken, “Apple Events’ten JavaScript’e İzin Ver” ayarının kapalı olduğu profildeki bir YouTube sekmesi artık öbür profilde çalan videoyu gizlemez; bu ayarı isteyen uyarı da ayar açıkken artık görünmez",
+      "p3": "Çalma listesi ilerlediğinde sonraki video artık bir öncekinin adıyla takip edilmez ve öğrenmesi %0’da kalmaz",
+      "p4": "OnKey’in videoyu okumasına izin isteyen uyarı kapatılabilir"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Küçük düzeltmeler",
+      "summary": "Biraz yanlış olan şeyler, artık yerli yerinde.",
+      "p1": "“Öğrenmeyi durdur ve sil” artık kalıcı: şarkı hemen yeniden öğrenilmeye başlayıp kısmen öğrenilmiş olarak geri gelebiliyordu",
+      "p2": "“Şu an öğreniyor” kartında çöp düğmesi, tek öğeli bir menü yerine kartın üstünde",
+      "p3": "Öğrenmesi biten bir şarkı “Şu an öğreniyor”da kapağını korur",
+      "p4": "Bitiş kartının üçüncü paneli, diğer ikisinden sonra geldiğinde kayarak girer",
+      "p5": "Bir Spotify veya Apple Music şarkısında Oynat, uygulama geç açıldığında bir dakika boyunca başarısız olmak yerine hemen çalışır",
+      "p6": "OnKey’den bir YouTube şarkısı başlatmak artık tarayıcıyı önde bırakmaz"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "“Şimdi bitir” artık puanınızı hemen gösteriyor",
       "summary": "Öğrenilmiş bir şarkıda “Şimdi bitir”e basmak eskiden eski bir “Oturum bitti” listesi gösteriyordu; “Sırada ne var?” kartı ise yalnızca şarkı sonuna kadar çalarsa geliyordu. Artık kart hemen geliyor.",

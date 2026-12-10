@@ -8,10 +8,15 @@ Email Routing. Nothing is stored: the email is the only copy.
 What arrives: the thumb (up, down or none), what you wrote, the email address you gave for a reply (if any), OnKey's
 version, the system and its version, the app's language and where you sent it from. The Worker adds nothing else.
 
+When the person ticks "Attach a problem report" in the box (unticked each time), the app also sends the zip that
+"Report a problem" makes (`src-tauri/src/report.rs`: OnKey's log for the last three days, a summary of each play in
+them and the settings; never lyrics, audio, song files, a user name or a home folder), at most 2 MB. It arrives
+attached to the same email as `onkey-report.zip`.
+
 | File | |
 |---|---|
-| `worker.js` | the Worker: POST only, at most 10 a minute from one address, 16 KB, then the email |
-| `compose.js` | checks the message and writes the email (plain text, the thumb in the subject) |
+| `worker.js` | the Worker: POST only, at most 10 a minute from one address, 16 KB (plus a report of up to 3 MB as sent), then the email |
+| `compose.js` | checks the message and writes the email (plain text, the thumb in the subject, the report attached) |
 | `compose.test.mjs` | `node --test` here |
 | `wrangler.toml` | the Worker's name, its address (a custom domain), the email and rate-limit bindings |
 

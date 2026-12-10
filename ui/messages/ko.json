@@ -369,6 +369,7 @@
         "idle": "Spotify{youtube, select, yes {, Apple Music 또는 YouTube} other { 또는 Apple Music}}에서 재생하면 OnKey가 따라가고, 노래 하나하나가 나중에 다시 볼 수 있는 테이크가 돼요."
       },
       "openIn": "{app}에서 열기",
+      "learnIt": "학습하기",
       "notNow": "나중에",
       "keys": {
         "playPause": "<kbd>스페이스</kbd> 재생 / 일시정지",
@@ -1171,6 +1172,8 @@
     "emailLabel": "답장을 받고 싶다면 이메일 <muted>(선택)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "보내는 것: 좋아요/별로예요 선택, 쓴 내용, 적었다면 이메일, OnKey 버전, 쓰는 시스템(과 그 버전), 앱 언어. 그 외에는 아무것도 보내지 않아요. 노래도, 녹음도, 로그도 없어요.",
+    "attach": "문제 신고를 첨부해서 Daniel이 무엇이 잘못됐는지 볼 수 있게 하기",
+    "sendsReport": "보내는 것: 좋아요/별로예요 선택, 쓴 내용, 적었다면 이메일, OnKey 버전, 쓰는 시스템(과 그 버전), 앱 언어, 그리고 문제 신고예요. 신고에는 OnKey의 최근 3일 로그, 그 기간 각 재생의 요약(어떤 노래인지, 점수, 타이밍, 컴퓨터 종류), 설정이 들어 있어요. 가사, 오디오, 노래 파일은 없고, 사용자 이름이나 홈 폴더도 없어요.",
     "send": "보내기",
     "sending": "보내는 중…",
     "cancel": "취소",

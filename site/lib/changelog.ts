@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.6", date: "2026-12-10" },
   { version: "0.3.5", date: "2026-12-07" },
   { version: "0.3.4", date: "2026-12-05" },
   { version: "0.3.3", date: "2026-12-03" },
@@ -45,6 +46,12 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "the-next-lyric-line-waits-in-its-own-row", date: "2026-12-10", version: "0.3.6", kind: "better" },
+  { id: "a-song-you-stopped-learning-can-be-learned-again", date: "2026-12-09", version: "0.3.6", kind: "new" },
+  { id: "attach-a-problem-report", date: "2026-12-09", version: "0.3.6", kind: "new" },
+  { id: "challenge-a-friend-from-the-end-card", date: "2026-12-09", version: "0.3.6", kind: "better" },
+  { id: "youtube-after-spotify-and-playlists", date: "2026-12-09", version: "0.3.6", kind: "fix" },
+  { id: "small-fixes-0-3-6", date: "2026-12-09", version: "0.3.6", kind: "fix" },
   { id: "finish-now-shows-your-score-at-once", date: "2026-12-05", version: "0.3.5", kind: "better" },
   { id: "maybe-not-you", date: "2026-12-06", version: "0.3.5", kind: "new" },
   { id: "the-end-card-no-longer-moves-you", date: "2026-12-07", version: "0.3.5", kind: "better" },

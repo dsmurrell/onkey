@@ -369,6 +369,7 @@
         "idle": "In Spotify{youtube, select, yes {, Apple Music oder YouTube} other { oder Apple Music}}. OnKey folgt mit, und jeder Song wird zu einem Take, den du dir ansehen kannst."
       },
       "openIn": "In {app} öffnen",
+      "learnIt": "Lernen",
       "notNow": "Nicht jetzt",
       "keys": {
         "playPause": "<kbd>Leertaste</kbd> Play / Pause",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Deine E-Mail, falls du eine Antwort möchtest <muted>(optional)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Gesendet wird: dein Daumen hoch oder runter, was du geschrieben hast, deine E-Mail, falls angegeben, OnKeys Version, welches System du nutzt (und dessen Version) und die Sprache der App. Sonst nichts: keine Songs, keine Aufnahmen, keine Logs.",
+    "attach": "Problembericht anhängen, damit Daniel sieht, was schiefging",
+    "sendsReport": "Gesendet wird: dein Daumen hoch oder runter, was du geschrieben hast, deine E-Mail, falls angegeben, OnKeys Version, welches System du nutzt (und dessen Version), die Sprache der App und der Problembericht: OnKeys Log der letzten drei Tage, eine Zusammenfassung jedes Durchlaufs darin (welche Songs, deine Punkte, Timings, welcher Computer) und deine Einstellungen. Keine Songtexte, kein Audio, keine Songdateien, kein Benutzername und kein Benutzerordner.",
     "send": "Senden",
     "sending": "Wird gesendet…",
     "cancel": "Abbrechen",

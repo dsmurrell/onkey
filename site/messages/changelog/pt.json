@@ -15,6 +15,9 @@
     "github": "Toda mudança está no <link>GitHub</link>, onde o OnKey é código aberto."
   },
   "releases": {
+    "0-3-6": {
+      "note": "A próxima linha da letra espera na sua própria fileira, uma música que você parou de aprender pode ser aprendida de novo, “Enviar um desafio” está no card final, e o feedback pode levar um relatório do problema."
+    },
     "0-3-5": {
       "note": "Terminar mostra sua pontuação na hora, os takes que talvez não sejam seus ficam separados, e muitas correções vindas de uma revisão completa do app."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "A próxima linha da letra espera na sua própria fileira",
+      "summary": "A linha a cantar em seguida ficava pequena, cinza e cortada embaixo da atual, e pulava para cima quando a primeira palavra dela era cantada. Não dava tempo de ler.",
+      "p1": "A letra da página Cantar agora são duas fileiras que as linhas ocupam em revezamento, como mostram as máquinas de karaokê",
+      "p2": "Enquanto você canta uma fileira, a próxima linha já está na outra, inteira e no tamanho normal",
+      "p3": "Quando chega a vez dela, ela fica onde você a leu, e as palavras acendem conforme são cantadas. Um brilho suave marca a fileira a cantar",
+      "p4": "Uma linha longa fica menor para caber na fileira. A barra do modo mini não mudou"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Uma música que você parou de aprender pode ser aprendida de novo",
+      "summary": "Depois de “Parar de aprender e apagar”, tocar a mesma música de novo não fazia nada, e nada na tela dizia o motivo nem o que fazer.",
+      "p1": "Enquanto essa música toca, a página Cantar diz “Sem aprender” com o nome dela, e tem um botão “Aprender”",
+      "p2": "“Aprender” recomeça a música, para que tocar uma vez baste para aprendê-la inteira",
+      "p3": "Um vídeo do YouTube que você parou continua parado até você pressionar “Aprender”. Uma música do Spotify ou do Apple Music também é aprendida de novo depois que outra música toca, como antes"
+    },
+    "attach-a-problem-report": {
+      "title": "Anexar um relatório do problema",
+      "summary": "É difícil resolver um feedback sobre algo que deu errado sem saber o que o OnKey viu. Agora dá para enviar isso junto.",
+      "p1": "Enviar feedback tem uma caixa, “Anexar um relatório do problema”, sempre desmarcada ao abrir",
+      "p2": "Marcada, o relatório vai com o seu feedback: o registro do OnKey dos últimos três dias, um resumo de cada vez que uma música tocou neles (quais músicas, suas pontuações, tempos, qual computador) e os seus ajustes",
+      "p3": "Nunca letras, áudio ou arquivos de música, e nada de nome de usuário ou pasta pessoal. A caixa diz o que será enviado antes de você pressionar Enviar"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Enviar um desafio pelo card final",
+      "summary": "“Enviar um desafio” só ficava na página do próprio take, onde é fácil não ver.",
+      "p1": "O card que mostra sua pontuação quando uma música termina agora tem o botão, embaixo da pontuação",
+      "p2": "Em um novo recorde, ele fica verde",
+      "p3": "O link é o mesmo de antes: leva só o nome da música, o artista, a sua pontuação e o seu primeiro nome, se você digitar",
+      "p4": "Um link de desafio colado em um chat agora mostra uma imagem própria, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube depois do Spotify, e playlists",
+      "summary": "Três casos em que um vídeo do YouTube podia não ser acompanhado ou ser acompanhado errado.",
+      "p1": "Um vídeo iniciado depois do card final de uma música do Spotify é acompanhado: agora o OnKey passa para um app que está tocando quando o que ele acompanhava não manda som",
+      "p2": "Com dois perfis do Chrome, uma aba do YouTube em um perfil onde “Permitir JavaScript de Eventos Apple” está desativado não esconde mais o vídeo que toca no outro, e o aviso que pede esse ajuste não aparece mais quando ele está ativado",
+      "p3": "Quando uma playlist avança, o próximo vídeo não é mais acompanhado com o nome do anterior, e o aprendizado dele não fica mais parado em 0%",
+      "p4": "O aviso que pede para deixar o OnKey ler o vídeo pode ser fechado"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Pequenas correções",
+      "summary": "Coisas que estavam um pouco fora do lugar, agora no lugar.",
+      "p1": "“Parar de aprender e apagar” vale de verdade: a música podia começar a ser aprendida de novo na hora e voltar aprendida em parte",
+      "p2": "Um card de “Aprendendo agora” tem o botão de lixeira no próprio card, no lugar de um menu com um item só",
+      "p3": "Uma música que termina de ser aprendida mantém a capa em “Aprendendo agora”",
+      "p4": "O terceiro painel do card final entra deslizando quando chega depois dos outros dois",
+      "p5": "Tocar uma música do Spotify ou do Apple Music funciona na hora depois que o app demorou para abrir, em vez de falhar por um minuto",
+      "p6": "Iniciar uma música do YouTube pelo OnKey não deixa mais o navegador na frente"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "Terminar já mostra sua pontuação na hora",
       "summary": "Clicar em Terminar em uma música aprendida mostrava uma lista antiga de “Sessão terminada”, e o card E agora? só vinha se a música tocasse até o fim. Agora o card vem na hora.",

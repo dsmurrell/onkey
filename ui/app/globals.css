@@ -46,6 +46,16 @@
   @keyframes pop { 0% { transform: scale(.6) } 55% { transform: scale(1.3) } 100% { transform: scale(1) } }
 }
 
+/* The end card's middle panel arriving late (EndCard.tsx): it grows from nothing while the panels beside it give
+   way, held at its final width (a third of the row) so its text doesn't rewrap on the way. Stacked (narrow window)
+   or with reduced motion it only fades in. */
+.panel-in { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .panel-in { overflow: hidden; animation: panel-in .55s cubic-bezier(.2,.8,.2,1) both; }
+  .panel-in > * { flex: none; width: calc((100cqw - 1.5rem) / 3); }
+  @keyframes panel-in { from { flex-grow: 0; margin-left: -.75rem; opacity: 0 } 35% { opacity: 0 } to { flex-grow: 1; margin-left: 0; opacity: 1 } }
+}
+
 :root { color-scheme: dark; }
 html, body { background: var(--color-ink-950); color: var(--color-ink-100); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }

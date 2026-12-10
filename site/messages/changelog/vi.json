@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-6": {
+      "note": "Dòng lời tiếp theo chờ ở hàng riêng, bài bạn đã dừng học có thể học lại, Thách đấu bạn bè có trên thẻ cuối bài và góp ý có thể kèm báo cáo sự cố."
+    },
     "0-3-5": {
       "note": "“Kết thúc ngay” hiện điểm của bạn ngay lập tức, những lượt hát có thể không phải của bạn được để riêng, cùng nhiều bản sửa lỗi sau một đợt rà soát toàn bộ ứng dụng."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Dòng lời tiếp theo chờ ở hàng riêng",
+      "summary": "Dòng sắp hát từng nhỏ, màu xám và bị cắt ngắn bên dưới dòng đang hát, rồi nhảy lên khi chữ đầu tiên được hát. Không kịp đọc.",
+      "p1": "Lời trên trang Hát giờ là hai hàng mà các dòng lần lượt thay nhau dùng, như máy karaoke vẫn hiện",
+      "p2": "Khi bạn đang hát một hàng, dòng tiếp theo đã nằm sẵn ở hàng kia, đầy đủ và đúng cỡ chữ",
+      "p3": "Đến lượt, dòng đó ở nguyên chỗ bạn đã đọc và các chữ sáng lên khi được hát. Một vầng sáng dịu đánh dấu hàng cần hát",
+      "p4": "Dòng dài được thu nhỏ chữ cho vừa hàng. Thanh lời ở chế độ thu nhỏ không đổi"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Bài bạn đã dừng học có thể học lại",
+      "summary": "Sau khi chọn “Dừng học và xóa”, phát lại chính bài đó không có gì xảy ra, và trên màn hình không có gì cho biết vì sao hay phải làm gì.",
+      "p1": "Khi bài đó đang phát, trang Hát ghi “Không học” kèm tên bài và có nút “Học bài này”",
+      "p2": "“Học bài này” phát lại bài từ đầu, để một lần phát là học được trọn bài",
+      "p3": "Video YouTube bạn đã dừng học vẫn dừng cho đến khi bạn nhấn “Học bài này”. Bài trên Spotify hoặc Apple Music cũng được học lại sau khi một bài khác đã phát, như trước đây"
+    },
+    "attach-a-problem-report": {
+      "title": "Đính kèm báo cáo sự cố",
+      "summary": "Góp ý về một trục trặc rất khó xử lý nếu không biết OnKey đã thấy gì. Giờ bạn có thể gửi kèm thông tin đó.",
+      "p1": "Gửi góp ý có một ô, “Đính kèm báo cáo sự cố”, lần nào mở cũng chưa đánh dấu",
+      "p2": "Khi đánh dấu, báo cáo được gửi cùng góp ý của bạn: nhật ký của OnKey trong ba ngày gần nhất, tóm tắt mỗi lần phát trong những ngày đó (bài nào, điểm của bạn, thời gian, máy tính nào) và cài đặt của bạn",
+      "p3": "Không bao giờ có lời, âm thanh hay tệp bài hát, cũng không có tên người dùng hay thư mục cá nhân. Ô này cho biết những gì sẽ được gửi trước khi bạn nhấn Gửi"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Thách đấu bạn bè từ thẻ cuối bài",
+      "summary": "“Thách đấu bạn bè” trước đây chỉ có ở trang riêng của một lượt hát, nên dễ bị bỏ sót.",
+      "p1": "Thẻ hiện điểm của bạn khi bài kết thúc giờ có nút này, ngay dưới điểm",
+      "p2": "Khi lập kỷ lục mới, nút có màu xanh lá",
+      "p3": "Liên kết vẫn như trước: chỉ chứa tên bài, nghệ sĩ, điểm của bạn và tên của bạn nếu bạn gõ vào",
+      "p4": "Liên kết thách đấu dán vào một cuộc trò chuyện giờ hiện hình ảnh riêng, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube sau Spotify, và danh sách phát",
+      "summary": "Ba trường hợp một video YouTube có thể không được theo hoặc bị theo sai.",
+      "p1": "Video bắt đầu sau thẻ cuối bài của một bài Spotify giờ được theo: OnKey chuyển sang ứng dụng đang phát khi ứng dụng nó đang theo không còn phát ra tiếng",
+      "p2": "Khi có hai hồ sơ Chrome, một tab YouTube trong hồ sơ đang tắt “Cho phép JavaScript từ Apple Events” không còn che mất video đang phát ở hồ sơ kia, và thông báo yêu cầu bật cài đặt đó không còn hiện khi nó đã bật",
+      "p3": "Khi danh sách phát chuyển bài, video tiếp theo không còn bị theo dưới tên của video trước, và việc học nó không còn đứng ở 0%",
+      "p4": "Có thể đóng thông báo đề nghị cho phép OnKey đọc video"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Sửa lỗi nhỏ",
+      "summary": "Những chỗ hơi lệch, giờ đã ổn.",
+      "p1": "“Dừng học và xóa” giờ có hiệu lực hẳn: trước đây bài có thể bắt đầu được học lại ngay và quay lại ở dạng mới học một phần",
+      "p2": "Thẻ trong Đang học lúc này có nút thùng rác ngay trên thẻ, thay cho menu chỉ có một mục",
+      "p3": "Bài vừa học xong vẫn giữ ảnh bìa trong Đang học lúc này",
+      "p4": "Ô thứ ba của thẻ cuối bài trượt vào khi nó xuất hiện sau hai ô kia",
+      "p5": "Nút Phát ở một bài Spotify hoặc Apple Music hoạt động ngay sau khi ứng dụng mở chậm, thay vì báo lỗi suốt một phút",
+      "p6": "Bắt đầu một bài YouTube từ OnKey không còn để trình duyệt nằm phía trước"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "“Kết thúc ngay” giờ hiện điểm của bạn ngay lập tức",
       "summary": "Trước đây, nhấn “Kết thúc ngay” ở một bài đã học sẽ hiện danh sách cũ “Phiên hát đã kết thúc”, còn thẻ “Tiếp theo hát gì?” chỉ hiện nếu bài phát đến hết. Giờ thẻ hiện ngay.",

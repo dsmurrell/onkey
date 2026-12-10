@@ -93,7 +93,9 @@ pub fn play_track(id: &str) -> bool {
     // Spotify resumes it for a split second and then starts it over (live, 29 Oct), which sounds like a double start.
     // Another song is paused first, a moment before the new one is asked for: a cleaner switch (Daniel's request,
     // 1 Nov, against the double start some starts have; not proven the cause, harmless if it isn't).
-    let done = osa(&play_script(id)).is_some();
+    // (asked even while Spotify is left alone for not answering: you pressed Play. Live, 10 Dec: Spotify, closed,
+    // took over 10 s to open, and the next press, with it open, was refused unasked for a minute)
+    let done = applescript::osa_now("Spotify", &play_script(id)).is_some();
     if !done {
         crate::engine::log(&format!("Spotify didn't play {id} (not installed, or it didn't answer)"));
     }

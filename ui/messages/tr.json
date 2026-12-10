@@ -369,6 +369,7 @@
         "idle": "Spotify{youtube, select, yes {, Apple Music veya YouTube’da} other { veya Apple Music’te}}. OnKey takip eder ve her şarkı, gözden geçirebileceğiniz bir deneme olur."
       },
       "openIn": "{app} içinde aç",
+      "learnIt": "Öğren",
       "notNow": "Şimdi değil",
       "keys": {
         "playPause": "<kbd>Boşluk</kbd> oynat / duraklat",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Yanıt isterseniz e-postanız <muted>(isteğe bağlı)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Gönderilenler: başparmağınız (yukarı ya da aşağı), yazdıklarınız, verdiyseniz e-postanız, OnKey’in sürümü, hangi sistemi kullandığınız (ve sürümü) ve uygulamanın dili. Başka hiçbir şey: şarkı yok, kayıt yok, günlük yok.",
+    "attach": "Daniel neyin ters gittiğini görebilsin diye bir sorun raporu ekle",
+    "sendsReport": "Gönderilenler: başparmağınız (yukarı ya da aşağı), yazdıklarınız, verdiyseniz e-postanız, OnKey’in sürümü, hangi sistemi kullandığınız (ve sürümü), uygulamanın dili ve sorun raporu: OnKey’in son üç günlük günlüğü, bu günlerdeki her çalmanın özeti (hangi şarkılar, puanlarınız, zamanlamalar, hangi bilgisayar) ve ayarlarınız. Söz yok, ses yok, şarkı dosyası yok, kullanıcı adı veya ev klasörü yok.",
     "send": "Gönder",
     "sending": "Gönderiliyor…",
     "cancel": "İptal",

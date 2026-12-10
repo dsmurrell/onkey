@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-6": {
+      "note": "The next lyric line waits in its own row, a song you stopped learning can be learned again, Challenge a friend is on the end card, and feedback can carry a problem report."
+    },
     "0-3-5": {
       "note": "Finish shows your score at once, takes that may not be you are set aside, and many fixes from a full review of the app."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "The next lyric line waits in its own row",
+      "summary": "The line to sing next was small, grey and cut short under the current one, and jumped up as its first word was sung. There was no time to read it.",
+      "p1": "The Sing page’s lyrics are now two rows that the lines take in turn, as karaoke machines show them",
+      "p2": "While you sing one row, the next line is already in the other, whole and at full size",
+      "p3": "When its turn comes it stays where you read it, and its words light up as they’re sung. A soft glow marks the row to sing",
+      "p4": "A long line is set smaller to fit its row. The mini bar is unchanged"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "A song you stopped learning can be learned again",
+      "summary": "After “Stop learning and delete”, playing the same song again did nothing, and nothing on screen said why or what to do.",
+      "p1": "While that song plays, the Sing page says “Not learning” with its name, and has a “Learn it” button",
+      "p2": "Learn it starts the song over, so that one play learns the whole of it",
+      "p3": "A YouTube video you stopped stays stopped until you press Learn it. A Spotify or Apple Music song is also learned again once another song has played, as before"
+    },
+    "attach-a-problem-report": {
+      "title": "Attach a problem report",
+      "summary": "Feedback about something going wrong is hard to act on without knowing what OnKey saw. Now you can send that along.",
+      "p1": "Send feedback has a box, “Attach a problem report”, unticked every time",
+      "p2": "Ticked, the report goes with your feedback: OnKey’s log for the last three days, a summary of each play in them (which songs, your scores, timings, which computer) and your settings",
+      "p3": "Never lyrics, audio or song files, and no user name or home folder. The box says what will be sent before you press Send"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Challenge a friend from the end card",
+      "summary": "“Challenge a friend” was only on a take’s own page, which is easy to miss.",
+      "p1": "The card that shows your score when a song ends now has the button, under the score",
+      "p2": "On a new best it’s in green",
+      "p3": "The link is the same as before: it holds only the song’s name, the artist, your score, and your first name if you type one",
+      "p4": "A challenge link pasted into a chat now shows its own picture, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube after Spotify, and playlists",
+      "summary": "Three ways a YouTube video could go unfollowed or be followed wrongly.",
+      "p1": "A video started after a Spotify song’s end card is followed: OnKey now moves to an app that’s playing when the one it was following sends no sound",
+      "p2": "With two Chrome profiles, a YouTube tab in a profile where “Allow JavaScript from Apple Events” is off no longer hides the video playing in the other, and the notice asking for that setting no longer shows when it’s on",
+      "p3": "When a playlist moves on, the next video is no longer followed under the last one’s name, and its learning no longer stays at 0%",
+      "p4": "The notice asking to let OnKey read the video can be closed"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "“Stop learning and delete” sticks: the song could start learning again at once and come back partly learned",
+      "p2": "A Learning now card has its trash button on the card, in place of a menu with one item",
+      "p3": "A song finishing its learning keeps its cover in Learning now",
+      "p4": "The end card’s third panel slides in when it arrives after the other two",
+      "p5": "Play on a Spotify or Apple Music song works at once after the app was slow to open, instead of failing for a minute",
+      "p6": "Starting a YouTube song from OnKey no longer leaves the browser in front"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "Finish now shows your score at once",
       "summary": "Pressing Finish on a learned song used to show an old “Session finished” list, and the What’s next card came only if the song played out. Now the card comes straight away.",

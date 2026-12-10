@@ -115,7 +115,9 @@ export function lineEnd(song: FillSong, i: number) {
   const lyr = song.lyrics, t0 = lyr[i][0], nx = lyr[i + 1]?.[0] ?? t0 + 6;
   if (song.cacheBars?.length) {
     let end = -Infinity;
-    for (const [s, e] of song.cacheBars) if (s >= (t0 - 0.2) * 100 && s < nx * 100 && e > end) end = e;
+    // (a bar that starts in the 0.2 s before a line's time is that line's first, so not this one's last: counted
+    // here too, as it was, a line's singing "ended" after the next line began and the next never showed early)
+    for (const [s, e] of song.cacheBars) if (s >= (t0 - 0.2) * 100 && s < (nx - 0.2) * 100 && e > end) end = e;
     if (Number.isFinite(end)) return end / 100;
   }
   // words, or the characters of a line written without spaces (Chinese, Japanese, Korean: about a syllable each)
@@ -135,7 +137,21 @@ export function shownLine(song: FillSong, i: number, time: number) {
   const lyr = song.lyrics;
   if (i > 0 && song.mode === "sing" && song.barText?.length && lyr[i - 1][1].trim() && time < lyr[i][0] + 1) {
     const before = lineSung(song, i - 1), after = lineSung(song, i);
-    if (before && time * 100 < before.last && !(after && time * 100 + 10 >= after.first)) i--;
+    if (before && time * 100 < before.last && !(after && time * 100 + 10 >= after.first)) return i - 1;
+  }
+  // the next line, read before it's sung: up to LINE_EARLY s before its time, once this line's singing is over
+  // (never while it's still sung, and not across an instrumental break, whose countdown shows the line coming)
+  const next = lyr[i + 1];
+  if (i >= 0 && next && next[1].trim() && time >= next[0] - LINE_EARLY) {
+    const end = lineEnd(song, i);
+    if (time >= end && next[0] - end < BREAK_S) return i + 1;
   }
   return i;
 }
+
+/** How long before a line is sung it shows, where the line before has been sung by then: time to read its first
+ *  words (the eyes run two or three words ahead of the voice). Its words still light as they're sung. */
+export const LINE_EARLY = 2;
+/** From the end of a line's singing to the next line: this long or more is an instrumental break (the Lyrics show a
+ *  countdown to the next line). */
+export const BREAK_S = 3.5;

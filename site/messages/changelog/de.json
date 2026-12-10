@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-6": {
+      "note": "Die nächste Textzeile wartet in ihrer eigenen Reihe, ein Song, dessen Lernen du abgebrochen hast, kann wieder gelernt werden, „Freunde herausfordern“ steht auf der Endkarte, und Feedback kann einen Problembericht mitnehmen."
+    },
     "0-3-5": {
       "note": "„Jetzt beenden“ zeigt deine Punktzahl sofort, Takes, die vielleicht nicht von dir sind, werden beiseitegelegt, und viele Fixes aus einer gründlichen Durchsicht der App."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Die nächste Textzeile wartet in ihrer eigenen Reihe",
+      "summary": "Die Zeile, die als Nächstes dran war, stand klein, grau und abgeschnitten unter der aktuellen und sprang hoch, sobald ihr erstes Wort gesungen wurde. Zum Lesen blieb keine Zeit.",
+      "p1": "Der Songtext auf der Seite Singen besteht jetzt aus zwei Reihen, die die Zeilen abwechselnd belegen, so wie Karaoke-Maschinen ihn zeigen",
+      "p2": "Während du eine Reihe singst, steht die nächste Zeile schon in der anderen, vollständig und in voller Größe",
+      "p3": "Ist sie dran, bleibt sie dort, wo du sie gelesen hast, und ihre Wörter leuchten auf, wenn sie gesungen werden. Ein sanftes Leuchten markiert die Reihe, die gerade dran ist",
+      "p4": "Eine lange Zeile wird kleiner gesetzt, damit sie in ihre Reihe passt. Die Leiste im Mini-Modus bleibt unverändert"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Ein Song, dessen Lernen du abgebrochen hast, kann wieder gelernt werden",
+      "summary": "Nach „Lernen abbrechen und löschen“ passierte nichts, wenn derselbe Song noch einmal lief, und nichts auf dem Bildschirm sagte, warum oder was zu tun ist.",
+      "p1": "Während dieser Song läuft, steht auf der Seite Singen sein Name mit „wird nicht gelernt“, und es gibt einen Button „Lernen“",
+      "p2": "„Lernen“ startet den Song von vorn, damit ein einziger Durchlauf ihn ganz lernt",
+      "p3": "Ein YouTube-Video, bei dem du das Lernen abgebrochen hast, bleibt abgebrochen, bis du auf „Lernen“ drückst. Ein Song aus Spotify oder Apple Music wird wie bisher auch dann wieder gelernt, wenn ein anderer Song gelaufen ist"
+    },
+    "attach-a-problem-report": {
+      "title": "Problembericht anhängen",
+      "summary": "Mit Feedback zu etwas, das schiefläuft, lässt sich wenig anfangen, ohne zu wissen, was OnKey gesehen hat. Jetzt kannst du das mitschicken.",
+      "p1": "„Feedback senden“ hat ein Kästchen, „Problembericht anhängen“, jedes Mal ohne Haken",
+      "p2": "Mit Haken geht der Bericht mit deinem Feedback mit: OnKeys Log der letzten drei Tage, eine Zusammenfassung jedes Durchlaufs darin (welche Songs, deine Punktzahlen, Timings, welcher Computer) und deine Einstellungen",
+      "p3": "Nie Songtexte, Audio oder Songdateien, und weder Benutzername noch Benutzerordner. Am Kästchen steht, was gesendet wird, bevor du auf „Senden“ drückst"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "„Freunde herausfordern“ auf der Endkarte",
+      "summary": "„Freunde herausfordern“ gab es nur auf der eigenen Seite eines Takes, und dort übersieht man es leicht.",
+      "p1": "Die Karte, die am Ende eines Songs deine Punktzahl zeigt, hat jetzt den Button, unter der Punktzahl",
+      "p2": "Bei einem neuen Bestwert ist er grün",
+      "p3": "Der Link ist derselbe wie bisher: Er enthält nur den Songnamen, den Interpreten, deine Punktzahl und deinen Vornamen, falls du einen eingibst",
+      "p4": "Ein Herausforderungslink, der in einen Chat eingefügt wird, zeigt jetzt sein eigenes Bild: „Can you beat my score?“"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube nach Spotify, und Playlists",
+      "summary": "Drei Fälle, in denen ein YouTube-Video nicht oder falsch verfolgt wurde.",
+      "p1": "Ein Video, das nach der Endkarte eines Spotify-Songs gestartet wird, wird verfolgt: OnKey wechselt jetzt zu einer App, die gerade spielt, wenn die bisher verfolgte keinen Ton sendet",
+      "p2": "Bei zwei Chrome-Profilen verdeckt ein YouTube-Tab in einem Profil, in dem „JavaScript von Apple-Events erlauben“ aus ist, nicht mehr das Video, das im anderen läuft, und der Hinweis, der um diese Einstellung bittet, erscheint nicht mehr, wenn sie an ist",
+      "p3": "Wenn eine Playlist weiterspringt, wird das nächste Video nicht mehr unter dem Namen des vorigen verfolgt, und sein Lernen bleibt nicht mehr bei 0 % stehen",
+      "p4": "Der Hinweis, der darum bittet, OnKey das Video lesen zu lassen, lässt sich schließen"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Kleine Fixes",
+      "summary": "Dinge, die ein bisschen daneben waren, jetzt richtig.",
+      "p1": "„Lernen abbrechen und löschen“ gilt jetzt wirklich: Der Song konnte sofort wieder gelernt werden und teilweise gelernt zurückkommen",
+      "p2": "Eine Karte in „Wird gerade gelernt“ hat ihren Papierkorb-Button direkt auf der Karte, statt eines Menüs mit einem einzigen Eintrag",
+      "p3": "Ein Song, dessen Lernen gerade fertig wird, behält sein Cover in „Wird gerade gelernt“",
+      "p4": "Das dritte Feld der Endkarte gleitet herein, wenn es nach den anderen beiden ankommt",
+      "p5": "„Abspielen“ bei einem Song aus Spotify oder Apple Music funktioniert sofort, auch wenn die App langsam geöffnet hat, statt eine Minute lang fehlzuschlagen",
+      "p6": "Wird ein YouTube-Song aus OnKey gestartet, bleibt der Browser nicht mehr im Vordergrund"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "„Jetzt beenden“ zeigt deine Punktzahl nun sofort",
       "summary": "Wenn du bei einem gelernten Song auf „Jetzt beenden“ gedrückt hast, erschien bisher eine alte Liste „Sitzung beendet“, und die Karte „Wie geht’s weiter?“ kam nur, wenn der Song bis zum Ende lief. Jetzt kommt die Karte sofort.",

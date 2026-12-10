@@ -103,7 +103,8 @@ export default function Library() {
   const song = ended ? null : playing;
   // newest activity first: the song learning as it plays, then those finishing (the latest first). They show in the
   // "Learning now" strip above the grid, whatever the sort, filters and search, and join the grid once learned
-  const learning = useMemo(() => new Map(learningNow(song, takes, jobs).map(tr => [tr.id, tr])), [song, takes, jobs]);
+  // (one finishing after its play keeps the cover it played with: its learn job has none, live.withCover)
+  const learning = useMemo(() => new Map(learningNow(song, takes, jobs).map(tr => [tr.id, live.withCover(tr)])), [song, takes, jobs]);
   // a song being learned (playing for the first time, or its learning still going) can't be started until it's done
   const learnFor = (track: LibrarySong["track"]): LearnJob | null =>
     learnNow(jobs, takes, song, track);   // (as useLearn)
@@ -412,9 +413,8 @@ function LearningTile({ song: s, job, onStop }: { song: LibrarySong; job: LearnJ
       </div>
       <span className="absolute top-0.5 right-1.5 flex items-center gap-1">
         <LearnActivityIcon job={job} />
-        <CardMenu label={t("library.menu.more", { name: s.track.name })}>
-          <TrashItem being onForget={() => onStop(s.track)} onStop={() => onStop(s.track)} />
-        </CardMenu>
+        {/* its one action, so no ⋯ menu: the trash asks first, here on the card */}
+        <DeleteButton what={t("library.menu.stopWhat")} confirm={t("library.menu.stopConfirm")} onDelete={() => onStop(s.track)} />
       </span>
       <LearnTrack bar={bar} className="mt-2" />
     </li>

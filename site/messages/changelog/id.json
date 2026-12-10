@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-6": {
+      "note": "Baris lirik berikutnya menunggu di deretnya sendiri, lagu yang Anda hentikan pembelajarannya bisa dipelajari lagi, Tantang teman ada di kartu akhir lagu, dan masukan bisa disertai laporan masalah."
+    },
     "0-3-5": {
       "note": "“Selesai sekarang” langsung menampilkan skor Anda, take yang mungkin bukan Anda disisihkan, dan banyak perbaikan dari peninjauan menyeluruh atas aplikasi."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Baris lirik berikutnya menunggu di deretnya sendiri",
+      "summary": "Dulu, baris yang akan dinyanyikan berikutnya tampil kecil, abu-abu dan terpotong di bawah baris yang sedang dinyanyikan, lalu melompat naik begitu kata pertamanya dinyanyikan. Tidak ada waktu untuk membacanya.",
+      "p1": "Lirik di halaman Nyanyi kini berupa dua deret yang diisi baris-baris secara bergantian, seperti pada mesin karaoke",
+      "p2": "Selagi Anda menyanyikan satu deret, baris berikutnya sudah ada di deret lainnya, utuh dan dalam ukuran penuh",
+      "p3": "Saat gilirannya tiba, baris itu tetap di tempat Anda membacanya, dan kata-katanya menyala saat dinyanyikan. Pendar lembut menandai deret yang dinyanyikan",
+      "p4": "Baris yang panjang dikecilkan agar muat di deretnya. Bilah mini tidak berubah"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Lagu yang Anda hentikan pembelajarannya bisa dipelajari lagi",
+      "summary": "Setelah “Berhenti mempelajari dan hapus”, memutar lagu yang sama lagi tidak menghasilkan apa-apa, dan tidak ada keterangan di layar tentang sebabnya atau apa yang harus dilakukan.",
+      "p1": "Selagi lagu itu diputar, halaman Nyanyi menampilkan “Tidak mempelajari” beserta namanya, dan ada tombol “Pelajari”",
+      "p2": "Pelajari memulai lagu dari awal, sehingga satu putaran cukup untuk mempelajari seluruhnya",
+      "p3": "Video YouTube yang Anda hentikan tetap berhenti sampai Anda menekan Pelajari. Lagu Spotify atau Apple Music juga dipelajari lagi setelah lagu lain diputar, seperti sebelumnya"
+    },
+    "attach-a-problem-report": {
+      "title": "Lampirkan laporan masalah",
+      "summary": "Masukan tentang sesuatu yang bermasalah sulit ditindaklanjuti tanpa tahu apa yang dilihat OnKey. Kini Anda bisa ikut mengirimkannya.",
+      "p1": "Kirim masukan punya kotak “Lampirkan laporan masalah”, yang tidak dicentang setiap kali dibuka",
+      "p2": "Jika dicentang, laporan ikut terkirim bersama masukan Anda: log OnKey selama tiga hari terakhir, ringkasan tiap putaran di dalamnya (lagu apa saja, skor Anda, pewaktuan, komputer apa) dan pengaturan Anda",
+      "p3": "Tidak pernah lirik, audio atau file lagu, dan tanpa nama pengguna atau folder pribadi. Kotak itu menyebutkan apa yang akan dikirim sebelum Anda menekan Kirim"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Tantang teman dari kartu akhir lagu",
+      "summary": "“Tantang teman” hanya ada di halaman take itu sendiri, sehingga mudah terlewat.",
+      "p1": "Kartu yang menampilkan skor Anda saat lagu berakhir kini punya tombol itu, di bawah skor",
+      "p2": "Saat Anda mencetak skor terbaik baru, tombolnya berwarna hijau",
+      "p3": "Tautannya sama seperti sebelumnya: hanya berisi nama lagu, artis, skor Anda, dan nama depan Anda jika Anda mengetiknya",
+      "p4": "Tautan tantangan yang ditempel ke obrolan kini menampilkan gambarnya sendiri, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube setelah Spotify, dan playlist",
+      "summary": "Tiga keadaan saat video YouTube bisa tidak diikuti atau diikuti secara keliru.",
+      "p1": "Video yang dimulai setelah kartu akhir lagu Spotify kini diikuti: OnKey sekarang berpindah ke aplikasi yang sedang memutar ketika aplikasi yang diikutinya tidak mengirim suara",
+      "p2": "Dengan dua profil Chrome, tab YouTube di profil yang “Izinkan JavaScript dari Apple Events”-nya nonaktif tidak lagi menutupi video yang diputar di profil lain, dan pemberitahuan yang meminta pengaturan itu tidak lagi muncul saat sudah aktif",
+      "p3": "Saat playlist berlanjut, video berikutnya tidak lagi diikuti dengan nama video sebelumnya, dan pembelajarannya tidak lagi tertahan di 0%",
+      "p4": "Pemberitahuan yang meminta agar OnKey diizinkan membaca video bisa ditutup"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "“Berhenti mempelajari dan hapus” kini benar-benar berlaku: sebelumnya lagu bisa langsung dipelajari lagi dan muncul kembali dalam keadaan sebagian dipelajari",
+      "p2": "Kartu Sedang dipelajari punya tombol tong sampah langsung di kartunya, menggantikan menu berisi satu item",
+      "p3": "Lagu yang sedang menyelesaikan pembelajarannya tetap menampilkan sampulnya di Sedang dipelajari",
+      "p4": "Panel ketiga kartu akhir lagu bergeser masuk jika muncul setelah dua panel lainnya",
+      "p5": "Putar pada lagu Spotify atau Apple Music langsung berfungsi setelah aplikasinya lambat terbuka, alih-alih gagal selama semenit",
+      "p6": "Memulai lagu YouTube dari OnKey tidak lagi membuat browser tetap di depan"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "“Selesai sekarang” kini langsung menampilkan skor Anda",
       "summary": "Dulu, menekan “Selesai sekarang” pada lagu yang sudah dipelajari menampilkan daftar lama “Sesi selesai”, dan kartu “Selanjutnya apa?” baru muncul kalau lagu diputar sampai habis. Kini kartu itu langsung muncul.",

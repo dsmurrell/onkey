@@ -125,6 +125,31 @@
       "out": "0e05f5331c2909c0",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "4e62eaa1289964cc",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "b41433f1811b9ca7",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "e06b0c8f946ded50",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "5733fff832360bbc",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "23f09f39875ef19f",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "95777afc484b78a9",
@@ -190,6 +215,31 @@
       "out": "0a8821e012054974",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "53fbf7c13409b495",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "c5a18302ba6c0d74",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "3493f2b4e1714e43",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "8ffdf02c5b912537",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "ccb88714b124cdb0",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "a3e9804b04c5aba5",
@@ -228,6 +278,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "8c4c9f55be56a91c",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "6e0cc80186f640a7",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "73b2406210cc8290",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "70333ce55250c8bc",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "4dd68f9da5a39d02",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "d180de5050615147",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "19815d11a4c56ec8",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -995,6 +1075,46 @@
       "out": "25f4b78a88f9ec3d",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "c2d9882f9fb4818c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "6a6575d620af637e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "ed1688129418c52b",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "8f9f8883241df7e4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "db42ec9e4c2df15e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "dd6a1a4153ecd572",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "67f5457209816d0e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "25f4b78a88f9ec3d",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c4ab456661f8c529",
@@ -1088,6 +1208,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "10b7ac9878eb48eb",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "e666edbf4ed5ae82",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "ea60a3def773f0e2",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "56f814db0e6d1ccf",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "7ff86b24c4374184",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "7fda71518303f6f6",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "efe81fd9b71e2a21",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -1265,6 +1415,36 @@
       "out": "343725ce3bfe5f9d",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "2601916de1c8f97e",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "19335b04d1785e56",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "aa183813d1b76747",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "6f05b97947d8611e",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "e5d71f619b2e8fd0",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "f8c1f6c522cc8b4a",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "f73628d40b220f83",
@@ -1363,6 +1543,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "c57c30549f5b6304",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "5a7c1790c377c23a",
       "human": false
     }
   },
@@ -1492,6 +1677,31 @@
       "out": "b41787c36d0d4ecd",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "7946581826472c7f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "bf509e25cd44c384",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "b6bcd73755afa77a",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "6813f6f631d4489c",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "d1bbf8225f0d3c42",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "e719a7a617c4ae9d",
@@ -1557,6 +1767,31 @@
       "out": "d97b1615f7b6cfd5",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "42db965fc3431009",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "e56f75f81eb813d9",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "5a5170748a766d2c",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "d331881aa6ffb163",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "9307b3bc4abc60d2",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "bdcc50cb27627be4",
@@ -1595,6 +1830,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "12f18458a197f1c4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "6fb6bd0c59f74252",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "c700f8b98e402ee0",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "5602173b5febee4f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "452636d8c2b6389f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "083e2bcefa8367cd",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "9a813076f1c4f475",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -2362,6 +2627,46 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "59660cbccffa0f01",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "99b0857ed0ae1684",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "33416962b186858a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "4af49e526a57b211",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "5eb725b05e39e014",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "8bbee0b014f7ca7f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -2455,6 +2760,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "cb5c486673da81cb",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "9178e5b5bc830467",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "866651841a878237",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "74bac3159f274d9b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "e7a8b54dfcbe6816",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "39179b6526153d1d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "f9874d12c362a4dd",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -2632,6 +2967,36 @@
       "out": "6c79ea7c4bb3dd03",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "5e7042bdea91447e",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "b2387817f5f5ce14",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "45cece0bfdf570a1",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "5cd97fb13aa79fa1",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "eab9818c720d3e76",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "15048a264d4b4031",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "5e81642cdd56876b",
@@ -2730,6 +3095,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "2e64e36f15be852f",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "ad87c658d4f7f6d8",
       "human": false
     }
   },
@@ -2859,6 +3229,31 @@
       "out": "b41787c36d0d4ecd",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "7946581826472c7f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "bf509e25cd44c384",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "5fbdef11c5929904",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "6813f6f631d4489c",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "d1bbf8225f0d3c42",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "e719a7a617c4ae9d",
@@ -2924,6 +3319,31 @@
       "out": "d97b1615f7b6cfd5",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "42db965fc3431009",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "5dbdfaff1d16a4dd",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "a7d15d7a85675ab4",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "d331881aa6ffb163",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "9307b3bc4abc60d2",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "bdcc50cb27627be4",
@@ -2962,6 +3382,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "12f18458a197f1c4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "6fb6bd0c59f74252",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "c700f8b98e402ee0",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "5602173b5febee4f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "452636d8c2b6389f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "083e2bcefa8367cd",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "9a813076f1c4f475",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -3729,6 +4179,46 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "59660cbccffa0f01",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "99b0857ed0ae1684",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "33416962b186858a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "4af49e526a57b211",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "5eb725b05e39e014",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "85ddd5a0ee334541",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -3822,6 +4312,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "cb5c486673da81cb",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "9178e5b5bc830467",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "866651841a878237",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "04ca42db31608504",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "e7a8b54dfcbe6816",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "39179b6526153d1d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "f9874d12c362a4dd",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -3999,6 +4519,36 @@
       "out": "6c79ea7c4bb3dd03",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "c1a478bd6e0aaf81",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "1fed5cbbc97cf379",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "d0791503c58d4f98",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "88bf7af872d16604",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "9d4649fa4346eb41",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "15048a264d4b4031",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "5e81642cdd56876b",
@@ -4097,6 +4647,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "2e64e36f15be852f",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "ad87c658d4f7f6d8",
       "human": false
     }
   },
@@ -4226,6 +4781,31 @@
       "out": "9491a349061f052d",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "1e0916f0894ba81f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "99658f58c215f6c9",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "90b2b05ebd75a681",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "58b74749f1bc760c",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "c9dc3b4ec94e7be7",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "6608bcf691673c17",
@@ -4291,6 +4871,31 @@
       "out": "77cb7197215369a6",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "9479c2b1b4384653",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "ed375154754373aa",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "86167e69b5b92a05",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "c060b42abb3b318d",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "9c63a0860c122d53",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "e75214f61bd72407",
@@ -4329,6 +4934,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "9d77e10dffe1f862",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "9818d2f6ed470c0f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "b074d589183b8228",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "74d50227901e05e1",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "ac44d08a30c70639",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "d1b16b8d298d05e6",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "64d2f1b11538a385",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -5096,6 +5731,46 @@
       "out": "5c4d6a5b2a9bc5d4",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "1b0918f31252cdd3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "8ae5165ecdb960c2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "082059afc5e7d2e1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "7072ac5c16e894c7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "f1549991bff19a43",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "18c3368588e7c559",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "23cfd198dea5b954",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c4d6a5b2a9bc5d4",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "bc662187dc8eaf8a",
@@ -5189,6 +5864,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "35cc225ad012cdfe",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "6ee91ec19612737c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "7cbea32299026df5",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "e361db000bfab56b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "94316eedb6f0c153",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "7581cb94f3baf03d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "65fb7897a7fe0659",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -5366,6 +6071,36 @@
       "out": "30984d80291af4ca",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "bfa335d051266519",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "0925f6f99cd6b816",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "98d240faaf5fb987",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "95c4a8e49fa3eeed",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "5298d79853d72244",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "8bace8576c52ac48",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "54e3af086ca95458",
@@ -5464,6 +6199,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "a4e7ae90eb0c0e8e",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "aadc29cf15cda197",
       "human": false
     }
   },
@@ -5593,6 +6333,31 @@
       "out": "aaa5fdc9e39a6a11",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "eac69e731e6ab26b",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "9c7f8286316c0932",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "329cf3e966d8dc63",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "0b82dc292ea48911",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "0010c0ed0e7c9efe",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "335ef132a7824e7d",
@@ -5658,6 +6423,31 @@
       "out": "fc6445621cc83259",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "c268490a88a7a140",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "866a715598ef3379",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "b99fb97e8d04e793",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "306db7c793bbc36a",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "a2cc181caf4141d9",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "6e8bf5fa961dc104",
@@ -5696,6 +6486,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "33751cdbc6b436df",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "8460da198497ac1c",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "5dcb8b29cf3e04ff",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "72bd17f2d07096e4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "5c0de9510e008935",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "792aff7e2a189bd7",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "2a5b78ba7d1915ad",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -6463,6 +7283,46 @@
       "out": "b3e000d6ed4208fc",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "5a9a4057db43cdae",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "22a263f8cdef001c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "c1db6db04384daa7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "46522c0cbeba0d7d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "7444131dbf79c42e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "a375e4a380cd93ae",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "054377c7e6a613d5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b3e000d6ed4208fc",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "04f71b87472fcff9",
@@ -6556,6 +7416,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "8b07d81b66c72480",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "7110fa3592c93bb8",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "13925b5ca79059af",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "4ff4856cf7eca351",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "92d167be3176d7dd",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "d44292d9f112b7d2",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "24c233177b2d6a92",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -6733,6 +7623,36 @@
       "out": "3524e714e2b5814c",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "fa2f17c0c2d9aa7b",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "c2e90bf028615fb3",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "aa3da8d845eb89f6",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "cdc836b635acf896",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "b4114e205a62d35e",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "e9d652f9f76e5340",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "12d15fb207236b5d",
@@ -6831,6 +7751,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "ecc793d986bfd3c1",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "8d5d979ff0bd4dc3",
       "human": false
     }
   },
@@ -6960,6 +7885,31 @@
       "out": "f6b20ed1c657f916",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "da5de0ec0bc8c253",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "347ed2d49c6045dc",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "de87362f2e256ac0",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "881b81959b12d75e",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "ce5ec2ab7c1df659",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "57b4152afa17a3b1",
@@ -7025,6 +7975,31 @@
       "out": "044d2bcbce67abcb",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "6d64c09bd497062a",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "6bc9753577a114e7",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "ec2d386fec466318",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "8ce4c0182f3ddf09",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "a510fe4cfb89d28e",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "589e45d50de2e9f7",
@@ -7063,6 +8038,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "45ea27d6aab59a8a",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "88e589f965ae96c3",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "f360290e397930ea",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "f887313534b4b812",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "1a9f8943642c577d",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "a64f66310bd09b9b",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "af1e54664a4d56ce",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -7830,6 +8835,46 @@
       "out": "16777a4aebb85e9f",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "e0246023f5f441f2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "5459f23d5b9254d5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "d0b7e6fc4f767caf",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "81636c2216ef751c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "9ca5f73b498542e7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "e768a33060a33a4d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "54bd006382d4fd6d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "16777a4aebb85e9f",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "d7f2cb5d326110bd",
@@ -7923,6 +8968,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "a4f4399fa8f62cf3",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "4260147135a52457",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "7892c0339ca5c42f",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "aa22a36f119370df",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "74f17e211baa9770",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "ccd0b45e5e7c8c29",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "70d2741f16619b54",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -8100,6 +9175,36 @@
       "out": "b7ce50250e8529ff",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "39253995f890b77c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "e81972f9c4340ffa",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "d06b63d9aeadfa37",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "52e5ef154577470e",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "79d5b84ee46dd391",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "eb4bd0183be389af",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "0d90e945bfd6398a",
@@ -8198,6 +9303,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "2ece64a6f9dc9c5c",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "7f437c41978343f3",
       "human": false
     }
   },
@@ -8327,6 +9437,31 @@
       "out": "fdb1efa13b302fb5",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "1b3c390a0e8b2ee7",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "ea640b8d9148b4c0",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "75c6ee9ad1a11465",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "450bd4ae9f15f721",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "63d9940ee88067c2",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "6157d2e785fc2c3e",
@@ -8392,6 +9527,31 @@
       "out": "2db4dcdebaecd5ce",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "ece8ff0d67559dbc",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "d8d7d55fc9e61d57",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "d1d14d143aa495c8",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "96189dc50d77e96f",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "fbb7a2bc7248ae22",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "720727e310a2f57c",
@@ -8430,6 +9590,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "e0719dc439b00885",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "f0049e8fe395f554",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "daddc34c4623592a",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "b0c14f842f110458",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "ef895bfb0b5d7c69",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "78c3eb962a4cd5aa",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "b8e34e38b5592bf2",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -9197,6 +10387,46 @@
       "out": "5c54033dbc67a0a9",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "a2ddcfec1b483315",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "7734fa351009f8d1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "ee264ad24df8fe10",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "073785e81d2b11a0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "b72357e0207f8174",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "4b65159dac1de7fb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "aafd729c3a8f94b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c54033dbc67a0a9",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "1e79bbe808fbfc7e",
@@ -9290,6 +10520,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "bff5a5890ba8d054",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "8f711dd5fcc385ea",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "df2c864403031999",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "411e49b524adcaf6",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "c0139bf42c173f47",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "62b2f76228f8b5ca",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "b7ceb1d62ec250f7",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -9467,6 +10727,36 @@
       "out": "a6ad3a3eb4e2daf7",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "7bcb3f2bb218262b",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "96ea8bf21e711912",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "18905459c4489f1f",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "78e7ef8a9a07ccc5",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "a3f472380415bc45",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "fda8de6a90ea30a3",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "fb36c936a07edca2",
@@ -9565,6 +10855,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "4d303a6d0c2db81e",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "3c10af2f05577013",
       "human": false
     }
   },
@@ -9694,6 +10989,31 @@
       "out": "8d6765311fd3ef60",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "32d3d50e7e477f43",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "8948e80cf51a7aba",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "8e470cd89e386bd9",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "8f1f986b56c4a059",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "57350d35440a81c1",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "933d288a7d7e4c11",
@@ -9759,6 +11079,31 @@
       "out": "8095622958b36354",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "3bf6a5c265b40f3b",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "c4d26c67313fe6c7",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "ff2368533d4d5b14",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "1958e28a8cc20988",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "b51efa24e934c588",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "7b1e78de3fa87def",
@@ -9797,6 +11142,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "dcec9def92f1d330",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "3e521c04df6ee821",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "541505b02b46d37f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "39ecf77bcf5bd7b8",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "7e97d4f2d0cb9456",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "a4cabf1e0a68403f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "b8950eb009b640aa",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -10564,6 +11939,46 @@
       "out": "f8c4f8af9e49f074",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "08600a57dcaebf38",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "b27727257c44a8fb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "e05bed1bc623cbbb",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "012d28c50dda9ef1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "f23f6207a5fa1317",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "f6d97486971d6990",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "8006cd07a0b3b676",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "f8c4f8af9e49f074",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c465f44565a194e9",
@@ -10657,6 +12072,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "2927cfc315803078",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "c0de19a2ff3e83fc",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "8f277129139b88b7",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "df17743002a3fefd",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "9921732169255b11",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "5eb853207881c89e",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "801f50469d07fc0f",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -10834,6 +12279,36 @@
       "out": "ecbef8fc81716e7b",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "7b5d7adbead6fb77",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "64c1b1ab5e75a48d",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "19d6ed1026135fea",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "0f9419b00e3ceb8c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "fcab81f84840fe23",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "4a80de5a227f5939",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "82b6c17109b7e0f8",
@@ -10932,6 +12407,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "007a7e4711b2a0f2",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "c38b2552397869f7",
       "human": false
     }
   },
@@ -11061,6 +12541,31 @@
       "out": "78b96e0b0c3a96c7",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "df856415aa6c623a",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "3be4f5c0938dabd8",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "5c7aa76b905e52ab",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "53d8b4e82bd26cb2",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "a01c0809b74ce54e",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "a140aa9f3ab3fc51",
@@ -11126,6 +12631,31 @@
       "out": "35922ad585f02cda",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "a1f6c0ac0a52f162",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "fffe76ab5dd45094",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "130b94ca46091c6f",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "5944087396bfb0c5",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "9ca9d8eb3fa6da68",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "ea6878dd0d253009",
@@ -11164,6 +12694,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "664e999d05f026e9",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "326bd841b30ccbaf",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "537d7512523f7975",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "aacd3d9c8299f8f5",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "4907e350acf5ae89",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "8146085caca80874",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "a1c6549d3d933b48",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -11931,6 +13491,46 @@
       "out": "9ed688f7229d1a26",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "c5fefda18e791e99",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "2fdc51bf471bec5c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "f16955c0c99cd40a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "b27bbe99a2f5f9a0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "723bb4f4461d8282",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "f77f6cf8b5d50df3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "74e4c4ea8d1ec8c5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "9ed688f7229d1a26",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "17c291fe1fb0dc63",
@@ -12024,6 +13624,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "132773c07c7b0869",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "f444f9150062686b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "eb51a3494590a9ed",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "dcf955e9a267803d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "52888048c91c36a6",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "fbf972180508bcab",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "8f1e47d9ea9863e6",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -12201,6 +13831,36 @@
       "out": "29f4b407103cb44d",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "1e0e02cd2e427396",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "cd8ceee3fdaadbe7",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "92ed96d80d4dd832",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "e9b829d4616b8a76",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "30fcdfaa75366151",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "2b7b85a5f141803a",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "815967d1cd4b3887",
@@ -12299,6 +13959,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "6f26ec302ca1d87d",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "a3455e0ae44e487a",
       "human": false
     }
   },
@@ -12428,6 +14093,31 @@
       "out": "9a523dcf78099e79",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "1e0d0b2cac1d2687",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "fd0fc4d02a28e335",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "e6df716372d2b700",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "02c0532d6d1a43b0",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "07a3c907f7e37da9",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "da271f57164b3dba",
@@ -12493,6 +14183,31 @@
       "out": "03f85b0ca33bff0a",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "26df340a9e8dc3d6",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "3f0627eaf7137068",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "f41b23d43f31524b",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "5626e9ea20ba8a64",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "5a3695d4d2754672",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "c642db7ae61fb4a5",
@@ -12531,6 +14246,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "4072ea3b9e4b6278",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "1c16491c955e0fd6",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "2c8d15c1648fff97",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "25d53c745f17792e",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "65d0b659fdd8edc6",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "c1a10d6ad2a8fefb",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "fffb1ef8555967d1",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -13298,6 +15043,46 @@
       "out": "3a509f36912951f3",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "f6b16c1698262572",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "caa0c5e5a4fd01ab",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "b6fee45b11d26c6d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "654bda60043fca33",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "c17dfe67ac7024c7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "a37dd28b43c8dd1e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "98bf55ea352f176a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "3a509f36912951f3",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "01c7407fe00d0a23",
@@ -13391,6 +15176,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "eb32bf74d8b401ad",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "8be3f0be094d23e9",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "24d99ed9bcb9ad47",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "7f97c15ea25433a1",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "58a22737c091bb17",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "7725381b6734fc28",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "644d0453851e4baf",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -13568,6 +15383,36 @@
       "out": "9a1f9f6ac2fed2de",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "9030d5ca2712d4f2",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "7251001ed0d8138b",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "990f42d96e41ed6d",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "a15021b7dc5fd5ef",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "07cbbcdb4b595c87",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "73fbc8579ec64961",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "a0dcecdc9ae9aa33",
@@ -13666,6 +15511,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "9cafa703bcb5b262",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "967a210eb6452059",
       "human": false
     }
   },
@@ -13795,6 +15645,31 @@
       "out": "a862115ab7d8c50c",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "a1bfa95727715824",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "706a0e177335727f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "757cb05e0bcc5cac",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "86a34bd8a9529c87",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "0396ee6c1792d292",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "22a3990bdc1833f9",
@@ -13860,6 +15735,31 @@
       "out": "337648c3e5183ef1",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "aa914fc4a0660112",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "5a9dd468e5fb3060",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "a4e939e035198ff2",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "9042dbd6c9a9debf",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "44c01b86b58e0497",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "2610ecfd92685351",
@@ -13898,6 +15798,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "7203680653cd6db4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "35fd90e4c3b758fe",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "78e44f9f7e84b2f8",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "ac714cf07e7d77a7",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "3e3cbc113dd725bf",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "24ba4f331f88e18b",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "4eff242e4ea147ab",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -14665,6 +16595,46 @@
       "out": "448504b6d7a0a33a",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "f36d1f72086d49e4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "f37df65496701211",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "5862a2877ed742c3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "ec40242018acf05f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "00201be196552c03",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "884d6d70c9a00bec",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "e45e69247c6f3fe1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "448504b6d7a0a33a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6c75a9e552d8d86",
@@ -14758,6 +16728,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "382e4b6532ba998f",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "442cd4bb625b348d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "8eb689bb1f550484",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "29e93415f7630dc9",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "3b647a60a8c1c226",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "d496337b37dc56b6",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "d725318cf68cf9f3",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -14935,6 +16935,36 @@
       "out": "c2569f046db57980",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "8e5915b1966080e9",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "1ad7ddc74097b710",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "48cc3e76157dccd8",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "970a34ad58538e27",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "1236c70b8dba2c4c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "a92cdaf3778424b7",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "a38683ff1d5b2f22",
@@ -15033,6 +17063,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "141e6b83ca548020",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "a2ceba484fb51d70",
       "human": false
     }
   },
@@ -15162,6 +17197,31 @@
       "out": "fd5dca1bb8d324af",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "388c82b6570ea6af",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "e65134b198efb51b",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "219aab384d6c95cc",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "20c5e8a10c0ec1e4",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "00d057a131068d0f",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "4b268c774b86870e",
@@ -15227,6 +17287,31 @@
       "out": "f8da686f6df9f7b3",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "f02cf857826464a3",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "55c1185bb26e9776",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "bc2c2c586f8c2749",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "10ba8cb920679b46",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "9140510c69cd2598",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "ee935c640fe9aacf",
@@ -15265,6 +17350,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "87a50effa3f93baa",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "9ad1af51fae237a5",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "50b17dbc358a6957",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "cab3c1d42249193c",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "eb613de28b26abba",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "d270f07278323df0",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "0e264c1c534e31b6",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -16032,6 +18147,46 @@
       "out": "97283c96b8b491e6",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "ea52209d08145cd5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "2cf073f7c93ed0a5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "c2bd126252bf6fd1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "a73ed429e23aa4d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "286bdf6b7e5699a8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "5e2323c41426a038",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "4b847d6f27ea21d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "97283c96b8b491e6",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "b73c15f72ece4341",
@@ -16125,6 +18280,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "50f7a66c4249f1f2",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "259c4d47296248c7",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "d5ccee96372e16e1",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "f02eaf68fe0157c0",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "02040ab017bdd573",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "9774c5684a80d3d9",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "c757fb1f2e7c75c7",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -16302,6 +18487,36 @@
       "out": "f8aed50d9e5b9797",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "be773db5f0a945cc",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "175bb500aad19c97",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "39e6ac655de5a0a8",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "03763f9d59ede4ff",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "661cd2919b333df7",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "9e0e8b747fb7fb58",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "737e46f326f47e8e",
@@ -16400,6 +18615,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "94da93da8045e462",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "b94ab540a9970a17",
       "human": false
     }
   },
@@ -16529,6 +18749,31 @@
       "out": "3fd959900d944ee2",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "944b7767c9bc61ad",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "8cbedb2e2284ae34",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "6a2f7dc15a6c6e4f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "466189152a7b3c5d",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "cc117d8fa387f332",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "2cac7c089d7da6fe",
@@ -16594,6 +18839,31 @@
       "out": "1d2d9ade8608f8ae",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "d087c6c5c2892122",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "0ca15a158bb1e805",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "5739810e4095e2d4",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "8a6e3413276201c0",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "574c6c66f83b9b74",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "00104e94d62afabf",
@@ -16632,6 +18902,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "e59134267a75b0ca",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "3e21053ff74b429f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "8c7ae6a4ef5d489b",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "e32faf51b252ac4a",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "6a988c16894f3303",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "9e2dfaca2fc5008e",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "b66e04e1069cd82c",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -17399,6 +19699,46 @@
       "out": "b1d643fabcb0ee47",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "242fb3a0bc113a6f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "596c8ca4d24d01ed",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "7a8f2bae9f634b34",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "9a9f0d8644b09995",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "bd2753ff0f262e0d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "a44ed2484ad83b39",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "21e8c8c5abdc39d1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d643fabcb0ee47",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "a7aecde614fb0b19",
@@ -17492,6 +19832,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "420cde227553ce2b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "9a1a29592d05427a",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "b337634b8ac0fc78",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "8021f7997467ca72",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "16008928f2b9c3af",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "39ccd04994c1d55d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "17f69337b2db3d36",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -17669,6 +20039,36 @@
       "out": "3e0706bc928f7b07",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "9fb4f60d2f70bd04",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "859b4953bc388d43",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "b4722a134ae3fa82",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "5dfdd617ac4524dd",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "4e8cc72a6fee7880",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "675a77cce9624874",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "4e4550e1babe509d",
@@ -17767,6 +20167,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "f663ef5452b89267",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "cfd1ca69cf46ba50",
       "human": false
     }
   },
@@ -17896,6 +20301,31 @@
       "out": "f769d6e08168a88a",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "8039602ccfff0c6b",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "9997b9c8c83e2954",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "521364ce1f64f64c",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "0f0b7944c6e7a8e4",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "7cba823fb00c0858",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "d6e5da66ff6b2055",
@@ -17961,6 +20391,31 @@
       "out": "f0f64596021a4ecb",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "7f6d6aca753b3434",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "1d2083ce895428b6",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "bc9b181cd6f6f639",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "8a84c7110adfb6ac",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "b7262ee2c6b983e4",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "efcf73d3f096b9b6",
@@ -17999,6 +20454,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "aa78aaad46a1ec7f",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "0e5f14a136cabe7a",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "7ac196c8b2d6f7b6",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "680442cddd5ba952",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "8b966177598c0173",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "2a5533ae43eefd30",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "126101eb7af8d2dd",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -18766,6 +21251,46 @@
       "out": "b14405dbf4424520",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "fcc99456597096e0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "116cb57903698730",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "502826e183ad949d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "ded4d403879a1218",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "0d9d453650ac5f90",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "8e494e8e7ce7864e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "092bf2a777fa0c3e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b14405dbf4424520",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "830d9579cf41e637",
@@ -18859,6 +21384,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "3c3f466939209a16",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "0da39f2e8b03167c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "ee8c59d963c8b141",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "0674f0d960a2b73c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "55b3ef633a7ce68d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "23fed27764415cd1",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "183619cd4bed9393",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -19036,6 +21591,36 @@
       "out": "fc91937f7584ba1e",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "2047b2b02e9f3cc4",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "b70fc8fc5fb89a7b",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "cc8c3fe65709a40b",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "d56c6e5754461165",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "754cc3d4ee497d8f",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "fdc3944ceba01b32",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "34cc43d70ad9c8f1",
@@ -19134,6 +21719,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "be9c64eca49c0159",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "18ea14f519c54182",
       "human": false
     }
   },
@@ -19263,6 +21853,31 @@
       "out": "af5622aa0849f17f",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "44a630f315f43f3a",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "1981ed9481b46695",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "0ddba2681c0761b7",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "8f041c282ee6a45f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "785b0b3a71dc2fb4",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "61fa44afab7c0597",
@@ -19328,6 +21943,31 @@
       "out": "3e0465dca611862f",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "eb8ad454a2c2ac91",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "b47a21e146387b5b",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "228900fc875c7cc5",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "fe931c62908d67ae",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "c05295a00a4140de",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "b4ffcbaf127f65bc",
@@ -19366,6 +22006,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "eb9a5b9063a255bb",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "d366edb01881a333",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "d4ac842d4a238bb4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "16c112c0d416acb4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "f7753bd50bf33263",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "9e94c4e8befa46db",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "7bdbf9659bb569c9",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -20133,6 +22803,46 @@
       "out": "6de6932cad860f0b",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "073ddd2fdca85fea",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "8c25d86dfbbe9684",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "e6877c6a9b18b428",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "8d5b1e2814ed1f2a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "085daff0773a9eb7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "685efe8700096877",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "3265d82fc668b82d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "6de6932cad860f0b",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "f25ebbc2a2f0fe3f",
@@ -20226,6 +22936,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "6ce5e52c1e0f378b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "7e507884c2b552f1",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "c58d8f90a272196f",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "eeedd08dab6f1835",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "61ad6c5429065d8c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "36feacde332e01e2",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "a9df171c8d350259",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -20403,6 +23143,36 @@
       "out": "8b000554b48e698f",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "bcef8123c34e300d",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "ca444c08a1f24955",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "68e3680dcaa26efa",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "6cd7eb77230bb424",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "f15fa16efb71bb1d",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "bf63ca7cc2d27dde",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "c32e06905909b6d7",
@@ -20501,6 +23271,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "a920d29934973cc8",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "d3ff8d8cb3f03f71",
       "human": false
     }
   },
@@ -20630,6 +23405,31 @@
       "out": "93baa7e91ce672e9",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "aa669a933f73c281",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "81fe2c175fe4f15f",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "0f9f32a663188107",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "83e08ec4ff871e3d",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "19d6bcbf26e88e86",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "2d43cb59fa1805f2",
@@ -20695,6 +23495,31 @@
       "out": "870923efa5f0a88f",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "be17f958bfe23aad",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "9ca2e1ecd9692f7b",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "c4d192e60ae61950",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "da5247b97ebad066",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "4e39756c24a7befe",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "ed96dbfc6beac804",
@@ -20733,6 +23558,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "054eb49af2fa578e",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "c773152a9500ac28",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "406aea2020ccaaaa",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "6f5d9228ec30b795",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "08b4eb0b45c8c908",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "8777000ee6b364d4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "26a90a05770ee099",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -21500,6 +24355,46 @@
       "out": "34c2dc0fc1abb65a",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "f871d6f12c4b5443",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "81253eaccfc4fa1d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "54e40e5449c65f02",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "44bada768e3244b2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "001247f7573e9da2",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "7d9015ee66d916a5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "5ebe859e05e24dbc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "34c2dc0fc1abb65a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "6c2ebf974cbc1602",
@@ -21593,6 +24488,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "38abad58687541ee",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "977c308469fa5875",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "2ea729a840755da9",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "146a10ebf3aa6996",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "dee8b66029f2b20b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "001561a3dcec621c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "2d35f923b3379264",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -21770,6 +24695,36 @@
       "out": "00b4ee10d9c0397c",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "512364d6ee8621bb",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "ad37a58dfd9b9d0c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "1837f06eb7a614ee",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "458f6c57979b37fc",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "ae53973145dc5e16",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "85ab4f9fe441423c",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "fc590a8390df56f3",
@@ -21868,6 +24823,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "a7130c097cc5d00d",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "101debb20b3cd338",
       "human": false
     }
   },
@@ -21997,6 +24957,31 @@
       "out": "31df150d098f137d",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "0826bf07cd99211d",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "ef45e02880b2f5ee",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "950013dabef2cd9d",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "1960f06b77d17a74",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "f6d645ec0b82e090",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "9f81649b48ea19ba",
@@ -22062,6 +25047,31 @@
       "out": "beb188577d6405a0",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "8c5c562e64d6498f",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "b91816eeac2883d0",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "53272ec1c65a9886",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "89b6b3d643370bca",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "c378a56682dd5a25",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "a76d33d271972f23",
@@ -22100,6 +25110,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "27c10b6bdc31d1cf",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "f20a6c1c1fe192c4",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "79c941760c5132d1",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "04a881524fd78c6d",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "47ba60edeb596871",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "51884c5724766932",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "261d5748bb6f0047",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -22867,6 +25907,46 @@
       "out": "b1d5b344958a9876",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "391ce26c819a7e20",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "bb88c8bdd668718a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "2a8f50a5ee55feec",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "0158ef90eb517ae8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "d06dfdde265ff280",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "860154a09960b4c8",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "6a0ebbdb20d34cc3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d5b344958a9876",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6cc7d918da643d5",
@@ -22960,6 +26040,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "52e65159e1ff2ba0",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "a5f891d9b7d2721b",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "435fa5f41c5885b4",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "bc0d0e944d7b8a26",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "d0dd30b0926bde93",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "4d8263eb6bd3db6d",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "3bd3569ab2e35d37",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -23137,6 +26247,36 @@
       "out": "4def6c233e9645c5",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "f75f3b2a97c2b47c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "2a0940f11fa7cec9",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "0564b4860bd8938c",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "4dd31b4ad7eca816",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "089bb894b133a878",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "c7cf44b5b078251a",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "992b8e77d7b8cf24",
@@ -23235,6 +26375,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "7f2f1edc4f6c1e28",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "3233c9078a52eb1f",
       "human": false
     }
   },
@@ -23364,6 +26509,31 @@
       "out": "7fac0226c446abdb",
       "human": false
     },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p1": {
+      "en": "1cb6443a6d1f2384",
+      "out": "93ef1972e1461a7e",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p2": {
+      "en": "bfd3c147a91e8826",
+      "out": "64017ca333a9af19",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.p3": {
+      "en": "696eaabf98eb3c35",
+      "out": "907c32bde1f7b92c",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.summary": {
+      "en": "66b289494c072aab",
+      "out": "a7e5c2ca6c868262",
+      "human": false
+    },
+    "entries.a-song-you-stopped-learning-can-be-learned-again.title": {
+      "en": "3908dd87afa13025",
+      "out": "b84d5d97725f2df9",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "646a8776ff25249b",
@@ -23429,6 +26599,31 @@
       "out": "9eb606b41db25c58",
       "human": false
     },
+    "entries.attach-a-problem-report.p1": {
+      "en": "8f2de90ca74409e8",
+      "out": "30a5e32e550236f8",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p2": {
+      "en": "4b46a04a77120cc6",
+      "out": "1b59880021faaf7b",
+      "human": false
+    },
+    "entries.attach-a-problem-report.p3": {
+      "en": "08c99294827688ea",
+      "out": "d6953c161ca02a79",
+      "human": false
+    },
+    "entries.attach-a-problem-report.summary": {
+      "en": "2b3793067a1ec1fe",
+      "out": "09e59e6c526c7631",
+      "human": false
+    },
+    "entries.attach-a-problem-report.title": {
+      "en": "590bfcf7cfa6ea1f",
+      "out": "2a5edf0eee2638f9",
+      "human": false
+    },
     "entries.audio-interfaces-and-your-microphone-list.p1": {
       "en": "59807292ff50f65b",
       "out": "55a042ffb6404448",
@@ -23467,6 +26662,36 @@
     "entries.challenge-a-friend-and-share-your-best-takes.title": {
       "en": "a0a7852f983635a1",
       "out": "2a431c4910f07d4a",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p1": {
+      "en": "eaffc939093b40ff",
+      "out": "28300e1b099ae2f0",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p2": {
+      "en": "3cd312e80a1f0ee9",
+      "out": "6212607c1dacb6de",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p3": {
+      "en": "ccdd010bbd2d009c",
+      "out": "649c908e5bf5a5a1",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.p4": {
+      "en": "487f537e3ae2c9c6",
+      "out": "d18af4a647ffd339",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.summary": {
+      "en": "0a715fa75efe3810",
+      "out": "83077c80b1cbde35",
+      "human": false
+    },
+    "entries.challenge-a-friend-from-the-end-card.title": {
+      "en": "7688af1ea5e94976",
+      "out": "0cfd560992a77710",
       "human": false
     },
     "entries.challenge-links-are-signed.p1": {
@@ -24234,6 +27459,46 @@
       "out": "0ba896daafff466c",
       "human": false
     },
+    "entries.small-fixes-0-3-6.p1": {
+      "en": "c352c5c2260eca6d",
+      "out": "100f073831c32cd4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p2": {
+      "en": "d68c8e991b310d41",
+      "out": "e177733ccd3e07e4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p3": {
+      "en": "ec81aa16eecc681c",
+      "out": "781ad307f258b69a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p4": {
+      "en": "05b3127c318ab239",
+      "out": "945ed2292bcaad33",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p5": {
+      "en": "03a8f1d63df9858c",
+      "out": "6b27529875c91c01",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.p6": {
+      "en": "0be3a5b9a9832fdf",
+      "out": "7df0f9125983aaf0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "2a51bec4e9d9fda4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-6.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "0ba896daafff466c",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "081297cc0abcf450",
@@ -24327,6 +27592,36 @@
     "entries.the-next-lyric-line-is-larger.title": {
       "en": "4864720675e3985e",
       "out": "f560430443c6e93c",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p1": {
+      "en": "58d0cd4dfefbd1cf",
+      "out": "0375fa6e6b19e444",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p2": {
+      "en": "2efdfde2713fdc33",
+      "out": "a51e9f4975e87d17",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p3": {
+      "en": "a2338a5d2fe95282",
+      "out": "056c7489d80e441e",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.p4": {
+      "en": "b7819116924c5ab5",
+      "out": "1e61dc9641c00d97",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.summary": {
+      "en": "9ea0c91bb42d28c9",
+      "out": "b9a2417d49cf5b72",
+      "human": false
+    },
+    "entries.the-next-lyric-line-waits-in-its-own-row.title": {
+      "en": "088b3b429311f7b2",
+      "out": "b1a25a56d8ec2e4a",
       "human": false
     },
     "entries.the-right-lyrics-for-a-single.p1": {
@@ -24504,6 +27799,36 @@
       "out": "4def6c233e9645c5",
       "human": false
     },
+    "entries.youtube-after-spotify-and-playlists.p1": {
+      "en": "4ab232ef70f0598c",
+      "out": "968ae36e60840cf8",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p2": {
+      "en": "db1994528ce8abff",
+      "out": "595b0d10555118e1",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p3": {
+      "en": "5df15a526e59497d",
+      "out": "5a81e5c5807729cd",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.p4": {
+      "en": "fac98b4fa416b912",
+      "out": "3c6f6b1f66b244f7",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.summary": {
+      "en": "5897c88f33178196",
+      "out": "9c7488146a84f8c3",
+      "human": false
+    },
+    "entries.youtube-after-spotify-and-playlists.title": {
+      "en": "32793c35c401aac4",
+      "out": "9a003377dc351fd7",
+      "human": false
+    },
     "page.description": {
       "en": "d0a601b0db65cbd3",
       "out": "1944e538d51b8e6c",
@@ -24602,6 +27927,11 @@
     "releases.0-3-5.note": {
       "en": "859e33bb601493fa",
       "out": "c0548f06277826b2",
+      "human": false
+    },
+    "releases.0-3-6.note": {
+      "en": "53e5edc260a293b0",
+      "out": "2a3bb95ac044cfd4",
       "human": false
     }
   }

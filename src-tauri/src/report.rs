@@ -346,6 +346,32 @@ pub fn finish(dir: &Path, description: &str, to: &Path, r: &Redact) -> Result<()
     zip_dir(dir, to).map_err(|e| e.to_string())
 }
 
+/// The biggest report "Send feedback" attaches (the zip's bytes). A heavy three days is about 600 KB (9 Dec 2026:
+/// 114 files, 85 plays), and the feedback Worker takes 3 MB of request (server/feedback/worker.js).
+pub const FEEDBACK_MAX: usize = 2 << 20;
+
+/// The report as "Send feedback" attaches it when its box is ticked: the same files "Report a problem" saves (the
+/// last three days), zipped, in a folder of its own (the dialog's prepared report is left alone). A report over
+/// `FEEDBACK_MAX` is cut to the last day; None if even that is too big.
+pub fn for_feedback(data: &Path, description: &str) -> Result<Option<Vec<u8>>, String> {
+    let r = Redact::for_data(data);
+    let dir = std::env::temp_dir().join(format!("onkey-feedback-report-{}", std::process::id()));
+    let zip = dir.with_extension("zip");
+    let mut out = None;
+    for days in [3, 1] {
+        stage(data, &dir, None, days, &r, crate::settings::all())?;
+        finish(&dir, description, &zip, &r)?;
+        let b = std::fs::read(&zip).map_err(|e| e.to_string())?;
+        if b.len() <= FEEDBACK_MAX {
+            out = Some(b);
+            break;
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_file(&zip);
+    Ok(out)
+}
+
 /// The report's folder (to show it in Finder).
 pub fn staged() -> Option<PathBuf> {
     STAGED.lock().unwrap().as_ref().map(|s| s.0.clone())
@@ -439,6 +465,21 @@ fn log_tail(text: &str, max: usize) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_report_send_feedback_attaches_is_a_zip_with_what_was_written() {
+        let data = std::env::temp_dir().join(format!("onkey-report-feedback-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data);
+        std::fs::create_dir_all(data.join("records/logs")).unwrap();
+        let today = crate::store::format_time(std::time::SystemTime::now(), "%Y%m%d");
+        std::fs::write(data.join(format!("records/logs/onkey-{today}.log")), "2026-12-09T10:00:00 stopped learning spotify:track:1 (from the Library)\n").unwrap();
+        let zip = for_feedback(&data, "it won't learn again").unwrap().expect("small enough to attach");
+        assert_eq!(&zip[..4], b"PK\x03\x04");
+        assert!(zip.len() < FEEDBACK_MAX);
+        let has = |what: &str| zip.windows(what.len()).any(|w| w == what.as_bytes());
+        assert!(has("about.json") && has(&format!("logs/onkey-{today}.log")));
+        let _ = std::fs::remove_dir_all(&data);
+    }
 
     #[test]
     fn a_long_log_is_cut_at_a_line_never_inside_a_letter() {

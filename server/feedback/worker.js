@@ -1,7 +1,8 @@
 // feedback.singonkey.app: receives OnKey's "Send feedback" (src-tauri/src/feedback.rs) and emails it to OnKey's
-// maker through Cloudflare Email Routing. Nothing is stored: the email is the only copy. README.md says how to deploy.
+// maker through Cloudflare Email Routing, with the problem report attached when one was sent. Nothing is stored: the
+// email is the only copy. README.md says how to deploy.
 import { EmailMessage } from "cloudflare:email";
-import { check, mime } from "./compose.js";
+import { check, mime, sizeWithoutReport, MAX_REPORT } from "./compose.js";
 
 const FROM = "feedback@singonkey.app";
 const MAX_BYTES = 16 * 1024;
@@ -16,10 +17,14 @@ export default {
       const { success } = await env.LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") ?? "?" });
       if (!success) return reply(429, "too many, try again in a minute");
     }
+    // (said to be too big: not read at all)
+    if (Number(request.headers.get("Content-Length")) > MAX_BYTES + MAX_REPORT) return reply(413, "too long");
     const raw = await request.text();
-    if (raw.length > MAX_BYTES) return reply(413, "too long");
+    if (raw.length > MAX_BYTES + MAX_REPORT) return reply(413, "too long");
     let body;
     try { body = JSON.parse(raw); } catch { return reply(400, "not JSON"); }
+    // 16 KB for the feedback itself; only a report makes it longer
+    if (sizeWithoutReport(body) > MAX_BYTES) return reply(413, "too long");
     const c = check(body);
     if (!c.ok) return reply(400, c.why);
     if (!env.TO) return reply(500, "not set up (no TO)");

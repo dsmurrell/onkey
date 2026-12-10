@@ -369,6 +369,7 @@
         "idle": "在 Spotify{youtube, select, yes {、Apple Music 或 YouTube} other { 或 Apple Music}} 中播放。OnKey 会跟着听，每首歌都会留下一次可以回看的演唱记录。"
       },
       "openIn": "在 {app} 中打开",
+      "learnIt": "学习这首歌",
       "notNow": "暂时不用",
       "keys": {
         "playPause": "<kbd>空格</kbd> 播放 / 暂停",
@@ -1171,6 +1172,8 @@
     "emailLabel": "你的邮箱，如果想收到回复<muted>（可选）</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "会发送：你的赞或踩、你写的内容、你留下的邮箱（如果有）、OnKey 的版本、你用的系统（及其版本）和应用的语言。其他什么都不发：没有歌曲、没有录音、没有日志。",
+    "attach": "附上问题报告，让 Daniel 看到哪里出了问题",
+    "sendsReport": "会发送：你的赞或踩、你写的内容、你留下的邮箱（如果有）、OnKey 的版本、你用的系统（及其版本）、应用的语言，以及问题报告：OnKey 最近三天的日志、这几天每次播放的摘要（哪些歌曲、你的分数、时间、哪台电脑）和你的设置。没有歌词、音频、歌曲文件，也没有用户名或个人文件夹。",
     "send": "发送",
     "sending": "正在发送…",
     "cancel": "取消",

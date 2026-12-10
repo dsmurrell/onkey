@@ -369,6 +369,7 @@
         "idle": "Trong Spotify{youtube, select, yes {, Apple Music hoặc YouTube} other { hoặc Apple Music}}. OnKey theo bài, và mỗi bài trở thành một lượt hát bạn có thể xem lại."
       },
       "openIn": "Mở trong {app}",
+      "learnIt": "Học bài này",
       "notNow": "Để sau",
       "keys": {
         "playPause": "<kbd>Dấu cách</kbd> phát / tạm dừng",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Email của bạn, nếu bạn muốn được trả lời <muted>(không bắt buộc)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Nội dung gửi đi: lượt thích hay không thích của bạn, những gì bạn viết, email nếu bạn để lại, phiên bản OnKey, hệ điều hành bạn dùng (và phiên bản của nó) và ngôn ngữ của ứng dụng. Không gì khác: không bài hát, không bản ghi, không nhật ký.",
+    "attach": "Đính kèm báo cáo sự cố để Daniel thấy được điều gì đã trục trặc",
+    "sendsReport": "Nội dung gửi đi: lượt thích hay không thích của bạn, những gì bạn viết, email nếu bạn để lại, phiên bản OnKey, hệ điều hành bạn dùng (và phiên bản của nó), ngôn ngữ của ứng dụng và báo cáo sự cố: nhật ký của OnKey trong ba ngày gần nhất, tóm tắt mỗi lần phát trong những ngày đó (bài hát nào, điểm của bạn, thời gian, máy tính nào) và cài đặt của bạn. Không có lời bài hát, âm thanh, tệp nhạc, tên người dùng hay thư mục nhà.",
     "send": "Gửi",
     "sending": "Đang gửi…",
     "cancel": "Hủy",

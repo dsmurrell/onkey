@@ -1,6 +1,7 @@
 "use client";
 // "Send feedback": a thumb and a few words for OnKey's maker, sent only when you press Send (feedback.rs says exactly
-// what goes, and the window says it too). Opened from the top bar's speech bubble (components/Nav.tsx), Settings →
+// what goes, and the window says it too). A tick box, unticked each time, attaches the problem report ("Report a
+// problem"'s zip) so a "this went wrong" can be looked into; the line under it then says what that adds. Opened from the top bar's speech bubble (components/Nav.tsx), Settings →
 // About and the take page's "How's OnKey working for you?" card (after the 3rd sung take, then the 20th), with the thumb already chosen there.
 import { useEffect, useState } from "react";
 import { useDialogFocus } from "@/lib/useDialogFocus";
@@ -25,6 +26,7 @@ export default function Feedback() {
   const [mood, setMood] = useState<Mood | null>(null);
   const [text, setText] = useState("");
   const [email, setEmail] = useState("");
+  const [report, setReport] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   useEffect(() => {
     const on = (e: Event) => {
@@ -51,8 +53,8 @@ export default function Feedback() {
     if (!open || !canSend) return;
     setState("sending");
     try {
-      await sendFeedback({ mood, text, email, from: open.from, language: locale });
-      setState("sent"); setText(""); setEmail("");
+      await sendFeedback({ mood, text, email, from: open.from, language: locale, report });
+      setState("sent"); setText(""); setEmail(""); setReport(false);
     } catch { setState("failed"); }
   }
 
@@ -92,7 +94,11 @@ export default function Feedback() {
             <input id="feedback-email" type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={200}
                    placeholder={t("feedback.emailPlaceholder")} autoComplete="email"
                    className="mt-1.5 rounded-xl border border-white/8 bg-white/4 px-3 py-2 text-sm text-ink-100 outline-none placeholder:text-ink-500 focus:border-accent-400" />
-            <p className="mt-4 text-xs text-ink-400">{t("feedback.sends")}</p>
+            <label className="mt-4 flex items-start gap-2.5 text-sm text-ink-100">
+              <input type="checkbox" checked={report} onChange={e => setReport(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-accent-500" />
+              {t("feedback.attach")}
+            </label>
+            <p className="mt-3 text-xs text-ink-400">{report ? t("feedback.sendsReport") : t("feedback.sends")}</p>
             {state === "failed" && <p className="mt-3 text-sm text-notice">{t("feedback.failed")}</p>}
             <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
               <button onClick={() => setOpen(null)} className="rounded-xl px-4 py-2 text-sm text-ink-300 transition hover:text-white">{t("feedback.cancel")}</button>

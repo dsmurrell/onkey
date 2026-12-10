@@ -69,6 +69,8 @@ export type Line = { kind: "finding" | "new_song" | "unnamed" | "no_shazam" | "s
 export type LearnJob = { track_id: string; name: string; artist: string; fraction: number | null;
                          stage: "playing" | "waiting" | "queued" | "paused" | "separating" | "pitch" | "scoring" | "words" | "bars" | "notes" | "saving" };
 
+const coverKey = (t: { name: string; artist: string }) => `${t.artist}\n${t.name}`.toLowerCase();
+
 /** How early (s) each lyric line (and the upcoming-line preview under it) shows before its sung time. Learned
  *  plays store line times on the singing (median +0.02..+0.05 s, bench/lyrics-late), so 0.15 s felt late; first
  *  plays (LRCLIB's times) showed lines ~0.75 s early, and early reads better than late. Only the line change uses
@@ -189,6 +191,7 @@ class Live {
   private take(ev: any, perf: number) {
     switch (ev.type) {
       case "song":
+        if (ev.track?.art) { this.covers.set(ev.track.id, ev.track); this.covers.set(coverKey(ev.track), ev.track); }
         this.rawLyrics = ev.lyrics || []; this.rawBarText = ev.bar_text || [];
         this.song = { version: ev.version, track: ev.track, lyrics: this.shownLyrics(), heard: ev.heard, cached: ev.cached,
                       cache: ev.cached ? ev.cache : null, cacheBars: ev.cache_bars || [], barText: this.shownBarText(), beats: ev.beats || null, mode: ev.mode || "sing",
@@ -519,6 +522,15 @@ class Live {
   }
 
   /** The lyric line showing at song time t (the Lyrics component uses this: LINE_LEAD s early), or -1. */
+  /** The songs seen playing since the window opened, with their covers, by id and by name and artist: a song
+   *  still finishing its learning after its play is known only by those (LearnJob), and isn't in the library yet. */
+  private covers = new Map<string, Track>();
+  /** `t` with the cover (and its link) it had when it played, if it has none and was seen playing. */
+  withCover<T extends { id: string; name: string; artist: string; art?: string | null; link?: string | null }>(t: T): T {
+    const seen = t.art ? null : this.covers.get(t.id) ?? this.covers.get(coverKey(t));
+    return seen ? { ...t, art: seen.art, link: seen.link } : t;
+  }
+
   lyricIndex(t: number) {
     let i = -1;
     for (const [k, [at]] of (this.song?.lyrics ?? []).entries()) if (at <= t + LINE_LEAD) i = k;
@@ -1285,9 +1297,9 @@ export async function feedbackAsked(stage: number): Promise<void> {
 }
 export type Mood = "up" | "down";
 /** "Send feedback": a thumb and/or words to OnKey's maker (feedback.rs says exactly what goes). Throws if it couldn't. */
-export async function sendFeedback(f: { mood: Mood | null; text: string; email: string; from: "take" | "settings" | "bar"; language: string }): Promise<void> {
+export async function sendFeedback(f: { mood: Mood | null; text: string; email: string; from: "take" | "settings" | "bar"; language: string; report?: boolean }): Promise<void> {
   if (!inApp()) throw new Error("not in the app");
-  await invoke("feedback_send", { mood: f.mood, text: f.text, email: f.email, from: f.from, language: f.language });
+  await invoke("feedback_send", { mood: f.mood, text: f.text, email: f.email, from: f.from, language: f.language, report: f.report ?? false });
 }
 /** Makes the share video into Downloads (shown in Finder; the song's start time copied). Its path. */
 export async function shareTake(id: string, start: number): Promise<{ path: string; at: string }> {

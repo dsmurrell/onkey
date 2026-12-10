@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-6": {
+      "note": "De volgende tekstregel wacht in zijn eigen rij, OnKey kan een nummer waarvan je het leren stopte opnieuw leren, ‘Daag iemand uit’ staat op de eindkaart, en met feedback kun je een probleemrapport meesturen."
+    },
     "0-3-5": {
       "note": "‘Rond nu af’ toont meteen je score, takes die misschien niet van jou zijn worden apart gezet, en veel fixes uit een volledige controle van de app."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "De volgende tekstregel wacht in zijn eigen rij",
+      "summary": "De regel die je daarna moest zingen stond klein, grijs en afgekapt onder de huidige, en sprong omhoog zodra het eerste woord werd gezongen. Je had geen tijd om hem te lezen.",
+      "p1": "De songtekst op de pagina Zingen bestaat nu uit twee rijen die de regels om de beurt innemen, zoals karaokemachines ze tonen",
+      "p2": "Terwijl je de ene rij zingt, staat de volgende regel al in de andere, volledig en op volle grootte",
+      "p3": "Is hij aan de beurt, dan blijft hij staan waar je hem las, en zijn woorden lichten op terwijl ze gezongen worden. Een zachte gloed markeert de rij die je moet zingen",
+      "p4": "Een lange regel wordt kleiner gezet zodat hij in zijn rij past. De balk van de minimodus is niet veranderd"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Een nummer waarvan je het leren stopte, kan OnKey opnieuw leren",
+      "summary": "Na ‘Stop met leren en verwijder’ gebeurde er niets als je hetzelfde nummer opnieuw afspeelde, en niets op het scherm zei waarom of wat je kon doen.",
+      "p1": "Terwijl dat nummer speelt, staat op de pagina Zingen de naam ervan met ‘wordt niet geleerd’, en een knop ‘Leren’",
+      "p2": "‘Leren’ start het nummer opnieuw, zodat OnKey het in één keer afspelen helemaal leert",
+      "p3": "Een YouTube-video die je hebt gestopt, blijft gestopt tot je op ‘Leren’ drukt. Een nummer van Spotify of Apple Music leert OnKey ook opnieuw zodra er een ander nummer heeft gespeeld, net als voorheen"
+    },
+    "attach-a-problem-report": {
+      "title": "Voeg een probleemrapport toe",
+      "summary": "Feedback over iets wat misgaat is lastig op te lossen zonder te weten wat OnKey zag. Dat kun je nu meesturen.",
+      "p1": "Stuur feedback heeft een vakje, ‘Voeg een probleemrapport toe’, dat elke keer uitgevinkt is",
+      "p2": "Vink je het aan, dan gaat het rapport mee met je feedback: het logboek van OnKey van de laatste drie dagen, een samenvatting van elke keer afspelen daarin (welke nummers, je scores, timings, welke computer) en je instellingen",
+      "p3": "Nooit songteksten, audio of muziekbestanden, en geen gebruikersnaam of thuismap. Bij het vakje staat wat er wordt verstuurd voordat je op Verstuur drukt"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Daag iemand uit vanaf de eindkaart",
+      "summary": "‘Daag iemand uit’ stond alleen op de pagina van een take, waar je er makkelijk overheen kijkt.",
+      "p1": "De kaart die je score toont als een nummer eindigt, heeft nu de knop, onder de score",
+      "p2": "Bij een nieuw record is hij groen",
+      "p3": "De link is dezelfde als voorheen: hij bevat alleen de naam van het nummer, de artiest, je score, en je voornaam als je die typt",
+      "p4": "Een uitdagingslink die je in een chat plakt, toont nu een eigen afbeelding, ‘Can you beat my score?’"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube na Spotify, en playlists",
+      "summary": "Drie manieren waarop OnKey een YouTube-video niet of verkeerd kon volgen.",
+      "p1": "OnKey volgt een video die je start na de eindkaart van een Spotify-nummer: het stapt nu over naar een app die speelt als de app die het volgde geen geluid geeft",
+      "p2": "Met twee Chrome-profielen verbergt een YouTube-tab in een profiel waar ‘Sta JavaScript van Apple Events toe’ uitstaat niet langer de video die in het andere speelt, en de melding die om die instelling vraagt verschijnt niet meer als ze aanstaat",
+      "p3": "Gaat een playlist verder, dan volgt OnKey de volgende video niet meer onder de naam van de vorige, en blijft het leren ervan niet meer op 0% staan",
+      "p4": "De melding die vraagt of OnKey de video mag lezen, kun je sluiten"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "‘Stop met leren en verwijder’ blijft gelden: OnKey kon het nummer meteen opnieuw gaan leren, waarna het deels geleerd terugkwam",
+      "p2": "Een kaart in ‘Nu aan het leren’ heeft zijn prullenmandknop op de kaart zelf, in plaats van een menu met één item",
+      "p3": "Een nummer dat klaar is met leren, houdt zijn hoes in ‘Nu aan het leren’",
+      "p4": "Het derde paneel van de eindkaart schuift in beeld als het na de andere twee komt",
+      "p5": "Afspelen van een nummer van Spotify of Apple Music werkt meteen nadat de app traag opende, in plaats van een minuut lang te mislukken",
+      "p6": "Een YouTube-nummer starten vanuit OnKey laat de browser niet meer vooraan staan"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "‘Rond nu af’ toont nu meteen je score",
       "summary": "Als je bij een geleerd nummer op ‘Rond nu af’ drukte, kreeg je een oude lijst ‘Sessie afgerond’, en de kaart ‘Wat nu?’ kwam alleen als het nummer tot het einde speelde. Nu komt de kaart meteen.",

@@ -51,7 +51,9 @@ These requests do go out:
   length. The cover images come from Spotify's, Apple's or YouTube's image hosts.
 - GitHub: a check for a new version a minute after launch and once a day, and its download.
 - Feedback (feedback.singonkey.app, mine): only when you press Send in "Send feedback", or tap a thumb on a take's card: your thumb, what you
-  wrote, your email if you gave one, OnKey's version, your system and the app's language. It's emailed to me.
+  wrote, your email if you gave one, OnKey's version, your system and the app's language. It's emailed to me. Tick
+  "Attach a problem report" there and the report goes too: OnKey's log for the last three days, a summary of each
+  play in them (which songs, your scores, timings, which computer) and your settings, never lyrics, audio or song files.
 
 Settings has a switch for Shazam, for lyrics and for the update check. [Privacy](https://singonkey.app/docs/privacy/)
 lists everything OnKey keeps and sends, and [scripts/release-hosts.txt](scripts/release-hosts.txt) lists every web

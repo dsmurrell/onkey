@@ -106,13 +106,20 @@ pub fn window_buttons(window: &tauri::WebviewWindow, visible: bool) -> Result<()
     }).map_err(|e| e.to_string())
 }
 
-/// If the app with this bundle id is in front, hide it (it keeps playing) and give OnKey's window the focus.
-pub fn hide_if_front(window: &tauri::WebviewWindow, bundle: &'static str) {
+/// The browser a YouTube video was last opened or followed in, by its bundle id.
+pub fn browser_bundle() -> Option<&'static str> {
+    super::youtube::browser().map(|b| b.app_bundle())
+}
+
+/// If the app with this bundle id is in front, hide it (`hide`; it keeps playing) and give OnKey's window the focus.
+pub fn hide_if_front(window: &tauri::WebviewWindow, bundle: &'static str, hide: bool) {
     let w = window.clone();
     let _ = window.run_on_main_thread(move || {
         let front = objc2_app_kit::NSWorkspace::sharedWorkspace().frontmostApplication();
         if let Some(a) = front.filter(|a| a.bundleIdentifier().is_some_and(|b| b.to_string() == bundle)) {
-            a.hide();
+            if hide {
+                a.hide();
+            }
             let _ = w.set_focus();
         }
     });

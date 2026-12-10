@@ -1,7 +1,10 @@
 //! "Send feedback": a thumbs up or down and a few words, sent to OnKey's maker only when you press Send, or tap a thumb on a take's card (the top
 //! bar's speech bubble, Settings → Send feedback, or the card on a take's page). What goes: your thumb, what you wrote, the email address you gave
 //! (only if you gave one), OnKey's version, the system (macOS, Windows or Linux, and its version), the app's language,
-//! and where you sent it from. Nothing else: no logs, no songs, no recordings.
+//! and where you sent it from. Nothing else: no logs, no songs, no recordings. Unless you tick "Attach a problem
+//! report" in the box (unticked each time): then the zip "Report a problem" makes goes with it (report.rs: OnKey's
+//! log for the last three days and a summary of each play in them; never lyrics, audio, song files, your user name
+//! or home folder).
 //!
 //! It goes to feedback.singonkey.app, a small Cloudflare Worker (server/feedback) that
 //! emails it on. The card on a take's page asks at most twice: after your 3rd sung take, then your 20th (`ASK_AT`).
@@ -82,15 +85,44 @@ pub fn body(mood: Option<&str>, text: &str, email: &str, from: &str, language: &
     }))
 }
 
+/// Base64 in lines of 76 (as an email attachment is written: the Worker puts it into the email as it is).
+fn base64_lines(bytes: &[u8]) -> String {
+    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len() / 3 * 4 + bytes.len() / 54 * 2 + 8);
+    for (i, c) in bytes.chunks(3).enumerate() {
+        if i > 0 && i % 19 == 0 {
+            out.push_str("\r\n");
+        }
+        let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
+        out.push(A[(n >> 18) as usize & 63] as char);
+        out.push(A[(n >> 12) as usize & 63] as char);
+        out.push(if c.len() > 1 { A[(n >> 6) as usize & 63] as char } else { '=' });
+        out.push(if c.len() > 2 { A[n as usize & 63] as char } else { '=' });
+    }
+    out
+}
+
+/// The problem report asked for with the feedback (report::for_feedback's zip), into what's sent: "report" (the
+/// zip, base64). None: it was too big to attach, and the feedback says so ("report_too_big") rather than not go.
+pub fn attach(body: &mut Value, zip: Option<&[u8]>) {
+    match zip {
+        Some(z) => body["report"] = json!(base64_lines(z)),
+        None => body["report_too_big"] = json!(true),
+    }
+}
+
 /// Send it. Ok once the Worker has it.
 pub fn send(body: &Value) -> Result<(), String> {
+    let report = body["report"].as_str().map(str::len);
     let r = ureq::post(URL)
         .set("User-Agent", &crate::lyrics::user_agent())
-        .timeout(Duration::from_secs(15))
+        // (a report is up to 3 MB to upload)
+        .timeout(Duration::from_secs(if report.is_some() { 90 } else { 15 }))
         .send_json(body.clone());
     match r {
         Ok(_) => {
-            crate::engine::log(&format!("feedback: sent ({})", body["mood"].as_str().unwrap_or("words")));
+            crate::engine::log(&format!("feedback: sent ({}{})", body["mood"].as_str().unwrap_or("words"),
+                                        report.map_or(String::new(), |n| format!(", with a problem report of {} KB", n * 3 / 4 / 1024))));
             Ok(())
         }
         Err(ureq::Error::Status(code, _)) => Err(format!("the feedback server said {code}")),
@@ -125,5 +157,22 @@ mod tests {
         assert_eq!(b["from"], "settings");
         assert_eq!(body(Some("up"), "", "", "bar", "en").unwrap()["from"], "bar");
         assert!(body(None, &"x".repeat(MAX_TEXT + 1), "", "take", "en").is_err());
+    }
+
+    #[test]
+    fn a_report_goes_only_when_attached_as_base64_in_lines_of_76() {
+        let mut b = body(Some("down"), "it froze", "", "settings", "en").unwrap();
+        assert!(b.get("report").is_none() && b.get("report_too_big").is_none(), "nothing more than the feedback unless a report is attached");
+        attach(&mut b, Some(b"PK\x03\x04 a zip"));
+        assert_eq!(b["report"], "UEsDBCBhIHppcA==");
+        assert_eq!(base64_lines(b"M"), "TQ==");
+        assert_eq!(base64_lines(b"Ma"), "TWE=");
+        let long = base64_lines(&[0u8; 200]);
+        assert!(long.split("\r\n").all(|l| l.len() <= 76 && !l.is_empty()), "{long}");
+        assert_eq!(long.replace("\r\n", "").len(), 268);
+        let mut b = body(Some("down"), "", "", "settings", "en").unwrap();
+        attach(&mut b, None);
+        assert_eq!(b["report_too_big"], true);
+        assert!(b.get("report").is_none());
     }
 }

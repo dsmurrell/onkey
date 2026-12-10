@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-6": {
+      "note": "Następna linijka tekstu czeka we własnym rzędzie, OnKey może znów nauczyć się piosenki, której naukę przerwano, „Rzuć wyzwanie znajomemu” jest na karcie końcowej, a do opinii można dołączyć zgłoszenie problemu."
+    },
     "0-3-5": {
       "note": "„Zakończ teraz” od razu pokazuje Twój wynik, podejścia, w których może to nie Ty, są odkładane na bok, a do tego wiele poprawek po pełnym przeglądzie aplikacji."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Następna linijka tekstu czeka we własnym rzędzie",
+      "summary": "Linijka do zaśpiewania jako następna była mała, szara i ucięta pod bieżącą, a przeskakiwała w górę, gdy padało jej pierwsze słowo. Nie było czasu jej przeczytać.",
+      "p1": "Tekst na stronie Śpiewaj to teraz dwa rzędy, które linijki zajmują na zmianę, tak jak pokazują je maszyny do karaoke",
+      "p2": "Gdy śpiewasz jeden rząd, następna linijka jest już w drugim, cała i w pełnym rozmiarze",
+      "p3": "Gdy przychodzi jej kolej, zostaje tam, gdzie ją czytasz, a jej słowa podświetlają się w miarę śpiewania. Delikatna poświata oznacza rząd do zaśpiewania",
+      "p4": "Długa linijka jest pomniejszana, żeby zmieściła się w swoim rzędzie. Pasek trybu mini jest bez zmian"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "OnKey może znów nauczyć się piosenki, której naukę przerwano",
+      "summary": "Po „Przerwij naukę i usuń” ponowne włączenie tej samej piosenki nic nie dawało, a na ekranie nie było informacji, dlaczego ani co zrobić.",
+      "p1": "Gdy ta piosenka gra, strona Śpiewaj pokazuje „Nauka zatrzymana” z jej nazwą i przycisk „Naucz się jej”",
+      "p2": "„Naucz się jej” puszcza piosenkę od początku, żeby jedno odtworzenie wystarczyło do nauczenia się jej w całości",
+      "p3": "Zatrzymany film z YouTube pozostaje zatrzymany, dopóki nie naciśniesz „Naucz się jej”. Piosenki ze Spotify lub Apple Music OnKey uczy się ponownie także wtedy, gdy zagra inna piosenka, tak jak dotąd"
+    },
+    "attach-a-problem-report": {
+      "title": "Dołącz zgłoszenie problemu",
+      "summary": "Na opinię o tym, że coś poszło nie tak, trudno zareagować, nie wiedząc, co widział OnKey. Teraz można to dołączyć.",
+      "p1": "„Wyślij opinię” ma pole wyboru „Dołącz zgłoszenie problemu”, za każdym razem odznaczone",
+      "p2": "Po zaznaczeniu zgłoszenie idzie razem z opinią: dziennik OnKey z ostatnich trzech dni, podsumowanie każdego odtworzenia z tych dni (które piosenki, Twoje wyniki, czasy, który komputer) i Twoje ustawienia",
+      "p3": "Nigdy teksty, dźwięk ani pliki piosenek, bez nazwy użytkownika i folderu domowego. Przy polu jest napisane, co zostanie wysłane, zanim naciśniesz „Wyślij”"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Rzuć wyzwanie znajomemu z karty końcowej",
+      "summary": "„Rzuć wyzwanie znajomemu” było tylko na stronie podejścia, gdzie łatwo je przeoczyć.",
+      "p1": "Karta, która pokazuje Twój wynik po zakończeniu piosenki, ma teraz ten przycisk pod wynikiem",
+      "p2": "Przy nowym rekordzie jest zielony",
+      "p3": "Link jest taki sam jak wcześniej: zawiera tylko nazwę piosenki, wykonawcę, Twój wynik i Twoje imię, jeśli je wpiszesz",
+      "p4": "Link z wyzwaniem wklejony do czatu pokazuje teraz własny obrazek „Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube po Spotify i playlisty",
+      "summary": "Trzy sytuacje, w których OnKey nie śledził filmu z YouTube albo śledził go błędnie.",
+      "p1": "OnKey śledzi film włączony po karcie końcowej piosenki ze Spotify: teraz przechodzi do aplikacji, która gra, gdy ta, którą śledził, nie daje dźwięku",
+      "p2": "Przy dwóch profilach Chrome karta YouTube w profilu, w którym opcja „Zezwalaj na JavaScript ze zdarzeń Apple” jest wyłączona, nie zasłania już filmu grającego w drugim, a komunikat z prośbą o to ustawienie nie pokazuje się już, gdy jest ono włączone",
+      "p3": "Gdy playlista przechodzi dalej, następny film nie jest już śledzony pod nazwą poprzedniego, a jego nauka nie stoi już na 0%",
+      "p4": "Komunikat z prośbą, by pozwolić OnKey odczytać film, można zamknąć"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "„Przerwij naukę i usuń” działa na stałe: OnKey mógł od razu zacząć uczyć się piosenki od nowa, a ona wracała nauczona częściowo",
+      "p2": "Karta w „Uczy się teraz” ma przycisk kosza na samej karcie, zamiast menu z jedną pozycją",
+      "p3": "Piosenka, której nauka się kończy, zachowuje okładkę w „Uczy się teraz”",
+      "p4": "Trzeci panel karty końcowej wsuwa się, gdy pojawia się po dwóch pozostałych",
+      "p5": "Odtwarzanie piosenki ze Spotify lub Apple Music działa od razu, gdy aplikacja wolno się otwierała, zamiast zawodzić przez minutę",
+      "p6": "Włączenie piosenki z YouTube z OnKey nie zostawia już przeglądarki na wierzchu"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "„Zakończ teraz” pokazuje już wynik od razu",
       "summary": "Naciśnięcie „Zakończ teraz” w nauczonej piosence pokazywało dotąd starą listę „Sesja zakończona”, a karta „Co dalej?” pojawiała się tylko wtedy, gdy piosenka dograła do końca. Teraz karta pojawia się od razu.",

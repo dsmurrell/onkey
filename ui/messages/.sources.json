@@ -575,6 +575,11 @@
       "out": "90883c03516d8068",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "35b11d9865430572",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "f7ff1178af202f6f",
@@ -638,6 +643,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "1f40c5a00f9abc17",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "bff048f761fada08",
       "human": false
     },
     "feedback.sent": {
@@ -4345,6 +4355,11 @@
       "out": "905a91224913968d",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "008d43e5db48ddcf",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "29e16bd336521c52",
@@ -6472,6 +6487,11 @@
       "out": "7878631b1173dee5",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "7fbf911683cf5138",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "bb9dbb406dcbd524",
@@ -6535,6 +6555,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "81a41d1817a412b9",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "30cb83c85fe7f8aa",
       "human": false
     },
     "feedback.sent": {
@@ -10242,6 +10267,11 @@
       "out": "51f44df657f2a0df",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "42ee12f1397e5804",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "6c64e278488d96d7",
@@ -12369,6 +12399,11 @@
       "out": "7878631b1173dee5",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "1cd82de9794f6d68",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "bb9dbb406dcbd524",
@@ -12432,6 +12467,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "63792426c5e439f6",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "9fbf674cc9b691d5",
       "human": false
     },
     "feedback.sent": {
@@ -16139,6 +16179,11 @@
       "out": "51f44df657f2a0df",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "42ee12f1397e5804",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "6c64e278488d96d7",
@@ -18266,6 +18311,11 @@
       "out": "965e3719e49d122d",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "f8f3111ba9af61b9",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "46ad3916f6a09798",
@@ -18329,6 +18379,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "f53f35fa74506736",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "7eb1f8af4a42c9be",
       "human": false
     },
     "feedback.sent": {
@@ -22036,6 +22091,11 @@
       "out": "ab3d0d9784457b21",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "87058de093ef9a0b",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "66e938aa9d8f6db5",
@@ -24163,6 +24223,11 @@
       "out": "05bf733d802314f3",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "64935b82a0d3908e",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "f27d3081d92b3999",
@@ -24226,6 +24291,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "c367bc9cd4a35cc4",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "2c207a44bcd8ea17",
       "human": false
     },
     "feedback.sent": {
@@ -27933,6 +28003,11 @@
       "out": "7a4aac70dc6f8fea",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "2ad19ab2b406fdfc",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "bedd59b2339610af",
@@ -30060,6 +30135,11 @@
       "out": "4579290a224b3ac5",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "6ee28a2ce3e291af",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "5f52f732645aeeb9",
@@ -30123,6 +30203,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "e4614e8880b501ce",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "6eea27e353ab8d24",
       "human": false
     },
     "feedback.sent": {
@@ -33830,6 +33915,11 @@
       "out": "bb879e96d2f962a4",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "b802aeef378133e1",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "720a2c83360d3eb0",
@@ -35957,6 +36047,11 @@
       "out": "090923bc6323f9c7",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "975514f139568c2f",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "18c9d912a21072dd",
@@ -36020,6 +36115,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "2c41d840220baafa",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "6d83fe9cd917f9af",
       "human": false
     },
     "feedback.sent": {
@@ -39727,6 +39827,11 @@
       "out": "cc2aa41e739c2e36",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "43ff574cd2f7947b",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "4760ef2eb3a0102a",
@@ -41854,6 +41959,11 @@
       "out": "401f99836d299e17",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "78480b1b5ebdc293",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "bca84ea5c65fee0e",
@@ -41917,6 +42027,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "436be53366487046",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "4099f69a81e5c8e4",
       "human": false
     },
     "feedback.sent": {
@@ -45624,6 +45739,11 @@
       "out": "e3b45394416f8391",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "cefca9281425300f",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "c829aa24895c86d7",
@@ -47751,6 +47871,11 @@
       "out": "be209aa4cfed2b34",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "1420e49ee749e781",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "be876433993ab7ba",
@@ -47814,6 +47939,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "22b747d32c99de51",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "7e53669520aa35cb",
       "human": false
     },
     "feedback.sent": {
@@ -51521,6 +51651,11 @@
       "out": "f910e30448418477",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "d53b5cd16ed5b45d",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "a12252500035668f",
@@ -53648,6 +53783,11 @@
       "out": "69ecfa4775140055",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "44ac77fbebba674f",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "395b7c604ec68c5e",
@@ -53711,6 +53851,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "63cda893d84ad8c5",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "86e719d6fed6535c",
       "human": false
     },
     "feedback.sent": {
@@ -57418,6 +57563,11 @@
       "out": "e66b751f3242cf0a",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "65814edeecdaa2a0",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "1cd8ffd1904fc940",
@@ -59545,6 +59695,11 @@
       "out": "d5540f6a6a6e577f",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "ecda2740fae83d02",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "49285f0029725b67",
@@ -59608,6 +59763,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "a0d2a12080f17696",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "539687fea0e7a255",
       "human": false
     },
     "feedback.sent": {
@@ -63315,6 +63475,11 @@
       "out": "08a96a351eb4bacd",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "6398a434ed37d990",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "fa08c24ca968f637",
@@ -65442,6 +65607,11 @@
       "out": "d8b4d7fd9af6e6de",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "3241d0aefeaa8b81",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "bb9dbb406dcbd524",
@@ -65505,6 +65675,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "78efbaa9d3c9e27a",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "ed91b22e5055b6d5",
       "human": false
     },
     "feedback.sent": {
@@ -69212,6 +69387,11 @@
       "out": "f94703cb08628cda",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "ca333c5bca20d56c",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "a73293ea3f24a099",
@@ -71339,6 +71519,11 @@
       "out": "ee64d4a13dbea1d9",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "da2b65f6b16eecfd",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "7c47f7292ba4f2ae",
@@ -71402,6 +71587,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "4ecaf2c20d7b5974",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "57f3ad5d53df3d5d",
       "human": false
     },
     "feedback.sent": {
@@ -75109,6 +75299,11 @@
       "out": "374af51f2b00acc7",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "6c3ec2f21c9328ee",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "d4fe5fffa3d62900",
@@ -77236,6 +77431,11 @@
       "out": "3ce5309859d0d8a2",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "c3ee5d90c8ce02ac",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "5c44a37466f9a740",
@@ -77299,6 +77499,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "cf3325cbf8db6746",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "ed82961bf1ba875e",
       "human": false
     },
     "feedback.sent": {
@@ -81006,6 +81211,11 @@
       "out": "d29a13ae46721563",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "f32ce946ede18f27",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "424d5ac680231048",
@@ -83133,6 +83343,11 @@
       "out": "be20c843562f19db",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "45df22d120436a8b",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "72278748133ac996",
@@ -83196,6 +83411,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "7d9211a05d32bbbe",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "12b9d4eb89a0dd0c",
       "human": false
     },
     "feedback.sent": {
@@ -86903,6 +87123,11 @@
       "out": "8598729e627a48ab",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "8fbf080002f9a889",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "6ca9f910dc2c0997",
@@ -89030,6 +89255,11 @@
       "out": "f7efc606091ea35b",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "940530c3b2044e50",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "74fcd3522be7e175",
@@ -89093,6 +89323,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "f31bc57a11abb526",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "01c178fa17f75f3d",
       "human": false
     },
     "feedback.sent": {
@@ -92800,6 +93035,11 @@
       "out": "19dc2ee3919de911",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "7b1334c2e430fd9f",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "9be0a7abc0a3829c",
@@ -94927,6 +95167,11 @@
       "out": "f0d2ac9ef1232a15",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "ae9bee271b7c8b68",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "2cd0f3be8738a86c",
@@ -94990,6 +95235,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "97cb1863f14f7f77",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "a25d0769746be4aa",
       "human": false
     },
     "feedback.sent": {
@@ -98697,6 +98947,11 @@
       "out": "f6fd6a0219296497",
       "human": false
     },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "20aec2da355e0fd2",
+      "human": false
+    },
     "sing.waiting.notNow": {
       "en": "a0e63d7c7125d29a",
       "out": "4d35fe1e0cf0cbab",
@@ -100824,6 +101079,11 @@
       "out": "9dbfab91e082bacd",
       "human": false
     },
+    "feedback.attach": {
+      "en": "56c1364a7f797ebd",
+      "out": "4cf6d2128413cc41",
+      "human": false
+    },
     "feedback.cancel": {
       "en": "19766ed6ccb2f4a3",
       "out": "2cd0f3be8738a86c",
@@ -100887,6 +101147,11 @@
     "feedback.sends": {
       "en": "3f28d9a2740858bd",
       "out": "26d71b6aa3dd381a",
+      "human": false
+    },
+    "feedback.sendsReport": {
+      "en": "fc043af1f4596a23",
+      "out": "7790772156606da5",
       "human": false
     },
     "feedback.sent": {
@@ -104592,6 +104857,11 @@
     "sing.waiting.keys.startOver": {
       "en": "11143f54a84106ee",
       "out": "62ec059c925f6cc1",
+      "human": false
+    },
+    "sing.waiting.learnIt": {
+      "en": "088cac3ca53d9fcb",
+      "out": "a9e1a760753fcdc6",
       "human": false
     },
     "sing.waiting.notNow": {

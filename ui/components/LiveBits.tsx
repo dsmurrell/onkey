@@ -12,7 +12,7 @@ import { setDancer, useDancer } from "@/components/Dancer";
 import Cover from "@/components/Cover";
 import NoLyrics from "@/components/NoLyrics";
 import { useT } from "@/lib/i18n";
-import { lineEnd, lineWords, shownLine, syllableFills } from "@/lib/lyricFill";
+import { BREAK_S, lineEnd, lineWords, shownLine, syllableFills } from "@/lib/lyricFill";
 import { cardScore } from "@/lib/endCard";
 
 /** Re-render a component every `ms` (for things derived from the live clock), only while the clock runs (see
@@ -36,6 +36,27 @@ function compactSize(text: string) {
   return n <= 34 ? "16px" : n <= 44 ? "14.5px" : "13.5px";
 }
 
+/** The Sing page's two lyric rows, as karaoke machines show them: lines take the rows in turn, so the line to sing
+ *  next is up, whole, in the other row for as long as this one is sung, and stays where it was read when its turn
+ *  comes. (Before 10 Dec the next line waited small and cut short under the current one, then jumped up a row as
+ *  its singing began; shown "early" only where the singer paused, which between most lines is under a second.) */
+const ROWS = "text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight font-semibold tracking-tight";
+/** A row's font size, so its line fits the row whole: full size up to about 50 letters (a Chinese, Japanese or
+ *  Korean letter counts as two), smaller in proportion beyond. */
+function rowSize(text: string) {
+  const n = text.length + (text.match(/[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/g) || []).length;
+  return n <= 50 ? undefined : `${Math.max(0.55, 50 / n).toFixed(3)}em`;
+}
+function TwoRows({ slot, row, other, fade, index }: { slot: number; row: React.ReactNode; other?: React.ReactNode; fade?: number; index?: number }) {
+  return (
+    <div className="mx-auto max-w-6xl px-6 text-center" style={fade == null ? undefined : { opacity: fade }} data-lyric-index={index}>
+      <div className={ROWS}>
+        {[0, 1].map(k => <div key={k} className={`min-h-[1lh] whitespace-nowrap ${k ? "mt-1" : ""}`}>{k === slot ? row : other}</div>)}
+      </div>
+    </div>
+  );
+}
+
 export function Lyrics({ compact = false }: { compact?: boolean }) {
   const t = useT();
   useTick(80);
@@ -43,7 +64,8 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   if (!song) return null;
   const time = live.songTime(perfNow());
   const lyr = song.lyrics;
-  // the line (and the next-line preview) changes LINE_LEAD s before it's sung; its words still fill on the singing.
+  // the line being sung changes LINE_LEAD s before it's sung, and up to LINE_EARLY s before where the line before
+  // has been sung by then; its words still fill on the singing.
   // On a learned song a line still being sung stays until its last syllable is (lib/lyricFill.ts shownLine)
   const i = shownLine(song, live.lyricIndex(time), time);
   const cur = i >= 0 ? lyr[i] : null, next = lyr[i + 1];
@@ -55,14 +77,9 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   }
   // the place in the song isn't settled yet: a calm wait rather than words that then jump (see live.placeReady)
   const perf = perfNow();
-  if (!live.placeReady(perf)) return (
-    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"}>
-      <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
-        <p className={`font-medium tracking-tight text-ink-500 ${compact ? "text-sm" : "text-[0.7em]"}`}>{t("live.lyrics.findingPlace")}</p>
-      </div>
-      {!compact && <p className="mt-1 min-h-[1lh] text-[clamp(1.2rem,1.8vw,1.6rem)] leading-snug text-ink-400">{" "}</p>}
-    </div>
-  );
+  if (!live.placeReady(perf)) return compact
+    ? <p className="min-w-0 text-left text-sm font-medium tracking-tight text-ink-500">{t("live.lyrics.findingPlace")}</p>
+    : <TwoRows slot={1} row={<p className="text-[0.7em] font-medium text-ink-500">{t("live.lyrics.findingPlace")}</p>} />;
   // (a little dimmer while the music confirms the place: live.lockDim)
   const fade = live.placeFade(perf) * (1 - 0.3 * live.lockDim(perf));
   const end = next ? next[0] : (cur ? cur[0] + 4 : 0);
@@ -71,62 +88,65 @@ export function Lyrics({ compact = false }: { compact?: boolean }) {
   // play, a song learned without them) the words' times are only a guess from the line's, which visibly didn't match
   // the singing, so the current line is shown whole, bright, with no word fill
   const fills = !cur ? null : song.mode === "sing" && song.barText?.length ? syllableFills(words, song, cur[0], end, time) : null;
+  // which of the two rows a line takes: the rows in turn, counting the lines with words
+  const rank = (k: number) => { let n = 0; for (let j = 0; j < k && j < lyr.length; j++) if (lyr[j][1].trim()) n++; return n; };
   // an instrumental break (3.5 s or more from the end of this line's singing to the next line, or before the
-  // first line): the next line isn't shown early; a countdown says when it comes, and it appears 3 s before
+  // first line): a countdown says when the next line comes, and it appears 3 s before, with the seconds beside it
   const wait = next ? next[0] - time : 0;
-  const brk = !!next && wait > 0 && (cur ? next[0] - lineEnd(song, i) >= 3.5 && time >= lineEnd(song, i) + 0.4 : wait >= 0);
+  const brk = !!next && wait > 0 && (cur ? next[0] - lineEnd(song, i) >= BREAK_S && time >= lineEnd(song, i) + 0.4 : wait >= 0);
   if (brk) {
     const upcoming = next[1] || "♪";
-    return (
-      <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
-        <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
-          {wait <= 3 ? (
-            <p className={`flex items-center gap-3 font-semibold tracking-tight text-ink-500 ${compact ? "" : "justify-center"}`}
-               style={compact ? { fontSize: compactSize(upcoming) } : undefined}>
-              <span key={Math.ceil(wait)} className="grid h-[1.4em] w-[1.4em] shrink-0 place-items-center rounded-full bg-accent-500/20 text-[0.6em] font-bold text-accent-300 animate-rise">
-                {Math.ceil(wait)}</span>
-              <span className="min-w-0">{upcoming}</span>
-            </p>
-          ) : (
-            <p className={`font-medium tracking-tight text-ink-500 ${compact ? "text-sm" : "text-[0.7em]"}`}>
-              {t.rich("live.lyrics.countdown", { which: cur ? "next" : "first", secs: Math.ceil(wait), num: c => <span className="tabular">{c}</span> })}
-            </p>
-          )}
-        </div>
-        {!compact && <p className="mt-1 min-h-[1lh] text-[clamp(1.2rem,1.8vw,1.6rem)] leading-snug text-ink-400">{" "}</p>}
-      </div>
-    );
-  }
-  return (
-    <div className={compact ? "min-w-0 text-left" : "mx-auto max-w-6xl px-6 text-center"} style={{ opacity: fade }} data-lyric-index={i}>
-      {/* room for two lines always, a one-line lyric at its foot: the lane above never changes size mid-song */}
-      <div className={compact ? "" : "flex min-h-[2lh] items-end justify-center text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight"}>
-      {/* (wide enough for most lines on one row; a line that still wraps is split evenly, not one word left over) */}
-      <p className={compact ? "font-semibold leading-snug tracking-tight" : "font-semibold tracking-tight text-balance"}
-         style={compact ? { fontSize: compactSize(cur?.[1] ?? "") } : undefined}>
-        {/* no word fill: the line whole and bright, free to wrap anywhere (a Japanese or Chinese line has no spaces) */}
-        {!fills ? <span className={cur ? "text-ink-100 [overflow-wrap:anywhere]" : "text-ink-500"}>{words.join(" ")}</span> : words.map((w, k) => {
-          const fill = fills ? fills[k] : cur ? 1 : 0;
-          return (
-            <span key={k} className="relative inline-block whitespace-pre">
-              <span className="text-ink-500">{w}</span>
-              {/* (left-aligned: centred like the line, a lit word sat half a space right of its grey copy) */}
-              <span className="absolute inset-0 overflow-hidden text-left text-ink-100" style={{ width: `${fill * 100}%` }}>{w}</span>
-              {k < words.length - 1 ? " " : ""}
-            </span>
-          );
-        })}
+    const soon = (
+      <p className={`flex items-center gap-3 text-ink-500 ${compact ? "font-semibold tracking-tight" : "justify-center"}`}
+         style={{ fontSize: compact ? compactSize(upcoming) : rowSize(upcoming) }}>
+        <span key={Math.ceil(wait)} className="grid h-[1.4em] w-[1.4em] shrink-0 place-items-center rounded-full bg-accent-500/20 text-[0.6em] font-bold text-accent-300 animate-rise">
+          {Math.ceil(wait)}</span>
+        <span className="min-w-0">{upcoming}</span>
       </p>
-      </div>
-      {/* in the mini bar a long current line takes two rows, and the next line waits its turn */}
-      {(!compact || (cur?.[1] ?? "").length <= 52) && (
-        <p className={compact ? "text-xs leading-snug text-ink-400" : "mt-1 min-h-[1lh] truncate text-[clamp(1.2rem,1.8vw,1.6rem)] leading-snug text-ink-400"}
-           style={compact ? { fontSize: Math.min(12, parseFloat(compactSize(next?.[1] ?? ""))) } : undefined}>
+    );
+    const later = (
+      <p className={`font-medium text-ink-500 ${compact ? "text-sm tracking-tight" : "text-[0.7em]"}`}>
+        {t.rich("live.lyrics.countdown", { which: cur ? "next" : "first", secs: Math.ceil(wait), num: c => <span className="tabular">{c}</span> })}
+      </p>
+    );
+    return compact
+      ? <div className="min-w-0 text-left" style={{ opacity: fade }} data-lyric-index={i}>{wait <= 3 ? soon : later}</div>
+      : <TwoRows slot={rank(i + 1) % 2} fade={fade} index={i} row={wait <= 3 ? soon : later} />;
+  }
+  // the line being sung: no word fill, whole and bright; with it, each word's lit copy over its grey one
+  const line = (wrap: string) => !fills ? <span className={cur ? `text-ink-100 ${wrap}` : "text-ink-500"}>{words.join(" ")}</span> : words.map((w, k) => (
+    <span key={k} className="relative inline-block whitespace-pre">
+      <span className="text-ink-500">{w}</span>
+      {/* (left-aligned: centred like the line, a lit word sat half a space right of its grey copy) */}
+      <span className="absolute inset-0 overflow-hidden text-left text-ink-100" style={{ width: `${fills[k] * 100}%` }}>{w}</span>
+      {k < words.length - 1 ? " " : ""}
+    </span>
+  ));
+  // the mini bar: the line, and the next one small under it (a long line takes both rows, and the next waits its
+  // turn). A line with no fill is free to wrap anywhere (a Japanese or Chinese line has no spaces)
+  if (compact) return (
+    <div className="min-w-0 text-left" style={{ opacity: fade }} data-lyric-index={i}>
+      <p className="font-semibold leading-snug tracking-tight" style={{ fontSize: compactSize(cur?.[1] ?? "") }}>{line("[overflow-wrap:anywhere]")}</p>
+      {(cur?.[1] ?? "").length <= 52 && (
+        <p className="text-xs leading-snug text-ink-400" style={{ fontSize: Math.min(12, parseFloat(compactSize(next?.[1] ?? ""))) }}>
           {next?.[1] ?? (cur && !next ? "" : "♪")}
         </p>
       )}
     </div>
   );
+  // the line to sing after this one (the next with words), waiting in the other row, in the grey of words not yet sung
+  let n = i + 1;
+  while (n < lyr.length && !lyr[n][1].trim()) n++;
+  const coming = n < lyr.length ? lyr[n][1] : "";
+  const waiting = coming && <p key={n} className="animate-rise text-ink-500" style={{ fontSize: rowSize(coming) }}>{coming}</p>;
+  // (a line with no words is a pause the lyrics mark: only the line to come shows, in its row)
+  if (!cur?.[1].trim()) return <TwoRows slot={rank(n) % 2} fade={fade} index={i} row={waiting || <p className="text-ink-500">♪</p>} />;
+  return <TwoRows slot={rank(i) % 2} fade={fade} index={i} other={waiting} row={
+    // (a mark beside the row to sing: until its first word lights, the two rows are the same grey)
+    <p className="relative inline-block" style={{ fontSize: rowSize(cur[1]) }}>
+      <span aria-hidden className="absolute top-1/2 right-full mr-[0.5em] h-[0.3em] w-[0.3em] -translate-y-1/2 rounded-full bg-accent-300/70 blur-[1.5px] shadow-[0_0_0.5em_0.18em_rgba(124,108,246,.55)]" />
+      {line("")}
+    </p>} />;
 }
 
 // ------------------------------------------------------------------ score + hint

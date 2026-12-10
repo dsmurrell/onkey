@@ -369,6 +369,7 @@
         "idle": "W Spotify{youtube, select, yes {, Apple Music lub YouTube} other { lub Apple Music}}. OnKey podchwyci piosenkę, a każda zaśpiewana piosenka to podejście, które możesz potem obejrzeć."
       },
       "openIn": "Otwórz w {app}",
+      "learnIt": "Naucz się jej",
       "notNow": "Nie teraz",
       "keys": {
         "playPause": "<kbd>Spacja</kbd> odtwórz / wstrzymaj",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Twój e-mail, jeśli chcesz odpowiedzi <muted>(opcjonalnie)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Wysyłane są: Twój kciuk w górę lub w dół, to, co napisano, Twój e-mail, jeśli go podano, wersja OnKey, Twój system (i jego wersja) oraz język aplikacji. Nic więcej: żadnych piosenek, nagrań ani logów.",
+    "attach": "Dołącz zgłoszenie problemu, żeby Daniel mógł zobaczyć, co poszło nie tak",
+    "sendsReport": "Wysyłane są: Twój kciuk w górę lub w dół, to, co napisano, Twój e-mail, jeśli go podano, wersja OnKey, Twój system (i jego wersja), język aplikacji oraz zgłoszenie problemu: log OnKey z ostatnich trzech dni, podsumowanie każdego odtworzenia z tych dni (które piosenki, Twoje wyniki, czasy, który komputer) i Twoje ustawienia. Bez tekstów, audio, plików z piosenkami, nazwy użytkownika i folderu domowego.",
     "send": "Wyślij",
     "sending": "Wysyłanie…",
     "cancel": "Anuluj",

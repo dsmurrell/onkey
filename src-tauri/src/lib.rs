@@ -259,13 +259,22 @@ fn allow_control(key: String) {
 
 /// Spotify brings itself to the front when told to play a track. For the next few seconds (longer if it
 /// had to start), whenever the track's app does, hide it again (it keeps playing) and give OnKey back the focus.
+/// A YouTube video is opened in the background, but Chrome came to the front with its new tab all the same (live,
+/// 10 Dec): OnKey takes the focus back from the browser too, without hiding it (its other windows are yours).
 fn keep_in_front(window: tauri::WebviewWindow, app: source::Source) {
-    let Some(bundle) = app.app_bundle() else { return };   // YouTube is opened in the background
+    let (bundle, hide) = match app.app_bundle() {
+        Some(b) => (b, true),
+        None if app == source::Source::YouTube => match platform::app::browser_bundle() {
+            Some(b) => (b, false),
+            None => return,
+        },
+        None => return,
+    };
     std::thread::spawn(move || {
         // checked every 15 ms for the first 2 s (so it's hidden before it has fully appeared), then every 100 ms
         for i in 0..150 {
             std::thread::sleep(std::time::Duration::from_millis(if i < 133 { 15 } else { 100 }));
-            platform::app::hide_if_front(&window, bundle);
+            platform::app::hide_if_front(&window, bundle, hide);
         }
     });
 }
@@ -932,9 +941,14 @@ fn feedback_asked(stage: usize, store: State<store::Store>) {
 }
 
 /// "Send feedback": sends your thumb and words (feedback.rs says exactly what goes), only when you press Send.
+/// `report`: the box "Attach a problem report" is ticked, and the zip "Report a problem" makes goes with it.
 #[tauri::command(async)]
-fn feedback_send(mood: Option<String>, text: String, email: String, from: String, language: String) -> Result<(), String> {
-    let body = feedback::body(mood.as_deref(), &text, &email, &from, &language)?;
+fn feedback_send(mood: Option<String>, text: String, email: String, from: String, language: String, report: Option<bool>, app: tauri::AppHandle) -> Result<(), String> {
+    let mut body = feedback::body(mood.as_deref(), &text, &email, &from, &language)?;
+    if report == Some(true) {
+        let data = app.path().app_data_dir().map_err(|e| e.to_string())?;
+        feedback::attach(&mut body, report::for_feedback(&data, &text)?.as_deref());
+    }
     feedback::send(&body)
 }
 

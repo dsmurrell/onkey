@@ -369,6 +369,7 @@
         "idle": "In Spotify{youtube, select, yes {, Apple Music or YouTube} other { or Apple Music}}. OnKey follows along, and every song becomes a take you can review."
       },
       "openIn": "Open in {app}",
+      "learnIt": "Learn it",
       "notNow": "Not now",
       "keys": {
         "playPause": "<kbd>Space</kbd> play / pause",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Your email, if you’d like a reply <muted>(optional)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Sent: your thumb, what you wrote, your email if you gave one, OnKey’s version, which system you’re on (and its version) and the app’s language. Nothing else: no songs, no recordings, no logs.",
+    "attach": "Attach a problem report, so Daniel can see what went wrong",
+    "sendsReport": "Sent: your thumb, what you wrote, your email if you gave one, OnKey’s version, which system you’re on (and its version), the app’s language, and the problem report: OnKey’s log for the last three days, a summary of each play in them (which songs, your scores, timings, which computer) and your settings. No lyrics, no audio, no song files, and no user name or home folder.",
     "send": "Send",
     "sending": "Sending…",
     "cancel": "Cancel",

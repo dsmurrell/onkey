@@ -325,6 +325,15 @@ function Waiting({ start, connected, line, player, youtube, listening, paused, o
         </div>
         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-2 text-balance text-[15px] text-ink-300">{sub}</p>
+        {/* a song you stopped learning (or a video taken for talk), playing: the way back */}
+        {connected && !start && said?.kind === "stopped" && said.params?.id && (
+          <div className="mt-5 flex justify-center">
+            {/* and from its start (the R key's restart), so this play learns the whole song, not what's left of it */}
+            <button onClick={() => void learnAnyway(said.params!.id).then(() => control("restart", "Learn it"))}
+                    className="rounded-xl bg-accent-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-400">
+              {t("sing.waiting.learnIt")}</button>
+          </div>
+        )}
         {start?.failed && (
           <div className="mt-5 flex justify-center gap-2">
             <button onClick={() => { void openInApp(start.id); clearStarting(); }}
@@ -446,6 +455,9 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
   // the YouTube hint: gone once turned on (status follows within a few seconds), or for this browser when closed
   const [ytOn, setYtOn] = useState(false);
   const [ytClosed, setYtClosed] = useState<string | null>(null);
+  // the "let OnKey read the video" notice, closed for a browser until the app restarts: it stays up for as long as
+  // that browser plays YouTube unread, which is for good when the setting is off on purpose (or in another profile)
+  const [ytBlockedClosed, setYtBlockedClosed] = useState<string | null>(null);
   // the lyrics-down notice, closed: for that song (another song without its words shows it again)
   const [lyricsClosed, setLyricsClosed] = useState<string | null>(null);
   // the music-too-quiet notice, closed: until the music is loud enough again (it shows the next time it's too quiet)
@@ -507,8 +519,9 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
         {t("sing.notices.modelsBroken.body", { hasError: modelsError(t, m) ? "yes" : "no", error: modelsError(t, m) })}
       </Notice>
     ),
-    !song && status.youtube_blocked && (
-      <Notice key="youtube" title={t("sing.notices.youtubeBlocked.title", { browser: status.youtube_blocked.browser })}>
+    !song && status.youtube_blocked && status.youtube_blocked.browser !== ytBlockedClosed && (
+      <Notice key="youtube" title={t("sing.notices.youtubeBlocked.title", { browser: status.youtube_blocked.browser })}
+              onClose={() => setYtBlockedClosed(status.youtube_blocked!.browser)}>
         {t.rich("sing.notices.youtubeBlocked.body", { b, browser: status.youtube_blocked.browser, setting: youtubeSetting(t, status.youtube_blocked) })}
       </Notice>
     ),

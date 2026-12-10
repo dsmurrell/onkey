@@ -1082,7 +1082,9 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
         // singing a learned song, watching it: learning waits (it made the lane stutter on an M2 Air)
         crate::learn::set_singing(cur.as_ref().is_some_and(|c| c.take.mode == Mode::Sing)
             && WINDOW_MOVING.load(std::sync::atomic::Ordering::Relaxed));
-        let st = state.lock().unwrap().clone();
+        // (a song stopped from the Library a moment ago may still be in `state`, read before the stop: not followed
+        // from here either, or the take just dropped started again at once and the song stayed in "Learning now")
+        let st = state.lock().unwrap().clone().filter(|(s, _)| !crate::discard::ignored(&s.track.id));
         {
             let mut sh = shared.lock().unwrap();
             sh.player_now = st.as_ref().map(|(s, at)| (s.track.id.clone(), s.playing, s.position, *at));
@@ -1900,7 +1902,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 Some(c) if c.take.mode == Mode::Learn => Some(Line::new("learning", "Learning: sing along, it’s scored from the next play")),     // the title is right above
                 Some(_) => None,
                 // a song you stopped learning still playing: not "finding the next song"
-                None if stopped.is_some() => stopped.map(|n| Line::new("stopped", format!("Not learning {n}")).with("song", n)),
+                None if stopped.is_some() => stopped.map(|(id, n)| Line::new("stopped", format!("Not learning {n}")).with("song", n).with("id", id)),
                 None if crate::listen::not_song() => Some(Line::new("podcast", "Podcast playing: OnKey sings along to music")),
                 None => crate::listen::status_line(),
             };
@@ -2221,6 +2223,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
         // (not while the development singer sings: the music app is turned right down on purpose, and the tap is
         // meant to be silent; never so in a build of the published source)
         let restart = if crate::devtest::own_voice() { watchdog.started(); None } else { watchdog.check(tap_heard, playing, capture_from) };
+        crate::listen::set_tap_silent(watchdog.silent());
         if let Some(why) = restart {
             crate::records::note("capture", json!({"what": "restart", "why": why.to_string()}));
             log(&format!("{why}: restarting the capture"));

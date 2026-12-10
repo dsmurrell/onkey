@@ -1069,21 +1069,30 @@ pub fn app_name_known(bundle: &str) -> Option<&'static str> {
 }
 
 /// The app playing sound now (the one already followed while it still plays), of those that may be listened
-/// to. No AppleScript: only Core Audio.
-pub fn sounding(prefer: Option<&str>) -> Option<&'static str> {
+/// to. No AppleScript: only Core Audio. `silent`: nothing at all has come from the app followed for a few
+/// seconds; another app that sounds is then the one (see `pick`).
+pub fn sounding(prefer: Option<&str>, silent: bool) -> Option<&'static str> {
     // development builds: the simulated player is what sounds (ONKEY_SIM_LISTEN)
     if let Some(on) = crate::devtest::sim_sounding() {
         let _ = crate::capture::app_sounding(APPS[0].0);      // (what the real look costs)
         return on.then_some(APPS[0].0);
     }
-    if let Some(p) = prefer {
-        if let Some((b, _)) = APPS.iter().find(|(b, _)| *b == p) {
-            if may_listen(b) && crate::capture::app_sounding(b) {
-                return Some(b);
-            }
-        }
+    pick(prefer, silent, |b| may_listen(b) && crate::capture::app_sounding(b))
+}
+
+/// Which app to follow: the one already followed (`prefer`) while it sounds, else the first that does. Sounding
+/// is Core Audio's word that the app is sending sound, and for the app followed that isn't enough: with nothing
+/// at all coming from it (`silent`, see `set_tap_silent`) it gives way to another that sounds. Core Audio goes on
+/// counting Spotify as sending sound after the end card paused its next song (live, 2-9 Dec: a YouTube video
+/// started then was never followed, the capture restarted on a silent Spotify for as long as it stayed open).
+fn pick(prefer: Option<&str>, silent: bool, sounds: impl Fn(&str) -> bool) -> Option<&'static str> {
+    let prefer = prefer.and_then(|p| APPS.iter().map(|(b, _)| *b).find(|b| *b == p));
+    let other = || APPS.iter().map(|(b, _)| *b).find(|b| Some(*b) != prefer && sounds(b));
+    match prefer.filter(|p| sounds(p)) {
+        Some(p) if silent => other().or(Some(p)),
+        Some(p) => Some(p),
+        None => other(),
     }
-    APPS.iter().map(|(b, _)| *b).find(|b| may_listen(b) && crate::capture::app_sounding(b))
 }
 
 struct Host {
@@ -1375,6 +1384,14 @@ pub fn want_bundle() -> Option<&'static str> {
     *WANT.lock().unwrap()
 }
 
+/// The app followed isn't playing as far as is known, Core Audio says it's sending sound, and its capture has
+/// delivered nothing at all for a few seconds (capture::Watchdog::silent, told by the engine each block).
+static TAP_SILENT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_tap_silent(silent: bool) {
+    TAP_SILENT.store(silent, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// Whether an app that may be listened to was playing sound when `follow` last looked.
 static SOUNDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -1387,7 +1404,7 @@ pub fn sounding_now() -> bool {
 /// position, as outside listening mode); otherwise the song is the one recognised by its sound.
 pub fn follow() -> Option<State> {
     let prev = *WANT.lock().unwrap();
-    let now = sounding(prev);
+    let now = sounding(prev, TAP_SILENT.load(std::sync::atomic::Ordering::Relaxed));
     SOUNDING.store(now.is_some(), std::sync::atomic::Ordering::Relaxed);
     match now {
         Some(b) => *WANT.lock().unwrap() = Some(b),
@@ -1691,6 +1708,23 @@ pub fn reset() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_app_sending_no_real_sound_gives_way_to_one_that_sounds() {
+        let (spotify, chrome) = ("com.spotify.client", "com.google.Chrome");
+        let both = |b: &str| b == spotify || b == chrome;
+        // followed, its sound heard: kept, whatever else sounds
+        assert_eq!(pick(Some(spotify), false, both), Some(spotify));
+        assert_eq!(pick(Some(chrome), false, both), Some(chrome));
+        // nothing coming from it (paused, though Core Audio counts it as sounding), a video playing in Chrome: Chrome
+        assert_eq!(pick(Some(spotify), true, both), Some(chrome));
+        // nothing coming from it and nothing else sounds: still followed
+        assert_eq!(pick(Some(spotify), true, |b| b == spotify), Some(spotify));
+        // not sounding: the first that is, or none
+        assert_eq!(pick(Some(spotify), false, |b| b == chrome), Some(chrome));
+        assert_eq!(pick(None, false, both), Some(spotify));
+        assert_eq!(pick(Some(spotify), true, |_| false), None);
+    }
 
     /// A recogniser that never names anything (and may be resting after errors), counting what it's asked.
     struct Nameless {

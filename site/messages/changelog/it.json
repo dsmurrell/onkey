@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-6": {
+      "note": "La prossima riga del testo aspetta in una fila tutta sua, un brano di cui hai fermato l’apprendimento si può imparare di nuovo, Lancia una sfida è nella scheda finale, e il feedback può portare con sé una segnalazione del problema."
+    },
     "0-3-5": {
       "note": "Termina mostra subito il tuo punteggio, le esibizioni in cui forse non eri tu vengono messe da parte, e tante correzioni nate da una revisione completa dell’app."
     },
@@ -42,6 +45,54 @@
     }
   },
   "entries": {
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "La prossima riga del testo aspetta in una fila tutta sua",
+      "summary": "La riga da cantare dopo era piccola, grigia e troncata sotto quella attuale, e saltava su appena veniva cantata la sua prima parola. Non c’era il tempo di leggerla.",
+      "p1": "Il testo nella pagina Canta ora è su due file che le righe occupano a turno, come nei karaoke",
+      "p2": "Mentre canti una fila, la riga successiva è già nell’altra, intera e a grandezza piena",
+      "p3": "Quando arriva il suo turno resta dove l’hai letta, e le sue parole si accendono mentre vengono cantate. Un leggero bagliore indica la fila da cantare",
+      "p4": "Una riga lunga viene rimpicciolita per stare nella sua fila. La barra della modalità mini non cambia"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Un brano di cui hai fermato l’apprendimento si può imparare di nuovo",
+      "summary": "Dopo “Smetti di imparare ed elimina”, far ripartire lo stesso brano non faceva niente, e sullo schermo niente diceva perché o cosa fare.",
+      "p1": "Mentre quel brano suona, la pagina Canta dice “non viene imparato” con il suo nome, e ha un pulsante “Imparala”",
+      "p2": "Imparala fa ricominciare il brano da capo, così basta un ascolto per impararlo tutto",
+      "p3": "Un video di YouTube che hai fermato resta fermo finché non premi Imparala. Un brano di Spotify o Apple Music viene imparato di nuovo anche dopo che è passato un altro brano, come prima"
+    },
+    "attach-a-problem-report": {
+      "title": "Allega una segnalazione del problema",
+      "summary": "Su un feedback che parla di qualcosa che non va è difficile intervenire senza sapere cosa ha visto OnKey. Ora puoi mandare anche quello.",
+      "p1": "Invia feedback ha una casella, “Allega una segnalazione del problema”, ogni volta non selezionata",
+      "p2": "Se la selezioni, la segnalazione parte con il tuo feedback: il log di OnKey degli ultimi tre giorni, un riepilogo di ogni ascolto di quei giorni (quali brani, i tuoi punteggi, i tempi, quale computer) e le tue impostazioni",
+      "p3": "Mai testi, audio o file musicali, e niente nome utente o cartella personale. La casella dice cosa verrà inviato prima che tu prema Invia"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Lancia una sfida dalla scheda finale",
+      "summary": "“Lancia una sfida” era solo nella pagina dell’esibizione, dove è facile non vederlo.",
+      "p1": "La scheda che mostra il tuo punteggio alla fine di un brano ora ha il pulsante, sotto il punteggio",
+      "p2": "Con un nuovo record è verde",
+      "p3": "Il link è lo stesso di prima: contiene solo il nome del brano, l’artista, il tuo punteggio e il tuo nome, se lo scrivi",
+      "p4": "Un link di sfida incollato in una chat ora mostra un’immagine tutta sua, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube dopo Spotify, e le playlist",
+      "summary": "Tre casi in cui un video di YouTube poteva non essere seguito o essere seguito male.",
+      "p1": "Un video avviato dopo la scheda finale di un brano di Spotify viene seguito: ora OnKey passa a un’app che sta suonando quando quella che seguiva non manda alcun suono",
+      "p2": "Con due profili di Chrome, una scheda YouTube in un profilo in cui “Consenti JavaScript da eventi Apple” è disattivato non nasconde più il video che suona nell’altro, e l’avviso che chiede quell’impostazione non compare più quando è attiva",
+      "p3": "Quando una playlist va avanti, il video successivo non viene più seguito con il nome del precedente, e il suo apprendimento non resta più fermo allo 0%",
+      "p4": "L’avviso che chiede di lasciare che OnKey legga il video si può chiudere"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Piccole correzioni",
+      "summary": "Cose che erano un po’ storte, ora a posto.",
+      "p1": "“Smetti di imparare ed elimina” ora vale davvero: il brano poteva ricominciare subito a essere imparato e tornare imparato in parte",
+      "p2": "Una scheda di Sta imparando ora ha il pulsante del cestino sulla scheda, al posto di un menu con una sola voce",
+      "p3": "Un brano che sta finendo di essere imparato mantiene la copertina in Sta imparando ora",
+      "p4": "Il terzo pannello della scheda finale entra scorrendo quando arriva dopo gli altri due",
+      "p5": "Riproduci su un brano di Spotify o Apple Music funziona subito dopo che l’app ci ha messo molto ad aprirsi, invece di non funzionare per un minuto",
+      "p6": "Avviare un brano di YouTube da OnKey non lascia più il browser in primo piano"
+    },
     "finish-now-shows-your-score-at-once": {
       "title": "Ora Termina mostra subito il tuo punteggio",
       "summary": "Finora, premendo Termina su un brano imparato compariva un vecchio elenco “Sessione terminata”, e la scheda “E adesso?” arrivava solo se il brano suonava fino alla fine. Ora la scheda arriva subito.",

@@ -9,8 +9,9 @@
 // song's, or with no next song, Sing it again's.
 // It's a dialog, so the window's one-key shortcuts (Space, R, M, F: lib/keys.ts) leave the keys to it:
 // R sings it again, Space plays the next song, 1-3 sing a suggestion, Esc closes it.
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import Challenge from "@/components/Challenge";
 import Cover from "@/components/Cover";
 import { Icon, ICONS } from "@/components/LiveBits";
 import { MaybeNotYou, doubtWhy } from "@/components/TakeTags";
@@ -90,7 +91,9 @@ export default function EndCard({ card }: { card: Card }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as Element | null;
       // typing, or another dialog over this one (the control prompt, Report a problem): theirs
-      if (el?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])") || document.querySelectorAll("[role=dialog]").length > 1) return;
+      // (and Challenge a friend's panel, open: Esc closes that, and its keys are its own)
+      if (el?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])") || document.querySelectorAll("[role=dialog]").length > 1
+          || document.querySelector("[data-challenge-open]")) return;
       const onButton = !!el?.closest?.("button, a, [role=link]");
       if (e.key === "Escape") live.dismissEndCard();
       else if (e.key === "r" || e.key === "R") void again();
@@ -101,13 +104,19 @@ export default function EndCard({ card }: { card: Card }) {
     return () => removeEventListener("keydown", onKey);
   });
 
-  const panel = "glass flex min-w-0 flex-col rounded-3xl p-5";
+  const panel = "glass flex min-w-0 flex-col rounded-3xl p-5 md:flex-1 md:basis-0";
   const main = "flex w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-4 py-2.5 text-sm font-medium text-white outline-none transition hover:bg-accent-400 focus-visible:ring-2 focus-visible:ring-accent-300 disabled:cursor-default disabled:opacity-60";
   const label = "text-[10px] font-medium uppercase tracking-[.14em]";
   const quiet = "flex items-center justify-center gap-2 self-start rounded-full border border-white/12 py-1.5 pr-2 pl-3.5 text-sm font-medium text-ink-100 outline-none transition hover:border-accent-400/50 hover:bg-accent-500/15 hover:text-white focus-visible:ring-2 focus-visible:ring-accent-400/60 disabled:cursor-default disabled:text-ink-400 disabled:hover:border-white/12 disabled:hover:bg-transparent";
   const next = card.next;
   // the one default: the next song's button; with none, Sing it again's
   const againMain = !next && !card.skip;
+  // the middle panel, when it arrives after the card is up (Finish and score: the next song isn't known yet): the
+  // other two make room for it (globals.css .panel-in) instead of jumping
+  const middle = !!(next || card.skip);
+  const middleAtFirst = useRef(middle);
+  const [arrived, setArrived] = useState(false);
+  const arriving = middle && !middleAtFirst.current && !arrived;
   const why = next?.learned && past ? nextReason(past.takes, past.library, next.track, localNow()) : null;
   return (
     <div role="dialog" aria-label={t("endCard.title")} className="absolute inset-0 overflow-y-auto bg-ink-950 p-6">
@@ -148,6 +157,14 @@ export default function EndCard({ card }: { card: Card }) {
           </div>
         </div>
 
+        {/* the moment a score is worth sending: Challenge a friend, as on the take's page (in green on a new best).
+            Not for a take that may not be yours */}
+        {score.state === "done" && score.score != null && !doubt && (
+          <div className="mt-4 flex justify-center">
+            <Challenge song={card.track.name} artist={card.track.artist} score={score.score} lead={newBest} centred />
+          </div>
+        )}
+
         {doubt && (
           <div className="mx-auto mt-4 flex w-full max-w-2xl flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-notice-fill/8 px-3 py-2 text-sm text-ink-200">
             <MaybeNotYou doubt={doubt} className="shrink-0 px-2 py-0.5 text-xs" />
@@ -158,7 +175,7 @@ export default function EndCard({ card }: { card: Card }) {
         )}
 
         <h2 className="mt-6 mb-2.5 text-center text-sm font-medium text-ink-200">{t("endCard.title")}</h2>
-        <div className={`grid gap-3 ${next || card.skip ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        <div className="@container flex flex-col gap-3 md:flex-row">
           {/* once more */}
           <section className={panel}>
             <div className={`${label} text-ink-400`}>{t("history.card.singAgain")}</div>
@@ -186,6 +203,8 @@ export default function EndCard({ card }: { card: Card }) {
             </div>
           </section>
 
+          {middle && <div className={`flex min-w-0 md:flex-1 md:basis-0 ${arriving ? "panel-in" : ""}`}
+                          onAnimationEnd={e => { if (e.target === e.currentTarget) setArrived(true); }}>
           {/* the song the music app moved on to: something new to discover, or one learned already */}
           {next && (
             <section className={`${panel} border-accent-400/30 bg-[linear-gradient(180deg,rgba(124,108,246,.12),transparent_70%)]`}>
@@ -222,6 +241,7 @@ export default function EndCard({ card }: { card: Card }) {
               </button>
             </section>
           )}
+          </div>}
 
           {/* from the library */}
           <section className={panel}>

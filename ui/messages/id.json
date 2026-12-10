@@ -369,6 +369,7 @@
         "idle": "Di Spotify{youtube, select, yes {, Apple Music atau YouTube} other { atau Apple Music}}. OnKey mengikutinya, dan setiap lagu menjadi take yang dapat Anda tinjau."
       },
       "openIn": "Buka di {app}",
+      "learnIt": "Pelajari",
       "notNow": "Nanti saja",
       "keys": {
         "playPause": "<kbd>Spasi</kbd> putar / jeda",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Email Anda, jika ingin dibalas <muted>(opsional)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Yang dikirim: jempol Anda (naik atau turun), apa yang Anda tulis, email Anda jika diisi, versi OnKey, sistem yang Anda pakai (dan versinya), serta bahasa aplikasi. Tidak ada yang lain: tanpa lagu, tanpa rekaman, tanpa log.",
+    "attach": "Lampirkan laporan masalah, agar Daniel bisa melihat apa yang salah",
+    "sendsReport": "Yang dikirim: jempol Anda (naik atau turun), apa yang Anda tulis, email Anda jika diisi, versi OnKey, sistem yang Anda pakai (dan versinya), bahasa aplikasi, dan laporan masalah: log OnKey tiga hari terakhir, ringkasan setiap pemutaran di dalamnya (lagu apa, skor Anda, waktu, komputer mana), serta pengaturan Anda. Tanpa lirik, tanpa audio, tanpa file lagu, dan tanpa nama pengguna atau folder beranda.",
     "send": "Kirim",
     "sending": "Mengirim…",
     "cancel": "Batal",

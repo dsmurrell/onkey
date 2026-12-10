@@ -369,6 +369,7 @@
         "idle": "In Spotify{youtube, select, yes {, Apple Music of YouTube} other { of Apple Music}}. OnKey volgt mee, en elk nummer wordt een take die je kunt terugkijken."
       },
       "openIn": "Open in {app}",
+      "learnIt": "Leren",
       "notNow": "Niet nu",
       "keys": {
         "playPause": "<kbd>Spatie</kbd> afspelen / pauzeren",
@@ -1171,6 +1172,8 @@
     "emailLabel": "Je e-mailadres, als je een antwoord wilt <muted>(optioneel)</muted>",
     "emailPlaceholder": "you@example.com",
     "sends": "Verstuurd: je duim omhoog of omlaag, wat je schreef, je e-mailadres als je dat gaf, de versie van OnKey, welk systeem je gebruikt (en de versie ervan) en de taal van de app. Verder niets: geen nummers, geen opnamen, geen logboeken.",
+    "attach": "Voeg een probleemrapport toe, zodat Daniel kan zien wat er misging",
+    "sendsReport": "Verstuurd: je duim omhoog of omlaag, wat je schreef, je e-mailadres als je dat gaf, de versie van OnKey, welk systeem je gebruikt (en de versie ervan), de taal van de app en het probleemrapport: het logboek van OnKey van de laatste drie dagen, een samenvatting van elke afspeelbeurt daarin (welke nummers, je scores, timings, welke computer) en je instellingen. Geen songteksten, geen audio, geen muziekbestanden, en geen gebruikersnaam of thuismap.",
     "send": "Verstuur",
     "sending": "Versturen…",
     "cancel": "Annuleer",

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.6 · 2026-12-10
+
+The next lyric line waits in its own row, a song you stopped learning can be learned again, Challenge a friend is on the end card, and feedback can carry a problem report.
+
+- Lyrics in two rows that the lines take in turn: the line to sing next is up whole in the other row while you sing this one, and stays where you read it. Its words still light as they're sung.
+- Learn it: after "Stop learning and delete", the Sing page says "Not learning" for that song and has a "Learn it" button. It starts the song over and learns it on that play.
+- Challenge a friend is on the end card, under your score (in green on a new best). A challenge link pasted into a chat shows its own picture.
+- Send feedback can attach a problem report (a tick box, unticked every time): OnKey's log for the last three days, a summary of each play and your settings. Never lyrics, audio or song files.
+- YouTube: a video started after a Spotify song's end card is followed; a second Chrome profile no longer hides the video that's playing; when a playlist moves on, the next video is no longer followed under the last one's name; starting a YouTube song no longer leaves the browser in front.
+- Fixes: "Stop learning and delete" sticks (the song could start learning again at once); Play works at once after Spotify or Apple Music was slow to open; a Learning now card has its trash button on the card and keeps its cover while the song finishes learning; the end card's third panel slides in; the YouTube notice can be closed.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.5 · 2026-12-07
 
 Finish shows your score at once, takes that may not be you are set aside, and many fixes from a full review of the app.

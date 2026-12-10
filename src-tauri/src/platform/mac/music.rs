@@ -85,7 +85,8 @@ pub fn play_track(id: &str) -> bool {
     if pid.is_empty() || !pid.chars().all(|c| c.is_ascii_alphanumeric()) {
         return false;
     }
-    let done = osa(&format!(r#"tell application "Music" to play (some track of library playlist 1 whose persistent ID is "{pid}")"#)).is_some();
+    // (asked even while Music is left alone for not answering, as Spotify is: spotify.rs `play_track`)
+    let done = applescript::osa_now("Apple Music", &format!(r#"tell application "Music" to play (some track of library playlist 1 whose persistent ID is "{pid}")"#)).is_some();
     if !done {
         crate::engine::log(&format!("Apple Music didn't play {id} (not in your library, or Music didn't answer)"));
     }

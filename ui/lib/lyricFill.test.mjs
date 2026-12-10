@@ -166,3 +166,26 @@ test("when a line's singing ends: its last bar on a learned song, else a guess f
   // a line written without spaces: about a syllable a character
   near(lineEnd({ ...first, lyrics: [[10, "かみのとうろう"], [30, ""]] }, 0), 10 + 1 + 0.45 * 7);
 });
+
+test("a line shows two seconds before it's sung, once the line before has been sung", () => {
+  // (i is the line whose time has come, 0.4 s early: here still line 0)
+  const lines = [[10, "Paper lanterns on the river"], [16, "Drifting slowly out to sea"], [20.5, "Carry every wish I whisper"]];
+  const bars = BARS.map(([s, e, w]) => s >= 1450 ? [s + 150, e + 150, w] : [s, e, w]);       // line 1's singing: 16.0 to 19.5
+  const s = learned(lines, bars);
+  assert.equal(shownLine(s, 0, 13.9), 0);
+  assert.equal(shownLine(s, 0, 14.2), 1);                                  // line 0 ended at 14.2: line 1 then, 1.8 s early
+  // a line still being sung stays: line 1 ends at 19.5, so line 2 comes then, not at 19.5 - ... earlier
+  assert.equal(shownLine(s, 1, 19.49), 1);
+  assert.equal(shownLine(s, 1, 19.5), 2);
+  // a first play (no bars): by the guess of when the line's singing ends (10 + 1 + 0.45 x 5 = 13.25)
+  const first = { lyrics: lines, cacheBars: [], barText: [], mode: "learn", pace: null };
+  assert.equal(shownLine(first, 0, 13.9), 0);
+  assert.equal(shownLine(first, 0, 14), 1);
+  const tight = { ...first, lyrics: [[10, "Paper lanterns on the river"], [13.5, "Drifting slowly out to sea"]] };
+  assert.equal(shownLine(tight, 0, 12.6), 0);                              // still sung until 13.25
+  assert.equal(shownLine(tight, 0, 13.25), 1);
+  // not across an instrumental break (its countdown shows the line coming), nor to an empty line
+  assert.equal(shownLine(song, 1, 29.2), 1);
+  const mark = learned([[10, "Paper lanterns on the river"], [16, ""]], BARS);
+  assert.equal(shownLine(mark, 0, 15.5), 0);
+});
