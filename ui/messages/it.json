@@ -1652,5 +1652,12 @@
       "lowerTitle": "Lo stesso schema, partendo una nota più in basso",
       "higherTitle": "Lo stesso schema, partendo una nota più in alto"
     }
+  },
+  "partlyLearned": {
+    "mark": "Imparata con lacune",
+    "version": "Il testo potrebbe essere di un’altra versione",
+    "unheard": "Voce non sentita in {count, plural, one {{count} riga} other {{count} righe}}",
+    "notes": "Alcune note potrebbero essere sbagliate",
+    "learnAgain": "Impara di nuovo"
   }
 }

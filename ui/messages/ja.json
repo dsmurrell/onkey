@@ -1652,5 +1652,12 @@
       "lowerTitle": "同じパターンを1音低く始める",
       "higherTitle": "同じパターンを1音高く始める"
     }
+  },
+  "partlyLearned": {
+    "mark": "抜けがあります",
+    "version": "歌詞が別バージョンのものかもしれません",
+    "unheard": "{count, plural, other {{count}行}}で歌声が聞き取れませんでした",
+    "notes": "一部の音がずれているかもしれません",
+    "learnAgain": "もう一度覚える"
   }
 }

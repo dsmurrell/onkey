@@ -200,6 +200,8 @@ fn make_syllables(store: &Store, take: &Take, learnt: &(Vec<f32>, Vec<f32>, Vec<
     if !bars.is_empty() {
         store.save_syllables(id, &bars, &lyrics);
     }
+    // measured again on what the song keeps now
+    note_quality(store, &take.track, &lyrics);
     log(&format!("{}: this play's lyric times and bars merged where it heard the song ({} bars: {} before, {} from this play)",
                  take.track.name, bars.len(), old_bars.len(), new_bars.len()));
 }
@@ -294,7 +296,10 @@ pub fn syllable_bars(store: &Store, track: &crate::source::Track, given: &[(f64,
     stage(Stage::Saving);
     let kept = if bars.len() >= 10 {
         store.save_syllables(&track.id, &bars, &lyrics);
-        log(&format!("{}: {} syllable bars ({:.0} s)", track.name, bars.len(), t.elapsed().as_secs_f64()));
+        // the line under a bar it left for another voice moved to the voice the bar names (lead.rs)
+        let moved = path.parent().map_or(0, |m| line_follows_bars(store, &track.id, m, &learnt.0, off, &bars));
+        log(&format!("{}: {} syllable bars ({:.0} s; the line moved to the lead under {moved})", track.name, bars.len(), t.elapsed().as_secs_f64()));
+        note_quality(store, track, &lyrics);
         bars.len()
     } else {
         // the singer's level and how much of it was voiced say whether the separation gave a singer at all
@@ -311,8 +316,56 @@ pub fn syllable_bars(store: &Store, track: &crate::source::Track, given: &[(f64,
     if !crate::lowmem::keep_learning_models() && crate::learn::running() == 0 {
         *models = None;
         *game = None;
+        *model(&LEAD_PITCH) = None;
     }
     kept
+}
+
+/// How well the song learned (quality::measure), from its line, lyric lines and bars as kept now, kept with it
+/// (the app marks a ready song that scores under quality::PARTLY_LEARNED_BELOW "Learned with gaps").
+fn note_quality(store: &Store, track: &crate::source::Track, lyrics: &[(f64, String)]) {
+    let q = store.load_song(&track.id).and_then(|song| crate::quality::measure(&song.midi, lyrics, &store.song_bars(&track.id).unwrap_or_default()));
+    if let Some(q) = &q {
+        log(&format!("{}: learned {:.0}/100 ({} of {} sung lines with no line under them, {} past the song's end; {} of {} bars off their line)",
+                     track.name, q.score, q.empty_lines, q.sung_lines, q.past_end, q.bars_off, q.bars));
+    }
+    store.save_quality(&track.id, q.as_ref());
+}
+
+/// CREPE-full for `line_follows_bars`, loaded when a song's bars are made and let go with the word timer.
+static LEAD_PITCH: Mutex<Option<crate::pitch::Crepe>> = Mutex::new(None);
+
+/// The song's line moved to the lead under the bars where it took another voice (lead.rs), from the separated
+/// singer (`vocal16`, starting `off` s into the song; frames it doesn't reach stay as they are). How many bars'
+/// line moved (0 also when the song changed meanwhile and nothing was written).
+fn line_follows_bars(store: &Store, id: &str, models: &std::path::Path, vocal16: &[f32], off: f64,
+                     bars: &[crate::syllables::SyllableBar]) -> usize {
+    use crate::pitch::{HOP, WIN};
+    let Some(song) = store.load_song(id) else { return 0 };
+    let mut g = model(&LEAD_PITCH);
+    if g.is_none() {
+        *g = crate::pitch::Crepe::from_file(&models.join("crepe-full-b32.onnx"), 2, Some(32))
+            .map_err(|e| log(&format!("the line under the bars: the pitch model didn't load: {e}"))).ok();
+    }
+    let Some(crepe) = g.as_mut() else { return 0 };
+    let mut midi = song.midi;
+    let o = (off * 100.0).round() as i64;
+    let moved = crate::lead::follow_bars(&mut midi, bars, |f0, wanted| {
+        let k = wanted.len();
+        let j0 = f0 as i64 - o;
+        if j0 < 0 || j0 as usize * HOP >= vocal16.len() {
+            return vec![(f32::NAN, 0.0); k];
+        }
+        // the frames from j0, each centred on sample j*HOP of the singer as `pitch::track` centres them
+        let start = j0 * HOP as i64 - (WIN / 2) as i64;
+        let x: Vec<f32> = (0..((k - 1) * HOP + WIN) as i64).map(|i| start + i)
+            .map(|t| if t >= 0 && (t as usize) < vocal16.len() { vocal16[t as usize] } else { 0.0 }).collect();
+        crepe.frames_near(&x, wanted, crate::lead::WITHIN).unwrap_or_else(|_| vec![(f32::NAN, 0.0); k])
+    });
+    if moved > 0 && !store.replace_line(id, midi) {
+        return 0;
+    }
+    moved
 }
 
 /// A song's length when its play didn't know it: Apple's figure when it has one; otherwise as far as any play has
@@ -2091,6 +2144,9 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
             if !c.lyrics_fixed && !c.take.lyrics_given.is_empty() && crate::lang::alignable(&c.take.lyrics_given) {
                 if let Some(l) = &c.learner {
                     l.quick(!c.line_ups.settled() && !crate::lowmem::low_memory());
+                    if let Some(off) = c.take.song_offset {
+                        l.sung(crate::learn::sung_lines(&c.take.lyrics, off));
+                    }
                 }
                 if let Some(rx) = &c.lyrics_job {
                     if let Ok((result, given, busy)) = rx.try_recv() {
@@ -2419,8 +2475,11 @@ static LEARNED_LYRICS: Mutex<Vec<(u64, Vec<Lines>)>> = Mutex::new(Vec::new());
 /// already kept on this Mac, or else asked for once, politely, a few minutes after OnKey starts, one song at a time
 /// (LRCLIB's requests go one at a time, app-wide, and wait when it asks): only the entry its kept times were made
 /// for is kept. Songs it can't ask about now are tried again next start.
+/// Songs learned before the learn score are scored around it: those whose words are kept at once, the rest after.
 pub fn keep_learned_lyrics(store: Store) {
     std::thread::Builder::new().name("onkey-lyrics-keep".into()).spawn(move || {
+        std::thread::sleep(Duration::from_secs(10));
+        score_learned(&store);
         std::thread::sleep(Duration::from_secs(120));
         let (mut kept, mut missing) = (0, 0);
         for t in store.learned_tracks() {
@@ -2456,7 +2515,32 @@ pub fn keep_learned_lyrics(store: Store) {
         if kept + missing > 0 {
             log(&format!("learned songs' lyrics: kept for {kept} more songs ({missing} found none that fit)"));
         }
+        if kept > 0 {
+            score_learned(&store);
+        }
     }).ok();
+}
+
+/// Ready songs learned before the learn score was kept get theirs, from what's already on this Mac (their line, bars
+/// and words): nothing is learned again or asked for. A song whose words aren't kept, or with no bars, has none.
+pub fn score_learned(store: &Store) {
+    let (mut scored, mut marked) = (0, 0);
+    for id in store.unscored() {
+        let lyrics = match store.kept_lyrics(&id) {
+            Some(store::KeptLyrics::Times(k)) => crate::lyrics::learned(&id).and_then(|l| store::lyrics_on_kept_times(&k, &l)),
+            Some(store::KeptLyrics::Text(l)) => Some(l),
+            None => None,
+        };
+        let (Some(lyrics), Some(bars)) = (lyrics, store.song_bars(&id)) else { continue };
+        let Some(q) = store.load_song(&id).and_then(|song| crate::quality::measure(&song.midi, &lyrics, &bars)) else { continue };
+        if store.save_first_quality(&id, &q) {
+            scored += 1;
+            marked += (q.score < crate::quality::PARTLY_LEARNED_BELOW) as usize;
+        }
+    }
+    if scored > 0 {
+        log(&format!("library: {scored} songs learned before got their learn score ({marked} marked)"));
+    }
 }
 
 /// How much of the sound heard while the song under way is thought paused is held (s), in case it turns out to have
@@ -2661,6 +2745,7 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
             if let Some(l) = learner {
                 let most = take.seconds() >= 0.7 * take.track.duration;
                 my_turn(&take.track.name);
+                l.sung(crate::learn::sung_lines(&take.lyrics, take.song_offset.unwrap_or(0.0)));
                 match l.finish() {
                     // another play of the song may have made its bars while this one waited its turn
                     Ok(_) if !store.needs_bars(&take.track.id, take.track.duration) => {
@@ -2683,6 +2768,7 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
             let waited = Instant::now();
             let l = learner.ok_or("this song can't be learned: the separation model is missing")?;
             my_turn(&take.track.name);
+            l.sung(crate::learn::sung_lines(&take.lyrics, take.song_offset.unwrap_or(0.0)));
             let l = l.finish()?;
             log(&format!("{}: learner finished ({:.0} s of singer, {:.0} s after the take ended; {} other learner{} running)", take.track.name,
                          l.vocal16.len() as f64 / 16_000.0, waited.elapsed().as_secs_f64(), crate::learn::running(),
@@ -2698,7 +2784,7 @@ fn score_take(app: &AppHandle, shared: &Arc<Mutex<Shared>>, store: &Store, done:
             crate::devtest::keep_audio(&take.track, take.song_offset.unwrap_or(0.0), &take.ref16, &l.vocal16, &given, &take.lyrics,
                                        take.music_kept.as_deref().map(|m| (m, take.rate as u32)));
             learnt_kept = Some(placed);
-            Reference::Separated { vocal16: l.vocal16, midi: l.midi, periodicity: l.periodicity }
+            Reference::Separated { vocal16: l.vocal16, midi: l.midi, periodicity: l.periodicity, sung: l.sung }
         };
         if is_dropped(&take.track.id) {
             return Err("stopped from the Library".into());

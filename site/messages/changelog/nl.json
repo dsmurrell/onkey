@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey hoort meer van de zang, dus nummers worden met minder gaten geleerd, en een slecht geleerd nummer zegt dat nu."
+    },
     "0-3-6": {
       "note": "De volgende tekstregel wacht in zijn eigen rij, OnKey kan een nummer waarvan je het leren stopte opnieuw leren, ‘Daag iemand uit’ staat op de eindkaart, en met feedback kun je een probleemrapport meesturen."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Minder gaten in refreinen en zachte stukken",
+      "summary": "Waar de zang wegviel in de mix of heel zacht was, leerde OnKey vaak niets: er was wel tekst, maar er waren geen noten om te zingen.",
+      "p1": "Als OnKey een nummer leert, luistert het nu opnieuw naar de gezongen regels waarin het bijna geen zang hoorde, en vult het de meeste aan",
+      "p2": "Nummers die je al hebt, blijven zoals ze geleerd zijn. Wil je de betere versie, kies dan ‘Leer opnieuw’ en speel het nummer één keer helemaal af",
+      "p3": "Leren kan iets langer duren dan eerst: ongeveer een halve minuut langer bij de nummers die we hebben gemeten"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Zie welke nummers met gaten geleerd zijn",
+      "summary": "Sommige nummers worden slecht geleerd, en niets op het scherm zei dat. Je merkte het pas als je ze zong.",
+      "p1": "Een slecht geleerd nummer heeft nu een klein amberkleurig merkje, ‘Geleerd met gaten’, naast de titel en op de kaart in de Bibliotheek",
+      "p2": "Klik erop op de pagina Zingen voor de reden, bijvoorbeeld een songtekst die misschien van een andere versie is, en een knop ‘Leer opnieuw’",
+      "p3": "Nummers die je al hebt, worden na de update één keer gecontroleerd, dus het merkje staat daar ook bij"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "De lijn van de zang blijft bij de balkjes",
+      "summary": "Waar meerdere stemmen tegelijk zingen, kon de toonhoogtelijn van de zang een octaaf of een tweede stem naast de balkjes liggen.",
+      "p1": "Als een nummer wordt geleerd, gaat de lijn onder een balkje nu naar de stem die het balkje volgt"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "De volgende tekstregel wacht in zijn eigen rij",
       "summary": "De regel die je daarna moest zingen stond klein, grijs en afgekapt onder de huidige, en sprong omhoog zodra het eerste woord werd gezongen. Je had geen tijd om hem te lezen.",

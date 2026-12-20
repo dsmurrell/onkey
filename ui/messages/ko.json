@@ -1652,5 +1652,12 @@
       "lowerTitle": "같은 패턴을 한 음 낮게 시작",
       "higherTitle": "같은 패턴을 한 음 높게 시작"
     }
+  },
+  "partlyLearned": {
+    "mark": "빠진 부분 있음",
+    "version": "다른 버전의 가사일 수 있어요",
+    "unheard": "{count, plural, other {{count}줄}}에서 노래를 듣지 못했어요",
+    "notes": "일부 음이 틀렸을 수 있어요",
+    "learnAgain": "다시 익히기"
   }
 }

@@ -11,6 +11,8 @@ import RecentSongs from "@/components/RecentSongs";
 import EndCard from "@/components/EndCard";
 import { offerDemo } from "@/lib/demo";
 import Heart from "@/components/Heart";
+import PartlyLearned from "@/components/PartlyLearned";
+import type { Quality } from "@/lib/learnQuality";
 import GuideFade from "@/components/GuideFade";
 import MicMeter from "@/components/MicMeter";
 import { DevCopy, logTime, takeLink } from "@/components/Dev";
@@ -19,7 +21,7 @@ import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import { FinishSong, PausedFinish, SingSwitches, Icon, ICONS, Lyrics, ScoreAndHint, SkipToSinging, SongClock, StatusChips, TakeToast, Transport, useTick } from "@/components/LiveBits";
 import { errorText } from "@/lib/dataSafety";
 import { appText, lineText, modelsError, youtubeSetting } from "@/lib/engineText";
-import { control, getLibrary, getSettings, getTakes, setSetting, inApp, learnAnyway, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
+import { control, getLibrary, getSettings, getTakes, setSetting, inApp, learnAgain, learnAnyway, playTrack, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
 import type { StartingView } from "@/lib/starting";
 import { typing } from "@/lib/keys";
 import { cardScore } from "@/lib/endCard";
@@ -77,6 +79,25 @@ export default function Sing() {
     return () => { gone = true; };
   }, [track?.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const favOn = !!track && fav?.id === track.id && fav.on;
+  // a ready song that learned badly: "Partly learned" beside its title (never while it's being learned)
+  const [partly, setPartly] = useState<{ id: string; quality: Quality | null } | null>(null);
+  const singing = song?.mode === "sing";
+  useEffect(() => {
+    setPartly(null);
+    if (!track || !singing) return;
+    let gone = false;
+    learnAgain(track.id).then(st => { if (!gone && st?.partly_learned) setPartly({ id: track.id, quality: st.quality ?? null }); }).catch(() => {});
+    return () => { gone = true; };
+  }, [track?.id, singing]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Learn again: it plays now, from the top, and that play learns it afresh (as on its page and in the Library)
+  const relearn = () => {
+    if (!track) return;
+    learnAgain(track.id, true).then(st => {
+      if (!st?.learn_again) return;
+      setPartly(null);
+      void playTrack(track.id, true, track.name);
+    }).catch(() => {});
+  };
   const toggleFav = (on: boolean) => { if (!track) return; setFav({ id: track.id, on }); void setFavorite(track, on); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -110,6 +131,7 @@ export default function Sing() {
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-[15px] font-semibold tracking-tight">{song.track.name}</span>
                   <Heart on={favOn} onToggle={toggleFav} size={14} className="-my-1.5 h-6 w-6" />
+                  {partly?.id === song.track.id && song.mode === "sing" && <PartlyLearned quality={partly.quality} onLearnAgain={relearn} />}
                   {song.track.id.startsWith("youtube:") && <RenameVideo id={song.track.id} artist={song.track.artist} name={song.track.name} />}
                 </div>
                 <div className="flex items-center gap-2 truncate text-sm text-ink-400">

@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey sente meglio la voce, quindi i brani vengono imparati con meno lacune, e un brano imparato male ora lo dice."
+    },
     "0-3-6": {
       "note": "La prossima riga del testo aspetta in una fila tutta sua, un brano di cui hai fermato l’apprendimento si può imparare di nuovo, Lancia una sfida è nella scheda finale, e il feedback può portare con sé una segnalazione del problema."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Meno lacune nei ritornelli e nelle parti leggere",
+      "summary": "Dove la voce era coperta dalla musica o molto leggera, spesso OnKey non imparava niente: c’era il testo, ma nessuna nota da cantare.",
+      "p1": "Quando impara un brano, OnKey ora riascolta le righe cantate in cui non ha sentito quasi per niente la voce, e ne completa la maggior parte",
+      "p2": "I brani che hai già restano come sono stati imparati. Per avere la versione migliore di uno, scegli “Impara di nuovo” e riproducilo una volta per intero",
+      "p3": "Imparare può richiedere un po’ più di prima: circa mezzo minuto in più sui brani che abbiamo cronometrato"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Vedi quali brani sono stati imparati con lacune",
+      "summary": "Alcuni brani vengono imparati male, e niente sullo schermo lo diceva. Lo scoprivi solo cantandoli.",
+      "p1": "Un brano imparato male ora ha un piccolo segno ambra, “Imparata con lacune”, accanto al titolo e sulla sua scheda nella Libreria",
+      "p2": "Fai clic sul segno nella pagina Canta per vedere il motivo, per esempio un testo che forse è di un’altra versione, e un pulsante “Impara di nuovo”",
+      "p3": "I brani che hai già vengono controllati una volta dopo l’aggiornamento, quindi il segno compare anche lì"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "La linea della voce resta con le barre",
+      "summary": "Dove cantano più voci insieme, la linea della voce poteva trovarsi a un’ottava o a un’armonia di distanza dalle barre.",
+      "p1": "Quando un brano viene imparato, la linea sotto una barra ora passa alla voce che la barra segue"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "La prossima riga del testo aspetta in una fila tutta sua",
       "summary": "La riga da cantare dopo era piccola, grigia e troncata sotto quella attuale, e saltava su appena veniva cantata la sua prima parola. Non c’era il tempo di leggerla.",

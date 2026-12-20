@@ -252,6 +252,16 @@ impl Store {
         self.root.join("takes")
     }
 
+    /// A learned song's singer line replaced by `midi` (its frames the same, nothing else changed): false when the
+    /// song isn't there, has another length now (a play merged meanwhile), or couldn't be written.
+    pub fn replace_line(&self, id: &str, midi: Vec<f32>) -> bool {
+        let _writing = writing();
+        match self.load_song(id) {
+            Some(l) if l.midi.len() == midi.len() => self.write_song(id, &Learned { midi, ..l }).is_ok(),
+            _ => false,
+        }
+    }
+
     pub fn load_song(&self, id: &str) -> Option<Learned> {
         let mut b = Vec::new();
         std::fs::File::open(self.song_path(id, "bin")).ok()?.read_to_end(&mut b).ok()?;
@@ -440,9 +450,9 @@ impl Store {
             }
             if let Some(old) = self.song_meta(&track.id) {
                 // keep lyrics already lined up with this song, and its heart (learned again: not the lyric times,
-                // lined up with the copy replaced; this play lines them up afresh)
-                for k in ["lyric_times", "lyric_check", "lyric_lines", "lyrics", "lyrics_placed", "favorite", "favorited_at", "played_in", "aliases", "not_melody"] {
-                    if again && k.starts_with("lyric") {
+                // lined up with the copy replaced; this play lines them up afresh; nor how well that copy learned)
+                for k in ["lyric_times", "lyric_check", "lyric_lines", "lyrics", "lyrics_placed", "favorite", "favorited_at", "played_in", "aliases", "not_melody", "quality"] {
+                    if again && (k.starts_with("lyric") || k == "quality") {
                         continue;
                     }
                     if !old[k].is_null() {
@@ -1219,8 +1229,50 @@ impl Store {
     pub fn song_state(&self, id: &str) -> Value {
         let m = self.song_meta(id).unwrap_or(Value::Null);
         // lyrics: kept with the song (their times), or pinned to it (lyrics::keep_learned); without either, "Look again" is offered
+        let ready = !m.is_null() && !m["learn_again"].is_string()
+            && self.load_song(id).is_some_and(|l| l.ready(self.song_duration(id).unwrap_or(0.0)));
         json!({"learned": !m.is_null(), "learn_again": m["learn_again"].is_string(), "relearn": m["relearn"],
-               "lyrics": !m.is_null() && (self.kept_lyrics(id).is_some() || crate::lyrics::learned(id).is_some())})
+               "lyrics": !m.is_null() && (self.kept_lyrics(id).is_some() || crate::lyrics::learned(id).is_some()),
+               "quality": m["quality"], "partly_learned": crate::quality::partly_learned(&m["quality"], ready)})
+    }
+
+    /// Ready songs with no learn score kept (learned before songs were scored, or not scorable), by id.
+    pub fn unscored(&self) -> Vec<String> {
+        self.learned_tracks().into_iter().map(|t| t.id)
+            .filter(|id| self.song_meta(id).is_some_and(|m| m["quality"].is_null() && m["fraction"].as_f64().unwrap_or(0.0) >= READY_COVERAGE))
+            .collect()
+    }
+
+    /// A song's first learn score. False, and nothing written, when it got one meanwhile (learned just now: that
+    /// one measured what it keeps now).
+    pub fn save_first_quality(&self, id: &str, q: &crate::quality::Quality) -> bool {
+        let mut saved = false;
+        self.with_meta(id, |m| {
+            saved = m["quality"].is_null();
+            if saved {
+                m["quality"] = json!(q);
+            }
+            saved
+        });
+        saved
+    }
+
+    /// How well a song was learned (quality::measure), kept with it; None takes away what was kept.
+    pub fn save_quality(&self, id: &str, q: Option<&crate::quality::Quality>) {
+        self.with_meta(id, |m| {
+            let v = q.map_or(Value::Null, |q| json!(q));
+            if m["quality"] == v {
+                return false;
+            }
+            if v.is_null() {
+                if let Some(o) = m.as_object_mut() {
+                    o.remove("quality");
+                }
+            } else {
+                m["quality"] = v;
+            }
+            true
+        });
     }
 
     /// Ask for a song to be learned again on its next play (`on`), or take that back.
@@ -1319,6 +1371,7 @@ impl Store {
                        "ready": frac >= READY_COVERAGE, "best": best.get(&id), "best_level": best_level.get(&id), "active": at,
                        "favorite": m["favorite"].as_bool().unwrap_or(false), "favorited_at": m["favorited_at"],
                        "learn_again": m["learn_again"].is_string(), "relearn": m["relearn"],
+                       "partly_learned": crate::quality::partly_learned(&m["quality"], frac >= READY_COVERAGE && !m["learn_again"].is_string()),
                        "app": pick_app(&id, &aliases(&m), m["played_in"].as_str().and_then(app_of_key), usual, None).app.name()})
             }).collect();
         rows.sort_by(|a, b| b["active"].as_str().unwrap_or("").cmp(a["active"].as_str().unwrap_or("")));
@@ -2343,6 +2396,71 @@ mod tests {
         assert!(!store.learning_again(&song.id));
         assert!(store.signature(&song.id).is_none());
         assert_eq!(store.song_meta(&song.id).unwrap()["favorite"], true);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_ready_song_that_learned_badly_is_partly_learned_until_learned_again() {
+        let dir = std::env::temp_dir().join(format!("onkey-quality-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "isrc:GBQ".into(), name: "Song".into(), artist: "A".into(), duration: 100.0, ..Default::default() };
+        let n = (100.0 / FRAME_S) as usize;
+        let q = |score: f64| crate::quality::Quality { score, empty_lines: 5, sung_lines: 10, bars_off: 0, bars: 50, past_end: 0, v: 1 };
+        // half learned, scoring badly: still learning, not marked
+        assert!(store.save_song(&song, vec![60.0; n], (0..n).map(|i| i < n / 2).collect(), vec![[1.0; FP_BANDS]; n]));
+        store.save_quality(&song.id, Some(&q(40.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        assert_eq!(store.library()[0]["partly_learned"], false);
+        // a fuller play replaces that copy (as Learn again would): its measure goes with it
+        assert!(store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]));
+        assert!(store.song_state(&song.id)["quality"].is_null());
+        // learned through and measured: marked, on its page and in the Library
+        store.save_quality(&song.id, Some(&q(40.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], true);
+        // a later play of the ready copy (merged in or not) keeps the measure
+        let _ = store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]);
+        assert_eq!(store.song_state(&song.id)["quality"]["empty_lines"], 5);
+        assert_eq!(store.song_state(&song.id)["partly_learned"], true);
+        assert_eq!(store.library()[0]["partly_learned"], true);
+        // scoring well: not marked
+        store.save_quality(&song.id, Some(&q(80.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        // asked to learn again: not marked meanwhile; the copy replaced, its measure goes with it
+        store.save_quality(&song.id, Some(&q(40.0)));
+        store.set_learn_again(&song.id, true).unwrap();
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        assert_eq!(store.library()[0]["partly_learned"], false);
+        assert!(store.save_song(&song, vec![62.0; n], vec![true; n], vec![[2.0; FP_BANDS]; n]));
+        assert!(store.song_state(&song.id)["quality"].is_null());
+        // none measured: never marked; None takes a kept one away
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        store.save_quality(&song.id, Some(&q(40.0)));
+        store.save_quality(&song.id, None);
+        assert!(store.song_meta(&song.id).unwrap().get("quality").is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_ready_songs_without_a_score_get_a_first_one() {
+        let dir = std::env::temp_dir().join(format!("onkey-first-quality-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let n = (100.0 / FRAME_S) as usize;
+        let song = |id: &str, heard: usize| {
+            let t = Track { id: id.into(), name: id.into(), artist: "A".into(), duration: 100.0, ..Default::default() };
+            assert!(store.save_song(&t, vec![60.0; n], (0..n).map(|i| i < heard).collect(), vec![[1.0; FP_BANDS]; n]));
+        };
+        song("isrc:OLD", n);
+        song("isrc:HALF", n / 2);
+        assert_eq!(store.unscored(), ["isrc:OLD"]);
+        let q = |score: f64| crate::quality::Quality { score, empty_lines: 5, sung_lines: 10, bars_off: 0, bars: 50, past_end: 0, v: 1 };
+        assert!(store.save_first_quality("isrc:OLD", &q(40.0)));
+        assert!(store.unscored().is_empty());
+        assert_eq!(store.song_state("isrc:OLD")["partly_learned"], true);
+        // one it has already is left alone
+        assert!(!store.save_first_quality("isrc:OLD", &q(90.0)));
+        assert_eq!(store.song_state("isrc:OLD")["quality"]["score"], 40.0);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

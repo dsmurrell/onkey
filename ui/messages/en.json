@@ -1652,5 +1652,12 @@
       "lowerTitle": "The same pattern, started one note lower",
       "higherTitle": "The same pattern, started one note higher"
     }
+  },
+  "partlyLearned": {
+    "mark": "Learned with gaps",
+    "version": "The lyrics may be for another version",
+    "unheard": "Couldn’t hear the singer in {count, plural, one {{count} line} other {{count} lines}}",
+    "notes": "Some notes may be off",
+    "learnAgain": "Learn again"
   }
 }

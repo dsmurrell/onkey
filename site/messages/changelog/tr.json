@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey şarkıcıyı daha iyi duyuyor, bu yüzden şarkılar daha az eksikle öğreniliyor ve kötü öğrenilen bir şarkı artık bunu söylüyor."
+    },
     "0-3-6": {
       "note": "Sonraki söz satırı kendi sırasında bekliyor, öğrenmesini durdurduğunuz bir şarkı yeniden öğrenilebiliyor, “Arkadaşına meydan oku” bitiş kartında ve geri bildirime sorun raporu eklenebiliyor."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Nakaratlarda ve sessiz bölümlerde daha az eksik",
+      "summary": "Şarkıcının sesi müziğin içinde kaybolduğunda ya da çok kısık olduğunda OnKey çoğu zaman hiçbir şey öğrenmiyordu: sözler vardı ama söylenecek nota yoktu.",
+      "p1": "OnKey bir şarkıyı öğrenirken artık neredeyse hiç şarkı sesi duymadığı satırları yeniden dinliyor ve çoğunu tamamlıyor",
+      "p2": "Zaten sahip olduğunuz şarkılar öğrenildikleri gibi kalır. Birinin daha iyi hâli için “Yeniden öğren”i seçin ve şarkıyı bir kez baştan sona çalın",
+      "p3": "Öğrenme eskisinden biraz daha uzun sürebilir: ölçtüğümüz şarkılarda yaklaşık yarım dakika daha fazla"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Hangi şarkıların eksiklerle öğrenildiğini görün",
+      "summary": "Bazı şarkılar kötü öğreniliyor ve ekranda bunu söyleyen bir şey yoktu. Ancak söylerken fark ediyordunuz.",
+      "p1": "Kötü öğrenilen bir şarkının başlığının yanında ve Arşiv’deki kartında artık küçük, kehribar renkli bir “Eksiklerle öğrenildi” işareti var",
+      "p2": "Söyle sayfasında işarete tıklayınca nedenini, örneğin sözlerin başka bir sürüme ait olabileceğini, ve bir “Yeniden öğren” düğmesi görürsünüz",
+      "p3": "Zaten sahip olduğunuz şarkılar güncellemeden sonra bir kez denetlenir, yani işaret onlarda da görünür"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Şarkıcının çizgisi çubuklarla birlikte kalıyor",
+      "summary": "Birkaç ses aynı anda şarkı söylediğinde, şarkıcının çizgisi çubuklardan bir oktav ya da bir armoni uzakta durabiliyordu.",
+      "p1": "Bir şarkı öğrenilirken çubuğun altındaki çizgi artık çubuğun izlediği sese geçiyor"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "Sonraki söz satırı kendi sırasında bekliyor",
       "summary": "Sırada söylenecek satır, geçerli satırın altında küçük, gri ve kesikti; ilk kelimesi söylenince yukarı sıçrıyordu. Okumaya vakit kalmıyordu.",

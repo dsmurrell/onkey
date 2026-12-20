@@ -360,6 +360,31 @@
       "out": "a64545306cca7bfe",
       "human": false
     },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "56ef06e3d823aa4f",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "62351f003e9179e9",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "1434d668b6a501ea",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "56ad00a8a093fa41",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "6821813552ba98dd",
+      "human": false
+    },
     "entries.finish-now-shows-your-score-at-once.p1": {
       "en": "11842018c5fd78d6",
       "out": "1725ff787082fa7c",
@@ -905,6 +930,31 @@
       "out": "5ce1a8f76f0c163c",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "f5bbf6a2d1895959",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "f437b51140494c18",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "26054d65a8788556",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "3fb8994b53a199aa",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "48c99813b282a38d",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "c28ce2406d9a670b",
@@ -1255,6 +1305,21 @@
       "out": "fa693cf0c8d690a4",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "85e53fd6d3e66d74",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "11528b48206d5345",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "419eb128b71a060b",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "75ccd126d6432af9",
@@ -1548,6 +1613,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "5a7c1790c377c23a",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "3c4bec1ebe8331af",
       "human": false
     }
   },
@@ -1910,6 +1980,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0f9a4bad4b09c07a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "f42fd786224f66d6",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "dd1760bea692e39b",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "ed9a10e172a9577e",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "2bace806041c7ac5",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "d22c59221d8d4d17",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -2457,6 +2552,31 @@
       "out": "8f375877af5bf8c4",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "9d27c8b1d1dc3393",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "de748c5c7db7e710",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "f16686db9e3a8dc3",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "da99d0bf67592464",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "1faa79d36144027d",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "6e8829bddbc385e3",
@@ -2807,6 +2927,21 @@
       "out": "0a256f21262222ab",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "59a4df1af41ac361",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "f6c5d05b224b9222",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "71cb216b8796f705",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "7a0a1adbf3ae1c4d",
@@ -3100,6 +3235,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "ad87c658d4f7f6d8",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "df8ab1f91f1fd515",
       "human": false
     }
   },
@@ -3462,6 +3602,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0f9a4bad4b09c07a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "281540420d3b259f",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "dd1760bea692e39b",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "d9b8cfeff31da2c2",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "2bace806041c7ac5",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "d22c59221d8d4d17",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -4009,6 +4174,31 @@
       "out": "8f375877af5bf8c4",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "9d27c8b1d1dc3393",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "de748c5c7db7e710",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "f16686db9e3a8dc3",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "da99d0bf67592464",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "1faa79d36144027d",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "606615421b2ed0ba",
@@ -4359,6 +4549,21 @@
       "out": "9cf64b716f6433cf",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "59a4df1af41ac361",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "f6c5d05b224b9222",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "71cb216b8796f705",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "7a0a1adbf3ae1c4d",
@@ -4652,6 +4857,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "ad87c658d4f7f6d8",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "df8ab1f91f1fd515",
       "human": false
     }
   },
@@ -5014,6 +5224,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "b2a57cbc964492a9",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "d4036890c3cf3a89",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "9ff826b956739323",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "06d359b2c5f4f975",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "7a14a90689e82262",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "18426f0655fc51cc",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -5561,6 +5796,31 @@
       "out": "515252973890d923",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "bdf4c98d09f643f8",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "bc14ce240c6af7a7",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "28ea6500b9234789",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "edeecf1f7c225ab7",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "e2db68e85a085722",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "af5e2229f5040f01",
@@ -5911,6 +6171,21 @@
       "out": "82cf2ed3b48932a4",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "84585e871c337580",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "3632dc82a148463c",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "5f27abad702bff9d",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "1f4f7c05ca9e109f",
@@ -6204,6 +6479,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "aadc29cf15cda197",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "dd687ff1d5f39e81",
       "human": false
     }
   },
@@ -6566,6 +6846,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "023d30f50bf134f7",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "5634fadaee8b32be",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "7a26066df1381247",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "8a31dfa41e180e62",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "23f9c4a82b10db64",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "efa3ad190235b636",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -7113,6 +7418,31 @@
       "out": "3d55943b096952df",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "0f740894b89fbc62",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "5cdb640b53adc754",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "dd2cbbb27b06bb5d",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "a382dc545cc42bf4",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "a64178b663278721",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "2252edb395b4ff85",
@@ -7463,6 +7793,21 @@
       "out": "17b18e696db4b2e3",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "8830e1940c707c86",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "2d00d49220b43c6b",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "34becdb3f3e32958",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "2c662bba465007df",
@@ -7756,6 +8101,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "8d5d979ff0bd4dc3",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "223abe16d02b0197",
       "human": false
     }
   },
@@ -8118,6 +8468,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "a14d8d2c922e9ebd",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "6a91c04880547ba3",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "a6d73c9b9eb03180",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "69eba5462a2e01ac",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "eb70bde5a0a0d373",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "89e18b2f812d8723",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -8665,6 +9040,31 @@
       "out": "ae2236b4f514fff7",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "fdde1613b2135f19",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "09e10a1c9d1c4aac",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "1c7ec79637ff5664",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "309d3d20b46ba1d9",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "92d9899e0bcadcd1",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "708f41b859b59865",
@@ -9015,6 +9415,21 @@
       "out": "9f70c3b4fd00ef54",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "3f1f20bd231c7f8e",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "80a5f881d0c38455",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "59c92b83e196c815",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "235720706df58423",
@@ -9308,6 +9723,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "7f437c41978343f3",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "92ec862a745a3da1",
       "human": false
     }
   },
@@ -9670,6 +10090,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "bf9984e2a63b8646",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "4e9fc0a244b768af",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "de78724ea4adef8d",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "65a84de7ece6bb4c",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "164a98753e67f5a7",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "2ad58db336cbf861",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -10217,6 +10662,31 @@
       "out": "e91a9dbadf3e6cce",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "9a8e491e4208a68c",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "5ae524fa889cea6e",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "424eacaf85e152f2",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "3c927241aa8a1f87",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "1e79078dc73bcfa3",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "0348f618557127fb",
@@ -10567,6 +11037,21 @@
       "out": "b2498dd2e6ac35f3",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "51f4ecf3882e6094",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "61b4dc40110d674e",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "41621a2b4c8dbaca",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "0b72a5d590be5d0b",
@@ -10860,6 +11345,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "3c10af2f05577013",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "33b6b7a1a4e46b42",
       "human": false
     }
   },
@@ -11222,6 +11712,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "f3af3990a92cdfb4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "eec11d61c98ead93",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "af7a002d362b9d7a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "59aed7ba634d6b44",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "6b86b3c660f5d077",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "9e243f38d6e0b1c4",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -11769,6 +12284,31 @@
       "out": "c2a8b10d541be19a",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "2bfee2233e684669",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "2e5888b6c65ee538",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "43968cadd1e69b3b",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "7ca0f4627c8ce931",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "da77cc2b889ec5f0",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "6bb8d53444248f4b",
@@ -12119,6 +12659,21 @@
       "out": "13038542c4c815a9",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "c5de2c2cd90a396c",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "736f38f444c224e1",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "6f367dbb6ad708ac",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "eca9997e7eb27340",
@@ -12412,6 +12967,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "c38b2552397869f7",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "15adda738ea6f50f",
       "human": false
     }
   },
@@ -12774,6 +13334,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "da6411bc15195ea7",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "a38f90700ee77946",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "a7cae4eb756deb24",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "9ad6c5f58ee1c585",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "a8445e66ac95cbda",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "721ac4af443fd762",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -13321,6 +13906,31 @@
       "out": "39eb82247da2d8f8",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "5ba26402dbfe7a07",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "efcfe5d6ffe741f5",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "59d052297ba7d8f4",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "8da94a2b825b8eef",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "c19d96bd680d000c",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "4d8b7bce24a5e2fe",
@@ -13671,6 +14281,21 @@
       "out": "f9884684d6cd0e77",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "1467aa0237021fa5",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "5f2e8f77150e245d",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "d6492036409aaee3",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "5f0b88f8d1d90605",
@@ -13964,6 +14589,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "a3455e0ae44e487a",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "ec138caa90446eec",
       "human": false
     }
   },
@@ -14326,6 +14956,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "da7a8e5d0e74fc34",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "b7a895e2ec65159d",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "d5d81aa13ba9d9d5",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "b9ce82cad21a8dd0",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "1cc147d45c04ae87",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "7cd62df65566aab2",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -14873,6 +15528,31 @@
       "out": "6a739d1c9bf176fd",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "5fc6fabef9e51aac",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "5b2d80d38b449373",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "96acc8526491db81",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "486ddfc6295bfb17",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "1edd493d002ddaa0",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "4944bf7567d74461",
@@ -15223,6 +15903,21 @@
       "out": "7e93d3cb29f00b85",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "8069c0c16832eecf",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "0d7fe4e3fe1e2314",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "c0fa2a12f3f2cde3",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "f31c09e166a41910",
@@ -15516,6 +16211,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "967a210eb6452059",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "d7e7ca3d86afa6c6",
       "human": false
     }
   },
@@ -15878,6 +16578,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "bc28ae0f4302e1e0",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "de6d84b8cd280256",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "83a621865c123d78",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "238e4c602b0c0410",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "81dcf8ea83178a87",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "0416686ab1847dc5",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -16425,6 +17150,31 @@
       "out": "6bb122405c14154c",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "498f2e365b6c9533",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "682857f8eef5bd30",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "79a5ac760a9651a2",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "a17d7f098b8bed5a",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "500a7c9f1a4ca357",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "0fb45defd7d47feb",
@@ -16775,6 +17525,21 @@
       "out": "d9cc9dceb880b265",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "84db5fe71e18290d",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "0f912ede157268ee",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "b71897074191432c",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "2de79bc0c1f5772b",
@@ -17068,6 +17833,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "a2ceba484fb51d70",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "9db84e3acd5e9629",
       "human": false
     }
   },
@@ -17430,6 +18200,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "fd959a79c52dbd8b",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "3c65ce35961bca9e",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "0162799f8bc64786",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "5ccad64f98e7705a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "aa78b500dd4c42ad",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "3611d66e6dd11563",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -17977,6 +18772,31 @@
       "out": "098e434024ad17ec",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "8e1e0130e0ae2d26",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "ef5cfb6b083e2656",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "a6671f5722d5dedb",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "75f4ca9d63664c45",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "f4ad03212368c5b0",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "17a4f272e621ccef",
@@ -18327,6 +19147,21 @@
       "out": "e86dd7dcd770d60e",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "93bdf28562a666ba",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "42b2eb7ca3747973",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "f43d67bed3cd7cd4",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "ab60eb27ed3a1603",
@@ -18620,6 +19455,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "b94ab540a9970a17",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "af58157c23a6e4a7",
       "human": false
     }
   },
@@ -18982,6 +19822,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "41b210f719a017f4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "17237fc038ac6010",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "3c02f641d3fde89a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "da8a6ef2378fadb4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "35d2ba9516f383dc",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "81e3364ac4857759",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -19529,6 +20394,31 @@
       "out": "80867816e43265c0",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "30f4ad6a5a8ddc60",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "4e128d2637453349",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "bf6add5d8afe51ea",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "1dea546135e4f397",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "85dd4d07ca7386c8",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "038353707a930a30",
@@ -19879,6 +20769,21 @@
       "out": "f6aa695cc86cdf5a",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "921efb6be692bb70",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "1a9bb143061ec24a",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "fe19369a0c4efe13",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "58c4fce1ab5999fb",
@@ -20172,6 +21077,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "cfd1ca69cf46ba50",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "fe457c5282a532b2",
       "human": false
     }
   },
@@ -20534,6 +21444,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "01b503b8f4ee9e03",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "022375a9ee4dc8e6",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "8e1e917d671ca546",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "c6ac497f7680c533",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "3e16521f722e3c3a",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "e55d45b75c5b8631",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -21081,6 +22016,31 @@
       "out": "75ec1acc6d208984",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "4c229d2c116ad70b",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "17e7f059f3fe5285",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "78bddc9142393078",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "3ed6ce3ccd515c1a",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "c80374f7d2191d33",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "1e1470e484b5feac",
@@ -21431,6 +22391,21 @@
       "out": "10016529dd148bfc",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "1b0be7d30383e495",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "f0a2447113005318",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "a5789ae2ad172557",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "ff9dbefe2357ca67",
@@ -21724,6 +22699,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "18ea14f519c54182",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "f65d9cda3b25c735",
       "human": false
     }
   },
@@ -22086,6 +23066,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "6390f722b4d867db",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "4ed0b084b698c1a0",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "e6e9c75854560725",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "cac43a9f4001faca",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "9a978b24092e0952",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "659ff1125164a3ce",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -22633,6 +23638,31 @@
       "out": "6c6c58a77b867cc3",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "77bdb3bda0af9a5a",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "cb693569f06abd90",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "b75e78a8255a057c",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "38b1854b9bfe7695",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "a95c44899ecdf663",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "2e2efbd42b48c721",
@@ -22983,6 +24013,21 @@
       "out": "d7d156068f583a09",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "c43274f144fe14f1",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "ac693c7476c58446",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "414a8f9fcea3a032",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "76096f2047ed3212",
@@ -23276,6 +24321,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "d3ff8d8cb3f03f71",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "51d1ca68615fa35a",
       "human": false
     }
   },
@@ -23638,6 +24688,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "f507a277cee85618",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "a0f2e85ca4f3ce81",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "2a4e177e8944c070",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "b0cf20e8862689b4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "32a9661c509e34b4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "23af5cc5900f99bf",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -24185,6 +25260,31 @@
       "out": "84cfd8753027388e",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "8690cee2b3c0e59e",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "2612457977321fc7",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "c969708d5b82ae5a",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "d7372517c39368e3",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "bb18f14033f9e90e",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "638325d13ee851e9",
@@ -24535,6 +25635,21 @@
       "out": "318a846df6228cfa",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "922d1522db3df3b2",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "42ac583df99717e9",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "975ec6d448db30c0",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "81524397ac72c7bb",
@@ -24828,6 +25943,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "101debb20b3cd338",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "58296a0312060c8d",
       "human": false
     }
   },
@@ -25190,6 +26310,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "0004705cedf526d4",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "b422264d6287d766",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "0cca0e04949ee666",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "625e16363306dd59",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "5e51ccd7b45f4ac8",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "772b763f0831ad1e",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -25737,6 +26882,31 @@
       "out": "aab0fbc3db5bb790",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "4c6258e2a55bd3d0",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "57602696b5903f69",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "5ae302737c7477e0",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "368e62f3d2c294dc",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "f84d7ee40232223d",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "3839e06a1d2d0a5b",
@@ -26087,6 +27257,21 @@
       "out": "88e06284c9f2b522",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "38a377f88119f4cc",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "1047253662fc4d31",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "bb1f4679d0a8b785",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "4e7834a5b2098170",
@@ -26380,6 +27565,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "3233c9078a52eb1f",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "680a62d69fcb0df0",
       "human": false
     }
   },
@@ -26742,6 +27932,31 @@
     "entries.fade-the-guide.title": {
       "en": "668d4f637b019f26",
       "out": "950486e553e2f3b0",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p1": {
+      "en": "c236e672b18c1ad9",
+      "out": "ee435b3f4dfc9db7",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p2": {
+      "en": "e6c5ffc81cd48ae3",
+      "out": "2f1b508dfe7f1812",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.p3": {
+      "en": "11f8b8fb32b1d6e5",
+      "out": "01329d7eb277fe09",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.summary": {
+      "en": "a6de5d9b34766db2",
+      "out": "7ec4b31e77197ff0",
+      "human": false
+    },
+    "entries.fewer-gaps-in-choruses-and-quiet-parts.title": {
+      "en": "da6d96f1877111e9",
+      "out": "76456cb780fc97f1",
       "human": false
     },
     "entries.finish-now-shows-your-score-at-once.p1": {
@@ -27289,6 +28504,31 @@
       "out": "7220bddc11c55f70",
       "human": false
     },
+    "entries.see-which-songs-learned-with-gaps.p1": {
+      "en": "119c2bdf5301ea5b",
+      "out": "d897079168c55813",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p2": {
+      "en": "426348f73af85264",
+      "out": "e3b1a247cc081a9e",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.p3": {
+      "en": "2297002c2cf0669c",
+      "out": "4b99ecd851422b6d",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.summary": {
+      "en": "106476155ea80289",
+      "out": "7cb1e68331810fd7",
+      "human": false
+    },
+    "entries.see-which-songs-learned-with-gaps.title": {
+      "en": "55a3a5b5bf295069",
+      "out": "f84d7ee40232223d",
+      "human": false
+    },
     "entries.send-feedback.p1": {
       "en": "0395b3a925f707c7",
       "out": "0c0fa030f0aae831",
@@ -27639,6 +28879,21 @@
       "out": "686833b201270590",
       "human": false
     },
+    "entries.the-singers-line-stays-with-the-note-bars.p1": {
+      "en": "6d856f8266559f42",
+      "out": "05c1a75b35f0e9db",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.summary": {
+      "en": "10a5bb8ac0fe315f",
+      "out": "2a9d4968376f1d43",
+      "human": false
+    },
+    "entries.the-singers-line-stays-with-the-note-bars.title": {
+      "en": "3f6b23e8efe8c9ae",
+      "out": "3ba4a0d9f33c9cce",
+      "human": false
+    },
     "entries.tuner.p1": {
       "en": "d64116782c31b478",
       "out": "fcd91eddf733145e",
@@ -27932,6 +29187,11 @@
     "releases.0-3-6.note": {
       "en": "53e5edc260a293b0",
       "out": "2a3bb95ac044cfd4",
+      "human": false
+    },
+    "releases.0-3-7.note": {
+      "en": "4a57eb7eae757642",
+      "out": "d1a916fb2b6151c8",
       "human": false
     }
   }

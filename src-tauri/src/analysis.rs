@@ -11,7 +11,9 @@ pub enum Reference {
     /// a learned song: the singer's line in take frames (NaN = silent or unknown)
     Learned(Vec<f32>),
     /// a first play: the separated vocal (16 kHz) and its pitch (midi, periodicity) per frame
-    Separated { vocal16: Vec<f32>, midi: Vec<f32>, periodicity: Vec<f32> },
+    /// (`sung`: frames of a sung lyric line with the singer in them, however quiet the passage: learn::sung_frames;
+    /// empty: none known)
+    Separated { vocal16: Vec<f32>, midi: Vec<f32>, periodicity: Vec<f32>, sung: Vec<bool> },
 }
 
 pub struct Input {
@@ -59,10 +61,11 @@ pub fn analyze(inp: Input) -> Output {
     let (ref_m, ref_v, from_cache): (Vec<f32>, Vec<bool>, bool) = match &inp.reference {
         Reference::Learned(line) => (line.iter().map(|v| if v.is_nan() { 0.0 } else { *v }).collect(),
                                      line.iter().map(|v| !v.is_nan()).collect(), true),
-        Reference::Separated { midi, periodicity, vocal16 } => {
+        Reference::Separated { midi, periodicity, vocal16, sung } => {
             let db = frame_rms_db(vocal16, midi.len());
             let top = db.iter().copied().fold(f32::NEG_INFINITY, f32::max);
-            (midi.clone(), periodicity.iter().zip(&db).map(|(p, d)| *p > 0.45 && *d > top - 35.0).collect(), false)
+            (midi.clone(), periodicity.iter().zip(&db).enumerate()
+                .map(|(i, (p, d))| *p > 0.45 && (*d > top - 35.0 || sung.get(i).is_some_and(|s| *s))).collect(), false)
         }
     };
     let n = ref_m.len().min(inp.usr.0.len());
@@ -464,6 +467,25 @@ mod tests {
         let usr: Vec<f64> = out.result["usr"].as_array().unwrap().iter().filter_map(|v| v.as_f64()).collect();
         assert!(usr.len() > 2000);
         assert!(usr.iter().all(|u| *u > 40.0), "none folded to around 0: lowest {:?}", usr.iter().cloned().fold(f64::MAX, f64::min));
+    }
+
+    #[test]
+    fn a_quiet_passage_keeps_its_line_where_a_lyric_line_is_sung() {
+        // the singer loud for 10 s, then 40 dB quieter for 10 s; the second half of the quiet part is a sung lyric line
+        let n = 2000;
+        let vocal16: Vec<f32> = (0..n * 160).map(|k| (if k < 1000 * 160 { 0.3 } else { 0.003 }) * (k as f32 * 0.05).sin()).collect();
+        let learned = |sung: Vec<bool>| analyze(Input {
+            track: Track { id: "test".into(), name: "test".into(), duration: n as f64 * FRAME_S, ..Default::default() },
+            recorded: "test".into(), mode: "learn", blind: false, lyrics: Vec::new(), song_offset: 0.0, places: Vec::new(),
+            reference: Reference::Separated { vocal16: vocal16.clone(), midi: vec![60.0; n], periodicity: vec![0.9; n], sung },
+            usr: (vec![0.0; n], vec![0.0; n]), mic16: vec![0.0; n * 160], clean16: Vec::new(), voiced: None,
+            live: Value::Null, fingerprint: Some(vec![[0.0; FP_BANDS]; n]), audible: Some(vec![true; n]), bars: None, level: Level::Relaxed,
+        }).learned.expect("learned").0;
+        let has = |line: &[f32], a: usize, b: usize| line[a..b].iter().filter(|m| !m.is_nan()).count();
+        let plain = learned(Vec::new());
+        assert!(has(&plain, 100, 900) > 700 && has(&plain, 1100, 1900) == 0, "as before: the quiet part has no line");
+        let with = learned((0..n).map(|i| i >= 1500).collect());
+        assert!(has(&with, 1600, 1900) > 250 && has(&with, 1100, 1400) == 0, "the sung line has one; the rest of the quiet part doesn't");
     }
 
     #[test]

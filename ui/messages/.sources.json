@@ -2495,6 +2495,31 @@
       "out": "e55d75f1e400cec0",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "8d1ee5c03c15b1fb",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "84438282c6962931",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "565b91875689eb69",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "7b68e6312af43e29",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "51cbc06cb585828b",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "7f0216eb5c10b3fd",
@@ -8405,6 +8430,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "fe90f2f9358d65e5",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "aceded1dc02bac25",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "0ee873dded65551a",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "ddabc0098fd94427",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "465082dda23ce0f7",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "2de1d53be44fe0bd",
       "human": false
     },
     "platform.linux.apps": {
@@ -14319,6 +14369,31 @@
       "out": "fe90f2f9358d65e5",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "aceded1dc02bac25",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "0ee873dded65551a",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "ddabc0098fd94427",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "465082dda23ce0f7",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "2de1d53be44fe0bd",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "b0e9182b2c4332ba",
@@ -20229,6 +20304,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "ca8529e1125dccde",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "0e7c4862e099c745",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "30e68135c79434a8",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "8be9a4f1556a6081",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "182643f5436da131",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "da5545676b545481",
       "human": false
     },
     "platform.linux.apps": {
@@ -26143,6 +26243,31 @@
       "out": "43af3c0bc3141d94",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "150f3818d73fbcfa",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "157b41592b325090",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "9e88485fa243fc06",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "12fd831fe558157a",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "f1b1a30081c0ece1",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "3210faf0b3d848ad",
@@ -32053,6 +32178,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "8fe3ab2592de9b29",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "49a5058a9ce48ec1",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "4d408d0c40eed32b",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "4cfedeb9ae636147",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "8e943563d03dc451",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "11fca34d1d1d4a71",
       "human": false
     },
     "platform.linux.apps": {
@@ -37967,6 +38117,31 @@
       "out": "3a90c8b76f2ebd2f",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "e05ed018a864b70f",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "705ecfaa94cb5092",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "b3d0a62bd4120913",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "2f290bd25b0fe58d",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "a6a45d9b028d1998",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "53d08736f69cd91d",
@@ -43877,6 +44052,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "eb9f27089764c125",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "5550cd7c14d81c9b",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "a56575e1b12e3ecb",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "2e85a51b619963ed",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "3bdc96a2cc8a44a0",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "0c1a8bd674a4a569",
       "human": false
     },
     "platform.linux.apps": {
@@ -49791,6 +49991,31 @@
       "out": "78f97b8660fe14e1",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "226cab531cbdff85",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "30583e1061659cd3",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "459f8f16a82c1e2f",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "a7315c116ed356f8",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "1a3fd4833d7fcec3",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "c2354d20ed87ccb7",
@@ -55701,6 +55926,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "f4468b8707d82bbb",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "b4fe5516e160af2a",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "c610c82671c09ab0",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "4da651dbe1bcd637",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "a1dc4a18fe7dea44",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "92e69842abad937d",
       "human": false
     },
     "platform.linux.apps": {
@@ -61615,6 +61865,31 @@
       "out": "35066cb307275b7f",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "0dd9fb4be0071e6b",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "d27bf0ce1df2ef8d",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "1f5cfb864043117b",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "b302bff99fb131d9",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "c50f27e45aa95fb6",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "85b37121306d53e4",
@@ -67525,6 +67800,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "0ff2272874c83e29",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "104a7a494367aeee",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "6c2471037f7ac7ab",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "d576d8ce56bfcabb",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "ea5df99ae8d1f81a",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "56e19d384b1b6a94",
       "human": false
     },
     "platform.linux.apps": {
@@ -73439,6 +73739,31 @@
       "out": "5d031df293c44881",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "81d04e53f72c73d9",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "25432a6754f13bd6",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "754aadfac5aaa1b7",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "c65421efdc130f02",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "33027c7a31ddc396",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "a3ef81892efee4c7",
@@ -79349,6 +79674,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "de0d27642f56fa79",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "c54bcd22f0157dd1",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "750e2103a7f74a05",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "01c35cd242f7e075",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "9ecfec060a52fe3c",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "879310201f2daa50",
       "human": false
     },
     "platform.linux.apps": {
@@ -85263,6 +85613,31 @@
       "out": "248d3f45b242dcb7",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "66b2be20103cfd4d",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "d713ed899faf4b15",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "6046c256a9561d8f",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "19c75d34796e626b",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "e99259a2edbb3621",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "7e2d8c0d1b1b1ecd",
@@ -91173,6 +91548,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "178f07e3c0b42b50",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "f3a48fbf51d140a1",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "416a8dfd206b704b",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "edda4f78646bf05f",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "4a6a6f48d4a208de",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "41f891bc5de192c6",
       "human": false
     },
     "platform.linux.apps": {
@@ -97087,6 +97487,31 @@
       "out": "d825a3f540a65edd",
       "human": false
     },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "e55efe652cda3d32",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "07beede8c5a155a8",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "964bea38280c3e5f",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "5e7fbf9a20237006",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "6e801ee8709d8dfb",
+      "human": false
+    },
     "platform.linux.apps": {
       "en": "00476eacf27486c6",
       "out": "f6d9e49591434f5d",
@@ -102997,6 +103422,31 @@
     "noLyrics.stillNone": {
       "en": "d5187b241d3e251f",
       "out": "9e98263c226d8ed8",
+      "human": false
+    },
+    "partlyLearned.learnAgain": {
+      "en": "561178cc5c5995d7",
+      "out": "f8e1a892aeb7e95a",
+      "human": false
+    },
+    "partlyLearned.mark": {
+      "en": "a126ff618e807ed5",
+      "out": "de634a3e89c4e89d",
+      "human": false
+    },
+    "partlyLearned.notes": {
+      "en": "8516632e32d3b078",
+      "out": "a6eb27632c3adca6",
+      "human": false
+    },
+    "partlyLearned.unheard": {
+      "en": "a633859330693240",
+      "out": "191bd8fe6807b597",
+      "human": false
+    },
+    "partlyLearned.version": {
+      "en": "a4ebac83bc3f5b19",
+      "out": "760e5244658c5884",
       "human": false
     },
     "platform.linux.apps": {

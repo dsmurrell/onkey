@@ -113,9 +113,10 @@ STR="$TMP/strings"; strings -a "$BIN" > "$STR"
 # the window's pages are built in: their file names are kept as text. Only pages, scripts, styles, fonts and
 # images belong there; a data file (an event log, recording or lyrics) means the build picked up a stray file
 # (a name can run into the bytes around it in the binary, so match it anywhere in a line)
+# (the base64 alphabet, "…0123456789+/", can sit right before a plain file name: its "/" isn't a path's)
 # Not pages: web addresses (//host/…) and the files OnKey keeps in its own data folder, named in its code
 APP_DATA_FILES='^/takesmeta\.json$'
-if grep -oE '/[A-Za-z0-9_./@-]+\.(ndjson|jsonl|json|lrc|wav|m4a|mp3|f32|csv|txt)([^A-Za-z0-9]|$)' "$STR" \
+if grep -oE '/[A-Za-z0-9_./@-]+\.(ndjson|jsonl|json|lrc|wav|m4a|mp3|f32|csv|txt)([^A-Za-z0-9]|$)' <(sed 's|0123456789+/|0123456789+ |g' "$STR") \
      | sed -E 's/[^A-Za-z0-9]$//' | grep -vE "^//|^/_next/|^/[a-z0-9-]+\.txt$|$APP_DATA_FILES" | sort -u > "$TMP/assets" && [ -s "$TMP/assets" ]; then
   while IFS= read -r a; do bad "data file built into the window's pages: $a"; done < "$TMP/assets"
 fi

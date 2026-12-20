@@ -257,6 +257,40 @@ impl Crepe {
         if k == 0 || x.len() < need {
             return Ok(vec![Frame { midi: f32::NAN, confidence: 0.0, rms: 0.0, tone: f32::NAN }; k]);
         }
+        let (probs, rms, tone) = self.probs_here(x, k)?;
+        Ok((0..k).map(|j| {
+            let (midi, confidence) = decode(&probs[j * 360..(j + 1) * 360], self.hi_bin);
+            Frame { midi, confidence, rms: rms[j], tone: tone[j] }
+        }).collect())
+    }
+
+    /// For `k` frames placed as `frames` places them, the pitch of the voice nearest `near[j]` (MIDI) in each: the
+    /// strongest peak within `within` semitones of it, decoded as `decode` decodes the strongest of all, and that
+    /// peak's probability. NaN and 0 where there's no peak there, or `near[j]` is NaN. (Two voices at once, a lead
+    /// and a backing voice an octave or a harmony away: `decode` takes the louder; this, the one a bar names.)
+    pub fn frames_near(&mut self, x: &[f32], near: &[f32], within: f32) -> ort::Result<Vec<(f32, f32)>> {
+        let k = near.len();
+        let need = (k.max(1) - 1) * HOP + WIN;
+        if k == 0 || x.len() < need {
+            return Ok(vec![(f32::NAN, 0.0); k]);
+        }
+        let r = self.probs_here(x, k);
+        let (probs, _, _) = match r {
+            Err(e) => match self.gpu.take() {
+                Some(f) => {
+                    self.session = f.to_cpu(&e)?;
+                    self.probs_here(x, k)?
+                }
+                None => return Err(e),
+            },
+            Ok(p) => p,
+        };
+        Ok((0..k).map(|j| decode_near(&probs[j * 360..(j + 1) * 360], self.hi_bin, near[j], within)).collect())
+    }
+
+    /// The model's 360 probabilities for each of `k` frames (and each frame's level and pure-tone reading).
+    fn probs_here(&mut self, x: &[f32], k: usize) -> ort::Result<(Vec<f32>, Vec<f32>, Vec<f32>)> {
+        let need = (k.max(1) - 1) * HOP + WIN;
         let seg = &x[x.len() - need..];
         let rows = self.batch.map_or(k, |b| k.div_ceil(b) * b);
         let mut input = Array2::<f32>::zeros((rows, WIN));
@@ -282,11 +316,41 @@ impl Crepe {
             let outputs = self.session.run(ort::inputs!["frames" => ort::value::Tensor::from_array(part)?])?;
             probs.extend_from_slice(outputs["probs"].try_extract_tensor::<f32>()?.1);
         }
-        Ok((0..k).map(|j| {
-            let (midi, confidence) = decode(&probs[j * 360..(j + 1) * 360], self.hi_bin);
-            Frame { midi, confidence, rms: rms[j], tone: tone[j] }
-        }).collect())
+        Ok((probs, rms, tone))
     }
+}
+
+/// The bin of a MIDI note (`decode`'s scale: bin b is 20 b + 1997.38 cents above 10 Hz).
+fn bin_of(midi: f32) -> f32 {
+    let hz = 440.0 * 2f32.powf((midi - 69.0) / 12.0);
+    (1200.0 * (hz / 10.0).log2() - 1997.3794) / 20.0
+}
+
+/// `decode` with the peak sought only within `within` semitones of `near`: (MIDI, the peak's probability), or
+/// (NaN, 0) when nothing there is a peak (a bin at least as likely as both its neighbours, and more than one).
+fn decode_near(p: &[f32], hi: usize, near: f32, within: f32) -> (f32, f32) {
+    const LO: usize = 39;
+    if !near.is_finite() {
+        return (f32::NAN, 0.0);
+    }
+    let c = bin_of(near);
+    let a = ((c - within * 5.0).floor().max(LO as f32) as usize).max(LO + 1);
+    let b = ((c + within * 5.0).ceil() as usize).min(hi - 1);
+    if a >= b {
+        return (f32::NAN, 0.0);
+    }
+    let Some((center, peak)) = (a..=b).filter(|&i| p[i] >= p[i - 1] && p[i] >= p[i + 1] && p[i] > p[i - 1].min(p[i + 1])).map(|i| (i, p[i]))
+        .max_by(|x, y| x.1.total_cmp(&y.1)) else { return (f32::NAN, 0.0) };
+    let lo = center.saturating_sub(4);
+    let top = (center + 5).min(hi);
+    let (mut wsum, mut csum) = (0f32, 0f32);
+    for b in lo..top {
+        let w = 1.0 / (1.0 + (-p[b]).exp());
+        wsum += w;
+        csum += w * (20.0 * b as f32 + 1997.3794);
+    }
+    let hz = 10.0 * 2f32.powf(csum / wsum / 1200.0);
+    (69.0 + 12.0 * (hz / 440.0).log2(), peak)
 }
 
 /// How much of the energy a pure tone's peak holds (ONKEY_PURE overrides it, for tests).
@@ -397,6 +461,23 @@ impl crate::learn::VocalPitch for Crepe {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn two_voices_decode_takes_the_louder_and_decode_near_the_one_asked_for() {
+        // a strong voice at MIDI 72 and a fainter one an octave below, at 60
+        let mut p = vec![0f32; 360];
+        for (m, h) in [(72.0f32, 0.9f32), (60.0, 0.3)] {
+            let c = bin_of(m);
+            for (b, v) in p.iter_mut().enumerate() {
+                *v = v.max(h * (-((b as f32 - c) / 2.0).powi(2)).exp());
+            }
+        }
+        assert!((decode(&p, BIN_TOP).0 - 72.0).abs() < 0.2, "{}", decode(&p, BIN_TOP).0);
+        let (m, peak) = decode_near(&p, BIN_TOP, 60.4, 1.5);
+        assert!((m - 60.0).abs() < 0.2 && (peak - 0.3).abs() < 0.01, "{m} {peak}");
+        assert!(decode_near(&p, BIN_TOP, 66.0, 1.5).0.is_nan(), "no voice near 66");
+        assert!(decode_near(&p, BIN_TOP, f32::NAN, 1.5).0.is_nan());
+    }
 
     fn sine(hz: f32, amp: f32) -> Vec<f32> {
         (0..WIN).map(|i| amp * (2.0 * std::f32::consts::PI * hz * i as f32 / SR as f32).sin()).collect()

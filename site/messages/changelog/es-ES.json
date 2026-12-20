@@ -15,6 +15,9 @@
     "github": "Cada cambio está en <link>GitHub</link>, donde OnKey es de código abierto."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey oye mejor la voz, así que las canciones se aprenden con menos lagunas, y una canción mal aprendida ahora lo dice."
+    },
     "0-3-6": {
       "note": "La siguiente línea de la letra espera en su propia fila, una canción que dejaste de aprender se puede volver a aprender, Enviar un reto está en la tarjeta final, y los comentarios pueden llevar un informe del problema."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Menos lagunas en los coros y las partes suaves",
+      "summary": "Donde la voz quedaba tapada por la música o era muy suave, OnKey muchas veces no aprendía nada: había letra, pero no notas para cantar.",
+      "p1": "Al aprender una canción, OnKey ahora vuelve a escuchar las líneas cantadas donde casi no ha oído la voz, y completa la mayoría",
+      "p2": "Las canciones que ya tienes se quedan como se aprendieron. Para tener la versión mejor de una, elige “Volver a aprender” y reprodúcela una vez entera",
+      "p3": "Aprender puede tardar un poco más que antes: alrededor de medio minuto más en las canciones que hemos medido"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Mira qué canciones se aprendieron con lagunas",
+      "summary": "Algunas canciones se aprenden mal, y nada en la pantalla lo decía. Solo te enterabas al cantarlas.",
+      "p1": "Una canción mal aprendida ahora tiene una pequeña marca ámbar, “Aprendida con lagunas”, junto al título y en su tarjeta de la Biblioteca",
+      "p2": "Haz clic en ella en la página Cantar para ver el motivo, como una letra que quizá sea de otra versión, y un botón “Volver a aprender”",
+      "p3": "Las canciones que ya tienes se revisan una vez después de la actualización, así que la marca también aparece en ellas"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "La línea de la voz se queda con las barras",
+      "summary": "Donde cantan varias voces a la vez, la línea de la voz podía quedar a una octava o a una armonía de las barras.",
+      "p1": "Al aprender una canción, la línea bajo una barra ahora pasa a la voz que sigue la barra"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "La siguiente línea de la letra espera en su propia fila",
       "summary": "La línea que tocaba cantar después salía pequeña, gris y cortada debajo de la actual, y saltaba hacia arriba al cantarse su primera palabra. No había tiempo para leerla.",

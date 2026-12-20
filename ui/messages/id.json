@@ -1652,5 +1652,12 @@
       "lowerTitle": "Pola yang sama, dimulai satu not lebih rendah",
       "higherTitle": "Pola yang sama, dimulai satu not lebih tinggi"
     }
+  },
+  "partlyLearned": {
+    "mark": "Dipelajari, ada yang kurang",
+    "version": "Lirik mungkin untuk versi lain",
+    "unheard": "Penyanyi tak terdengar di {count, plural, other {{count} baris}}",
+    "notes": "Beberapa nada mungkin meleset",
+    "learnAgain": "Pelajari lagi"
   }
 }

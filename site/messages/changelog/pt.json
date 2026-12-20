@@ -15,6 +15,9 @@
     "github": "Toda mudança está no <link>GitHub</link>, onde o OnKey é código aberto."
   },
   "releases": {
+    "0-3-7": {
+      "note": "O OnKey ouve melhor a voz, então as músicas são aprendidas com menos lacunas, e uma música mal aprendida agora avisa."
+    },
     "0-3-6": {
       "note": "A próxima linha da letra espera na sua própria fileira, uma música que você parou de aprender pode ser aprendida de novo, “Enviar um desafio” está no card final, e o feedback pode levar um relatório do problema."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Menos lacunas nos refrões e nas partes suaves",
+      "summary": "Onde a voz ficava escondida na mixagem ou era muito baixa, o OnKey muitas vezes não aprendia nada: havia letra, mas nenhuma nota para cantar.",
+      "p1": "Ao aprender uma música, o OnKey agora ouve de novo as linhas cantadas em que quase não ouviu a voz, e preenche a maioria delas",
+      "p2": "As músicas que você já tem ficam como foram aprendidas. Para ter a versão melhor de uma delas, escolha “Aprender de novo” e toque-a uma vez até o fim",
+      "p3": "Aprender pode demorar um pouco mais do que antes: cerca de meio minuto a mais nas músicas que medimos"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Veja quais músicas foram aprendidas com lacunas",
+      "summary": "Algumas músicas são mal aprendidas, e nada na tela dizia isso. Você só descobria cantando.",
+      "p1": "Uma música mal aprendida agora tem uma pequena marca âmbar, “Aprendida com lacunas”, ao lado do título e no cartão dela na Biblioteca",
+      "p2": "Clique nela na página Cantar para ver o motivo, como uma letra que talvez seja de outra versão, e um botão “Aprender de novo”",
+      "p3": "As músicas que você já tem são verificadas uma vez depois da atualização, então a marca aparece nelas também"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "A linha da voz fica com as barras",
+      "summary": "Onde várias vozes cantam ao mesmo tempo, a linha da voz podia ficar a uma oitava ou a uma harmonia de distância das barras.",
+      "p1": "Ao aprender uma música, a linha sob uma barra agora passa para a voz que a barra segue"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "A próxima linha da letra espera na sua própria fileira",
       "summary": "A linha a cantar em seguida ficava pequena, cinza e cortada embaixo da atual, e pulava para cima quando a primeira palavra dela era cantada. Não dava tempo de ler.",

@@ -7,6 +7,7 @@ import Cover from "@/components/Cover";
 import CardMenu, { MenuItem } from "@/components/CardMenu";
 import DeleteButton from "@/components/DeleteButton";
 import Heart, { HEART } from "@/components/Heart";
+import { PartlyMark } from "@/components/PartlyLearned";
 import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import LearnBar, { LearnActivityIcon, LearnTrack, useLearnBar } from "@/components/LearnBar";
 import StarterSongs, { useStartersHidden } from "@/components/StarterSongs";
@@ -243,7 +244,10 @@ export default function Library() {
                 <div className="flex items-center gap-3.5">
                   <Cover name={s.track.name} art={s.track.art} link={s.track.link} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium">{s.track.name}</div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate font-medium">{s.track.name}</span>
+                      {s.partly_learned && !being && !learnsAgain && <PartlyMark />}
+                    </div>
                     <div className="truncate text-sm text-ink-400">{s.track.artist}</div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap text-xs">
                       {/* a status only when it isn't simply ready to sing */}

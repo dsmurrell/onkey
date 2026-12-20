@@ -1652,5 +1652,12 @@
       "lowerTitle": "Dasselbe Muster, einen Ton tiefer begonnen",
       "higherTitle": "Dasselbe Muster, einen Ton höher begonnen"
     }
+  },
+  "partlyLearned": {
+    "mark": "Lückenhaft gelernt",
+    "version": "Der Text ist vielleicht von einer anderen Version",
+    "unheard": "Gesang in {count, plural, one {{count} Zeile} other {{count} Zeilen}} nicht gehört",
+    "notes": "Manche Töne sind vielleicht falsch",
+    "learnAgain": "Neu lernen"
   }
 }

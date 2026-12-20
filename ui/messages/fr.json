@@ -1652,5 +1652,12 @@
       "lowerTitle": "Le même exercice, une note plus bas",
       "higherTitle": "Le même exercice, une note plus haut"
     }
+  },
+  "partlyLearned": {
+    "mark": "Apprise avec des lacunes",
+    "version": "Les paroles sont peut-être d’une autre version",
+    "unheard": "Chant inaudible sur {count, plural, one {{count} ligne} other {{count} lignes}}",
+    "notes": "Certaines notes sont peut-être fausses",
+    "learnAgain": "Réapprendre"
   }
 }

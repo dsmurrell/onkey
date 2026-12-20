@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey słyszy więcej wokalu, więc piosenki mają mniej luk, a źle nauczona piosenka teraz to pokazuje."
+    },
     "0-3-6": {
       "note": "Następna linijka tekstu czeka we własnym rzędzie, OnKey może znów nauczyć się piosenki, której naukę przerwano, „Rzuć wyzwanie znajomemu” jest na karcie końcowej, a do opinii można dołączyć zgłoszenie problemu."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Mniej luk w refrenach i cichych fragmentach",
+      "summary": "Tam, gdzie wokal ginął w miksie albo był bardzo cichy, OnKey często niczego się nie uczył: był tekst, ale nie było nut do śpiewania.",
+      "p1": "Ucząc się piosenki, OnKey słucha teraz jeszcze raz śpiewanych linijek, w których prawie nie słyszał wokalu, i uzupełnia większość z nich",
+      "p2": "Piosenki, które już masz, zostają takie, jak zostały nauczone. Aby mieć lepszą wersję, wybierz „Naucz się jeszcze raz” i odtwórz piosenkę raz w całości",
+      "p3": "Nauka może trwać trochę dłużej niż wcześniej: około pół minuty dłużej przy piosenkach, które zmierzyliśmy"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Zobacz, które piosenki mają luki",
+      "summary": "Niektóre piosenki są źle nauczone, a nic na ekranie o tym nie mówiło. Było to widać dopiero podczas śpiewania.",
+      "p1": "Źle nauczona piosenka ma teraz mały bursztynowy znacznik „Nauczona z lukami” obok tytułu i na swojej karcie w Bibliotece",
+      "p2": "Kliknij go na stronie Śpiewaj, aby zobaczyć powód, na przykład tekst, który może być z innej wersji, oraz przycisk „Naucz się jeszcze raz”",
+      "p3": "Piosenki, które już masz, są sprawdzane raz po aktualizacji, więc znacznik pojawia się także przy nich"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Linia wokalu trzyma się pasków",
+      "summary": "Tam, gdzie śpiewa kilka głosów naraz, linia wokalu mogła leżeć o oktawę albo o inny głos harmonii od pasków.",
+      "p1": "Podczas nauki piosenki linia pod paskiem przechodzi teraz na głos, za którym idzie pasek"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "Następna linijka tekstu czeka we własnym rzędzie",
       "summary": "Linijka do zaśpiewania jako następna była mała, szara i ucięta pod bieżącą, a przeskakiwała w górę, gdy padało jej pierwsze słowo. Nie było czasu jej przeczytać.",

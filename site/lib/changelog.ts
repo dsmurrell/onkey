@@ -34,6 +34,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 
 /** Each release, newest first: a divider in the timeline above the features it brought. */
 export const RELEASES: Release[] = [
+  { version: "0.3.7", date: "2026-12-20" },
   { version: "0.3.6", date: "2026-12-10" },
   { version: "0.3.5", date: "2026-12-07" },
   { version: "0.3.4", date: "2026-12-05" },
@@ -46,6 +47,9 @@ export const RELEASES: Release[] = [
 ];
 
 export const ENTRIES: Entry[] = [
+  { id: "fewer-gaps-in-choruses-and-quiet-parts", date: "2026-12-20", version: "0.3.7", kind: "better" },
+  { id: "see-which-songs-learned-with-gaps", date: "2026-12-20", version: "0.3.7", kind: "new" },
+  { id: "the-singers-line-stays-with-the-note-bars", date: "2026-12-20", version: "0.3.7", kind: "fix" },
   { id: "the-next-lyric-line-waits-in-its-own-row", date: "2026-12-10", version: "0.3.6", kind: "better" },
   { id: "a-song-you-stopped-learning-can-be-learned-again", date: "2026-12-09", version: "0.3.6", kind: "new" },
   { id: "attach-a-problem-report", date: "2026-12-09", version: "0.3.6", kind: "new" },

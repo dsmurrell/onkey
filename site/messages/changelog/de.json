@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey hört mehr vom Gesang, also haben gelernte Songs weniger Lücken, und ein schlecht gelernter Song sagt das jetzt."
+    },
     "0-3-6": {
       "note": "Die nächste Textzeile wartet in ihrer eigenen Reihe, ein Song, dessen Lernen du abgebrochen hast, kann wieder gelernt werden, „Freunde herausfordern“ steht auf der Endkarte, und Feedback kann einen Problembericht mitnehmen."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Weniger Lücken in Refrains und leisen Stellen",
+      "summary": "Wo der Gesang im Mix unterging oder sehr leise war, lernte OnKey oft nichts: Es gab Text, aber keine Töne zum Mitsingen.",
+      "p1": "Beim Lernen eines Songs hört OnKey jetzt die gesungenen Zeilen, in denen es kaum Gesang gehört hat, noch einmal an und füllt die meisten davon",
+      "p2": "Songs, die du schon hast, bleiben so, wie sie gelernt wurden. Für die bessere Version wähle „Neu lernen“ und spiele den Song einmal ganz durch",
+      "p3": "Das Lernen kann etwas länger dauern als vorher: etwa eine halbe Minute mehr bei den Songs, die wir gemessen haben"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Sieh, welche Songs lückenhaft gelernt sind",
+      "summary": "Manche Songs werden schlecht gelernt, und nichts auf dem Bildschirm sagte das. Du hast es erst beim Singen gemerkt.",
+      "p1": "Ein schlecht gelernter Song hat jetzt eine kleine gelbe Markierung, „Lückenhaft gelernt“, neben dem Titel und auf seiner Karte in der Bibliothek",
+      "p2": "Klick sie auf der Seite Singen an, dann siehst du den Grund, zum Beispiel einen Text, der vielleicht von einer anderen Version ist, und einen Button „Neu lernen“",
+      "p3": "Songs, die du schon hast, werden nach dem Update einmal geprüft, sodass die Markierung auch dort erscheint"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Die Gesangslinie bleibt bei den Balken",
+      "summary": "Wo mehrere Stimmen gleichzeitig singen, konnte die Tonhöhenlinie des Gesangs eine Oktave oder eine zweite Stimme neben den Balken liegen.",
+      "p1": "Beim Lernen eines Songs wechselt die Linie unter einem Balken jetzt zu der Stimme, der der Balken folgt"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "Die nächste Textzeile wartet in ihrer eigenen Reihe",
       "summary": "Die Zeile, die als Nächstes dran war, stand klein, grau und abgeschnitten unter der aktuellen und sprang hoch, sobald ihr erstes Wort gesungen wurde. Zum Lesen blieb keine Zeit.",

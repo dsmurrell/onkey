@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey mendengar lebih banyak suara penyanyi, jadi lagu dipelajari dengan lebih sedikit bagian yang kurang, dan lagu yang dipelajari dengan buruk kini memberi tahu."
+    },
     "0-3-6": {
       "note": "Baris lirik berikutnya menunggu di deretnya sendiri, lagu yang Anda hentikan pembelajarannya bisa dipelajari lagi, Tantang teman ada di kartu akhir lagu, dan masukan bisa disertai laporan masalah."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Lebih sedikit yang kurang di reff dan bagian pelan",
+      "summary": "Saat suara penyanyi tertutup musik atau sangat pelan, OnKey sering tidak mempelajari apa-apa: ada lirik, tetapi tidak ada nada untuk dinyanyikan.",
+      "p1": "Saat mempelajari lagu, OnKey kini mendengarkan ulang baris yang hampir tidak terdengar nyanyiannya, dan mengisi sebagian besarnya",
+      "p2": "Lagu yang sudah Anda punya tetap seperti saat dipelajari. Untuk mendapat versi yang lebih baik, pilih “Pelajari lagi” dan putar lagunya sekali sampai habis",
+      "p3": "Mempelajari lagu bisa sedikit lebih lama daripada sebelumnya: sekitar setengah menit lebih lama pada lagu yang kami ukur"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Lihat lagu mana yang dipelajari tetapi ada yang kurang",
+      "summary": "Sebagian lagu dipelajari dengan buruk, dan tidak ada keterangan di layar. Anda baru tahu saat menyanyikannya.",
+      "p1": "Lagu yang dipelajari dengan buruk kini punya tanda kecil berwarna kuning tua, “Dipelajari, ada yang kurang”, di samping judulnya dan di kartunya di Pustaka",
+      "p2": "Klik tandanya di halaman Nyanyi untuk melihat alasannya, misalnya lirik yang mungkin milik versi lain, dan tombol “Pelajari lagi”",
+      "p3": "Lagu yang sudah Anda punya diperiksa sekali setelah pembaruan, jadi tandanya juga muncul di sana"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Garis penyanyi tetap bersama bilah",
+      "summary": "Saat beberapa suara bernyanyi bersamaan, garis nada penyanyi bisa berjarak satu oktaf atau satu harmoni dari bilah.",
+      "p1": "Saat lagu dipelajari, garis di bawah bilah kini pindah ke suara yang diikuti bilah itu"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "Baris lirik berikutnya menunggu di deretnya sendiri",
       "summary": "Dulu, baris yang akan dinyanyikan berikutnya tampil kecil, abu-abu dan terpotong di bawah baris yang sedang dinyanyikan, lalu melompat naik begitu kata pertamanya dinyanyikan. Tidak ada waktu untuk membacanya.",

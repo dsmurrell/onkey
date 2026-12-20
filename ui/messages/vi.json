@@ -1652,5 +1652,12 @@
       "lowerTitle": "Cùng chuỗi nốt, bắt đầu thấp hơn một nốt",
       "higherTitle": "Cùng chuỗi nốt, bắt đầu cao hơn một nốt"
     }
+  },
+  "partlyLearned": {
+    "mark": "Đã học, còn thiếu sót",
+    "version": "Lời có thể là của bản khác",
+    "unheard": "Không nghe thấy giọng hát ở {count, plural, other {{count} dòng}}",
+    "notes": "Vài nốt có thể bị lệch",
+    "learnAgain": "Học lại"
   }
 }

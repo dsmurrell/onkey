@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey hears more of the singer, so songs learn with fewer gaps, and a song that learned badly now says so."
+    },
     "0-3-6": {
       "note": "The next lyric line waits in its own row, a song you stopped learning can be learned again, Challenge a friend is on the end card, and feedback can carry a problem report."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Fewer gaps in choruses and quiet parts",
+      "summary": "Where the singer was buried in the mix or very quiet, OnKey often learned nothing, so there were lyrics but no notes to sing to.",
+      "p1": "When a song is learned, OnKey now listens again to the sung lines where it heard hardly any singing, and fills in most of them",
+      "p2": "Songs you already have stay as they were learned. To get the better version of one, choose “Learn again” and play it through once",
+      "p3": "Learning can take a little longer than before: about half a minute more on the songs we timed"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "See which songs learned with gaps",
+      "summary": "Some songs learn badly, and nothing on screen said so. You only found out by singing them.",
+      "p1": "A song that learned badly now has a small amber mark, “Learned with gaps”, beside its title and on its card in the Library",
+      "p2": "Click it on the Sing page for the reason, such as lyrics that may be for another version, and a “Learn again” button",
+      "p3": "Songs you already have are checked once after the update, so the mark shows on those too"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "The singer’s line stays with the note bars",
+      "summary": "Where several voices sing at once, the singer’s pitch line could sit an octave or a harmony away from the note bars.",
+      "p1": "When a song is learned, the line under a bar now moves to the voice the bar follows"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "The next lyric line waits in its own row",
       "summary": "The line to sing next was small, grey and cut short under the current one, and jumped up as its first word was sung. There was no time to read it.",

@@ -1652,5 +1652,12 @@
       "lowerTitle": "Aynı alıştırma, bir nota aşağıdan başlar",
       "higherTitle": "Aynı alıştırma, bir nota yukarıdan başlar"
     }
+  },
+  "partlyLearned": {
+    "mark": "Eksiklerle öğrenildi",
+    "version": "Sözler başka bir versiyona ait olabilir",
+    "unheard": "{count, plural, one {{count} satırda} other {{count} satırda}} şarkıcı duyulamadı",
+    "notes": "Bazı notalar yanlış olabilir",
+    "learnAgain": "Yeniden öğren"
   }
 }

@@ -1652,5 +1652,12 @@
       "lowerTitle": "Dezelfde oefening, één noot lager begonnen",
       "higherTitle": "Dezelfde oefening, één noot hoger begonnen"
     }
+  },
+  "partlyLearned": {
+    "mark": "Geleerd met gaten",
+    "version": "De tekst is misschien van een andere versie",
+    "unheard": "Zang niet gehoord in {count, plural, one {{count} regel} other {{count} regels}}",
+    "notes": "Sommige noten kloppen misschien niet",
+    "learnAgain": "Leer opnieuw"
   }
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.7 · 2026-12-20
+
+OnKey hears more of the singer, so songs learn with fewer gaps, and a song that learned badly now says so.
+
+- Choruses and quiet parts: where the singer was buried in the mix or very quiet, OnKey often learned nothing, so there were lyrics but no notes to sing to. It now listens again to those lines and fills in most of them.
+- Where several voices sing at once, the singer's line now moves to the voice the note bars follow, instead of sitting an octave or a harmony away.
+- "Learned with gaps": a small amber mark beside the title of a song that learned badly, and on its card in the Library. Click it on the Sing page for the reason and a "Learn again" button.
+- Songs you already have are checked once after the update, so the mark shows on those too. They stay as they were learned: to get the better version of one, choose Learn again and play it through once.
+- Learning a song can take a little longer than before: about half a minute more on the songs we timed.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.6 · 2026-12-10
 
 The next lyric line waits in its own row, a song you stopped learning can be learned again, Challenge a friend is on the end card, and feedback can carry a problem report.

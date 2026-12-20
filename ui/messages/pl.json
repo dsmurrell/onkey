@@ -1652,5 +1652,12 @@
       "lowerTitle": "To samo ćwiczenie, zaczęte o jedną nutę niżej",
       "higherTitle": "To samo ćwiczenie, zaczęte o jedną nutę wyżej"
     }
+  },
+  "partlyLearned": {
+    "mark": "Nauczona z lukami",
+    "version": "Tekst może być z innej wersji",
+    "unheard": "Nie słychać wokalu w {count, plural, one {{count} wersie} few {{count} wersach} many {{count} wersach} other {{count} wersach}}",
+    "notes": "Niektóre nuty mogą być nietrafione",
+    "learnAgain": "Naucz się jeszcze raz"
   }
 }

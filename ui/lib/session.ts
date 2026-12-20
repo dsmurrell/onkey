@@ -11,6 +11,7 @@ import { demoFrom, type DemoSong } from "./demo";
 import { setLanguageSetting, t } from "./i18n";
 import { EngineError } from "./engineText";
 import { readCard, type EndCard } from "./endCard";
+import type { Quality } from "./learnQuality";
 export { firstPlayGoing, learnNow, learnOf } from "./learnState";
 
 /** The longest the notes stay dimmed while the place is being confirmed (Live.lockDim). */
@@ -1035,13 +1036,18 @@ export type LibrarySong = { track: Track; learned: string | null; fraction: numb
                             /** its next play learns it afresh ("Learn again" asked for: see learnAgain) */
                             learn_again?: boolean;
                             /** its learned copy looks off: the same jump seen on two plays (where, by how much, s) */
-                            relearn?: Relearn | null };
+                            relearn?: Relearn | null;
+                            /** ready, but it learned badly (quality.rs): marked "Partly learned" */
+                            partly_learned?: boolean };
 
 export type Relearn = { at: number; by: number; since?: string };
 /** A learned song's "Learn again" state: asked for, and where its learned copy looks off (null: nowhere seen). */
 export type LearnAgainState = { learned: boolean; learn_again: boolean; relearn: Relearn | null;
                                 /** a learned song has lyrics kept or pinned to it; a learned song without is offered "Look again" */
-                                lyrics?: boolean };
+                                lyrics?: boolean;
+                                /** how well it learned (quality.rs; null: not measured), and whether that marks it
+                                 *  "Partly learned" (ready, scoring under the threshold; never while learning) */
+                                quality?: Quality | null; partly_learned?: boolean };
 
 export type FitKey = "fits" | "few_above" | "few_below" | "octave_lower" | "octave_higher" | "above" | "below" | "wider";
 

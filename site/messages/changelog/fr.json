@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey entend mieux le chant, donc les chansons apprises ont moins de lacunes, et une chanson mal apprise le dit maintenant."
+    },
     "0-3-6": {
       "note": "La prochaine ligne de paroles attend sur sa propre rangée, une chanson dont vous avez arrêté l’apprentissage peut être réapprise, Lancer un défi est sur la carte de fin, et un avis peut être accompagné d’un rapport de problème."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Moins de lacunes dans les refrains et les passages doux",
+      "summary": "Quand le chant était noyé dans le mix ou très faible, OnKey n’apprenait souvent rien : il y avait des paroles, mais pas de notes à chanter.",
+      "p1": "Quand il apprend une chanson, OnKey réécoute maintenant les lignes chantées où il n’a presque pas entendu de chant, et en complète la plupart",
+      "p2": "Les chansons que vous avez déjà restent telles qu’elles ont été apprises. Pour en avoir la meilleure version, choisissez « Réapprendre » et écoutez-la une fois en entier",
+      "p3": "L’apprentissage peut durer un peu plus longtemps qu’avant : environ une demi-minute de plus sur les chansons que nous avons chronométrées"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Voir les chansons apprises avec des lacunes",
+      "summary": "Certaines chansons sont mal apprises, et rien à l’écran ne le disait. On ne le découvrait qu’en les chantant.",
+      "p1": "Une chanson mal apprise a maintenant une petite marque ambrée, « Apprise avec des lacunes », à côté de son titre et sur sa carte dans la Bibliothèque",
+      "p2": "Cliquez dessus sur la page Chanter pour voir la raison, par exemple des paroles qui viennent peut-être d’une autre version, et un bouton « Réapprendre »",
+      "p3": "Les chansons que vous avez déjà sont vérifiées une fois après la mise à jour, donc la marque y apparaît aussi"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "La ligne du chant reste avec les barres",
+      "summary": "Quand plusieurs voix chantent en même temps, la ligne du chant pouvait se trouver à une octave ou à une harmonie des barres.",
+      "p1": "Quand une chanson est apprise, la ligne sous une barre passe maintenant à la voix que suit la barre"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "La prochaine ligne de paroles attend sur sa propre rangée",
       "summary": "La ligne à chanter ensuite était petite, grise et tronquée sous la ligne en cours, et sautait vers le haut dès que son premier mot était chanté. Il n’y avait pas le temps de la lire.",

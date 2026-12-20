@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-7": {
+      "note": "OnKey nghe được giọng hát rõ hơn nên bài hát ít chỗ thiếu hơn, và bài học chưa tốt giờ sẽ cho bạn biết."
+    },
     "0-3-6": {
       "note": "Dòng lời tiếp theo chờ ở hàng riêng, bài bạn đã dừng học có thể học lại, Thách đấu bạn bè có trên thẻ cuối bài và góp ý có thể kèm báo cáo sự cố."
     },
@@ -45,6 +48,25 @@
     }
   },
   "entries": {
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Ít chỗ thiếu hơn ở điệp khúc và đoạn nhỏ tiếng",
+      "summary": "Ở chỗ giọng hát bị nhạc lấn át hoặc rất nhỏ, OnKey thường không học được gì: có lời nhưng không có nốt để hát.",
+      "p1": "Khi học một bài, OnKey giờ nghe lại những dòng mà nó hầu như không nghe thấy giọng hát, và bù được phần lớn",
+      "p2": "Những bài bạn đã có vẫn giữ nguyên như khi được học. Để có bản tốt hơn của một bài, hãy chọn “Học lại” và phát bài đó một lần đến hết",
+      "p3": "Việc học có thể lâu hơn trước một chút: thêm khoảng nửa phút với những bài chúng tôi đã đo"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Xem bài nào học còn thiếu sót",
+      "summary": "Một số bài học chưa tốt mà trên màn hình không có gì cho biết. Bạn chỉ nhận ra khi hát.",
+      "p1": "Bài học chưa tốt giờ có một dấu nhỏ màu hổ phách, “Đã học, còn thiếu sót”, cạnh tên bài và trên thẻ của bài trong Thư viện",
+      "p2": "Bấm vào dấu đó trên trang Hát để xem lý do, chẳng hạn lời có thể là của phiên bản khác, và nút “Học lại”",
+      "p3": "Những bài bạn đã có được kiểm tra một lần sau khi cập nhật, nên dấu cũng hiện ở các bài đó"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Đường giọng hát đi cùng các thanh",
+      "summary": "Ở chỗ nhiều giọng cùng hát, đường cao độ của giọng hát có thể lệch các thanh một quãng tám hoặc một bè.",
+      "p1": "Khi học một bài, đường nằm dưới một thanh giờ chuyển sang giọng mà thanh đó đi theo"
+    },
     "the-next-lyric-line-waits-in-its-own-row": {
       "title": "Dòng lời tiếp theo chờ ở hàng riêng",
       "summary": "Dòng sắp hát từng nhỏ, màu xám và bị cắt ngắn bên dưới dòng đang hát, rồi nhảy lên khi chữ đầu tiên được hát. Không kịp đọc.",

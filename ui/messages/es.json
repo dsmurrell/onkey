@@ -1652,5 +1652,12 @@
       "lowerTitle": "El mismo patrón, empezando una nota más abajo",
       "higherTitle": "El mismo patrón, empezando una nota más arriba"
     }
+  },
+  "partlyLearned": {
+    "mark": "Aprendida con lagunas",
+    "version": "La letra puede ser de otra versión",
+    "unheard": "No se oyó la voz en {count, plural, one {{count} línea} other {{count} líneas}}",
+    "notes": "Algunas notas pueden estar mal",
+    "learnAgain": "Volver a aprender"
   }
 }

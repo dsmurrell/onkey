@@ -1652,5 +1652,12 @@
       "lowerTitle": "同样的模式，从低一个音开始",
       "higherTitle": "同样的模式，从高一个音开始"
     }
+  },
+  "partlyLearned": {
+    "mark": "已学会，但有缺漏",
+    "version": "歌词可能来自别的版本",
+    "unheard": "有 {count, plural, other {{count} 行}}没听到歌声",
+    "notes": "部分音符可能不准",
+    "learnAgain": "重新学习"
   }
 }
