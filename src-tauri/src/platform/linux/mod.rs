@@ -1,7 +1,7 @@
 //! Linux: the sound server through the PulseAudio protocol (pulse.rs: PipeWire's pipewire-pulse speaks it too) for
 //! capture, the microphones and what OnKey plays itself (render.rs: demo.rs, voice.rs), audio files decoded in Rust
 //! (audiofile.rs), the music apps and browsers through MPRIS on D-Bus (mpris.rs for Spotify and Apple Music,
-//! browsers.rs for YouTube), the process list (procs.rs), the shell and the clipboard (shell.rs), facts about the
+//! browsers.rs for YouTube, player.rs for the apps you chose), the process list (procs.rs), the shell and the clipboard (shell.rs), facts about the
 //! computer (sys.rs), the window (app.rs), what a tester's report needs (diag.rs), the CPU for the models (gpu.rs),
 //! landmark signatures (signature.rs) and the Swift library's C interface in Rust (native.rs).
 pub mod app;
@@ -12,6 +12,7 @@ pub mod diag;
 pub mod gpu;
 pub mod mpris;
 pub mod native;
+pub mod player;
 pub mod procs;
 pub mod pulse;
 pub mod render;

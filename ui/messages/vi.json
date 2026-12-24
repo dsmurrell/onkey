@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey chỉ đang nghe: theo bài hát bằng âm thanh và không chạm vào ứng dụng nào. Trên {os}, như vậy chỉ nhận ra bài đã học: bài mới được đặt tên bởi {apps} khi chúng đang bật ở đây.",
       "allOff": "Tắt hết các mục này thì OnKey chỉ theo bài hát bằng âm thanh."
     },
+    "otherApps": {
+      "title": "Ứng dụng nhạc khác",
+      "intro": "Bất kỳ ứng dụng nào khác có phát nhạc. OnKey theo bài bằng cách nghe âm thanh của ứng dụng, và không bắt đầu, phát lại từ đầu hay chuyển bài ở đó được.",
+      "more": "Khi một ứng dụng được bật ở đây, OnKey nghe âm thanh của ứng dụng đó, dù là gì: âm thanh không nhận ra có thể được gửi tới Shazam dưới dạng một mã nhận dạng ngắn (không bao giờ là âm thanh), trừ khi Shazam bị tắt ở bên dưới. Khi tắt Shazam, OnKey chỉ theo được các bài đã học trên máy Mac này trong những ứng dụng đó. macOS không hỏi thêm quyền nào.",
+      "introPc": "Bất kỳ ứng dụng nào khác có phát nhạc và báo cho {os} đang phát bài gì. OnKey đọc tên bài từ ứng dụng, nghe âm thanh của ứng dụng, và có thể tạm dừng, phát lại từ đầu hoặc chuyển bài ở đó nếu ứng dụng cho phép.",
+      "morePc": "Ứng dụng xuất hiện ở đây khi đang phát, nếu nội dung đang phát hiện trong trình điều khiển phương tiện của {os}. Khi một ứng dụng được bật ở đây, OnKey theo bất cứ bài nào ứng dụng báo là đang phát và chỉ nghe âm thanh của ứng dụng đó. Không gì được gửi đi đâu để tìm tên bài. OnKey không bắt đầu được bài từ Thư viện trong các ứng dụng này: hãy bắt đầu bài ngay trong ứng dụng.",
+      "empty": "Phát gì đó trong ứng dụng bạn muốn OnKey theo, và ứng dụng sẽ xuất hiện ở đây.",
+      "playing": "Đang phát",
+      "silent": "Không phát"
+    },
     "naming": {
       "title": "Tìm tên bài hát",
       "pc": "Bài bạn đã hát trước đây được nhận ra trên máy PC này bằng âm thanh. Bài mới được đặt tên bởi Spotify, Apple Music hoặc trình duyệt (khi bật YouTube), theo những gì chúng báo là đang phát. Không gì được gửi đi đâu để tìm tên bài.",
@@ -143,6 +153,10 @@
       "keep": "Phát tiếp",
       "pauseAbout": "Khi ứng dụng nhạc chuyển sang bài tiếp, OnKey tạm dừng bài đó ngay từ đầu rồi hiện điểm số của bạn và gợi ý hát gì tiếp. Những bài bạn không hát theo và lần phát đầu vẫn phát tiếp như thường.",
       "keepAbout": "Bài tiếp phát ngay, như trong ứng dụng nhạc của bạn."
+    },
+    "seasonal": {
+      "title": "Giao diện theo mùa",
+      "sub": "Một chút tuyết và một ngôi sao vàng cho mùa lễ. Tự biến mất vào tháng 1."
     },
     "voice": {
       "title": "Giọng của bạn",
@@ -450,6 +464,14 @@
         "pc": "OnKey chỉ nhận bài trong trình duyệt khi YouTube được bật. Khi đó OnKey theo bài mà {browser} báo cho {os} là đang phát, và học nó như mọi bài khác.",
         "mac": "OnKey chỉ nhận bài trong trình duyệt khi YouTube được bật. Khi đó macOS hỏi một lần để cho OnKey điều khiển {browser}, nhờ đó OnKey đọc được video đang ở đâu.",
         "cantFollow": "OnKey không theo được bài trong {browser}. Hãy phát trong <b>Chrome, Safari, Brave hoặc Edge</b> và bật YouTube (ở đây, hoặc trong Cài đặt), hoặc bật <b>chế độ nghe</b> trong Cài đặt, vốn hoạt động với mọi trình duyệt."
+      },
+      "otherApp": {
+        "title": "{app} đang phát. Theo ứng dụng này?",
+        "body": "OnKey sẽ nghe âm thanh của {app} để theo các bài đang phát, và không điều khiển được ứng dụng. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.",
+        "bodyPc": "OnKey sẽ theo các bài mà {app} báo là đang phát, nghe âm thanh của ứng dụng, và tạm dừng, phát lại từ đầu hoặc chuyển bài ở đó nếu {app} cho phép. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.",
+        "follow": "Theo",
+        "notNow": "Để sau",
+        "never": "Không hỏi về ứng dụng này nữa"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Cho OnKey điều khiển {app}?",
     "titleCant": "OnKey không điều khiển được {app}",
     "bodyAllow": "OnKey đang nghe {app}, không điều khiển nó. Để bắt đầu bài, bỏ qua tới đoạn hát và tạm dừng từ OnKey, OnKey cần bạn cho phép.{os, select, mac { macOS cũng sẽ hỏi bạn một lần.} other {}}",
-    "bodyCant": "OnKey theo {app} chỉ bằng cách nghe. Hãy phát, tạm dừng và chuyển bài ở đó.",
+    "bodyCant": "OnKey theo {app} chỉ bằng cách nghe. Hãy phát, tạm dừng và chuyển bài ở đó, hoặc thử các phím phát và tạm dừng trên bàn phím.",
     "browserPc": "Sau đó OnKey có thể theo bài trong trình duyệt, và phát, tạm dừng, tua ở đó.",
     "browserMac": "Đây là quyền lớn hơn: sau đó OnKey có thể đọc và điều khiển tab YouTube trong trình duyệt, và nghe âm thanh của trình duyệt, bất kể là gì (kể cả cuộc gọi): âm thanh không nhận ra có thể được gửi tới Shazam dưới dạng mã nhận dạng ngắn, không bao giờ là âm thanh. Trình duyệt cũng cần bật “Cho phép JavaScript từ Apple Events”.",
     "notNow": "Để sau",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Một giọng rõ, điệp khúc vút lên",
         "hallelujah": "Chậm và biểu cảm: rất tốt cho cao độ",
         "iWillAlwaysLoveYou": "Thử thách: quãng rất rộng"
+      },
+      "christmas": {
+        "silentNight": "Dễ: chậm và nhẹ nhàng",
+        "blueChristmas": "Dễ: chậm, trầm và đơn giản",
+        "letItSnow": "Ngắn và thoải mái",
+        "hollyJollyChristmas": "Bài hát tập thể tươi vui, rộn ràng",
+        "joyToTheWorld": "Tươi sáng, chưa đến hai phút",
+        "harkTheHerald": "Cao hơn và sôi nổi hơn một chút",
+        "happyXmas": "Bài hát ai cũng hát theo",
+        "oHolyNight": "Thử thách: quãng rất rộng"
       },
       "es": {
         "laCamisaNegra": "Dễ: giai điệu hẹp, bắt tai",

@@ -287,16 +287,15 @@ pub fn output_latency_ms() -> i32 {
     sinks().into_iter().find(|s| s.name == name).map_or(0, |s| (s.actual_latency.max(s.configured_latency) / 1000) as i32)
 }
 
-/// The app a bundle id stands for, as the server knows its streams: by program name or process id (OnKey's own:
-/// this process).
-fn is_app(i: &pa::SinkInputInfo, bundle: &str, pids: &dyn Fn() -> Vec<u32>) -> bool {
+/// The app a bundle id stands for, as the server knows its streams: by program name (`exes`: procs.rs `programs`) or
+/// process id (OnKey's own: this process).
+fn is_app(i: &pa::SinkInputInfo, bundle: &str, exes: &[String], pids: &dyn Fn() -> Vec<u32>) -> bool {
     let pid = prop(&i.props, pa::Prop::ApplicationProcessId).parse::<u32>().ok();
     if super::procs::own(bundle) {
         return pid == Some(std::process::id());
     }
     let exe = prop(&i.props, pa::Prop::ApplicationProcessBinary).to_lowercase();
-    let exes = super::procs::exes_for(bundle);
-    (!exe.is_empty() && exes.contains(&exe.as_str())) || pid.is_some_and(|p| pids().contains(&p))
+    (!exe.is_empty() && exes.contains(&exe)) || pid.is_some_and(|p| pids().contains(&p))
         || (bundle == "com.spotify.client" && prop(&i.props, pa::Prop::ApplicationName).eq_ignore_ascii_case("spotify"))
 }
 
@@ -337,8 +336,9 @@ fn streams(inputs: &[pa::SinkInputInfo]) -> Vec<(u32, bool, String)> {
 fn app_inputs(bundle: &str) -> Vec<pa::SinkInputInfo> {
     // (the process list only when a stream doesn't say its program, read once)
     let pids = std::cell::OnceCell::new();
-    let pids = || pids.get_or_init(|| super::procs::pids_for(bundle)).clone();
-    let mut v: Vec<_> = sink_inputs().into_iter().filter(|i| is_app(i, bundle, &pids)).collect();
+    let exes = super::procs::programs(bundle);
+    let pids = || pids.get_or_init(|| super::procs::pids_of(bundle, &exes)).clone();
+    let mut v: Vec<_> = sink_inputs().into_iter().filter(|i| is_app(i, bundle, &exes, &pids)).collect();
     v.sort_by_key(|i| (i.corked, std::cmp::Reverse(i.index)));
     v
 }
@@ -464,7 +464,7 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
     let mut system = forced;
     let mut said_waiting = false;
     let mut refused = 0u32;
-    let name = super::procs::exes_for(bundle).first().copied().unwrap_or(if super::procs::own(bundle) { "OnKey itself" } else { "the app" });
+    let name = super::procs::programs(bundle).into_iter().next().unwrap_or_else(|| (if super::procs::own(bundle) { "OnKey itself" } else { "the app" }).to_string());
     while !stop.load(Ordering::SeqCst) {
         if system {
             *MODE.lock().unwrap_or_else(|e| e.into_inner()) = "system";
@@ -541,7 +541,7 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
 /// Start capturing (see the module's notes): 0 with the rate, else 1 (the app isn't running), 3 (no sound server).
 pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -> i32 {
     stop();
-    if !bundle.is_empty() && !super::procs::exes_for(bundle).is_empty() && !super::procs::running(bundle) {
+    if !bundle.is_empty() && !super::procs::programs(bundle).is_empty() && !super::procs::running(bundle) {
         return 1;
     }
     let server = match server_info() {

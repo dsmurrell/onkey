@@ -1040,7 +1040,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
         crate::records::take_set(c.version, "ended", json!({"why": why, "seconds": (t.seconds() * 10.0).round() / 10.0,
             "song_offset": t.song_offset, "lag_ms": t.lag * 10, "output_ms": t.heard * 10, "aligned": t.aligned,
             "fingerprint_placed": t.fingerprint_placed(), "align_conf": t.align_conf, "blind": t.blind, "quiet_s": t.quiet_s,
-            "lyric_lines_shown": t.lyrics.len()}));
+            "lyric_lines_shown": t.lyrics.len(), "drowned": t.was_drowned()}));
         // (Windows, Linux) how far the music app's position was from where the sound placed the song (digest.rs)
         #[cfg(any(windows, target_os = "linux"))]
         if let Some((app, g)) = crate::digest::gap_finish(c.version) {
@@ -1191,11 +1191,13 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 // paused with a take open: when it ends and is scored, unless the song resumes first
                 "pause_ends_ms": pause_ends_ms.filter(|_| cur.is_some()),
                 "player": st.as_ref().map(|(s, _)| json!({"state": if s.playing {"playing"} else {"paused"},
-                    "name": s.track.name, "artist": s.track.artist, "app": (s.source != Source::Other).then(|| s.source.name())})),
+                    "name": s.track.name, "artist": s.track.artist, "app": if s.source == Source::Other { crate::listen::want_bundle().and_then(crate::listen::app_name_known) } else { Some(s.source.name()) }})),
                 // YouTube is playing in a browser whose page OnKey isn't allowed to read: which setting to turn on
                 "youtube_blocked": crate::youtube::js_blocked().map(|(browser, setting, kind)| json!({"browser": browser, "setting": setting, "setting_kind": kind})),
                 // YouTube off and a browser playing sound: which, so the window can offer to turn YouTube on
-                "browser_sounding": crate::listen::browser_unheard().map(|(browser, works)| json!({"browser": browser, "works": works}))}));
+                "browser_sounding": crate::listen::browser_unheard().map(|(browser, works)| json!({"browser": browser, "works": works})),
+                // an app OnKey isn't following has been playing for a while, nothing else has: the window offers to follow it
+                "app_sounding": crate::listen::other_unheard().map(|(bundle, name)| json!({"bundle": bundle, "name": name}))}));
         }
 
         // "Pause listening" (lib.rs `set_listening_paused`): the take under way ends and is scored as usual, the
@@ -1330,7 +1332,7 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
         if std::mem::take(&mut shared.lock().unwrap().finish) {
             // (also when the last poll found nothing, e.g. the song just ended or is briefly lost: the take ends
             // where it was last heard rather than being dropped unscored)
-            if let Some(c) = cur.take() {
+            if let Some(mut c) = cur.take() {
                 finished = Some(c.take.track.id.clone());
                 if let Some((s, _)) = &st {
                     last_pos = s.position;
@@ -1339,11 +1341,15 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 // a learned song's take that you sang: the end card at once (endcard::finished_shows), over the song as
                 // it plays on. Also with "Keep playing" chosen in Settings: that's for a song's end, and here you asked
                 // for your score
+                // (and one the speakers drowned out, so that it isn't sung as the singing check counts it: the card with
+                // no score, saying why, in place of an empty page)
+                let sung = c.take.sung_so_far();
+                let drowned = !sung && c.take.drowned();
                 let shows = !crate::demo::is_demo(&c.take.track.id) && c.take.mode == Mode::Sing
-                    && crate::endcard::finished_shows(c.take.mode, c.take.sung_so_far());
+                    && crate::endcard::finished_shows(c.take.mode, sung, drowned);
                 // finished in the outro: the song's end is still the card's when it has played out (the next song
-                // paused at its start, and named on the card)
-                let card = shows && crate::settings::end_card() && c.take.lyrics_over();
+                // paused at its start, and named on the card). Only for a take you sang, as at any song's end
+                let card = shows && sung && crate::settings::end_card() && c.take.lyrics_over();
                 // finished while the music is paused on it: the app's next song is offered unseen, where OnKey may
                 // skip in the app
                 let paused = st.as_ref().filter(|(s, _)| !s.playing && s.track.id == c.take.track.id).map(|(s, _)| s.source);
@@ -1355,10 +1361,11 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                 if shows {
                     let skip = paused.filter(|src| !matches!(src, Source::Other | Source::Demo) && source::controllable(*src) && !crate::devtest::sim_player_on())
                         .map(|src| src.name());
-                    log(&format!("{}: sung and finished {}: the end card", track.name, if paused.is_some() { "while paused" } else { "while it plays on" }));
+                    log(&format!("{}: {} and finished {}: the end card", track.name, if drowned { "drowned out by the speakers" } else { "sung" },
+                                 if paused.is_some() { "while paused" } else { "while it plays on" }));
                     card_over = None;
                     paused_card = paused.map(|_| track.id.clone());
-                    crate::endcard::change(&app, |c| *c = Some(crate::endcard::card_finished(v, &track, skip)));
+                    crate::endcard::change(&app, |c| *c = Some(crate::endcard::card_finished(v, &track, skip, drowned)));
                     crate::endcard::suggest(&app, &store, v, &track.id);
                 }
                 emit(&app, json!({"type": "phase", "phase": "ended"}));
@@ -1722,7 +1729,12 @@ fn run(app: AppHandle, shared: Arc<Mutex<Shared>>, store: Store, learners: Learn
                              if why.is_empty() { "a song started" } else { why.as_str() },
                              if take.mode == Mode::Learn || needs_bars { if learner.is_some() { "learner started" } else { "no learner" } } else { "sing" }));
                 // lyrics: already lined up with the singer if the song has been learned; otherwise from LRCLIB
-                let kept = store.kept_lyrics(&take.track.id);
+                // (learned again: from LRCLIB too, chosen afresh. Else the play showed the entry of the copy being
+                // replaced, and that was kept with the new one: a song learned with another version's lyrics kept them)
+                if again {
+                    crate::lyrics::choose_again(&take.track);
+                }
+                let kept = if again { None } else { store.kept_lyrics(&take.track.id) };
                 let lyrics_fixed = kept.is_some();
                 let (text, lyric_times) = match kept {
                     Some(store::KeptLyrics::Text(l)) => (Some(l), None),

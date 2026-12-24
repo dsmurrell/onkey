@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "OnKey fornisce o scarica musica?",
-      "a": "No. È la tua app musicale a riprodurre il brano (Spotify, Apple Music o YouTube in un browser). OnKey ascolta per imparare le note della voce e non salva mai la musica."
+      "a": "No. È la tua app musicale a riprodurre il brano (Spotify, Apple Music, YouTube in un browser o un’altra app che scegli nelle Impostazioni). OnKey ascolta per imparare le note della voce e non salva mai la musica."
     },
     "kept": {
       "q": "Cosa tiene sul mio Mac?",

@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey is listening only: it follows songs by their sound, and doesn’t touch any app. On {os} that’s only songs it has already learned: new ones are named by {apps} while they’re on here.",
       "allOff": "With all of these off, OnKey follows songs by their sound alone."
     },
+    "otherApps": {
+      "title": "Other music apps",
+      "intro": "Any other app that plays music. OnKey follows it by listening to its sound, and can’t start, restart or skip songs there.",
+      "more": "While an app is on here, OnKey listens to that app’s sound, whatever it is: sound it doesn’t recognise may go to Shazam as a short fingerprint (never the audio) unless Shazam is off below. With Shazam off, only songs already learned on this Mac are followed in these apps. macOS asks for nothing new.",
+      "introPc": "Any other app that plays music and tells {os} what it’s playing. OnKey reads the song’s name from the app, listens to its sound, and can pause, restart or skip songs there where the app allows it.",
+      "morePc": "An app appears here while it’s playing, if it shows what it plays in {os}’s own media controls. While an app is on here, OnKey follows whatever it says it’s playing and listens to that app’s sound alone. Nothing is sent anywhere to name a song. OnKey can’t start a song from its Library in these apps: start it in the app.",
+      "empty": "Play something in the app you want OnKey to follow, and it appears here.",
+      "playing": "Playing now",
+      "silent": "Not playing"
+    },
     "naming": {
       "title": "Naming songs",
       "pc": "Songs you’ve sung before are recognised on this PC from their sound. New songs are named by Spotify, Apple Music or your browser (with YouTube on), from what they say is playing. Nothing is sent anywhere to name a song.",
@@ -143,6 +153,10 @@
       "keep": "Keep playing",
       "pauseAbout": "When your music app moves on to the next song, OnKey pauses it at its start and shows your score and what to sing next. Songs you didn’t sing along to, and first plays, carry on as always.",
       "keepAbout": "The next song plays straight away, as it does in your music app."
+    },
+    "seasonal": {
+      "title": "Seasonal look",
+      "sub": "A little snow and a gold star for the holidays. It goes away by itself in January."
     },
     "voice": {
       "title": "Your voice",
@@ -450,6 +464,14 @@
         "pc": "OnKey only picks up songs in your browser once YouTube is on. It then follows the song {browser} tells {os} is playing, and learns it like any other.",
         "mac": "OnKey only picks up songs in your browser once YouTube is on. macOS then asks once to let OnKey control {browser}, so it can read where the video is.",
         "cantFollow": "OnKey can’t follow songs in {browser}. Play them in <b>Chrome, Safari, Brave or Edge</b> and turn on YouTube (here, or in Settings), or turn on <b>listening mode</b> in Settings, which works in any browser."
+      },
+      "otherApp": {
+        "title": "{app} is playing. Follow it?",
+        "body": "OnKey would listen to the sound of {app} to follow the songs it plays, and can’t control it. You can change this any time in Settings.",
+        "bodyPc": "OnKey would follow the songs {app} says it’s playing, listen to its sound, and pause, restart or skip there where {app} allows it. You can change this any time in Settings.",
+        "follow": "Follow",
+        "notNow": "Not now",
+        "never": "Don’t ask for this app"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Let OnKey control {app}?",
     "titleCant": "OnKey can't control {app}",
     "bodyAllow": "OnKey is listening to {app}, not controlling it. To start songs, skip to the singing and pause from OnKey, it needs your permission.{os, select, mac { macOS will ask you once too.} other {}}",
-    "bodyCant": "OnKey follows {app} by listening only. Play, pause and skip there.",
+    "bodyCant": "OnKey follows {app} by listening only. Play, pause and skip there, or try the play and pause keys on your keyboard.",
     "browserPc": "OnKey can then follow songs in your browser, and play, pause and seek them there.",
     "browserMac": "This is the bigger permission: OnKey can then read and control the YouTube tab in your browser, and listens to your browser’s sound, whatever it is (calls too): sound it doesn’t recognise may go to Shazam as a short fingerprint, never the audio. Your browser also needs “Allow JavaScript from Apple Events” turned on.",
     "notNow": "Not now",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "One clear voice, a chorus that lifts",
         "hallelujah": "Slow and expressive: great for pitch",
         "iWillAlwaysLoveYou": "The challenge: huge range"
+      },
+      "christmas": {
+        "silentNight": "Easy: slow and gentle",
+        "blueChristmas": "Easy: slow, low and simple",
+        "letItSnow": "Short and easy-going",
+        "hollyJollyChristmas": "A bright, bouncy singalong",
+        "joyToTheWorld": "Bright, and under two minutes",
+        "harkTheHerald": "A bit higher and livelier",
+        "happyXmas": "One everyone joins in on",
+        "oHolyNight": "The challenge: huge range"
       },
       "es": {
         "laCamisaNegra": "Easy: a narrow, catchy melody",

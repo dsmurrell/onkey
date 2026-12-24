@@ -10,8 +10,8 @@
   <br><sub>Me singing along to a song OnKey learned from one play. <a href="https://singonkey.app">The full demo, with sound</a>.</sub>
 </p>
 
-OnKey is a free, open-source singing trainer for the Mac. Play a song in Spotify, Apple Music, or YouTube in a
-browser, and sing along. The first time, you get the lyrics, and OnKey learns the singer's melody when the song
+OnKey is a free, open-source singing trainer for the Mac. Play a song in Spotify, Apple Music, YouTube in a
+browser, or another music app you choose in Settings, and sing along. The first time, you get the lyrics, and OnKey learns the singer's melody when the song
 ends. After that, the notes scroll towards you, your pitch is drawn over them, and you get a score with a report on
 every line.
 

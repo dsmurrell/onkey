@@ -17,6 +17,10 @@ use crate::source::Track;
 /// Ids made from a song's names (media.rs), not an app's own.
 pub const SPOTIFY_MEDIA: &str = "spotify:media:";
 
+/// Ids made from the names of a song that an app you chose in Settings says it plays (Windows' media session, Linux's
+/// MPRIS player: platform/*/player.rs). No app's own: `Source::of_id` gives `Source::Other`, as for a song only heard.
+pub const APP_MEDIA: &str = "app:media-";
+
 /// How long an opened track id is expected for: Spotify may have to start first.
 const PENDING: Duration = Duration::from_secs(30);
 
@@ -29,9 +33,9 @@ pub fn is_spotify_track(id: &str) -> bool {
 }
 
 /// An id made from a song's names (Windows' media session), which no app knows: Spotify's, Apple Music's, and a
-/// browser's ("youtube:media-…", no video id: platform/windows/browsers.rs).
+/// browser's ("youtube:media-…", no video id: platform/windows/browsers.rs), and those of an app you chose (`APP_MEDIA`).
 pub fn is_media_id(id: &str) -> bool {
-    id.starts_with(SPOTIFY_MEDIA) || [crate::music::ID_PREFIX, crate::youtube::ID_PREFIX].iter()
+    id.starts_with(SPOTIFY_MEDIA) || id.starts_with(APP_MEDIA) || [crate::music::ID_PREFIX, crate::youtube::ID_PREFIX].iter()
         .any(|p| id.strip_prefix(p).is_some_and(|r| r.starts_with("media-")))
 }
 

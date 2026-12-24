@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey yalnızca dinliyor: şarkıları seslerinden takip ediyor ve hiçbir uygulamaya dokunmuyor. {os} üzerinde bu yalnızca zaten öğrendiği şarkılar demek: yeniler, burada açık oldukları sürece {apps} tarafından adlandırılır.",
       "allOff": "Bunların hepsi kapalıyken OnKey şarkıları yalnızca seslerinden takip eder."
     },
+    "otherApps": {
+      "title": "Diğer müzik uygulamaları",
+      "intro": "Müzik çalan başka herhangi bir uygulama. OnKey onu sesini dinleyerek takip eder; orada şarkı başlatamaz, baştan alamaz veya atlayamaz.",
+      "more": "Bir uygulama burada açıkken OnKey, ne olursa olsun o uygulamanın sesini dinler: tanımadığı sesler, Shazam aşağıda kapalı değilse kısa bir parmak izi olarak (hiçbir zaman ses olarak) Shazam’a gidebilir. Shazam kapalıyken bu uygulamalarda yalnızca bu Mac’te zaten öğrenilmiş şarkılar takip edilir. macOS yeni bir izin istemez.",
+      "introPc": "Müzik çalan ve ne çaldığını {os} sistemine bildiren başka herhangi bir uygulama. OnKey şarkının adını uygulamadan okur, sesini dinler ve uygulamanın izin verdiği yerlerde şarkıları duraklatabilir, baştan alabilir veya atlayabilir.",
+      "morePc": "Bir uygulama, çaldığını {os} sisteminin kendi medya denetimlerinde gösteriyorsa çalarken burada görünür. Bir uygulama burada açıkken OnKey, uygulamanın çaldığını bildirdiği şarkıyı takip eder ve yalnızca o uygulamanın sesini dinler. Bir şarkıyı adlandırmak için hiçbir yere hiçbir şey gönderilmez. OnKey bu uygulamalarda Arşiv’den şarkı başlatamaz: şarkıyı uygulamada başlatın.",
+      "empty": "OnKey’in takip etmesini istediğiniz uygulamada bir şey çalın, burada görünür.",
+      "playing": "Şu an çalıyor",
+      "silent": "Çalmıyor"
+    },
     "naming": {
       "title": "Şarkıları adlandırma",
       "pc": "Daha önce söylediğiniz şarkılar bu PC’de seslerinden tanınır. Yeni şarkılar Spotify, Apple Music veya tarayıcınız (YouTube açıkken) tarafından, çaldığını söyledikleri şarkıdan adlandırılır. Bir şarkıyı adlandırmak için hiçbir yere hiçbir şey gönderilmez.",
@@ -143,6 +153,10 @@
       "keep": "Çalmaya devam et",
       "pauseAbout": "Müzik uygulamanız sonraki şarkıya geçtiğinde OnKey onu başında duraklatır ve puanınızı ve sırada ne söyleyebileceğinizi gösterir. Eşlik etmediğiniz şarkılar ve ilk çalmalar her zamanki gibi devam eder.",
       "keepAbout": "Sonraki şarkı, müzik uygulamanızdaki gibi hemen çalar."
+    },
+    "seasonal": {
+      "title": "Sezonluk görünüm",
+      "sub": "Yeni yıl dönemi için biraz kar ve altın bir yıldız. Ocak ayında kendiliğinden kaybolur."
     },
     "voice": {
       "title": "Sesiniz",
@@ -450,6 +464,14 @@
         "pc": "OnKey tarayıcınızdaki şarkıları yalnızca YouTube açıkken alır. Sonra {browser} tarayıcısının {os} sistemine çaldığını bildirdiği şarkıyı takip eder ve diğerleri gibi öğrenir.",
         "mac": "OnKey tarayıcınızdaki şarkıları yalnızca YouTube açıkken alır. macOS, OnKey’in {browser} tarayıcısını yönetmesine izin vermek için bir kez sorar; böylece videonun neresinde olduğunu okuyabilir.",
         "cantFollow": "OnKey, {browser} içindeki şarkıları takip edemiyor. Onları <b>Chrome, Safari, Brave veya Edge</b>’de çalın ve YouTube’u açın (buradan veya Ayarlar’dan) ya da Ayarlar’dan her tarayıcıda çalışan <b>dinleme modu</b>nu açın."
+      },
+      "otherApp": {
+        "title": "{app} müzik çalıyor. Takip edilsin mi?",
+        "body": "OnKey, çaldığı şarkıları takip etmek için {app} uygulamasının sesini dinler ama uygulamayı yönetemez. Bunu istediğiniz zaman Ayarlar’dan değiştirebilirsiniz.",
+        "bodyPc": "OnKey, {app} uygulamasının çaldığını bildirdiği şarkıları takip eder, sesini dinler ve {app} izin verdiğinde şarkıları duraklatır, baştan alır veya atlar. Bunu istediğiniz zaman Ayarlar’dan değiştirebilirsiniz.",
+        "follow": "Takip et",
+        "notNow": "Şimdi değil",
+        "never": "Bu uygulama için sorma"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "{app} için OnKey’e yönetim izni verilsin mi?",
     "titleCant": "OnKey, {app} üzerinde kontrol sahibi değil",
     "bodyAllow": "OnKey, {app} içinde çalanı dinliyor ama yönetmiyor. Şarkıları başlatmak, şarkı söylenen yere atlamak ve OnKey’den duraklatmak için izninize ihtiyacı var.{os, select, mac { macOS da size bir kez soracak.} other {}}",
-    "bodyCant": "OnKey, {app} içinde çalanı yalnızca dinleyerek takip ediyor. Oynatma, duraklatma ve atlamayı orada yapın.",
+    "bodyCant": "OnKey, {app} içinde çalanı yalnızca dinleyerek takip ediyor. Oynatma, duraklatma ve atlamayı orada yapın ya da klavyenizdeki oynat ve duraklat tuşlarını deneyin.",
     "browserPc": "OnKey sonra tarayıcınızdaki şarkıları takip edebilir; orada oynatabilir, duraklatabilir ve sarabilir.",
     "browserMac": "Bu daha geniş bir izin: OnKey sonra tarayıcınızdaki YouTube sekmesini okuyup yönetebilir ve tarayıcınızın tüm sesini dinler, ne olursa olsun (aramalar da): tanımadığı sesler kısa bir parmak izi olarak Shazam’a gidebilir, hiçbir zaman ses olarak değil. Tarayıcınızda “Apple Olayları’ndan JavaScript’e izin ver” seçeneğinin de açık olması gerekir.",
     "notNow": "Şimdi değil",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Tek bir net ses, yükselen bir nakarat",
         "hallelujah": "Yavaş ve duygulu: perde için harika",
         "iWillAlwaysLoveYou": "Zorlu olan: çok geniş aralık"
+      },
+      "christmas": {
+        "silentNight": "Kolay: yavaş ve yumuşak",
+        "blueChristmas": "Kolay: yavaş, pes ve sade",
+        "letItSnow": "Kısa ve rahat",
+        "hollyJollyChristmas": "Neşeli, hareketli, hep birlikte söylemelik",
+        "joyToTheWorld": "Neşeli ve iki dakikadan kısa",
+        "harkTheHerald": "Biraz daha tiz ve daha hareketli",
+        "happyXmas": "Herkesin eşlik ettiği bir şarkı",
+        "oHolyNight": "Zorlu olan: çok geniş aralık"
       },
       "es": {
         "laCamisaNegra": "Kolay: dar, akılda kalıcı bir melodi",

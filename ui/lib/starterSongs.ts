@@ -28,6 +28,21 @@ export const STARTERS: Record<string, StarterList> = {
       { artist: "Whitney Houston", title: "I Will Always Love You", why: "iWillAlwaysLoveYou", spotify: "4eHbdreAnSOrDDsFfc4Fpm" },
     ],
   },
+  // Christmas songs and carols, in place of English's list while the seasonal look shows, up to Boxing Day
+  // (`CHRISTMAS`): easy to hard, one clear voice each, and each learned well here (24 Dec 2026: learn scores 90
+  // to 98). No playlist yet.
+  christmas: {
+    songs: [
+      { artist: "Michael Bublé", title: "Silent Night", why: "silentNight", spotify: "0wCMyz7oSqSiyI3IvcQUuY" },
+      { artist: "Elvis Presley", title: "Blue Christmas", why: "blueChristmas", spotify: "3QiAAp20rPC3dcAtKtMaqQ" },
+      { artist: "Dean Martin", title: "Let It Snow! Let It Snow! Let It Snow!", why: "letItSnow", spotify: "05QiGprgJxR3u2xsheW2a4" },
+      { artist: "Michael Bublé", title: "Holly Jolly Christmas", why: "hollyJollyChristmas", spotify: "6tjituizSxwSmBB5vtgHZE" },
+      { artist: "Nat King Cole", title: "Joy To The World", why: "joyToTheWorld", spotify: "1VuAamHM7P3VQQEXYGG3Uu" },
+      { artist: "Frank Sinatra", title: "Hark! The Herald Angels Sing", why: "harkTheHerald", spotify: "2BLwLAc1swTc4TC7K3J506" },
+      { artist: "John Lennon", title: "Happy Xmas (War Is Over)", why: "happyXmas", spotify: "0Md3tMXV3bvLQFJyuMYf8u" },
+      { artist: "Josh Groban", title: "O Holy Night", why: "oHolyNight", spotify: "6JY1Bv099vhkeAHuSjNlQJ" },
+    ],
+  },
   es: {
     songs: [
       { artist: "Juanes", title: "La Camisa Negra", why: "laCamisaNegra", spotify: "5jW8veZpHmgrGz6qcimuRu", lrclib: 36155127 },
@@ -90,11 +105,16 @@ export const STARTERS: Record<string, StarterList> = {
   },
 };
 
-/** The list for the window's language, and which list it is (its catalog keys: starters.why.<list>.…). */
-export function startersFor(locale: string): StarterList & { list: string } {
+/** When the Christmas songs stand in for English's list: 1 to 26 December, both included (lib/season.ts `inSeason`). */
+export const CHRISTMAS = { from: [12, 1], to: [12, 26] } as const;
+
+/** The list for the window's language, and which list it is (its catalog keys: starters.why.<list>.…).
+ *  `christmas`: the Christmas songs, for a window in English only (every other language keeps the list it has). */
+export function startersFor(locale: string, christmas = false): StarterList & { list: string } {
   const lang = languageOf(locale);
   if (lang?.level === "full") {
-    for (const code of [locale, locale.split("-")[0]]) if (STARTERS[code]) return { ...STARTERS[code], list: code };
+    for (const code of [locale, locale.split("-")[0]]) if (code !== "en" && code !== "christmas" && STARTERS[code]) return { ...STARTERS[code], list: code };
   }
-  return { ...STARTERS.en, list: "en" };
+  // (Christmas songs only for a window in English: in another language without its own list they'd be the only songs offered)
+  return christmas && locale.split("-")[0] === "en" ? { ...STARTERS.christmas, list: "christmas" } : { ...STARTERS.en, list: "en" };
 }

@@ -13,6 +13,8 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Challenge from "@/components/Challenge";
 import Cover from "@/components/Cover";
+import Snow from "@/components/Snow";
+import { Star, useSeasonal } from "@/components/Seasonal";
 import { Icon, ICONS } from "@/components/LiveBits";
 import { MaybeNotYou, doubtWhy } from "@/components/TakeTags";
 import { counts } from "@/lib/counts";
@@ -20,9 +22,13 @@ import { cardScore, localNow, nextReason, sinceSung, songStanding, type EndCard 
 import { control, getLibrary, getTakes, live, playTrack, singAgainPrevious, takeIsMine, useSession, type LibrarySong, type TakeSummary, type Track } from "@/lib/session";
 import { useT, type Translator } from "@/lib/i18n";
 
+/** The seasonal look's stars by the score: from this score up (or on a new best). */
+const GOOD_SCORE = 80;
+
 export default function EndCard({ card }: { card: Card }) {
   const t = useT();
-  const { takes } = useSession();
+  const { takes, learning } = useSession();
+  const seasonal = useSeasonal();
   // the choice taken (a track id, or "next"): its button says so, and the others wait
   const [going, setGoing] = useState<string | null>(null);
   const score = cardScore(takes, card.version);
@@ -119,7 +125,10 @@ export default function EndCard({ card }: { card: Card }) {
   const arriving = middle && !middleAtFirst.current && !arrived;
   const why = next?.learned && past ? nextReason(past.takes, past.library, next.track, localNow()) : null;
   return (
-    <div role="dialog" aria-label={t("endCard.title")} className="absolute inset-0 overflow-y-auto bg-ink-950 p-6">
+    <div role="dialog" aria-label={t("endCard.title")} className="absolute inset-0 bg-ink-950">
+      {/* the seasonal look's snow, behind the card: once the take is scored, and never while a song is being learned */}
+      {score.state !== "scoring" && !learning.length && <Snow />}
+      <div className="absolute inset-0 overflow-y-auto p-6">
       <button onClick={() => live.dismissEndCard()} title={t("sing.notices.dismiss")} aria-label={t("sing.notices.dismiss")}
               className="absolute top-4 right-4 grid h-9 w-9 place-items-center rounded-full text-ink-300 outline-none transition hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-accent-400/60">
         <Icon d="M6 6l12 12M18 6L6 18" size={16} />
@@ -136,7 +145,16 @@ export default function EndCard({ card }: { card: Card }) {
             <div className={`${label} text-ink-400`}>{t("live.score.label")}</div>
             {score.state === "done" ? (
               <div className="flex items-baseline justify-end gap-3">
-                <span className={`tabular text-5xl font-bold leading-none tracking-tight ${newBest ? "text-good" : doubt ? "text-ink-300" : ""}`}>{score.score ?? "–"}</span>
+                <span className={`tabular relative text-5xl font-bold leading-none tracking-tight ${newBest ? "text-good" : doubt ? "text-ink-300" : ""}`}>
+                  {/* the seasonal look: a good score (a new best, or GOOD_SCORE and up) gets two small gold stars */}
+                  {seasonal && !doubt && (newBest || (score.score ?? 0) >= GOOD_SCORE) && (
+                    <span aria-hidden className="pointer-events-none absolute -top-2.5 -left-5 animate-pop motion-reduce:animate-none">
+                      <Star size={13} className="drop-shadow-[0_0_4px_rgba(246,220,170,.6)]" />
+                      <Star size={7} className="absolute top-3.5 -left-1.5 opacity-70" />
+                    </span>
+                  )}
+                  {score.score ?? "–"}
+                </span>
                 {score.report && <Link href={`/take?id=${encodeURIComponent(score.report)}`} className="text-sm text-accent-300 outline-none hover:text-white focus-visible:underline">{t("live.toast.view")}</Link>}
               </div>
             ) : score.state === "scoring" ? (
@@ -163,6 +181,12 @@ export default function EndCard({ card }: { card: Card }) {
           <div className="mt-4 flex justify-center">
             <Challenge song={card.track.name} artist={card.track.artist} score={score.score} lead={newBest} centred />
           </div>
+        )}
+
+        {/* finished, and the song from your speakers drowned you out: no score, and why (the Sing page's hint, which
+            may have gone by unread). Not while it's being scored, nor if it was scored after all */}
+        {card.drowned && score.state === "none" && (
+          <p role="status" className="mx-auto mt-4 w-full max-w-2xl rounded-xl bg-notice-fill/8 px-3 py-2 text-center text-sm text-ink-200">{t("sing.speakerHint.text")}</p>
         )}
 
         {doubt && (
@@ -269,6 +293,7 @@ export default function EndCard({ card }: { card: Card }) {
             )}
           </section>
         </div>
+      </div>
       </div>
     </div>
   );

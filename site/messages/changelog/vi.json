@@ -15,6 +15,9 @@
     "github": "Mọi thay đổi đều có trên <link>GitHub</link>, nơi OnKey là mã nguồn mở."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey theo được mọi ứng dụng nhạc bằng cách nghe, chọn lời của chính bài hát thay vì lời của bản remix, và đã khoác áo Giáng sinh."
+    },
     "0-3-7": {
       "note": "OnKey nghe được giọng hát rõ hơn nên bài hát ít chỗ thiếu hơn, và bài học chưa tốt giờ sẽ cho bạn biết."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Theo mọi ứng dụng nhạc",
+      "summary": "Trước đây OnKey chỉ theo được Spotify, Apple Music và YouTube. Giờ OnKey theo được bất kỳ ứng dụng nào có phát nhạc, bằng cách nghe âm thanh của ứng dụng.",
+      "p1": "Khi một ứng dụng khác đã phát được vài giây, trang Hát hỏi bạn có muốn theo ứng dụng đó không. Bạn cũng có thể bật và tắt từng ứng dụng trong Cài đặt, ở mục “Ứng dụng nhạc khác”",
+      "p2": "OnKey không bắt đầu, tạm dừng hay chuyển bài trong các ứng dụng này được: hãy làm việc đó trong ứng dụng, hoặc bằng phím phát và tạm dừng trên bàn phím",
+      "p3": "Những bài đã học được nhận ra qua âm thanh. Bài mới được Shazam tìm tên, trừ khi bạn đã tắt Shazam"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Lời của chính bài hát, không phải của bản remix",
+      "summary": "Khi một bài có nhiều bản lời, đôi khi OnKey lấy nhầm lời của bản remix hoặc phiên bản khác, nên lời chạy lệch với giọng hát.",
+      "p1": "Lời của phiên bản khác giờ xếp sau lời của chính bài hát",
+      "p2": "“Học lại” chọn lại lời từ đầu, nên bài đã học với lời sai có thể sửa được"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Lượt hát bị tiếng loa lấn át giờ được báo rõ",
+      "summary": "Nếu bài hát từ loa vào micrô to hơn giọng bạn, trước đây bấm Kết thúc chỉ hiện một trang trống.",
+      "p1": "Giờ thẻ cuối bài hiện ra, không có điểm nhưng có lý do, để bạn biết cần vặn nhỏ nhạc hoặc dùng tai nghe"
+    },
+    "a-little-christmas": {
+      "title": "Một chút Giáng sinh",
+      "summary": "Suốt tháng 12, OnKey có chút tuyết rơi và logo đội mũ.",
+      "p1": "Khi OnKey dùng tiếng Anh, đến hết ngày 26/12, các bài hát nên thử là tám bài hát và thánh ca Giáng sinh dễ hát, từ Silent Night đến O Holy Night",
+      "p2": "Giao diện này tự biến mất vào tháng 1. Muốn tắt sớm hơn, hãy tắt “Giao diện theo mùa” trong Cài đặt"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Sửa lỗi nhỏ",
+      "summary": "Những chỗ hơi lệch, giờ đã ổn.",
+      "p1": "Trước đây, khi Spotify chuyển sang bài tiếp theo trong danh sách phát, bài đó có thể được học mà không có tên và không có lời",
+      "p2": "Trước đây, bài đã học mà bạn phát lại từ đầu có thể bị nhầm là bài khác và được học lại dưới tên sai"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Ít chỗ thiếu hơn ở điệp khúc và đoạn nhỏ tiếng",
       "summary": "Ở chỗ giọng hát bị nhạc lấn át hoặc rất nhỏ, OnKey thường không học được gì: có lời nhưng không có nốt để hát.",

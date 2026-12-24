@@ -355,7 +355,7 @@ fn open_mic(uid: &str, rate: u32) -> ::windows::core::Result<Stream> {
 /// Start capturing (see the module's notes): 0 with the rate, else 1 (the app isn't running), 3 (a device failed).
 pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -> i32 {
     stop();
-    if !bundle.is_empty() && !super::procs::exes_for(bundle).is_empty() && !super::procs::running(bundle) {
+    if !bundle.is_empty() && !super::procs::programs(bundle).is_empty() && !super::procs::running(bundle) {
         return 1;
     }
     let mic = chosen_mic();
@@ -380,7 +380,7 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
             let (music, source, how) = match process {
                 Ok(s) => {
                     *MODE.lock().unwrap() = "process";
-                    let exes = super::procs::exes_for(&bundle);
+                    let exes = super::procs::programs(&bundle);
                     let who = if exes.is_empty() { "OnKey itself".to_string() } else { exes.join(" / ") };
                     (s, Source::Process(root.unwrap_or(0)), format!("only {who} (pid {}) and the programs it started (per-process loopback)", root.unwrap_or(0)))
                 }

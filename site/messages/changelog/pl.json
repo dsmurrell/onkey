@@ -15,6 +15,9 @@
     "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey może śledzić każdą aplikację muzyczną, słuchając jej dźwięku, wybiera własny tekst piosenki zamiast tekstu remiksu i jest w świątecznym nastroju."
+    },
     "0-3-7": {
       "note": "OnKey słyszy więcej wokalu, więc piosenki mają mniej luk, a źle nauczona piosenka teraz to pokazuje."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Śledź dowolną aplikację muzyczną",
+      "summary": "Dotąd OnKey mógł śledzić tylko Spotify, Apple Music i YouTube. Teraz może śledzić każdą aplikację, która odtwarza muzykę, słuchając jej dźwięku.",
+      "p1": "Gdy inna aplikacja gra od kilku sekund, strona Śpiewaj pyta, czy ją śledzić. Aplikacje możesz też włączać i wyłączać w Ustawieniach, w sekcji „Inne aplikacje muzyczne”",
+      "p2": "OnKey nie może włączać, wstrzymywać ani pomijać piosenek w tych aplikacjach: zrób to w samej aplikacji albo klawiszami odtwarzania i pauzy na klawiaturze",
+      "p3": "Piosenki, które są już nauczone, OnKey rozpoznaje po dźwięku. Nazwę nowej piosenki podaje Shazam, chyba że jest wyłączony"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Własny tekst piosenki, a nie remiksu",
+      "summary": "Gdy piosenka miała kilka wersji tekstu, OnKey czasem brał tę z remiksu lub innego wykonania i słowa rozmijały się ze śpiewem.",
+      "p1": "Teksty innej wersji piosenki są teraz na liście niżej niż jej własny",
+      "p2": "„Naucz się jeszcze raz” wybiera tekst od nowa, więc można naprawić piosenkę nauczoną ze złymi słowami"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Gdy głośniki zagłuszą podejście, OnKey o tym powie",
+      "summary": "Jeśli piosenka z głośników była w mikrofonie głośniejsza niż Twój głos, naciśnięcie „Zakończ teraz” pokazywało pustą stronę.",
+      "p1": "Teraz pojawia się karta końcowa bez wyniku, za to z powodem, więc wiadomo, że trzeba ściszyć muzykę lub użyć słuchawek"
+    },
+    "a-little-christmas": {
+      "title": "Trochę świąt",
+      "summary": "Przez cały grudzień w OnKey pada lekki śnieg, a logo nosi czapkę.",
+      "p1": "Gdy OnKey jest po angielsku, do 26 grudnia piosenki na start to osiem świątecznych piosenek i kolęd łatwych do zaśpiewania, od Silent Night po O Holy Night",
+      "p2": "W styczniu zniknie samo. Aby wyłączyć to wcześniej, wyłącz „Sezonowy wygląd” w Ustawieniach"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Gdy Spotify przechodziło do następnej piosenki na playliście, OnKey mógł nauczyć się jej bez nazwy i bez tekstu",
+      "p2": "Nauczona piosenka puszczona od nowa mogła zostać wzięta za inną i nauczona ponownie pod złą nazwą"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Mniej luk w refrenach i cichych fragmentach",
       "summary": "Tam, gdzie wokal ginął w miksie albo był bardzo cichy, OnKey często niczego się nie uczył: był tekst, ale nie było nut do śpiewania.",

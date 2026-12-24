@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey luistert alleen: het volgt nummers op hun geluid en raakt geen enkele app aan. Op {os} zijn dat alleen nummers die het al geleerd heeft: nieuwe worden herkend via {apps} zolang die hier aanstaan.",
       "allOff": "Met al deze opties uit volgt OnKey nummers alleen op hun geluid."
     },
+    "otherApps": {
+      "title": "Andere muziekapps",
+      "intro": "Elke andere app die muziek afspeelt. OnKey volgt de app door naar het geluid te luisteren, en kan daar geen nummers starten, opnieuw beginnen of overslaan.",
+      "more": "Zolang een app hier aanstaat, luistert OnKey naar al het geluid van die app: geluid dat het niet herkent kan als korte vingerafdruk (nooit de audio) naar Shazam gaan, tenzij Shazam hieronder uitstaat. Met Shazam uit worden in deze apps alleen nummers gevolgd die al op deze Mac geleerd zijn. macOS vraagt niet om nieuwe toestemming.",
+      "introPc": "Elke andere app die muziek afspeelt en aan {os} doorgeeft wat er speelt. OnKey leest de titel van het nummer uit de app, luistert naar het geluid en kan daar nummers pauzeren, opnieuw beginnen of overslaan als de app dat toelaat.",
+      "morePc": "Een app verschijnt hier terwijl hij speelt, als hij in de mediabediening van {os} zelf laat zien wat er speelt. Zolang een app hier aanstaat, volgt OnKey wat die app doorgeeft en luistert het alleen naar het geluid van die app. Er wordt niets verstuurd om een nummer te herkennen. OnKey kan in deze apps geen nummer starten vanuit de Bibliotheek: start het in de app.",
+      "empty": "Speel iets af in de app die OnKey moet volgen, en hij verschijnt hier.",
+      "playing": "Speelt nu",
+      "silent": "Speelt niet"
+    },
     "naming": {
       "title": "Nummers herkennen",
       "pc": "Nummers die je eerder zong, worden op deze pc herkend aan hun geluid. Nieuwe nummers worden herkend via Spotify, Apple Music of je browser (met YouTube aan), op basis van wat die zeggen dat er speelt. Er wordt niets verstuurd om een nummer te herkennen.",
@@ -143,6 +153,10 @@
       "keep": "Speel door",
       "pauseAbout": "Als je muziekapp naar het volgende nummer gaat, pauzeert OnKey het aan het begin en toont je score en wat je hierna kunt zingen. Nummers waarbij je niet meezong, en eerste keren, spelen gewoon door.",
       "keepAbout": "Het volgende nummer speelt meteen, zoals in je muziekapp."
+    },
+    "seasonal": {
+      "title": "Seizoenslook",
+      "sub": "Een beetje sneeuw en een gouden ster voor de feestdagen. In januari verdwijnt het vanzelf."
     },
     "voice": {
       "title": "Je stem",
@@ -450,6 +464,14 @@
         "pc": "OnKey pikt nummers in je browser pas op als YouTube aanstaat. Daarna volgt het het nummer dat {browser} aan {os} doorgeeft, en leert het zoals elk ander nummer.",
         "mac": "OnKey pikt nummers in je browser pas op als YouTube aanstaat. macOS vraagt dan één keer of OnKey {browser} mag bedienen, zodat het kan lezen waar de video is.",
         "cantFollow": "OnKey kan nummers in {browser} niet volgen. Speel ze af in <b>Chrome, Safari, Brave of Edge</b> en zet YouTube aan (hier, of in Instellingen), of zet de <b>luistermodus</b> aan in Instellingen, die in elke browser werkt."
+      },
+      "otherApp": {
+        "title": "{app} speelt muziek. Volgen?",
+        "body": "OnKey luistert dan naar het geluid van {app} om de nummers te volgen die daar spelen, en kan de app niet bedienen. Je kunt dit altijd wijzigen in Instellingen.",
+        "bodyPc": "OnKey volgt dan de nummers die {app} doorgeeft, luistert naar het geluid en kan daar pauzeren, opnieuw beginnen of overslaan als {app} dat toelaat. Je kunt dit altijd wijzigen in Instellingen.",
+        "follow": "Volg",
+        "notNow": "Niet nu",
+        "never": "Vraag dit niet voor deze app"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "OnKey {app} laten bedienen?",
     "titleCant": "OnKey kan {app} niet bedienen",
     "bodyAllow": "OnKey luistert naar {app}, maar bedient het niet. Om vanuit OnKey nummers te starten, naar de zang te springen en te pauzeren, heeft het je toestemming nodig.{os, select, mac { macOS vraagt het jou ook één keer.} other {}}",
-    "bodyCant": "OnKey volgt {app} alleen door te luisteren. Speel af, pauzeer en sla over in de app zelf.",
+    "bodyCant": "OnKey volgt {app} alleen door te luisteren. Speel af, pauzeer en sla over in de app zelf, of probeer de afspeel- en pauzetoetsen op je toetsenbord.",
     "browserPc": "OnKey kan dan nummers in je browser volgen, en ze daar afspelen, pauzeren en doorspoelen.",
     "browserMac": "Dit is de grotere toestemming: OnKey kan dan de YouTube-tab in je browser lezen en bedienen, en luistert naar al het geluid van je browser (ook gesprekken): geluid dat het niet herkent kan als korte vingerafdruk naar Shazam gaan, nooit de audio. In je browser moet ook ‘Sta JavaScript van Apple Events toe’ aanstaan.",
     "notNow": "Niet nu",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Eén heldere stem, een refrein dat omhoog gaat",
         "hallelujah": "Langzaam en expressief: goed voor je zuiverheid",
         "iWillAlwaysLoveYou": "De uitdaging: een enorm bereik"
+      },
+      "christmas": {
+        "silentNight": "Makkelijk: langzaam en zacht",
+        "blueChristmas": "Makkelijk: langzaam, laag en eenvoudig",
+        "letItSnow": "Kort en ontspannen",
+        "hollyJollyChristmas": "Een vrolijke, vlotte meezinger",
+        "joyToTheWorld": "Vrolijk, en nog geen twee minuten",
+        "harkTheHerald": "Iets hoger en levendiger",
+        "happyXmas": "Eentje die iedereen meezingt",
+        "oHolyNight": "De uitdaging: een enorm bereik"
       },
       "es": {
         "laCamisaNegra": "Makkelijk: een smalle, pakkende melodie",

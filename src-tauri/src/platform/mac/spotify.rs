@@ -7,8 +7,8 @@ fn osa(script: &str) -> Option<String> {
     applescript::osa("Spotify", script)
 }
 
-/// What Spotify is playing (fields separated by a character that can't appear in titles). None: no answer, or an
-/// answer whose id is stale (spotify.rs `fresh`).
+/// What Spotify is playing (fields separated by a character that can't appear in titles). None: no answer, an
+/// answer without the song's name yet, or one whose id is stale (spotify.rs `fresh`).
 pub fn state() -> Option<State> {
     let out = osa(r#"tell application "Spotify"
         set d to ASCII character 31
@@ -17,6 +17,12 @@ pub fn state() -> Option<State> {
     end tell"#)?;
     let f: Vec<&str> = out.split('\u{1f}').collect();
     if f.len() < 7 {
+        return None;
+    }
+    // as a playlist moves to its next song Spotify can answer with the new song's id, length and cover but no
+    // name, artist or album yet (live, 24 Dec: 13 of a playlist's songs learned nameless, so without lyrics): no
+    // answer, until it names the song
+    if f[2].is_empty() {
         return None;
     }
     let duration = f[5].replace(',', ".").parse::<f64>().unwrap_or(0.0) / 1000.0;

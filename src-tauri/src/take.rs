@@ -898,6 +898,11 @@ impl Take {
         self.fp.is_some() && self.tracker.as_ref().is_some_and(|t| !t.confirmed())
     }
 
+    /// Whether the speaker hint came up during this take (`drowned`, as last checked): for its record.
+    pub fn was_drowned(&self) -> bool {
+        self.drowned
+    }
+
     /// Over speakers, whether the song is drowning the singer out: for the last DROWNED_WINDOW_S of the singer's part
     /// the mic heard a confident voice in most of it, but the singing check (the after-song score's, on the take so
     /// far) passed under a tenth of that, and under a fifth of all the take's so far. The Sing page then suggests

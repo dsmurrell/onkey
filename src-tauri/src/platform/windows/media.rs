@@ -1,7 +1,7 @@
 //! The music apps on Windows through the system media session (GlobalSystemMediaTransportControlsSessionManager):
 //! what Spotify and Apple Music are playing and where, and their controls (`spotify` and `music` below). What
 //! AppleScript does on macOS (platform/mac), with no permission to ask for. The browsers' sessions too
-//! (`sessions`: browsers.rs).
+//! (`sessions`: browsers.rs), and those of the apps you chose in Settings (`said_of`: player.rs).
 //!
 //! What it can't give that AppleScript does:
 //! - Spotify's track id: the session has only title, artist and album, so the id is made from those
@@ -95,6 +95,11 @@ pub struct Said {
 /// What every app's session says now (those naming something).
 pub fn sessions() -> Vec<Said> {
     all().iter().filter_map(said).collect()
+}
+
+/// What the session of the app with exactly this app id says now (an app you chose in Settings: player.rs).
+pub fn said_of(app: &str) -> Option<Said> {
+    said(&session_of(app)?)
 }
 
 fn said(s: &Session) -> Option<Said> {

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.8 · 2026-12-24
+
+OnKey can follow any music app by listening to it, chooses a song's own lyrics over a remix's, and is dressed for Christmas.
+
+- Follow any music app: when another app has been playing for a few seconds, the Sing page asks whether to follow it, and Settings has "Other music apps". OnKey follows by listening only: play, pause and skip in the app, or with your keyboard's play and pause keys.
+- Lyrics: another version of a song (a remix, a live cut) now ranks below the song's own lyrics, and "Learn again" chooses the lyrics afresh.
+- Finish on a take the speakers drowned out shows the end card with the reason, instead of an empty page.
+- Christmas: a little snow and a hat on the logo through December, and until 26 December the songs to try are eight Christmas songs and carols that are easy to sing. "Seasonal look" in Settings turns it off.
+- Fixes: a playlist's next song on Spotify could be learned with no name and no lyrics; a learned song you restarted could be learned again under another name.
+
+All the details: https://singonkey.app/changelog/
+
 ## 0.3.7 · 2026-12-20
 
 OnKey hears more of the singer, so songs learn with fewer gaps, and a song that learned badly now says so.

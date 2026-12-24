@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey hanya mendengarkan: ia mengikuti lagu dari suaranya dan tidak menyentuh aplikasi apa pun. Di {os} itu hanya berlaku untuk lagu yang sudah dipelajari: lagu baru diberi nama oleh {apps} selama diaktifkan di sini.",
       "allOff": "Jika semuanya dimatikan, OnKey mengikuti lagu dari suaranya saja."
     },
+    "otherApps": {
+      "title": "Aplikasi musik lain",
+      "intro": "Aplikasi lain apa pun yang memutar musik. OnKey mengikutinya dengan mendengarkan suaranya, dan tidak dapat memulai, mengulang atau melompati lagu di sana.",
+      "more": "Selama sebuah aplikasi aktif di sini, OnKey mendengarkan suara aplikasi itu, apa pun isinya: suara yang tidak dikenali dapat dikirim ke Shazam sebagai sidik jari singkat (bukan audionya), kecuali jika Shazam dimatikan di bawah. Jika Shazam mati, hanya lagu yang sudah dipelajari di Mac ini yang diikuti di aplikasi tersebut. macOS tidak meminta izin baru.",
+      "introPc": "Aplikasi lain apa pun yang memutar musik dan melaporkan ke {os} apa yang sedang diputar. OnKey membaca nama lagu dari aplikasi itu, mendengarkan suaranya, dan dapat menjeda, mengulang atau melompati lagu di sana jika aplikasinya mengizinkan.",
+      "morePc": "Aplikasi muncul di sini saat sedang memutar sesuatu, jika yang diputar tampil di kontrol media bawaan {os}. Selama sebuah aplikasi aktif di sini, OnKey mengikuti apa pun yang dilaporkannya sedang diputar dan hanya mendengarkan suara aplikasi itu. Tidak ada yang dikirim ke mana pun untuk menamai lagu. OnKey tidak dapat memulai lagu dari Pustaka di aplikasi ini: mulai lagunya di aplikasi itu sendiri.",
+      "empty": "Putar sesuatu di aplikasi yang ingin diikuti OnKey, dan aplikasinya akan muncul di sini.",
+      "playing": "Sedang memutar",
+      "silent": "Tidak memutar"
+    },
     "naming": {
       "title": "Menamai lagu",
       "pc": "Lagu yang pernah Anda nyanyikan dikenali di PC ini dari suaranya. Lagu baru diberi nama oleh Spotify, Apple Music atau browser Anda (dengan YouTube aktif), dari apa yang mereka laporkan sedang diputar. Tidak ada yang dikirim ke mana pun untuk menamai lagu.",
@@ -143,6 +153,10 @@
       "keep": "Terus putar",
       "pauseAbout": "Saat aplikasi musik Anda berpindah ke lagu berikutnya, OnKey menjedanya di awal dan menampilkan skor Anda serta apa yang bisa dinyanyikan berikutnya. Lagu yang tidak Anda nyanyikan, dan putaran pertama, tetap berlanjut seperti biasa.",
       "keepAbout": "Lagu berikutnya langsung diputar, seperti di aplikasi musik Anda."
+    },
+    "seasonal": {
+      "title": "Tampilan musiman",
+      "sub": "Sedikit salju dan bintang emas untuk musim liburan. Hilang sendiri di bulan Januari."
     },
     "voice": {
       "title": "Suara Anda",
@@ -450,6 +464,14 @@
         "pc": "OnKey hanya menangkap lagu di browser Anda setelah YouTube diaktifkan. OnKey lalu mengikuti lagu yang dilaporkan {browser} ke {os} sebagai sedang diputar, dan mempelajarinya seperti lagu lain.",
         "mac": "OnKey hanya menangkap lagu di browser Anda setelah YouTube diaktifkan. macOS lalu bertanya sekali untuk mengizinkan OnKey mengontrol {browser}, supaya OnKey dapat membaca posisi video.",
         "cantFollow": "OnKey tidak dapat mengikuti lagu di {browser}. Putar di <b>Chrome, Safari, Brave atau Edge</b> dan aktifkan YouTube (di sini, atau di Pengaturan), atau aktifkan <b>mode mendengarkan</b> di Pengaturan, yang berfungsi di browser apa pun."
+      },
+      "otherApp": {
+        "title": "{app} sedang memutar sesuatu. Ikuti?",
+        "body": "OnKey akan mendengarkan suara {app} untuk mengikuti lagu yang diputarnya, dan tidak dapat mengontrolnya. Anda dapat mengubahnya kapan saja di Pengaturan.",
+        "bodyPc": "OnKey akan mengikuti lagu yang dilaporkan {app} sedang diputar, mendengarkan suaranya, serta menjeda, mengulang atau melompati lagu di sana jika {app} mengizinkan. Anda dapat mengubahnya kapan saja di Pengaturan.",
+        "follow": "Ikuti",
+        "notNow": "Nanti saja",
+        "never": "Jangan tanyakan untuk aplikasi ini"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Izinkan OnKey mengontrol {app}?",
     "titleCant": "OnKey tidak dapat mengontrol {app}",
     "bodyAllow": "OnKey mendengarkan {app}, bukan mengontrolnya. Untuk memulai lagu, melompat ke bagian nyanyian dan menjeda dari OnKey, OnKey memerlukan izin Anda.{os, select, mac { macOS juga akan bertanya sekali.} other {}}",
-    "bodyCant": "OnKey mengikuti {app} hanya dengan mendengarkan. Putar, jeda dan lompati lagu di sana.",
+    "bodyCant": "OnKey mengikuti {app} hanya dengan mendengarkan. Putar, jeda dan lompati lagu di sana, atau coba tombol putar dan jeda di keyboard Anda.",
     "browserPc": "OnKey lalu dapat mengikuti lagu di browser Anda, serta memutar, menjeda dan menggesernya di sana.",
     "browserMac": "Ini izin yang lebih besar: OnKey lalu dapat membaca dan mengontrol tab YouTube di browser Anda, dan mendengarkan semua suara dari browser Anda (termasuk panggilan): suara yang tidak dikenalinya dapat dikirim ke Shazam sebagai sidik jari singkat, bukan audionya. Browser Anda juga perlu “Izinkan JavaScript dari Apple Events” diaktifkan.",
     "notNow": "Nanti saja",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Satu suara jernih, refrain yang naik",
         "hallelujah": "Lambat dan ekspresif: bagus untuk melatih nada",
         "iWillAlwaysLoveYou": "Tantangan: rentang nada sangat luas"
+      },
+      "christmas": {
+        "silentNight": "Mudah: lambat dan lembut",
+        "blueChristmas": "Mudah: lambat, rendah dan sederhana",
+        "letItSnow": "Pendek dan santai",
+        "hollyJollyChristmas": "Lagu nyanyi bersama yang ceria dan riang",
+        "joyToTheWorld": "Ceria, dan kurang dari dua menit",
+        "harkTheHerald": "Sedikit lebih tinggi dan lebih riang",
+        "happyXmas": "Semua orang ikut bernyanyi",
+        "oHolyNight": "Tantangan: rentang nada sangat luas"
       },
       "es": {
         "laCamisaNegra": "Mudah: melodi sempit dan mudah diingat",

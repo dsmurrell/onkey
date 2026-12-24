@@ -15,6 +15,9 @@
     "github": "Chaque changement est sur <link>GitHub</link>, où OnKey est open source."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey peut suivre n’importe quelle appli musicale en l’écoutant, préfère les paroles de la chanson à celles d’un remix, et s’habille pour Noël."
+    },
     "0-3-7": {
       "note": "OnKey entend mieux le chant, donc les chansons apprises ont moins de lacunes, et une chanson mal apprise le dit maintenant."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Suivre n’importe quelle appli musicale",
+      "summary": "OnKey ne pouvait suivre que Spotify, Apple Music et YouTube. Il peut maintenant suivre toute appli qui joue de la musique, en écoutant le son qu’elle joue.",
+      "p1": "Quand une autre appli joue depuis quelques secondes, la page Chanter vous demande s’il faut la suivre. Vous pouvez aussi activer et désactiver des applis dans Réglages, sous « Autres applis musicales »",
+      "p2": "OnKey ne peut ni lancer, ni mettre en pause, ni passer de chansons dans ces applis : faites-le dans l’appli, ou avec les touches lecture et pause de votre clavier",
+      "p3": "Les chansons déjà apprises sont reconnues à leur son. Shazam trouve le nom d’une nouvelle chanson, sauf si vous l’avez désactivé"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Les paroles de la chanson, pas celles d’un remix",
+      "summary": "Quand plusieurs versions des paroles existaient pour une chanson, OnKey prenait parfois celles d’un remix ou d’une autre version, et les mots se décalaient par rapport au chant.",
+      "p1": "Les paroles d’une autre version de la chanson passent maintenant après celles de la chanson elle-même",
+      "p2": "« Réapprendre » choisit de nouveau les paroles, ce qui permet de corriger une chanson apprise avec les mauvaises"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Une prise couverte par les haut-parleurs le dit",
+      "summary": "Si, dans le micro, la chanson de vos haut-parleurs était plus forte que votre voix, Terminer affichait une page vide.",
+      "p1": "La carte de fin s’affiche maintenant sans score et avec la raison, pour que vous sachiez qu’il faut baisser la musique ou mettre un casque"
+    },
+    "a-little-christmas": {
+      "title": "Un petit air de Noël",
+      "summary": "Pendant tout le mois de décembre, OnKey a un peu de neige, et son logo porte un bonnet.",
+      "p1": "Avec OnKey en anglais, jusqu’au 26 décembre, les chansons à essayer sont huit chansons et chants de Noël faciles à chanter, de Silent Night à O Holy Night",
+      "p2": "Le décor disparaît tout seul en janvier. Pour l’enlever plus tôt, désactivez « Décor de saison » dans Réglages"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Petites corrections",
+      "summary": "Des choses qui n’étaient pas tout à fait justes, maintenant au point.",
+      "p1": "Quand Spotify passait à la chanson suivante d’une playlist, elle pouvait être apprise sans nom ni paroles",
+      "p2": "Une chanson apprise que vous relanciez pouvait être prise pour une autre et réapprise sous le mauvais nom"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Moins de lacunes dans les refrains et les passages doux",
       "summary": "Quand le chant était noyé dans le mix ou très faible, OnKey n’apprenait souvent rien : il y avait des paroles, mais pas de notes à chanter.",

@@ -15,6 +15,9 @@
     "github": "Ogni modifica è su <link>GitHub</link>, dove OnKey è open source."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey può seguire qualsiasi app musicale ascoltandola, preferisce il testo del brano a quello di un remix, ed è vestito a festa per Natale."
+    },
     "0-3-7": {
       "note": "OnKey sente meglio la voce, quindi i brani vengono imparati con meno lacune, e un brano imparato male ora lo dice."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Segui qualsiasi app musicale",
+      "summary": "OnKey poteva seguire solo Spotify, Apple Music e YouTube. Ora può seguire qualsiasi app che riproduce musica, ascoltandone il suono.",
+      "p1": "Quando un’altra app riproduce musica da qualche secondo, la pagina Canta ti chiede se seguirla. Puoi anche attivare e disattivare le app in Impostazioni, sotto “Altre app musicali”",
+      "p2": "In queste app OnKey non può avviare, mettere in pausa o saltare i brani: fallo nell’app, o con i tasti play e pausa della tastiera",
+      "p3": "I brani che hai già imparato vengono riconosciuti dal suono. Il nome di un brano nuovo lo trova Shazam, a meno che tu non l’abbia disattivato"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Il testo del brano, non quello di un remix",
+      "summary": "Quando un brano aveva più testi disponibili, a volte OnKey prendeva quello di un remix o di un’altra versione, e le parole non andavano a tempo con il canto.",
+      "p1": "I testi di un’altra versione del brano ora vengono dopo quelli del brano stesso",
+      "p2": "“Impara di nuovo” sceglie il testo da capo, così puoi sistemare un brano imparato con le parole sbagliate"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Un’esibizione coperta dalle casse ora lo dice",
+      "summary": "Se nel microfono il brano dalle casse era più forte della tua voce, premendo Termina compariva una pagina vuota.",
+      "p1": "Ora compare la scheda finale senza punteggio e con il motivo, così sai che devi abbassare la musica o usare le cuffie"
+    },
+    "a-little-christmas": {
+      "title": "Un po’ di Natale",
+      "summary": "Per tutto dicembre OnKey ha un po’ di neve, e il suo logo porta un cappello.",
+      "p1": "Con OnKey in inglese, fino al 26 dicembre i brani da provare sono otto canzoni e canti di Natale facili da cantare, da Silent Night a O Holy Night",
+      "p2": "A gennaio sparisce da solo. Per toglierlo prima, disattiva “Aspetto stagionale” in Impostazioni"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Piccole correzioni",
+      "summary": "Cose che erano un po’ storte, ora a posto.",
+      "p1": "Quando Spotify passava al brano successivo di una playlist, il brano poteva essere imparato senza nome e senza testo",
+      "p2": "Un brano imparato che facevi ripartire poteva essere scambiato per un altro e imparato di nuovo con il nome sbagliato"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Meno lacune nei ritornelli e nelle parti leggere",
       "summary": "Dove la voce era coperta dalla musica o molto leggera, spesso OnKey non imparava niente: c’era il testo, ma nessuna nota da cantare.",

@@ -15,6 +15,9 @@
     "github": "Jede Änderung steht auf <link>GitHub</link>, wo OnKey Open Source ist."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey kann jeder Musik-App folgen, indem es ihr zuhört, nimmt eher den Text des Songs als den eines Remixes und ist weihnachtlich geschmückt."
+    },
     "0-3-7": {
       "note": "OnKey hört mehr vom Gesang, also haben gelernte Songs weniger Lücken, und ein schlecht gelernter Song sagt das jetzt."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Jeder Musik-App folgen",
+      "summary": "OnKey konnte nur Spotify, Apple Music und YouTube folgen. Jetzt kann es jeder App folgen, die Musik abspielt, indem es ihren Ton hört.",
+      "p1": "Wenn eine andere App ein paar Sekunden lang spielt, fragt die Seite Singen, ob OnKey ihr folgen soll. Du kannst Apps auch in den Einstellungen unter „Andere Musik-Apps“ ein- und ausschalten",
+      "p2": "OnKey kann in diesen Apps keine Songs starten, pausieren oder überspringen: Mach das in der App oder mit den Tasten für Wiedergabe und Pause auf deiner Tastatur",
+      "p3": "Songs, die du schon gelernt hast, erkennt OnKey am Klang. Den Namen eines neuen Songs findet Shazam, außer du hast Shazam ausgeschaltet"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Der Text des Songs, nicht der eines Remixes",
+      "summary": "Gab es zu einem Song mehrere Texte, nahm OnKey manchmal den eines Remixes oder einer anderen Version, und die Wörter liefen nicht mehr im Takt mit dem Gesang.",
+      "p1": "Texte für eine andere Version des Songs stehen jetzt hinter denen des Songs selbst",
+      "p2": "„Neu lernen“ wählt den Text noch einmal neu aus, so lässt sich ein Song, der mit dem falschen Text gelernt wurde, in Ordnung bringen"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Ein Take, den die Lautsprecher übertönt haben, sagt das jetzt",
+      "summary": "War der Song aus deinen Lautsprechern im Mikrofon lauter als deine Stimme, zeigte „Jetzt beenden“ eine leere Seite.",
+      "p1": "Jetzt erscheint die Endkarte ohne Punktzahl und mit dem Grund, damit du weißt, dass du die Musik leiser drehen oder Kopfhörer benutzen solltest"
+    },
+    "a-little-christmas": {
+      "title": "Ein bisschen Weihnachten",
+      "summary": "Den ganzen Dezember über schneit es ein wenig in OnKey, und das Logo trägt eine Mütze.",
+      "p1": "Mit OnKey auf Englisch sind bis zum 26. Dezember die Songs zum Ausprobieren acht Weihnachtssongs und Weihnachtslieder, die leicht zu singen sind, von Silent Night bis O Holy Night",
+      "p2": "Im Januar verschwindet alles von selbst. Wenn du es früher loswerden willst, schalte „Saisonale Deko“ in den Einstellungen aus"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Kleine Fixes",
+      "summary": "Dinge, die ein bisschen daneben waren, jetzt richtig.",
+      "p1": "Wenn Spotify zum nächsten Song einer Playlist wechselte, konnte der Song ohne Namen und ohne Text gelernt werden",
+      "p2": "Ein gelernter Song, den du neu gestartet hast, konnte für einen anderen gehalten und unter dem falschen Namen noch einmal gelernt werden"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Weniger Lücken in Refrains und leisen Stellen",
       "summary": "Wo der Gesang im Mix unterging oder sehr leise war, lernte OnKey oft nichts: Es gab Text, aber keine Töne zum Mitsingen.",

@@ -17,6 +17,10 @@ export type EndCard = { version: number; track: Track;
                         /** a take finished while paused: no next song is known, and the music app's next one (in
                          *  `app`) is offered unseen; null: no such offer */
                         skip: null | { app: string };
+                        /** a take you finished that the song from your speakers drowned out: the singing check
+                         *  counted next to none of it, so the card has no score and says why (endcard.rs
+                         *  `finished_shows`) */
+                        drowned: boolean;
                         suggestions: Suggestion[] | null };
 
 /** "Not sung for 2 weeks": days under two weeks, then whole weeks, then (from two months) whole months. */
@@ -45,6 +49,7 @@ export function readCard(card: unknown): EndCard | null {
   if (!c || typeof c.version !== "number" || !c.track?.id) return null;
   return { version: c.version, track: c.track, next: c.next?.track?.id ? { track: c.next.track, learned: !!c.next.learned, paused: !!c.next.paused } : null,
            skip: !c.next?.track?.id && typeof c.skip?.app === "string" ? { app: c.skip.app } : null,
+           drowned: c.drowned === true,
            suggestions: Array.isArray(c.suggestions) ? c.suggestions.filter(s => s?.track?.id).slice(0, 3) : null };
 }
 

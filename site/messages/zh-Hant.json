@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "OnKey 提供或下載音樂嗎？",
-      "a": "不。歌由你自己的音樂 App 播放（Spotify、Apple Music，或瀏覽器裡的 YouTube）。OnKey 只是聽，用來學習原唱的音符，絕不儲存音樂。"
+      "a": "不。歌由你自己的音樂 App 播放（Spotify、Apple Music、瀏覽器裡的 YouTube，或你在設定中選擇的其他 App）。OnKey 只是聽，用來學習原唱的音符，絕不儲存音樂。"
     },
     "kept": {
       "q": "它在我的 Mac 上保存什麼？",

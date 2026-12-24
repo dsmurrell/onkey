@@ -1,6 +1,6 @@
 //! Windows: WASAPI for audio (audio.rs; render.rs for what OnKey plays itself: demo.rs, voice.rs), Media Foundation
 //! for takes' audio files (mf.rs) and the share video (share.rs), one system media session reader for Spotify, Apple
-//! Music (media.rs) and YouTube in a browser (browsers.rs), the process list (procs.rs), the shell and the clipboard
+//! Music (media.rs), YouTube in a browser (browsers.rs) and the apps you chose (player.rs), the process list (procs.rs), the shell and the clipboard
 //! (shell.rs), facts about the PC (sys.rs), the window (app.rs), sleep, sign-out and output changes (events.rs), what
 //! a tester's report needs logged (diag.rs), DirectML (gpu.rs), landmark signatures (signature.rs) and the Swift library's C interface in Rust (native.rs).
 pub mod app;
@@ -13,6 +13,7 @@ pub mod gpu;
 pub mod media;
 pub mod mf;
 pub mod native;
+pub mod player;
 pub mod procs;
 pub mod render;
 pub mod share;

@@ -12,13 +12,15 @@ import { reportProblem } from "@/components/ReportProblem";
 import { openFeedback } from "@/components/Feedback";
 import { checkForUpdate, restartToUpdate, setAutoUpdate, useUpdate } from "@/lib/update";
 import { updateLine } from "@/lib/updateLine";
-import { allowControl, getMics, getOutputTiming, getSettings, openLink, setMic, setLanguage, setScoringLevel, setSetting, setupControl, setupStatus, setYouTube, type Mics, type OutputTiming, type Settings } from "@/lib/session";
+import { allowControl, getMics, getOtherApps, getOutputTiming, getSettings, openLink, setOtherApp, setMic, setLanguage, setScoringLevel, setSetting, setupControl, setupStatus, setYouTube, type Mics, type OutputTiming, type Settings } from "@/lib/session";
 import { LEVELS, levelAbout, levelName, levelOf, type Level } from "@/lib/music";
+import { otherAppRows, type OtherApp } from "@/lib/otherApps";
 import { usePc, useWindows } from "@/lib/platform";
 import { engineErrorText } from "@/lib/engineText";
 import { useT } from "@/lib/i18n";
 import Dropdown from "@/components/Dropdown";
 import LanguagePicker from "@/components/LanguagePicker";
+import { setSeasonalWanted, useSeason, useSeasonalWanted } from "@/components/Seasonal";
 
 /** Audio: the output you hear the music on, which microphone OnKey listens to (automatic: the Mac's input, as chosen
  *  in System Settings → Sound, or one picked here; Setup's mic check and your takes use the same one), and setup again
@@ -220,6 +222,45 @@ function Row({ id, title, sub, more, on, onChange, badge, warn, disabled, extra 
   );
 }
 
+/** "Other music apps": any other app that plays music, followed once you turn it on here. On the Mac by its sound
+ *  alone; on Windows and Linux (`win`) an app that tells the system what it plays, which also names the song and
+ *  takes pause, restart and skip. Listed: the apps chosen, and the others playing now (looked for every few seconds
+ *  while the page shows); an app shown stays for this visit (lib/otherApps.ts). */
+function OtherApps({ onUnsaved }: { onUnsaved: (why: string | null) => void }) {
+  const t = useT();
+  const win = useWindows();
+  const pc = usePc();
+  const [apps, setApps] = useState<OtherApp[]>([]);
+  useEffect(() => {
+    let alive = true;
+    const load = () => getOtherApps().then(now => { if (alive) setApps(shown => otherAppRows(shown, now)); }).catch(() => {});
+    load();
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") load(); }, 3000);
+    return () => { alive = false; clearInterval(timer); };
+  }, []);
+  const change = async (app: OtherApp, on: boolean) => {
+    onUnsaved(null);
+    try { await setOtherApp(app, on); }
+    catch (e) { onUnsaved(engineErrorText(t, e, t("settings.saveFailed"))); }
+    const now = await getOtherApps();
+    setApps(shown => otherAppRows(shown, now));
+  };
+  return (
+    <>
+      <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.otherApps.title")}</h2>
+      <p className="mb-1 px-1 text-xs text-ink-400">{win ? t("settings.otherApps.introPc", { os: pc.os }) : t("settings.otherApps.intro")}</p>
+      <div className="mb-3 px-1"><More>{win ? t("settings.otherApps.morePc", { os: pc.os }) : t("settings.otherApps.more")}</More></div>
+      <section className="glass overflow-hidden rounded-3xl">
+        {apps.length === 0 && <p className="px-5 py-4 text-xs text-ink-400">{t("settings.otherApps.empty")}</p>}
+        {apps.map(a => (
+          <Row key={a.bundle} id={`set-other-${a.bundle}`} title={a.name} on={a.on} onChange={on => change(a, on)}
+               sub={a.sounding ? t("settings.otherApps.playing") : t("settings.otherApps.silent")} />
+        ))}
+      </section>
+    </>
+  );
+}
+
 /** "At the end of a song you sang": pause the next song and show what's next (the end card, the default), or keep
  *  playing as the music app does (src-tauri/src/endcard.rs). */
 function EndOfSong({ pause, onChange }: { pause: boolean; onChange: (pause: boolean) => void }) {
@@ -266,6 +307,9 @@ export default function SettingsPage() {
   const [s, setS] = useState<Settings | null>(null);
   const win = useWindows();
   const pc = usePc();
+  // the seasonal look's switch (lib/season.ts): there only while it's the season; kept in the window's storage
+  const season = useSeason();
+  const seasonalOn = useSeasonalWanted();
   // a setting that couldn't be saved (a full disk, say): said, rather than seeming to stick and reverting at restart
   const [unsaved, setUnsaved] = useState<string | null>(null);
   useEffect(() => { getSettings().then(setS).catch(() => setS(null)); }, []);
@@ -342,6 +386,7 @@ export default function SettingsPage() {
                   : t("settings.control.allOff")}
               </p>
             )}
+            {s.listening && <OtherApps onUnsaved={setUnsaved} />}
             {/* Windows has no Shazam: nothing to switch, only what happens */}
             {win ? (
               <section className="glass mt-8 overflow-hidden rounded-3xl px-5 py-4">
@@ -396,6 +441,12 @@ export default function SettingsPage() {
                    more={t("settings.performance.keepModels.more", { os: win ? "pc" : "mac" })} />}
             </section>
           </>
+        )}
+        {season && (
+          <section className="glass mt-8 overflow-hidden rounded-3xl">
+            <Row id="set-seasonal" title={t("settings.seasonal.title")} on={seasonalOn} onChange={setSeasonalWanted}
+                 sub={t("settings.seasonal.sub")} />
+          </section>
         )}
         {s && <LanguagePicker choice={s.language ?? "auto"} onChange={async code => {
           setUnsaved(null);

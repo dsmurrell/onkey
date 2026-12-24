@@ -15,6 +15,9 @@
     "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey can follow any music app by listening to it, chooses a song’s own lyrics over a remix’s, and is dressed for Christmas."
+    },
     "0-3-7": {
       "note": "OnKey hears more of the singer, so songs learn with fewer gaps, and a song that learned badly now says so."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Follow any music app",
+      "summary": "OnKey could only follow Spotify, Apple Music and YouTube. Now it can follow any app that plays music, by listening to its sound.",
+      "p1": "When another app has been playing for a few seconds, the Sing page asks whether to follow it. You can also turn apps on and off in Settings, under “Other music apps”",
+      "p2": "OnKey can’t start, pause or skip songs in these apps: do that in the app, or with the play and pause keys on your keyboard",
+      "p3": "Songs you have already learned are recognised by their sound. A new song is named by Shazam, unless you have turned Shazam off"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "A song’s own lyrics, not a remix’s",
+      "summary": "When a song had several sets of lyrics, OnKey sometimes took the ones for a remix or another version, so the words ran out of step with the singing.",
+      "p1": "Lyrics for another version of the song now rank below the song’s own",
+      "p2": "“Learn again” chooses the lyrics afresh, so a song that learned with the wrong words can be put right"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "A take the speakers drowned out says so",
+      "summary": "If the song from your speakers was louder in the microphone than your voice, pressing Finish showed an empty page.",
+      "p1": "It now shows the end card with no score and the reason, so you know to turn the music down or use headphones"
+    },
+    "a-little-christmas": {
+      "title": "A little Christmas",
+      "summary": "Through December OnKey has a little snow, and its logo wears a hat.",
+      "p1": "Until 26 December, the songs to try are eight Christmas songs and carols that are easy to sing, from Silent Night to O Holy Night",
+      "p2": "It goes away by itself in January. To turn it off sooner, switch off “Seasonal look” in Settings"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "When Spotify moved to the next song in a playlist, the song could be learned with no name and no lyrics",
+      "p2": "A learned song you restarted could be taken for another song and learned again under the wrong name"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Fewer gaps in choruses and quiet parts",
       "summary": "Where the singer was buried in the mix or very quiet, OnKey often learned nothing, so there were lyrics but no notes to sing to.",

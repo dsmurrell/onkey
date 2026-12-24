@@ -561,3 +561,33 @@ public func onkey_app_sounding(_ bundle: UnsafePointer<CChar>) -> Int32 {
     }
     return 0
 }
+
+/// The apps sending audio out right now, other than OnKey: JSON [{"bundle": …, "name": …}], copied into `buf` (no
+/// tap, so no permission needed). For "Other music apps" in Settings: `bundle` is what `onkey_capture_start` and
+/// `onkey_app_sounding` take to mean that app's sound. An app is one with a Dock icon: the process that plays the
+/// sound, else the app macOS holds responsible for it (a helper process plays the sound of many apps); sound with
+/// no such app behind it (system sounds, background agents) is left out. The app's own bundle id when the playing
+/// process's starts with it (the helper is then matched by prefix, as Spotify's is); else the process's own.
+@_cdecl("onkey_sounding_apps")
+public func onkey_sounding_apps(_ buf: UnsafeMutablePointer<CChar>, _ len: Int32) {
+    var seen = Set<String>()
+    var out: [[String: String]] = []
+    for p in readArray(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyProcessObjectList) {
+        var running: UInt32 = 0
+        guard readProp(p, kAudioProcessPropertyIsRunningOutput, &running) == noErr, running != 0 else { continue }
+        var pid: pid_t = 0
+        guard readProp(p, kAudioProcessPropertyPID, &pid) == noErr, pid > 0, pid != getpid() else { continue }
+        guard let own = readString(p, kAudioProcessPropertyBundleID), !own.isEmpty else { continue }
+        let host = responsibleFor.map { $0(pid) } ?? pid
+        if host == getpid() { continue }                        // (OnKey's own window's sound, played by WebKit)
+        let app = [pid, host].lazy.filter { $0 > 0 }.compactMap { NSRunningApplication(processIdentifier: $0) }
+            .first { $0.activationPolicy == .regular }
+        guard let app, let id = app.bundleIdentifier, let name = app.localizedName else { continue }
+        let bundle = own.hasPrefix(id) ? id : own
+        if seen.insert(bundle).inserted { out.append(["bundle": bundle, "name": name]) }
+    }
+    let s = (try? JSONSerialization.data(withJSONObject: out)).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"
+    let bytes = Array(s.utf8.prefix(Int(len) - 1))
+    for (i, c) in bytes.enumerated() { buf[i] = CChar(bitPattern: c) }
+    buf[bytes.count] = 0
+}

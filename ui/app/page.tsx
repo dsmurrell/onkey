@@ -9,6 +9,7 @@ import VoiceBreak from "@/components/VoiceBreak";
 import DemoSong from "@/components/DemoSong";
 import RecentSongs from "@/components/RecentSongs";
 import EndCard from "@/components/EndCard";
+import Snow from "@/components/Snow";
 import { offerDemo } from "@/lib/demo";
 import Heart from "@/components/Heart";
 import PartlyLearned from "@/components/PartlyLearned";
@@ -21,7 +22,7 @@ import { Logo, Nav, WhatsNew } from "@/components/Nav";
 import { FinishSong, PausedFinish, SingSwitches, Icon, ICONS, Lyrics, ScoreAndHint, SkipToSinging, SongClock, StatusChips, TakeToast, Transport, useTick } from "@/components/LiveBits";
 import { errorText } from "@/lib/dataSafety";
 import { appText, lineText, modelsError, youtubeSetting } from "@/lib/engineText";
-import { control, getLibrary, getSettings, getTakes, setSetting, inApp, learnAgain, learnAnyway, playTrack, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
+import { control, getLibrary, getSettings, getTakes, setSetting, inApp, learnAgain, learnAnyway, neverOfferApp, playTrack, isFavorite, learnPct, live, openApp, openInApp, clearStarting, useStarting, openPrivacySettings, playerNow, renameTrack, setFavorite, setListeningPaused, setMini, setupOpenSettings, setupStatus, setOtherApp, setYouTube, usePlaying, useSession, type LearnJob, type Line, type SongState, type Status } from "@/lib/session";
 import type { StartingView } from "@/lib/starting";
 import { typing } from "@/lib/keys";
 import { cardScore } from "@/lib/endCard";
@@ -47,6 +48,9 @@ export default function Sing() {
   // the page as it is with no song (Waiting), not the song that was open
   const over = ended && !card;
   const song = finding || start || paused || over ? null : playing;
+  // the seasonal look's snow (components/Snow.tsx): only while OnKey has nothing to do: no song shown, starting,
+  // being named or playing in the music app, and none being learned
+  const calm = connected && !song && !finding && !start && !paused && !card && !learning.length && status.player?.state !== "playing";
   // the app the song plays in (listening mode: the one heard; a Shazam match's id doesn't say)
   // the app it opens in when it was kept by its ISRC (as "Open in your music app" does), else its id's
   const [opensIn, setOpensIn] = useState<{ id: string; app: string } | null>(null);
@@ -182,6 +186,7 @@ export default function Sing() {
             <MicMeter className="frost rounded-full px-3 py-1.5" />
           </div>
         )}
+        {calm && <Snow />}
         {!song && <Waiting start={start} connected={connected} line={line} player={status.player} youtube={!!status.youtube} listening={!!status.listening} paused={!!status.listening_paused} over={over && !finding} />}
         {!setup && <Notices status={status} song={song} />}
         {!setup && song?.mode === "sing" && !ended && drowned && <SpeakerHint key={song.version} id={song.track.id} />}
@@ -486,6 +491,11 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
   const [quietClosed, setQuietClosed] = useState(false);
   useEffect(() => { if (!status.music_quiet) setQuietClosed(false); }, [status.music_quiet]);
   const sounding = status.browser_sounding;
+  // the offer to follow another app: gone once followed or answered (for that app, as the YouTube hint is for a
+  // browser; "Don't ask for this app" is kept across restarts: settings.rs other_apps_never)
+  const other = status.app_sounding;
+  const [otherClosed, setOtherClosed] = useState<string[]>([]);
+  const closeOther = (bundle: string) => setOtherClosed(c => [...c, bundle]);
   useEffect(() => { if (status.youtube) setYtOn(false); }, [status.youtube]);
   const learning = !song || song.mode === "learn";
   const win = useWindows();
@@ -559,6 +569,16 @@ function Notices({ status, song }: { status: Status; song: SongState | null }) {
         {t.rich("sing.notices.youtubeOff.cantFollow", { b, browser: sounding.browser })}
       </Notice>
     )),
+    !song && other && !otherClosed.includes(other.bundle) && (
+      <Notice key="other-app" title={t("sing.notices.otherApp.title", { app: other.name })} onClose={() => closeOther(other.bundle)}
+              action={{ label: t("sing.notices.otherApp.follow"), run: () => { closeOther(other.bundle); void setOtherApp(other, true).catch(() => {}); } }}
+              under={<>
+                <QuietLink onClick={() => closeOther(other.bundle)}>{t("sing.notices.otherApp.notNow")}</QuietLink>
+                <QuietLink onClick={() => { closeOther(other.bundle); void neverOfferApp(other.bundle).catch(() => {}); }}>{t("sing.notices.otherApp.never")}</QuietLink>
+              </>}>
+        {t(win ? "sing.notices.otherApp.bodyPc" : "sing.notices.otherApp.body", { app: other.name })}
+      </Notice>
+    ),
   ].filter(Boolean);
   if (!list.length) return null;
   return <div className="absolute inset-x-0 bottom-6 z-10 flex flex-col items-center gap-3 px-6">{list}</div>;
@@ -620,7 +640,14 @@ function SpeakerHint({ id }: { id: string }) {
   );
 }
 
-function Notice({ title, action, onClose, children }: { title: string; action?: { label: string; run: () => void }; onClose?: () => void; children: React.ReactNode }) {
+/** A quiet choice under a notice's words ("Not now", "Don't ask for this app"). */
+function QuietLink({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return <button onClick={onClick} className="mr-4 mt-1.5 text-xs text-ink-400 underline-offset-2 transition hover:text-ink-200 hover:underline">{children}</button>;
+}
+
+function Notice({ title, action, onClose, under, children }: { title: string; action?: { label: string; run: () => void }; onClose?: () => void;
+                                                              /** under the words: quiet choices (`QuietLink`) */
+                                                              under?: React.ReactNode; children: React.ReactNode }) {
   const t = useT();
   return (
     <div role="status" className="glass w-full max-w-lg animate-rise rounded-2xl px-5 py-4 shadow-2xl shadow-black/40">
@@ -636,6 +663,7 @@ function Notice({ title, action, onClose, children }: { title: string; action?: 
         </div>
       </div>
       <p className="mt-1 text-sm text-ink-300 [&_b]:font-medium [&_b]:text-ink-100">{children}</p>
+      {under}
     </div>
   );
 }

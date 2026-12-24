@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "OnKey fournit-il ou télécharge-t-il de la musique ?",
-      "a": "Non. C’est votre propre appli musique qui joue la chanson (Spotify, Apple Music ou YouTube dans un navigateur). OnKey écoute pour apprendre les notes de la voix et n’enregistre jamais la musique."
+      "a": "Non. C’est votre propre appli musique qui joue la chanson (Spotify, Apple Music, YouTube dans un navigateur ou une autre appli que vous choisissez dans les Réglages). OnKey écoute pour apprendre les notes de la voix et n’enregistre jamais la musique."
     },
     "kept": {
       "q": "Que garde-t-il sur mon Mac ?",

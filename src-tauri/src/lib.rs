@@ -750,6 +750,31 @@ fn output_timing_dismiss(uid: String) {
     timing::dismiss(&uid);
 }
 
+/// "Other music apps" in Settings: the apps you chose to have followed by their sound, then the other apps playing
+/// sound now (not the ones with a switch of their own: Spotify, Apple Music, the browsers). `on`: chosen.
+#[tauri::command(async)]
+fn other_apps() -> Value {
+    listen::others().into_iter().map(|(bundle, name, on, sounding)| serde_json::json!({"bundle": bundle, "name": name, "on": on, "sounding": sounding})).collect()
+}
+
+/// Follow an app by its sound from now on (Settings, or the Sing page's offer), or no longer.
+#[tauri::command]
+fn set_other_app(bundle: String, name: String, on: bool) -> Result<(), String> {
+    if bundle.is_empty() || listen::known(&bundle) {
+        return Ok(());
+    }
+    engine::log(&format!("other music apps: {name} ({bundle}) {}", if on { "chosen: followed by its sound" } else { "no longer followed" }));
+    let saved = settings::set_other_app(&bundle, &name, on);
+    engine::wake();
+    saved
+}
+
+/// The Sing page's offer to follow an app, answered "Don't ask for this app".
+#[tauri::command]
+fn other_app_never(bundle: String) -> Result<(), String> {
+    settings::never_offer(&bundle)
+}
+
 #[tauri::command]
 fn settings_now() -> Value {
     serde_json::json!({"listening": settings::listening(), "control_spotify": settings::control("control_spotify"),
@@ -1277,7 +1302,7 @@ pub fn run() {
     // the window: Report a problem is in Settings)
     platform::app::menu(builder)
         .invoke_handler(tauri::generate_handler![catch_up, player_control, sing_again_previous, end_card_closed, ui_visible, play_track, set_blind, takes, library, voice_range, take, set_not_melody, take_audio, share_window, share_take, share_prompt, share_prompt_seen, feedback_ask, feedback_asked, feedback_send, open_privacy_settings, ui_log, ui_moving, skip_to, set_mini, forget_song, learn_again, lyrics_look_again, dev_hook, stop_learning, learn_anyway, delete_take, take_is_mine, set_echo_cancel, set_youtube, set_setting, set_listening_paused, set_scoring_level, set_language, ui_locale, ui_region, settings_now, allow_control, open_in_app, along_mode, join_along, finish_take, play_along, stop_play_along, player_now, voice_open, voice_play, voice_stop, voice_close, voice_gain, links::link_take, dev_tools, dev_ear, dev_copy, copy_challenge, sign_challenge, tuner_start, tuner_stop, tuner_read, rename_track, take_playing, demo_info,
-            setup_status, setup_request, setup_open_settings, setup_meter, setup_level, setup_done, setup_control, third_party_notices, perf_frames, report_prepare, report_save, report_open_folder, report_show, report_issue, open_link, starter_cover, set_favorite, is_favorite, open_app, mics, set_mic, output_timing, output_timing_check, output_timing_reset, output_timing_dismiss,
+            setup_status, setup_request, setup_open_settings, setup_meter, setup_level, setup_done, setup_control, third_party_notices, perf_frames, report_prepare, report_save, report_open_folder, report_show, report_issue, open_link, starter_cover, set_favorite, is_favorite, open_app, mics, set_mic, output_timing, output_timing_check, output_timing_reset, output_timing_dismiss, other_apps, set_other_app, other_app_never,
             update_status, update_check, update_set_auto, update_restart])
         .setup(move |app| {
             // the release script's update rehearsal: this copy updates itself from this Mac and exits, before

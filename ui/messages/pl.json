@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey tylko słucha: śledzi piosenki po dźwięku i nie dotyka żadnej aplikacji. W systemie {os} to tylko piosenki już nauczone: nowe rozpoznają {apps}, gdy są tu włączone.",
       "allOff": "Gdy wszystko jest wyłączone, OnKey śledzi piosenki wyłącznie po dźwięku."
     },
+    "otherApps": {
+      "title": "Inne aplikacje muzyczne",
+      "intro": "Każda inna aplikacja, która odtwarza muzykę. OnKey śledzi ją po dźwięku i nie może tam uruchamiać, zaczynać od początku ani pomijać piosenek.",
+      "more": "Gdy aplikacja jest tu włączona, OnKey słucha jej dźwięku, czymkolwiek jest: dźwięk, którego nie rozpoznaje, może trafić do Shazam jako krótki odcisk (nigdy samo audio), chyba że Shazam jest wyłączony poniżej. Gdy Shazam jest wyłączony, w tych aplikacjach śledzone są tylko piosenki już nauczone na tym Macu. macOS nie prosi o żadne nowe uprawnienia.",
+      "introPc": "Każda inna aplikacja, która odtwarza muzykę i zgłasza systemowi {os}, co gra. OnKey odczytuje z niej tytuł piosenki, słucha jej dźwięku i może wstrzymywać piosenki, zaczynać je od początku lub pomijać, jeśli aplikacja na to pozwala.",
+      "morePc": "Aplikacja pojawia się tu podczas odtwarzania, jeśli pokazuje, co gra, w sterowaniu multimediami systemu {os}. Gdy jest tu włączona, OnKey śledzi to, co zgłasza ona jako grające, i słucha dźwięku tylko tej aplikacji. Nic nie jest nigdzie wysyłane, aby rozpoznać piosenkę. OnKey nie może uruchamiać w tych aplikacjach piosenek z Biblioteki: włącz piosenkę w samej aplikacji.",
+      "empty": "Włącz coś w aplikacji, którą OnKey ma śledzić, a pojawi się tutaj.",
+      "playing": "Teraz gra",
+      "silent": "Nie gra"
+    },
     "naming": {
       "title": "Rozpoznawanie piosenek",
       "pc": "Piosenki już wcześniej śpiewane są rozpoznawane na tym PC po dźwięku. Nowe piosenki nazywają Spotify, Apple Music lub przeglądarka (z włączonym YouTube) na podstawie tego, co zgłaszają jako grające. Nic nie jest nigdzie wysyłane, aby rozpoznać piosenkę.",
@@ -143,6 +153,10 @@
       "keep": "Odtwarzaj dalej",
       "pauseAbout": "Gdy Twoja aplikacja muzyczna przechodzi do następnej piosenki, OnKey wstrzymuje ją na początku i pokazuje Twój wynik oraz co zaśpiewać dalej. Piosenki, których nie śpiewasz, i pierwsze odtworzenia lecą dalej jak zawsze.",
       "keepAbout": "Następna piosenka gra od razu, jak w Twojej aplikacji muzycznej."
+    },
+    "seasonal": {
+      "title": "Sezonowy wygląd",
+      "sub": "Trochę śniegu i złota gwiazda na święta. W styczniu znikną same."
     },
     "voice": {
       "title": "Twój głos",
@@ -450,6 +464,14 @@
         "pc": "OnKey wychwytuje piosenki w przeglądarce dopiero po włączeniu YouTube. Potem śledzi piosenkę, którą {browser} zgłasza systemowi {os} jako grającą, i uczy się jej jak każdej innej.",
         "mac": "OnKey wychwytuje piosenki w przeglądarce dopiero po włączeniu YouTube. macOS raz zapyta wtedy, czy OnKey może sterować {browser}, aby odczytywać, w którym miejscu jest film.",
         "cantFollow": "OnKey nie może śledzić piosenek w {browser}. Odtwarzaj je w <b>Chrome, Safari, Brave lub Edge</b> i włącz YouTube (tutaj lub w Ustawieniach) albo włącz <b>tryb słuchania</b> w Ustawieniach, który działa w każdej przeglądarce."
+      },
+      "otherApp": {
+        "title": "{app} odtwarza muzykę. Śledzić?",
+        "body": "OnKey będzie słuchać dźwięku z {app}, aby śledzić odtwarzane tam piosenki, ale nie może sterować tą aplikacją. Możesz to zmienić w każdej chwili w Ustawieniach.",
+        "bodyPc": "OnKey będzie śledzić piosenki, które {app} zgłasza jako grające, słuchać dźwięku tej aplikacji oraz wstrzymywać piosenki, zaczynać je od początku lub pomijać, jeśli {app} na to pozwala. Możesz to zmienić w każdej chwili w Ustawieniach.",
+        "follow": "Śledź",
+        "notNow": "Nie teraz",
+        "never": "Nie pytaj o tę aplikację"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Pozwolić OnKey sterować {app}?",
     "titleCant": "OnKey nie może sterować {app}",
     "bodyAllow": "OnKey słucha {app}, ale nie steruje. Aby uruchamiać piosenki, przeskakiwać do śpiewu i wstrzymywać z OnKey, potrzebuje Twojej zgody.{os, select, mac { macOS też zapyta Cię raz.} other {}}",
-    "bodyCant": "OnKey śledzi {app} tylko ze słuchu. Odtwarzaj, wstrzymuj i pomijaj tam.",
+    "bodyCant": "OnKey śledzi {app} tylko ze słuchu. Odtwarzaj, wstrzymuj i pomijaj tam albo spróbuj klawiszy odtwarzania i pauzy na klawiaturze.",
     "browserPc": "OnKey będzie wtedy mógł śledzić piosenki w przeglądarce oraz odtwarzać, wstrzymywać i przewijać je tam.",
     "browserMac": "To szersze uprawnienie: OnKey będzie wtedy mógł odczytywać kartę YouTube w przeglądarce i nią sterować, a także słuchać dźwięku przeglądarki, czymkolwiek jest (także rozmów): dźwięk, którego nie rozpoznaje, może trafić do Shazam jako krótki odcisk, nigdy samo audio. W przeglądarce trzeba też włączyć „Zezwalaj na JavaScript ze zdarzeń Apple”.",
     "notNow": "Nie teraz",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Jeden czysty głos, refren, który unosi",
         "hallelujah": "Powolna i wyrazista: świetna na czystość",
         "iWillAlwaysLoveYou": "Wyzwanie: ogromna skala"
+      },
+      "christmas": {
+        "silentNight": "Łatwa: powolna i łagodna",
+        "blueChristmas": "Łatwa: powolna, niska i prosta",
+        "letItSnow": "Krótka i lekka",
+        "hollyJollyChristmas": "Radosna i skoczna, do wspólnego śpiewania",
+        "joyToTheWorld": "Radosna, trwa niecałe dwie minuty",
+        "harkTheHerald": "Trochę wyższa i żywsza",
+        "happyXmas": "Wszyscy śpiewają ją razem",
+        "oHolyNight": "Wyzwanie: ogromna skala"
       },
       "es": {
         "laCamisaNegra": "Łatwa: wąska, chwytliwa melodia",

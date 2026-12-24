@@ -257,17 +257,24 @@ pub fn state() -> Option<State> {
 
 /// "restart", "next", "previous", "playpause", "pause" or "play" to the browser followed.
 pub fn control(action: &str) {
-    let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) else { return };
+    if let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) {
+        control_session(&app, can_seek, action);
+    }
+}
+
+/// `control` to the session of the app with this app id, which takes a new position or doesn't (`can_seek`): a
+/// browser's, or that of an app you chose in Settings (player.rs).
+pub fn control_session(app: &str, can_seek: bool, action: &str) {
     match action {
         // (from the top and playing, as on macOS: a paused video stayed paused at 0:00)
         "restart" if can_seek => {
-            media::seek_app(&app, 0.0);
-            media::control_app(&app, "play");
+            media::seek_app(app, 0.0);
+            media::control_app(app, "play");
         }
         "restart" => {}
         // (the end card's pause of the next video: a page that takes no position is paused where it is)
-        "pause_at_start" if !can_seek => media::control_app(&app, "pause"),
-        a => media::control_app(&app, a),
+        "pause_at_start" if !can_seek => media::control_app(app, "pause"),
+        a => media::control_app(app, a),
     }
 }
 

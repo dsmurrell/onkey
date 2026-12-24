@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "OnKey có cung cấp hay tải nhạc không?",
-      "a": "Không. Ứng dụng nhạc của bạn phát bài hát (Spotify, Apple Music hoặc YouTube trong trình duyệt). OnKey nghe để học các nốt của ca sĩ và không bao giờ lưu bản nhạc."
+      "a": "Không. Ứng dụng nhạc của bạn phát bài hát (Spotify, Apple Music, YouTube trong trình duyệt hoặc ứng dụng khác bạn chọn trong Cài đặt). OnKey nghe để học các nốt của ca sĩ và không bao giờ lưu bản nhạc."
     },
     "kept": {
       "q": "OnKey giữ gì trên máy Mac của tôi?",

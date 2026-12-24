@@ -38,6 +38,9 @@ test("a card is read as the engine sent it", () => {
   assert.equal(full.skip, null);
   // finished while paused: the app's next song, unseen
   assert.deepEqual(readCard({ version: 5, track: track("a"), next: null, skip: { app: "Spotify" }, suggestions: [] }).skip, { app: "Spotify" });
+  // a take the speakers drowned out: the card says so (only when the engine said it)
+  assert.equal(full.drowned, false);
+  assert.equal(readCard({ version: 5, track: track("a"), next: null, drowned: true, suggestions: [] }).drowned, true);
   assert.deepEqual(full.suggestions.map(s => s.track.id), ["c", "d", "e"], "three at most");
 });
 

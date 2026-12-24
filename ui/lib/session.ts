@@ -12,6 +12,7 @@ import { setLanguageSetting, t } from "./i18n";
 import { EngineError } from "./engineText";
 import { readCard, type EndCard } from "./endCard";
 import type { Quality } from "./learnQuality";
+import type { OtherApp } from "./otherApps";
 export { firstPlayGoing, learnNow, learnOf } from "./learnState";
 
 /** The longest the notes stay dimmed while the place is being confirmed (Live.lockDim). */
@@ -34,6 +35,8 @@ export type Take = { name: string; artist: string; track_id?: string; status: "l
  *  `youtube_blocked`: YouTube is playing in a browser that won't let OnKey read the page, and where to allow it.
  *  `browser_sounding`: YouTube is off and a browser plays sound: which, and whether turning YouTube on would let
  *  OnKey sing along to it (Firefox and Arc only when listening).
+ *  `app_sounding`: an app OnKey isn't following has been playing for a while, with nothing it follows playing:
+ *  the Sing page offers to follow it by its sound ("Other music apps" in Settings).
  *  `mic`, `audio`: the microphone's and system audio recording's permission. `automation_denied`: the app macOS
  *  won't let OnKey control. `models`: whether new songs can be learned (the learning models are there).
  *  `lyrics_down`: LRCLIB, where lyrics come from, isn't working right now (songs learned meanwhile have no words yet).
@@ -49,6 +52,7 @@ export type Status = { echo_cancel?: boolean; pause_ends_ms?: number | null; pla
                        /** "Pause listening": OnKey follows nothing until resumed (setListeningPaused) */
                        listening_paused?: boolean;
                        browser_sounding?: null | { browser: string; works: boolean };
+                       app_sounding?: null | { bundle: string; name: string };
                        mic?: Perm; audio?: Perm; automation_denied?: string | null; not_answering?: string | null; lyrics_down?: boolean; mic_device?: string | null;
                        /** `app`: null for an app OnKey has no name for ("your music app", said by the window) */
                        music_quiet?: null | { app: string | null; level_db: number; volume?: number | null };
@@ -295,7 +299,7 @@ class Live {
         this.lastStatus = said;
         this.lowPower = !!ev.low_power;
         this.draw30 = !!ev.draw_30;
-        this.status = { player: ev.player, output_ms: ev.output_ms, output: ev.output, echo_cancel: ev.echo_cancel, youtube_blocked: ev.youtube_blocked ?? null, browser_sounding: ev.browser_sounding ?? null, youtube: !!ev.youtube, listening: !!ev.listening, listening_paused: !!ev.listening_paused,
+        this.status = { player: ev.player, output_ms: ev.output_ms, output: ev.output, echo_cancel: ev.echo_cancel, youtube_blocked: ev.youtube_blocked ?? null, browser_sounding: ev.browser_sounding ?? null, app_sounding: ev.app_sounding ?? null, youtube: !!ev.youtube, listening: !!ev.listening, listening_paused: !!ev.listening_paused,
                                      mic: ev.mic, audio: ev.audio, automation_denied: ev.automation_denied ?? null, not_answering: ev.not_answering ?? null, lyrics_down: ev.lyrics_down ?? false, models: ev.models,
                                      mic_device: ev.mic_device, music_quiet: ev.music_quiet ?? null, pause_ends_ms: ev.pause_ends_ms ?? null };
         this.line = ev.listening ? ev.line ?? null : null;
@@ -664,6 +668,22 @@ async function controlled(cmd: string, args: Record<string, unknown>, retry: () 
 /** Let OnKey control an app from now on ("control_spotify", "control_music" or "youtube"). */
 export async function allowControl(key: string) {
   if (inApp()) await invoke("allow_control", { key });
+}
+
+/** "Other music apps" (lib/otherApps.ts): the apps chosen to be followed by their sound, then the other apps playing
+ *  sound now. None on Windows and Linux yet. */
+export async function getOtherApps(): Promise<OtherApp[]> {
+  return inApp() ? ((await invoke("other_apps")) as OtherApp[]) : [];
+}
+
+/** Follow an app by its sound from now on, or no longer. */
+export async function setOtherApp(app: { bundle: string; name: string }, on: boolean) {
+  if (inApp()) await invoke("set_other_app", { bundle: app.bundle, name: app.name, on });
+}
+
+/** The Sing page's offer to follow an app: "Don't ask for this app". */
+export async function neverOfferApp(bundle: string) {
+  if (inApp()) await invoke("other_app_never", { bundle });
 }
 
 /** Open a song in its app with an ordinary link (no control): you press play there, OnKey hears it. The app is

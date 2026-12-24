@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "Does OnKey provide or download music?",
-      "a": "No. Your own music app plays the song (Spotify, Apple Music, or YouTube in a browser). OnKey listens to learn the singer's notes and never saves the music."
+      "a": "No. Your own music app plays the song (Spotify, Apple Music, YouTube in a browser, or another app you choose in Settings). OnKey listens to learn the singer's notes and never saves the music."
     },
     "kept": {
       "q": "What does it keep on my Mac?",

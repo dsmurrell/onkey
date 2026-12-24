@@ -15,6 +15,9 @@
     "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey kan elke muziekapp volgen door ernaar te luisteren, kiest de eigen songtekst van een nummer boven die van een remix, en is in kerstsfeer."
+    },
     "0-3-7": {
       "note": "OnKey hoort meer van de zang, dus nummers worden met minder gaten geleerd, en een slecht geleerd nummer zegt dat nu."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Volg elke muziekapp",
+      "summary": "OnKey kon alleen Spotify, Apple Music en YouTube volgen. Nu kan het elke app volgen die muziek afspeelt, door naar het geluid te luisteren.",
+      "p1": "Als een andere app een paar seconden speelt, vraagt de pagina Zingen of OnKey die moet volgen. Je kunt apps ook aan- en uitzetten in Instellingen, onder ‘Andere muziekapps’",
+      "p2": "OnKey kan in deze apps geen nummers starten, pauzeren of overslaan: doe dat in de app, of met de afspeel- en pauzetoetsen op je toetsenbord",
+      "p3": "Nummers die al geleerd zijn, herkent OnKey aan hun geluid. De naam van een nieuw nummer komt van Shazam, tenzij je Shazam hebt uitgezet"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "De eigen songtekst, niet die van een remix",
+      "summary": "Als er van een nummer meerdere songteksten waren, nam OnKey soms die van een remix of een andere versie, waardoor de woorden niet gelijk liepen met de zang.",
+      "p1": "Songteksten van een andere versie van het nummer staan nu lager dan die van het nummer zelf",
+      "p2": "‘Leer opnieuw’ kiest de songtekst opnieuw, zodat je een nummer dat met de verkeerde woorden is geleerd kunt herstellen"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Een take die door de speakers werd overstemd, zegt dat nu",
+      "summary": "Als het nummer uit je speakers in de microfoon harder klonk dan je stem, kreeg je een lege pagina als je op ‘Rond nu af’ drukte.",
+      "p1": "Nu zie je de eindkaart zonder score en met de reden, zodat je weet dat je de muziek zachter moet zetten of een koptelefoon moet gebruiken"
+    },
+    "a-little-christmas": {
+      "title": "Een beetje Kerstmis",
+      "summary": "De hele maand december sneeuwt het een beetje in OnKey, en het logo draagt een muts.",
+      "p1": "Met OnKey in het Engels zijn tot en met 26 december de nummers om te proberen acht kerstnummers en kerstliedjes die makkelijk te zingen zijn, van Silent Night tot O Holy Night",
+      "p2": "In januari verdwijnt het vanzelf. Wil je het eerder uitzetten, zet dan ‘Seizoenslook’ uit in Instellingen"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Als Spotify naar het volgende nummer in een playlist ging, kon dat nummer zonder naam en zonder songtekst worden geleerd",
+      "p2": "Een geleerd nummer dat je opnieuw startte, kon voor een ander nummer worden aangezien en onder de verkeerde naam opnieuw worden geleerd"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Minder gaten in refreinen en zachte stukken",
       "summary": "Waar de zang wegviel in de mix of heel zacht was, leerde OnKey vaak niets: er was wel tekst, maar er waren geen noten om te zingen.",

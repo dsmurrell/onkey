@@ -4,13 +4,17 @@ import { useDialogFocus } from "@/lib/useDialogFocus";
 import { sizedArt, spotifySearch } from "@/components/Cover";
 import { getSettings, inApp, openLink, playTrack, setSetting } from "@/lib/session";
 import { useLocale, useT, type MessageKey } from "@/lib/i18n";
-import { startersFor, type StarterList, type StarterSong } from "@/lib/starterSongs";
+import { CHRISTMAS, startersFor, type StarterList, type StarterSong } from "@/lib/starterSongs";
+import { inSeason, seasonForce } from "@/lib/season";
+import { Star, useSeasonal } from "@/components/Seasonal";
 
 /** Songs that are good to start with, in the window's language (lib/starterSongs.ts: easy to hard, a reason each;
  *  English for a language without its own list). A cover is looked up on Apple's iTunes Search once and kept in the
  *  app's data folder (music.rs starter_cover). */
 function useStarters(): StarterList & { list: string } {
-  return startersFor(useLocale());
+  // Christmas songs while the seasonal look shows, up to Boxing Day (or with the season forced on, in development)
+  const christmas = useSeasonal() && (seasonForce() === "on" || inSeason(new Date(), CHRISTMAS));
+  return startersFor(useLocale(), christmas);
 }
 
 /** Apple Music's search for a song (a plain link to music.apple.com, no API; it goes to your own storefront). */
@@ -218,10 +222,11 @@ export default function StarterSongs({ onHide, onPlay, className = "", hideLabel
   const playable = (s: StarterSong) => !!s.spotify && inApp();
   const playlist = !!(starters.playlist || starters.playlistApple);
   const found = useStarterCovers(starters.songs);
+  const seasonal = useSeasonal();
   return (
     <section aria-label={t("starters.label")} className={`w-full text-left ${className}`}>
       <div className="mb-2 flex items-baseline justify-between gap-3 px-1 text-xs">
-        <span className="font-medium text-ink-300">{t.rich("starters.heading", { dim: c => <span className="font-normal text-ink-500">{c}</span> })}</span>
+        <span className="flex items-baseline gap-1.5 font-medium text-ink-300">{seasonal && <Star size={9} className="self-center" />}<span>{t.rich("starters.heading", { dim: c => <span className="font-normal text-ink-500">{c}</span> })}</span></span>
         <button onClick={onHide} className="text-ink-500 transition hover:text-ink-200">{hideLabel ?? t("starters.hide")}</button>
       </div>
       <Scroller>

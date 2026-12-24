@@ -223,6 +223,17 @@ pub fn app_sounding(bundle: &str) -> bool {
     unsafe { onkey_app_sounding(b.as_ptr()) == 1 }
 }
 
+/// The apps playing sound right now, other than OnKey: (the bundle id prefix `app_sounding` and `Capture::start`
+/// know each by, its name). Apps with a Dock icon only (native/capture.swift `onkey_sounding_apps`). On Windows and
+/// Linux: the apps that say they're playing (a media session, an MPRIS player) and whose sound is found, but for the
+/// ones OnKey knows by itself (platform/*/player.rs `playing`).
+pub fn sounding_apps() -> Vec<(String, String)> {
+    let mut buf = vec![0 as c_char; 16 * 1024];
+    unsafe { onkey_sounding_apps(buf.as_mut_ptr(), buf.len() as i32) };
+    let list: Vec<serde_json::Value> = serde_json::from_str(&c_str(&buf)).unwrap_or_default();
+    list.iter().filter_map(|a| Some((a["bundle"].as_str()?.to_string(), a["name"].as_str()?.to_string()))).collect()
+}
+
 /// Whether WebKit's shared sound process (Safari's, Mail's and OnKey's own window's) is told apart by the app it
 /// plays for, so that capturing "Safari" never hears OnKey (native/capture.swift `belongs`).
 pub fn webkit_separable() -> bool {

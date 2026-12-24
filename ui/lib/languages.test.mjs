@@ -70,6 +70,10 @@ test("songs to try: Full languages with a list get theirs (es-ES: es's), others 
   for (const c of ["pt", "it", "fr", "de"]) assert.equal(startersFor(c).list, c);
   for (const c of ["ja", "zh-Hans", "ru", "xx", PSEUDO]) assert.equal(startersFor(c).list, "en", c);
   assert.ok(startersFor("en").playlist, "English keeps its playlist");
+  // at Christmas: carols for a window in English only; every other language keeps the list it has
+  assert.equal(startersFor("en", true).list, "christmas");
+  for (const c of ["ja", "tr", "xx"]) assert.equal(startersFor(c, true).list, "en", c);
+  for (const c of ["es", "es-ES", "pt", "it", "fr", "de"]) assert.equal(startersFor(c, true).list, startersFor(c).list, c);
   for (const c of ["es", "pt", "it", "fr", "de"]) assert.ok(!startersFor(c).playlist && !startersFor(c).playlistApple, `${c}: no playlist yet`);
   const keys = flatten(en);
   for (const [list, { songs }] of Object.entries(STARTERS)) {

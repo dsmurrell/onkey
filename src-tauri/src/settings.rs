@@ -32,6 +32,10 @@
 //!                    English (ui/lib/i18n.ts)
 //!   output_timing    per output device (Core Audio uid): your tap-along check of its delay, and whether its
 //!                    suggestion to check was dismissed (timing.rs)
+//!   other_apps       "Other music apps": apps you chose to have followed by their sound alone, each as
+//!                    {"bundle": the bundle id its sound is known by, "name": its name}, in the order chosen
+//!                    (listen.rs `chosen`). macOS only so far: nothing lists apps to choose on Windows or Linux
+//!   other_apps_never apps the Sing page won't offer to follow again ("Don't ask for this app"): bundle ids
 //! Control of Spotify and Apple Music is on by default (setup asks macOS for it; its "Listen only" turns both off),
 //! YouTube's is off until you allow it; installs from before that keep what they had: off unless they allowed it.
 //! Listen only (follow songs by their sound alone, touching no app) has no setting of its own: it's Spotify,
@@ -207,6 +211,44 @@ pub fn try_set_value(key: &str, value: Value) -> Result<(), String> {
     Ok(())
 }
 
+/// "Other music apps": the apps you chose to have followed by their sound (bundle id, name), in the order chosen.
+pub fn other_apps() -> Vec<(String, String)> {
+    other_apps_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
+}
+
+fn other_apps_in(v: &Value) -> Vec<(String, String)> {
+    v["other_apps"].as_array().into_iter().flatten()
+        .filter_map(|a| Some((a["bundle"].as_str()?.to_string(), a["name"].as_str()?.to_string()))).collect()
+}
+
+/// Follow the app `bundle` (called `name`) by its sound from now on, or no longer.
+pub fn set_other_app(bundle: &str, name: &str, on: bool) -> Result<(), String> {
+    let apps = with_other_app(other_apps(), bundle, name, on);
+    try_set_value("other_apps", if apps.is_empty() { Value::Null } else { json!(apps.iter().map(|(b, n)| json!({"bundle": b, "name": n})).collect::<Vec<_>>()) })
+}
+
+fn with_other_app(mut apps: Vec<(String, String)>, bundle: &str, name: &str, on: bool) -> Vec<(String, String)> {
+    apps.retain(|(b, _)| b != bundle);
+    if on {
+        apps.push((bundle.to_string(), name.to_string()));
+    }
+    apps
+}
+
+/// Apps the Sing page won't offer to follow again (bundle ids).
+pub fn other_apps_never() -> Vec<String> {
+    get_value("other_apps_never").as_array().into_iter().flatten().filter_map(|b| b.as_str().map(String::from)).collect()
+}
+
+/// "Don't ask for this app".
+pub fn never_offer(bundle: &str) -> Result<(), String> {
+    let mut never = other_apps_never();
+    if !never.iter().any(|b| b == bundle) {
+        never.push(bundle.to_string());
+    }
+    try_set_value("other_apps_never", json!(never))
+}
+
 /// Listening mode: songs are followed by listening (see listen.rs), and by asking the apps OnKey may control.
 /// Off: the music apps are only asked. On unless you turned it off.
 pub fn listening() -> bool {
@@ -307,6 +349,20 @@ mod tests {
             assert_eq!(language_in(&read_back), back, "read back as saved");
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn other_music_apps_are_kept_in_the_order_chosen_and_gone_once_turned_off() {
+        assert!(other_apps_in(&json!({})).is_empty(), "none chosen");
+        assert!(other_apps_in(&json!({"other_apps": "x"})).is_empty() && other_apps_in(&json!({"other_apps": [7, {"bundle": "a"}]})).is_empty(), "not a list of apps: none");
+        let s = |b: &str, n: &str| (b.to_string(), n.to_string());
+        let apps = with_other_app(with_other_app(vec![], "app.example.player", "Player", true), "org.videolan.vlc", "VLC", true);
+        assert_eq!(apps, vec![s("app.example.player", "Player"), s("org.videolan.vlc", "VLC")]);
+        // chosen twice: once, with the name as it is now
+        assert_eq!(with_other_app(apps.clone(), "org.videolan.vlc", "VLC media player", true), vec![s("app.example.player", "Player"), s("org.videolan.vlc", "VLC media player")]);
+        assert_eq!(with_other_app(apps.clone(), "app.example.player", "Player", false), vec![s("org.videolan.vlc", "VLC")]);
+        // as kept in the file, and read back
+        assert_eq!(other_apps_in(&json!({"other_apps": [{"bundle": "app.example.player", "name": "Player"}]})), vec![s("app.example.player", "Player")]);
     }
 
     #[test]

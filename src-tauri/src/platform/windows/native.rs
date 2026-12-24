@@ -75,6 +75,13 @@ pub unsafe fn onkey_app_sounding(bundle: *const c_char) -> i32 {
     audio::app_sounding(&from_c(bundle)) as i32
 }
 
+/// The apps playing now that could be chosen, for "Other music apps" in Settings and the Sing page's offer: those
+/// with a media session playing whose sound OnKey can hear alone (player.rs `playing`).
+pub unsafe fn onkey_sounding_apps(buf: *mut c_char, len: i32) {
+    let list: Vec<_> = super::player::playing().into_iter().map(|(bundle, name)| serde_json::json!({"bundle": bundle, "name": name})).collect();
+    copy_out(&serde_json::Value::Array(list).to_string(), buf, len);
+}
+
 /// (macOS only: WebKit's shared GPU process. Browsers on Windows play in their own processes.)
 pub unsafe fn onkey_webkit_separable() -> i32 {
     0

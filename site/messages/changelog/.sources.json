@@ -60,6 +60,26 @@
       "out": "461b718c50093efa",
       "human": false
     },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "dcd731e7983e77f1",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "d3580ff377fd1789",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "790abed4991c59a8",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "13bc5ed7da33ed2a",
+      "human": false
+    },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
       "en": "4a26f971a101b749",
       "out": "076a551d79485551",
@@ -150,6 +170,26 @@
       "out": "23f09f39875ef19f",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "8f6bf140a259a982",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "fdaf5ed91f15e055",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "41500f1a875b61e8",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "e11701e0ca6d7a22",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "95777afc484b78a9",
@@ -193,6 +233,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "6015524fc6ecbe57",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "692d2482b9b8f7d5",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "02a4ea58a1ee0261",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "728687721459f070",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -408,6 +463,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "bdb6386dfedf327d",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "ff181adfc308b516",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "d707be72adcbd077",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "8987bf13502fb948",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "7c46ed462591b02f",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "6e1dd71f31a4ca28",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -1165,6 +1245,26 @@
       "out": "25f4b78a88f9ec3d",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "14bd7fabfb6903df",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "ad6578714b0a1b55",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "67f5457209816d0e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "25f4b78a88f9ec3d",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c4ab456661f8c529",
@@ -1619,6 +1719,11 @@
       "en": "4a57eb7eae757642",
       "out": "3c4bec1ebe8331af",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "14f1860d2b769929",
+      "human": false
     }
   },
   "es": {
@@ -1680,6 +1785,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "616314c245a20901",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "7f6a99cf5cad10e5",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "bb054a33875e6712",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "e984066513203b94",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "360723a5285c243f",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -1772,6 +1897,26 @@
       "out": "d1bbf8225f0d3c42",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "02918ebd223d4f5a",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "3b9b23d76baa1f41",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "28c54ca8e48c37ee",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "d322a378c9f4c6cb",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "e719a7a617c4ae9d",
@@ -1815,6 +1960,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "b1e0813b95023d7e",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "991213104a3feac6",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "206384233accf4f4",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "a3afed76fcbcc00b",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -2030,6 +2190,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "1a8f4c3dd62ee990",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "d30a4434bdf972d3",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "07b2b4e341c8ea82",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "71d2ed129c90dd48",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "30f1adce5e9c61d9",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "5abe105a39e851f0",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -2787,6 +2972,26 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "787d4ff56fcf15e6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "350ce7d106439d55",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -3241,6 +3446,11 @@
       "en": "4a57eb7eae757642",
       "out": "df8ab1f91f1fd515",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "0b34ad05560bd0af",
+      "human": false
     }
   },
   "es-ES": {
@@ -3302,6 +3512,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "616314c245a20901",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "7f6a99cf5cad10e5",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "bb054a33875e6712",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "e984066513203b94",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "360723a5285c243f",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -3394,6 +3624,26 @@
       "out": "d1bbf8225f0d3c42",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "02918ebd223d4f5a",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "3b9b23d76baa1f41",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "28c54ca8e48c37ee",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "d322a378c9f4c6cb",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "e719a7a617c4ae9d",
@@ -3437,6 +3687,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "b1e0813b95023d7e",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "991213104a3feac6",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "56d036137d5c5954",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "a3afed76fcbcc00b",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -3652,6 +3917,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "1a8f4c3dd62ee990",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "d30a4434bdf972d3",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "07b2b4e341c8ea82",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "b5d542da9721c607",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "30f1adce5e9c61d9",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "5abe105a39e851f0",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -4409,6 +4699,26 @@
       "out": "69766c8cdd4b6303",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "787d4ff56fcf15e6",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "350ce7d106439d55",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "191dc0813401cadc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "69766c8cdd4b6303",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "477f8a1106fa9f06",
@@ -4863,6 +5173,11 @@
       "en": "4a57eb7eae757642",
       "out": "df8ab1f91f1fd515",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "f417ea1d65452212",
+      "human": false
     }
   },
   "fr": {
@@ -4924,6 +5239,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "378ec2c0fd4a7a9b",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "41872dc171cfa873",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "71e9704cea7e6566",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "334a55b032f35f7f",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "f0fd5b256b5ad896",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -5016,6 +5351,26 @@
       "out": "c9dc3b4ec94e7be7",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "c0164a089a3a2d68",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "d1875ef3dca94e48",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "6a58d2552c63dd9f",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "77548f2095858b17",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "6608bcf691673c17",
@@ -5059,6 +5414,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "f291ede49ac524dc",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "3af5ab929e69ab92",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "bcb68afa0e479f03",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "04f861f4c2f747e5",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -5274,6 +5644,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "86ee8feb2e207800",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "8165917d5b1cb9f8",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "ccd6aabb7647e0eb",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "a8b43affab40839f",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "c1100b026366c281",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "c46a51f44c7fc075",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -6031,6 +6426,26 @@
       "out": "5c4d6a5b2a9bc5d4",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "b3b2bda12e9cc04e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "ecf7acaee533e630",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "23cfd198dea5b954",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c4d6a5b2a9bc5d4",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "bc662187dc8eaf8a",
@@ -6485,6 +6900,11 @@
       "en": "4a57eb7eae757642",
       "out": "dd687ff1d5f39e81",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "c282b458f62aa573",
+      "human": false
     }
   },
   "hi": {
@@ -6546,6 +6966,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "8dab09aba3667bcd",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "45ba2d2b775e14ad",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "1e0d2e146424308b",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "22416158e104cd05",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "3e0c873782d1dd93",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -6638,6 +7078,26 @@
       "out": "0010c0ed0e7c9efe",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "d63fd9ae0889a013",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "5e9790cb63fde60b",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "d255e71f589b5583",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "761f2239b15ad5dc",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "335ef132a7824e7d",
@@ -6681,6 +7141,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "af6c7da3d24a16ee",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "d52d0bb1c3735ef3",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "34d72056bd949f27",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "e7a834c955453f15",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -6896,6 +7371,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "cb7e5df7bee15722",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "96d650ef97ec86a9",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "db20501749620c06",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "4dc85f7c383225ad",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "e7571446c3488c11",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "9e9b6508bc29ae80",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -7653,6 +8153,26 @@
       "out": "b3e000d6ed4208fc",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "0b3031115bf0d8b3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "65f2aa463344f202",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "054377c7e6a613d5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b3e000d6ed4208fc",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "04f71b87472fcff9",
@@ -8107,6 +8627,11 @@
       "en": "4a57eb7eae757642",
       "out": "223abe16d02b0197",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "96892dddf9a766ce",
+      "human": false
     }
   },
   "id": {
@@ -8168,6 +8693,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "5a2da30e73e4801d",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "fc5258d8e5a88bb6",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "48366e05c60912f1",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "6034f069b26b8e77",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "bf6a2dd6dc8855b5",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -8260,6 +8805,26 @@
       "out": "ce5ec2ab7c1df659",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "078dc2ef275dae7c",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "9aaf5674ca92eaef",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "73de3fdf4a318e22",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "bcd4d4a30ddc3e1d",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "57b4152afa17a3b1",
@@ -8303,6 +8868,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "a558e980749b8b90",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "431d933cc62ba177",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "91a4aece1ee97680",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "5e16f040c0316aa8",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -8518,6 +9098,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "d4e5d673ad6fbbdf",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "37c8f74d74bcb28a",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "caeb1da1cb795e8f",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "170e86be60b466df",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "b5fd8efcebf16448",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "373cb715286c9cf5",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -9275,6 +9880,26 @@
       "out": "16777a4aebb85e9f",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "e11e41f8c53288c4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "888da2b7525d2d53",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "54bd006382d4fd6d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "16777a4aebb85e9f",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "d7f2cb5d326110bd",
@@ -9729,6 +10354,11 @@
       "en": "4a57eb7eae757642",
       "out": "92ec862a745a3da1",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "95c392aad35c456d",
+      "human": false
     }
   },
   "it": {
@@ -9790,6 +10420,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "58052e39a808ec6f",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "391b7e23d6a84881",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "99b860947d3bb1f7",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "fd6fa526f3208527",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "8e1535f3c140d02e",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -9882,6 +10532,26 @@
       "out": "63d9940ee88067c2",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "c5d7d92ee0549c3e",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "d175695b31c2a086",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "3df83c2f9a4624a9",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "14c45f4af2cd5246",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "6157d2e785fc2c3e",
@@ -9925,6 +10595,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "713e90d24a833752",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "58578b3d07aea8bc",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "44d9944252e5f86c",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "bff0b2389bf3c158",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -10140,6 +10825,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "4d1639285e1edf62",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "2152470a7c860064",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "05fdc59703339352",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "bec6e0cfca5c269b",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "d276c3648f8f5759",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "96531f033570ff64",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -10897,6 +11607,26 @@
       "out": "5c54033dbc67a0a9",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "5cbd77cc1576fd99",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "bc6915c36af43b2f",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "aafd729c3a8f94b9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "5c54033dbc67a0a9",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "1e79bbe808fbfc7e",
@@ -11351,6 +12081,11 @@
       "en": "4a57eb7eae757642",
       "out": "33b6b7a1a4e46b42",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "203e9fb7840a30f0",
+      "human": false
     }
   },
   "ja": {
@@ -11412,6 +12147,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "c1a61b2f598b155c",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "1533cab2d4b261f7",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "917bfc6b409478ca",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "fdf1e8d607413959",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "fc228eabed767831",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -11504,6 +12259,26 @@
       "out": "57350d35440a81c1",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "9592113b0bcc877d",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "dd144244fb188844",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "99a6e6d67366df6b",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "25fd9f44faa34725",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "933d288a7d7e4c11",
@@ -11547,6 +12322,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "589828ee7487ea5a",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "cfe5317139cf18eb",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "1aa04e6d4861acb4",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "54de5ddad32bd968",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -11762,6 +12552,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "78441faebb3ec1f2",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "09000c9cfd208ae8",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "dd4e3c607378ff1a",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "5c6d896a11af8a49",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "4253d175a893d87c",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "237a51841322d59e",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -12519,6 +13334,26 @@
       "out": "f8c4f8af9e49f074",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "75b289d4d7e58290",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "98bc023ee4e3f451",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "8006cd07a0b3b676",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "f8c4f8af9e49f074",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c465f44565a194e9",
@@ -12973,6 +13808,11 @@
       "en": "4a57eb7eae757642",
       "out": "15adda738ea6f50f",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "20ed6707f159aa4b",
+      "human": false
     }
   },
   "ko": {
@@ -13034,6 +13874,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "54e0a994647906a8",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "5f8a3c4c6839bb62",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "ff650f5618e1696c",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "27c7dd344f4e589b",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "f2c24f7dd4482279",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -13126,6 +13986,26 @@
       "out": "a01c0809b74ce54e",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "b6dcbf553c20bd4a",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "82b4c814dc21ed0a",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "46d8f054f6fd63ee",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "0f90e6fa04792cf2",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "a140aa9f3ab3fc51",
@@ -13169,6 +14049,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "543cbae1f2a6b8ed",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "591919c177d8b9b0",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "d797884080cd8e64",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "95b401ec8eecc0ec",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -13384,6 +14279,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "f7fcf000b39cc23f",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "590087570ce922f1",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "5c1c0dd3199ada77",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "79253b31916f0ca4",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "f3cd9fefc9534e37",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "f77359011d7b682b",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -14141,6 +15061,26 @@
       "out": "9ed688f7229d1a26",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "3e5b93bd4b5cc28e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "86509bad27a1dfc7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "74e4c4ea8d1ec8c5",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "9ed688f7229d1a26",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "17c291fe1fb0dc63",
@@ -14595,6 +15535,11 @@
       "en": "4a57eb7eae757642",
       "out": "ec138caa90446eec",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "0085769b8b93cd1f",
+      "human": false
     }
   },
   "nl": {
@@ -14656,6 +15601,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "0116b7b184adf6ba",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "8581de7f98947acc",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "0c848c8437c8b069",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "ebec788aec74a5b7",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "636333adbe6761e0",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -14748,6 +15713,26 @@
       "out": "07a3c907f7e37da9",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "eaf68afff3d8e4f6",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "e316f82bcfee9eda",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "c77904e7507ad532",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "07fb5bcbd6cd497c",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "da271f57164b3dba",
@@ -14791,6 +15776,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "38786e6da6e06afc",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "f2ebebb880eaa128",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "ae1edbc3c2c65ec3",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "9d0c7dcd879c930b",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -15006,6 +16006,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "5815f6e0a38d226c",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "59de2af6e075075d",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "a43ba5b5e1609ae2",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "dbd94081f82cf9d5",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "216ef49811a48c7a",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "3997feb8ed86b374",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -15763,6 +16788,26 @@
       "out": "3a509f36912951f3",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "88a9e73222f92c0d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "cf896d2ee134efc0",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "98bf55ea352f176a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "3a509f36912951f3",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "01c7407fe00d0a23",
@@ -16217,6 +17262,11 @@
       "en": "4a57eb7eae757642",
       "out": "d7e7ca3d86afa6c6",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "8400809fb299bfbb",
+      "human": false
     }
   },
   "pl": {
@@ -16278,6 +17328,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "b7bb4ef453b27972",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "68bd84d0917cb90f",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "39c46edc4d1a8435",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "9e4798da975021e1",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "988fcf041a0c57dc",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -16370,6 +17440,26 @@
       "out": "0396ee6c1792d292",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "499b8732b9c6fc10",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "41bd28a58dc61d90",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "90157b8c0183ca0e",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "c435b1ac49dcf1bb",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "22a3990bdc1833f9",
@@ -16413,6 +17503,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "45537a1a43fd2427",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "cb100d40a152dcdd",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "765a00394d0ea7c8",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "ed2ae94c27bfc25a",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -16628,6 +17733,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "08801c769537f941",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "cac959dc063b1d69",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "e5d79d78987ce1ab",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "3f5f373a8d8da0b7",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "79ce39800bd1707e",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "15e112d2d22a084d",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -17385,6 +18515,26 @@
       "out": "448504b6d7a0a33a",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "57cd64358207cdde",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "38377ccf9d692646",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "e45e69247c6f3fe1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "448504b6d7a0a33a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6c75a9e552d8d86",
@@ -17839,6 +18989,11 @@
       "en": "4a57eb7eae757642",
       "out": "9db84e3acd5e9629",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "48bddb32ac7522e6",
+      "human": false
     }
   },
   "pt": {
@@ -17900,6 +19055,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "135a74ca0c083b58",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "ec7172954e074d49",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "9bfa0af482188e88",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "0d3bd5a9931c094c",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "5e910aea354161a1",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -17992,6 +19167,26 @@
       "out": "00d057a131068d0f",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "331d02469954d53c",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "0b906855fcc6028e",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "ea43417570c9e194",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "784f2d5be3c30634",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "4b268c774b86870e",
@@ -18035,6 +19230,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "a55e8af1d1e6da34",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "0819c4e1925dff0a",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "c2023af9eea6e823",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "4eddda49fa0dd244",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -18250,6 +19460,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "51e663de0da094ce",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "30b7551099331ae7",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "b2a96ee8302d4e36",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "bffa9b9948b763f6",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "a02a55b2288d27a3",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "668106e6008be670",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -19007,6 +20242,26 @@
       "out": "97283c96b8b491e6",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "4ce9df539472f1ee",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "cf4a93a5784eea10",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "4b847d6f27ea21d4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "97283c96b8b491e6",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "b73c15f72ece4341",
@@ -19461,6 +20716,11 @@
       "en": "4a57eb7eae757642",
       "out": "af58157c23a6e4a7",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "9104020e7314e248",
+      "human": false
     }
   },
   "ru": {
@@ -19522,6 +20782,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "c962d2d07bbccdf4",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "5f6e2807734d05c2",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "d8c971b4344c630a",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "7d3efca7d838565d",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "d7485e5e85d65f93",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -19614,6 +20894,26 @@
       "out": "cc117d8fa387f332",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "7662ca48d4b2e064",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "b491f639c8f239bf",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "3fb9a889a129c80f",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "825a885e5893f2e0",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "2cac7c089d7da6fe",
@@ -19657,6 +20957,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "2751aaa650a002ef",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "f8d7a993c6ee3764",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "5af2c670c5d0f14a",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "1f131f15a1b471e0",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -19872,6 +21187,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "52317623a1dab401",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "7d7628e09be8332c",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "c2811c79fac58732",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "2e26cb4c908065ff",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "40c7e8d1f9f2fbd9",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "b794415c384ef5fe",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -20629,6 +21969,26 @@
       "out": "b1d643fabcb0ee47",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "370532af29fa07b7",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "223dfe35cea5bce9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "21e8c8c5abdc39d1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d643fabcb0ee47",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "a7aecde614fb0b19",
@@ -21083,6 +22443,11 @@
       "en": "4a57eb7eae757642",
       "out": "fe457c5282a532b2",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "96e56b990811d5b9",
+      "human": false
     }
   },
   "th": {
@@ -21144,6 +22509,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "0a76f6f9e3d872f8",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "2afdc8fe5a931c12",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "6b5d14baf51f0e64",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "3da72eec0094373f",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "4a70ce55c16a96f7",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -21236,6 +22621,26 @@
       "out": "7cba823fb00c0858",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "05dad35d813bb1fa",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "128b74df1599e28c",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "f81686ded02d21ce",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "6b4c4f522dfac050",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "d6e5da66ff6b2055",
@@ -21279,6 +22684,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "c6b00792f5722745",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "549c46da00aeed9b",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "0eafc230971eb81e",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "a765263fa47a9563",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -21494,6 +22914,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "04fb4c4049ef3278",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "38218f87c71cd838",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "de9991722320c111",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "c25c5d3189b40554",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "da63ba1586f06be1",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "8c8a7bc0b4b20079",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -22251,6 +23696,26 @@
       "out": "b14405dbf4424520",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "e09abb078ba0d47c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "836dbc7809edd76c",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "092bf2a777fa0c3e",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b14405dbf4424520",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "830d9579cf41e637",
@@ -22705,6 +24170,11 @@
       "en": "4a57eb7eae757642",
       "out": "f65d9cda3b25c735",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "1e4327ee8067d6b9",
+      "human": false
     }
   },
   "tr": {
@@ -22766,6 +24236,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "1269f735c5e787d2",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "13a105fb527eeb2b",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "5c214c29a330d1b8",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "95a2d4e93460003b",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "3abf92ed4acd89d1",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -22858,6 +24348,26 @@
       "out": "785b0b3a71dc2fb4",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "78e505ea1e1a3f7f",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "70335172f096b451",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "c3da1c3646012c4b",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "1b7d15b702df1f1d",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "61fa44afab7c0597",
@@ -22901,6 +24411,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "aa7a5e1843540d25",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "2ce7cd1e89130975",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "3500e4cac2d5f75c",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "d21fc7183aec259f",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -23116,6 +24641,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "5e5f5539c344eec6",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "6d998907e4831a2a",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "b8ba7d3c9db66517",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "f448d2105abfb9c6",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "fa10e24087d7142b",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "ee24158581247d63",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -23873,6 +25423,26 @@
       "out": "6de6932cad860f0b",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "be87b4ca2a9bb14d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "3ef82c9ddeaeb7a9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "3265d82fc668b82d",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "6de6932cad860f0b",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "f25ebbc2a2f0fe3f",
@@ -24327,6 +25897,11 @@
       "en": "4a57eb7eae757642",
       "out": "51d1ca68615fa35a",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "93b594d38a179d4e",
+      "human": false
     }
   },
   "vi": {
@@ -24388,6 +25963,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "ec586dd0086eedb0",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "9949a96664e86426",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "89ffd127fb34cdc5",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "45778fd7cdd61a9d",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "f2bdc9ee1bc65c04",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -24480,6 +26075,26 @@
       "out": "19d6bcbf26e88e86",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "6bd09fcb96fc0ae8",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "6ab35bf1dd80ea8b",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "c95b23a567ad0e89",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "8b9c711b2163caea",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "2d43cb59fa1805f2",
@@ -24523,6 +26138,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "c05d4f897f2e32ac",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "cdce3f66566dc944",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "a6db49db0ddaaf0c",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "bcff8c7c1e8e74f5",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -24738,6 +26368,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "dd96548d43c9dfb9",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "511350df1bbd8fad",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "e024d1b445dc943b",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "1f2510e1ec17247c",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "009889ed1d1f8528",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "536ada181142f83c",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -25495,6 +27150,26 @@
       "out": "34c2dc0fc1abb65a",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "10ace57ef8ce68f9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "3da142ecf9e82170",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "5ebe859e05e24dbc",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "34c2dc0fc1abb65a",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "6c2ebf974cbc1602",
@@ -25949,6 +27624,11 @@
       "en": "4a57eb7eae757642",
       "out": "58296a0312060c8d",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "7a0e45b7462e9378",
+      "human": false
     }
   },
   "zh-Hans": {
@@ -26010,6 +27690,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "29b4573323ceabfb",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "53ac36ca27f8d6c9",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "a184fbeedc250334",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "dd27d05304c15104",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "4b720651daa2c6c9",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -26102,6 +27802,26 @@
       "out": "f6d645ec0b82e090",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "6406b5d18011831b",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "0ccf31990056b800",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "eb4d223a3b6fbe79",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "5767caad66d87b79",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "9f81649b48ea19ba",
@@ -26145,6 +27865,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "3b494cd6018d2934",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "3f9b1ef4f25beb52",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "499b7122da8a1a7d",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "f68d18f53ad62eea",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -26360,6 +28095,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "47c57c479f5a6693",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "38f2c280baf0d701",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "bf796293e6d9e0bd",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "de9a8f79eb690933",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "3c62ac51219cb07c",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "acca54c51d0df626",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -27117,6 +28877,26 @@
       "out": "b1d5b344958a9876",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "29d0b80a152dbf0a",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "e43dad1d92359df9",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "6a0ebbdb20d34cc3",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "b1d5b344958a9876",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "c6cc7d918da643d5",
@@ -27571,6 +29351,11 @@
       "en": "4a57eb7eae757642",
       "out": "680a62d69fcb0df0",
       "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "069eb32e25e9834c",
+      "human": false
     }
   },
   "zh-Hant": {
@@ -27632,6 +29417,26 @@
     "entries.a-clearer-settings-page.title": {
       "en": "5a94b2bfa5092b5a",
       "out": "0fcf7e89b2665184",
+      "human": false
+    },
+    "entries.a-little-christmas.p1": {
+      "en": "72bc580afacbb094",
+      "out": "4691b7f14d8c26b6",
+      "human": false
+    },
+    "entries.a-little-christmas.p2": {
+      "en": "fc505ece70953e6e",
+      "out": "73fa6ff48f9e9a07",
+      "human": false
+    },
+    "entries.a-little-christmas.summary": {
+      "en": "410f56de9574e031",
+      "out": "36afc55a56a1f11c",
+      "human": false
+    },
+    "entries.a-little-christmas.title": {
+      "en": "64c9604feee53828",
+      "out": "e7f21d6095e1486a",
       "human": false
     },
     "entries.a-loopback-input-is-never-your-microphone.p1": {
@@ -27724,6 +29529,26 @@
       "out": "b84d5d97725f2df9",
       "human": false
     },
+    "entries.a-songs-own-lyrics-not-a-remixs.p1": {
+      "en": "927f2ba2ec8e59b1",
+      "out": "e837067d733c9e0e",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.p2": {
+      "en": "939ec71d0d29dc39",
+      "out": "fa3edd297fa531b5",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.summary": {
+      "en": "6b59099aa2a7c400",
+      "out": "0a7c5fd2acde80cc",
+      "human": false
+    },
+    "entries.a-songs-own-lyrics-not-a-remixs.title": {
+      "en": "5ca4fa7874b30ded",
+      "out": "6439240e7abdd69c",
+      "human": false
+    },
     "entries.a-steadier-tuner.p1": {
       "en": "8f6dcb33e2d7aceb",
       "out": "646a8776ff25249b",
@@ -27767,6 +29592,21 @@
     "entries.a-take-restarted-early-is-not-kept.title": {
       "en": "1877ad76c1dad25d",
       "out": "96e206dcbea4aaf2",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.p1": {
+      "en": "76a73c58d3318a3a",
+      "out": "11b1cbc3fd493f7f",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.summary": {
+      "en": "9d82239ddc380452",
+      "out": "4f2b8eb7a721b49b",
+      "human": false
+    },
+    "entries.a-take-the-speakers-drowned-out-says-so.title": {
+      "en": "956f41f4f217fcde",
+      "out": "a1d2b71f59c16ee0",
       "human": false
     },
     "entries.a-tidier-app-page-by-page.p1": {
@@ -27982,6 +29822,31 @@
     "entries.finish-now-shows-your-score-at-once.title": {
       "en": "f949d84b8bf7680e",
       "out": "e3418f354119cfd7",
+      "human": false
+    },
+    "entries.follow-any-music-app.p1": {
+      "en": "68d8ca994eb119db",
+      "out": "114a6d760e263683",
+      "human": false
+    },
+    "entries.follow-any-music-app.p2": {
+      "en": "54b09d0950b30aea",
+      "out": "0d90af7b8a5254f7",
+      "human": false
+    },
+    "entries.follow-any-music-app.p3": {
+      "en": "4a114be64eaa873d",
+      "out": "a1b820491e96473e",
+      "human": false
+    },
+    "entries.follow-any-music-app.summary": {
+      "en": "6895c2c116cdce3c",
+      "out": "3f40a994ab47b186",
+      "human": false
+    },
+    "entries.follow-any-music-app.title": {
+      "en": "07ced91c2aa8bbdf",
+      "out": "89d676986f0fb2c8",
       "human": false
     },
     "entries.guides-and-help-and-beyond-pitch.summary": {
@@ -28739,6 +30604,26 @@
       "out": "0ba896daafff466c",
       "human": false
     },
+    "entries.small-fixes-0-3-8.p1": {
+      "en": "ab7cf52021359fe7",
+      "out": "44b024ba2c9e1fd1",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.p2": {
+      "en": "1d1a0ca23e405fbe",
+      "out": "48fc839c937942ad",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.summary": {
+      "en": "8ac2d62238590e94",
+      "out": "2a51bec4e9d9fda4",
+      "human": false
+    },
+    "entries.small-fixes-0-3-8.title": {
+      "en": "fc52e212c80e73c6",
+      "out": "0ba896daafff466c",
+      "human": false
+    },
     "entries.smoother-setup-and-youtube.p1": {
       "en": "1554185feb22e1b1",
       "out": "081297cc0abcf450",
@@ -29192,6 +31077,11 @@
     "releases.0-3-7.note": {
       "en": "4a57eb7eae757642",
       "out": "d1a916fb2b6151c8",
+      "human": false
+    },
+    "releases.0-3-8.note": {
+      "en": "a72fa569b3c16a4a",
+      "out": "efd90146cf859935",
       "human": false
     }
   }

@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "Levert of downloadt OnKey muziek?",
-      "a": "Nee. Je eigen muziekapp speelt het nummer (Spotify, Apple Music of YouTube in een browser). OnKey luistert om de noten van de zanger te leren en bewaart de muziek nooit."
+      "a": "Nee. Je eigen muziekapp speelt het nummer (Spotify, Apple Music, YouTube in een browser, of een andere app die je kiest in Instellingen). OnKey luistert om de noten van de zanger te leren en bewaart de muziek nooit."
     },
     "kept": {
       "q": "Wat bewaart het op mijn Mac?",

@@ -66,8 +66,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "cee4c4319f72a1a5",
+      "en": "31d5db8511395f09",
+      "out": "adbbea1fe28969f3",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -3190,6 +3190,46 @@
       "out": "555b9f98310eaee9",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "388507fb0c1bb10b",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "23d43fe9a4c34925",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "cf3f210afbb4250f",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "f1df77700b9f8e87",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "3cf7a04411dee599",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "2a9f541fa05e1669",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "4c75192ef0d198ab",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "cff509a8ccb7a7b1",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "9f423e88aaf072c3",
@@ -3248,6 +3288,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "5c98ce9258f84101",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "fdcfdfdfd229e14d",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "3620044652def230",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -4220,6 +4270,36 @@
       "out": "0f0e4cbf230adc63",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "08d9c743c2adc0bd",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "52085e47c03f1a49",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "f49faf7b70040469",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "467a26e3f9e022d4",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "29e16bd336521c52",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "3ab696e181bff9c9",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "09a4d2f3f9f68bfd",
@@ -4713,6 +4793,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "db175e05872b265b",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "528a55557a0d8d32",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "527dbd83080b4494",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "22ac51e54e710846",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "289cae105f764a25",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "3c5590e5a4a9bd7c",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "74d5f7e175c0c75f",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "901d6f7b5b82aef8",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "d0c986f2719b0415",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -6003,8 +6123,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "272c34c889e6ad7e",
+      "en": "31d5db8511395f09",
+      "out": "32fb7438dc148af8",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -9127,6 +9247,46 @@
       "out": "0086d44a18c296ac",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "b3be53a8804e80a7",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "d03d6f1e58ef331b",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "d455d22dc30c23ce",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "f213154dc5a4633f",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "60d91339dc2ff993",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "0148d3ef9aa435f7",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "da5b68b08c42d156",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "021e1968fe6dacee",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "7b69a2d7a8635b47",
@@ -9185,6 +9345,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "f5f03ac15d19e8c0",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "bda5b6d814eaa553",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "9e57dd5071e9cab9",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -10157,6 +10327,36 @@
       "out": "4b7ff9dab45f17cb",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "ad519fa5043ec9d8",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "177425b663505e16",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "87eae1d420a2eaaa",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "a1e3e9ccc222437f",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "6c64e278488d96d7",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "79c5611e1701dcee",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "653cd6ba596d4010",
@@ -10650,6 +10850,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "e40ba6ec73f23389",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "fb0c2ef6b250a30d",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "afae89c0b2f13616",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "82e3a2ab91bd3a24",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "f09493b1b395b974",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "3e940c62377e73de",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "a0f219da16c9ef01",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "4f7d6926d1a4a186",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "0212cbc04c528bb6",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -11940,8 +12180,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "272c34c889e6ad7e",
+      "en": "31d5db8511395f09",
+      "out": "32fb7438dc148af8",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -15064,6 +15304,46 @@
       "out": "0086d44a18c296ac",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "b3be53a8804e80a7",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "d03d6f1e58ef331b",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "d455d22dc30c23ce",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "e5ea24eb256b3adf",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "60d91339dc2ff993",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "0148d3ef9aa435f7",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "da5b68b08c42d156",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "021e1968fe6dacee",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "7b69a2d7a8635b47",
@@ -15122,6 +15402,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "f5f03ac15d19e8c0",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "bda5b6d814eaa553",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "9e57dd5071e9cab9",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -16094,6 +16384,36 @@
       "out": "4b7ff9dab45f17cb",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "ad519fa5043ec9d8",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "177425b663505e16",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "87eae1d420a2eaaa",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "a1e3e9ccc222437f",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "6c64e278488d96d7",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "79c5611e1701dcee",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "a60eab432d9b9ce8",
@@ -16587,6 +16907,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "e40ba6ec73f23389",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "fb0c2ef6b250a30d",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "afae89c0b2f13616",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "82e3a2ab91bd3a24",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "f09493b1b395b974",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "3e940c62377e73de",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "a0f219da16c9ef01",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "4f7d6926d1a4a186",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "0212cbc04c528bb6",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -17877,8 +18237,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "9892852b66ed2580",
+      "en": "31d5db8511395f09",
+      "out": "0dae06ededb743c2",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -21001,6 +21361,46 @@
       "out": "14f6285e6261fbbb",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "88fc31384949e6d1",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "2dcfeb33505d0846",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "35f03de322f21c76",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "40d4224adff92b49",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "425e68f529ce0c7b",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "46c38f164425842f",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "329a0b15e4308886",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "220f5f7e290e9233",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "891b4752daaa1d33",
@@ -21059,6 +21459,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "3e74d9442afe2887",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "99c4b561dbd55060",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "ccdb12a59fae21ea",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -22031,6 +22441,36 @@
       "out": "e606729705df5034",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "9e51b1766d53a76c",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "38d37438175eec0f",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "3ebbf04d95eea969",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "a26c5bfcc098603a",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "66e938aa9d8f6db5",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "84f22c655f39c3e0",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "4352c449bdb349e6",
@@ -22524,6 +22964,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "8e1de92e00f9ecda",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "ede4456c94371527",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "9590baeca2218f0e",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "543c8bdde97d6af7",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "31da8da1c0da339a",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "3b3ae5f794e04b70",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "170a76e985eafd48",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "88a6cfe5777f7eee",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "084ab120a96065ba",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -23814,8 +24294,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "518dfc3c29f94ace",
+      "en": "31d5db8511395f09",
+      "out": "8a58b9ccc0999720",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -26938,6 +27418,46 @@
       "out": "7bd03b9da356915c",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "fcfa77fb1bd61069",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "dd489fbbfe3137d8",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "9449b9bea2402697",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "1135d5c911b2489f",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "6f09f05d729d435f",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "817b323e608f222b",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "2afe8428816c3461",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "6580c347ea7bc82f",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "5d5d8fd09f0aa957",
@@ -26996,6 +27516,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "6d12744e522c7688",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "53c3e8cf987442b4",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "07f7992679a85363",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -27968,6 +28498,36 @@
       "out": "c4ec43a3c6c36b0e",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "79a985b8907c2394",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "34b12b8e1d1642ac",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "6cae06c5c533d98a",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "171269d2f989b977",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "bedd59b2339610af",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "0e734e3d955941b9",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "39371bc797c035f8",
@@ -28461,6 +29021,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "29ba79cd09f42468",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "2ff2d38fb2b64e64",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "af76cec23a6dc08a",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "8a659ddb610ad64d",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "e5b15c36d62aac48",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "d9b023e30b333725",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "6550e3eca19012c4",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "77b648e3c18c6496",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "3b47ed448e6160a3",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -29751,8 +30351,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "74feeff810c70282",
+      "en": "31d5db8511395f09",
+      "out": "dabff2cabc32e4a1",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -32875,6 +33475,46 @@
       "out": "3f4ff28c188d2668",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "110b2b5367ad8d43",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "6de17b7f9868b50e",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "5e87ce93b6bd811c",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "323cf7c716d0eb0d",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "30f5b64f999dd9e5",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "e024b091a52a8af5",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "eb6d9cf42b124d2d",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "14f448c0bce929f4",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "e11d3113918a7021",
@@ -32933,6 +33573,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "a41872fc71781b58",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "e761d86cd201bd99",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "46fd567e5803612f",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -33905,6 +34555,36 @@
       "out": "79ffba72ad3c4f7a",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "bce008b4626613d3",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "b4bb331d62482bef",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "465a845511407b20",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "f7fcb55bb220e322",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "720a2c83360d3eb0",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "16466eb035e7a0de",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "f23bb6e25ab27388",
@@ -34398,6 +35078,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "ca727c25d5c012e1",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "f00c05449e7bcf8c",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "2b924c96825089d5",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "22b5c293f2cc9b41",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "37e07a8ce7680fa8",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "93b491470e7cae13",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "e5573673f8ac9390",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "48c3d70f97b03616",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "04cad9317bbd0afd",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -35688,8 +36408,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "2557e6f007576e5a",
+      "en": "31d5db8511395f09",
+      "out": "65a0e2742d422df8",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -38812,6 +39532,46 @@
       "out": "b35a0d029e03187c",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "d2226c08acf02cb9",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "0add889b356697a9",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "4be7e335f095f383",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "87cfc5162def0b94",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "cc5c869632cc133a",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "11adafa534fee9cc",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "2a6869197a4715cc",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "954e3b38c6695484",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "b35bbd1b3bbdaba7",
@@ -38870,6 +39630,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "0b984d58dec985e1",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "9a7ca057b2d282bc",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "be8f70ab4b971c87",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -39842,6 +40612,36 @@
       "out": "c44578cf9f3d30df",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "80298fb3f1095484",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "09d7f21b145a86d6",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "b6fb45b061fcbfb9",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "ac9befc8519f8b04",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "4760ef2eb3a0102a",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "ae19f19b1a1bc424",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "ee3da5a722652361",
@@ -40335,6 +41135,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "f44b8277540f5311",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "67c75f6a01c09f6c",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "4932118c4464da04",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "44c28e1e93c0ba58",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "d9a2a4e78d3b372d",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "9d397d4dde67643c",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "56d7b1488e2cd0cb",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "eaaaacdca9e8de0e",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "d1e85583ed76a248",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -41625,8 +42465,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "25ad4a2e8b88cc65",
+      "en": "31d5db8511395f09",
+      "out": "564fb5e5bd76884d",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -44749,6 +45589,46 @@
       "out": "8c11130af81547b7",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "2dd14718a78eaf86",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "1ae61ea685a02558",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "f13b779924b2637e",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "d6ae7088fa6d0668",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "d5c3bb0d72fbfcc5",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "00d599dbc73b12ad",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "72eea71385de7be6",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "7433471671ff9fb8",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "039b7e2fbc0517b8",
@@ -44807,6 +45687,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "fe392417bb55965b",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "54ab2b50c9461237",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "488d3f1ac2a3b030",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -45779,6 +46669,36 @@
       "out": "805ce279f2d7029a",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "b4850a96242b4540",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "1085611a065b16ce",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "9cbb0b41f2174a1b",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "5b44d657ba8851e2",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "c829aa24895c86d7",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "0c62c8d862b79fcf",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "d5ef53ae71269b86",
@@ -46272,6 +47192,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "4c9f25ad1add848f",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "f35e00ebe0f3fce0",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "337b79f8591f26b7",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "c6b54a433699844f",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "5eb8648d034b3633",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "90200b70aaecf3c7",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "1c1252c959e35e61",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "70ebb2ceb4b4722b",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "4b6ee1286a954385",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -47562,8 +48522,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "b75628496422ce1f",
+      "en": "31d5db8511395f09",
+      "out": "3f282a644a8bcd7f",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -50686,6 +51646,46 @@
       "out": "2c8e97b17bbc13bb",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "392854022f76ccf6",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "6568cd74f76401b3",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "395aa9303975f29a",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "52bdffe4251a24bd",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "77f4beb08b204422",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "0c73b0b91c1278c0",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "4092369f8514e251",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "c5418745038873cd",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "3168a812aa7c1b6c",
@@ -50744,6 +51744,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "6d528a3f0f840164",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "b14b29a01612adc5",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "1a2e59d6642e60e8",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -51716,6 +52726,36 @@
       "out": "fdc00693b69adfb7",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "01f8ba642a366a68",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "50096684acc2695b",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "46d76f6c72a162d8",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "829cd9adbb2ce3f0",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "a12252500035668f",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "5497941ffaaf0d6c",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "725e0be9f12f61a9",
@@ -52209,6 +53249,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "dd336f72de2ffb17",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "b7c374be3f615924",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "2bc67c4770a9219c",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "6e5fd3ed964aae33",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "340fa0cdc7f2ac53",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "df8bf1e6d56a441e",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "af2ee6397f305bde",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "0ffb529b4941e679",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "b5f2456ab31e55a1",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -53499,8 +54579,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "d911af1f9bdefd9f",
+      "en": "31d5db8511395f09",
+      "out": "55e6a14239db8f9b",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -56623,6 +57703,46 @@
       "out": "8d9f65e053ecf9a2",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "50910d1078d8722e",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "7fb900bcff2dc0a6",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "cd9f9b81b63094cb",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "cf5741647a967111",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "5257ab14dfff8e8b",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "6cedce68dd75a4ec",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "c689411def368cdf",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "a8e9a76b00ba6a84",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "fee03c2279b7f3e2",
@@ -56681,6 +57801,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "38e5a46cbc5ad328",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "4af499c4f818eb5b",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "d4cb9798942e8dc7",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -57653,6 +58783,36 @@
       "out": "e90c3970a2e1acc9",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "1fa20abf548b2476",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "8c6003cd00200a74",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "a917c665694304ef",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "c3c15a5ba83f7bf1",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "1cd8ffd1904fc940",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "c1df02863ab7681a",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "4fc5c9584a58c647",
@@ -58146,6 +59306,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "52ded9038fe59e5b",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "e965ddeb9fa23c4e",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "fcea9db882ab2251",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "b12f2f6c5b86aa23",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "c36be0477df46333",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "d3c0345c8ddd794f",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "4ab49b6636cd41ab",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "22c0ab4ef3241620",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "90d5999706487354",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -59436,8 +60636,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "9c03c7c915b20d96",
+      "en": "31d5db8511395f09",
+      "out": "3d57a9df852d00a4",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -62560,6 +63760,46 @@
       "out": "8dbeda380f2db898",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "67e322e76571c0e5",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "625538aa922ab4fa",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "5f7d59fcb99736a5",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "72de623bd4d58ba5",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "e11c8c2a7d9855b9",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "5f094d7af545c3c9",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "32d8063d6356144f",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "999c63863005df7b",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "6753eca6541e740f",
@@ -62618,6 +63858,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "fd14f94e0466d2d6",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "0fc2b0f6162061e1",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "c13ee8712add598d",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -63590,6 +64840,36 @@
       "out": "77ebcdeee57f0889",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "4c447b8c4105f00b",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "d012579803b6256f",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "1fe01b4ed64256fd",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "da23f0c8ca126d31",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "fa08c24ca968f637",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "e97f4608fda2f76f",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "efc663b9262a9c94",
@@ -64083,6 +65363,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "69566af844acd20a",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "fec2f9e0dbfec4bd",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "3cc654311d94f607",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "10fdbb0a8b75f401",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "b024c82b983a196d",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "d1afce228adfe683",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "103df5ed804de6d8",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "df189849d5986a9b",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "835d85039334fb9d",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -65373,8 +66693,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "1c17d31e549c54a8",
+      "en": "31d5db8511395f09",
+      "out": "20c4176fa63a8345",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -68497,6 +69817,46 @@
       "out": "470c60bbae2115dc",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "61a7db9f7dd71b00",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "96a2b30aa47f627f",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "5c26829c1e11af30",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "5ca6b6388b7e5cbc",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "24b34e741a523f35",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "3fc7e9830a0d31a2",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "5df16c63f0bf5794",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "1e746b00a4103766",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "04d823672734561f",
@@ -68555,6 +69915,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "b60e4b3dcf0768af",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "672ac900e08355de",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "84eabf8dc3ed1c8f",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -69527,6 +70897,36 @@
       "out": "3c471f1b5449cc24",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "de1a7c7885670dc0",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "107748de23ec3db7",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "242f8a3b43c33881",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "e70840a3347749d8",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "a73293ea3f24a099",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "8f84e832949f0304",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "c44526d4e333c38e",
@@ -70020,6 +71420,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "df607555ad020701",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "1db1c02ef7b9f256",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "7e82f0a61a1b9a49",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "0414d405e7367f8a",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "8a4efe29ef645f1a",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "42604397fb24e161",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "886b5a095c5d13d2",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "33f524a5cb9c21ca",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "6f5a5f56d19ceecd",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -71310,8 +72750,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "065cd933fdc5b654",
+      "en": "31d5db8511395f09",
+      "out": "e90c716da61be52a",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -74434,6 +75874,46 @@
       "out": "2d4cd5cc340e2129",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "b658bed4c315fbc0",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "187a4975dc7d35d6",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "61e576b7c415a822",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "27bd604549cfe6e6",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "443d7659d56a60c6",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "a94943f157d5cfad",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "5beab4ac991e4679",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "7da625c408356b44",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "9e5b024662a7d634",
@@ -74492,6 +75972,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "fec2ceaccc073e06",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "bfd516f94c9055b0",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "4779f2d5a4a061e5",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -75464,6 +76954,36 @@
       "out": "195a062da75f9bb7",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "7dee3885fceb2b7f",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "3f467242aa298cb6",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "9380a4aaaf2a94ca",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "e7911bd2ed5d4a2b",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "d4fe5fffa3d62900",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "6efecc400eb0b999",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "9fe69e06f6ae06e8",
@@ -75957,6 +77477,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "ba4c951c9da84c86",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "7230a2027818c19a",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "a4a4546c3c73ff93",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "32329568215cfeb7",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "8ddfafaf487fae3d",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "cbed140de6a5f9dc",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "d54dc4f960b9703a",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "204260d15e39dfa1",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "663d2fdfb871e984",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -77247,8 +78807,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "27986198eac9252a",
+      "en": "31d5db8511395f09",
+      "out": "921244a31ea337ef",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -80371,6 +81931,46 @@
       "out": "7b1f6063d80c94b6",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "37ff8c09e1aae912",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "d83495afd3e5bf33",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "c138e8a253792570",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "7267386f22d133a6",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "9594f3d757fdeea4",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "1d741696e139b3d3",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "401b11c4deed3181",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "1ccf588f1306ae94",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "e38513ac26c400aa",
@@ -80429,6 +82029,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "e1f079f3b4179127",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "26e16e1bd5fbc278",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "29d336be0d97a1c5",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -81401,6 +83011,36 @@
       "out": "2117069d1f8b5278",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "5768604cefe48da7",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "8c116a9accc73df0",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "03ffb94bdc7fc2e9",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "d6ee5b300645c246",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "424d5ac680231048",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "719b9338552d6ac3",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "e8d00aee5718b93e",
@@ -81894,6 +83534,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "137c8731aa5dd5c0",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "4f7bd097488d9e2c",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "8ed6f105e8cd0017",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "0d1612a7b1525fa1",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "18406006427789de",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "49a779010178ed4f",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "c5390fc748f6d5bc",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "193a822e2cc2257d",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "f9ef4f0d6fbe46d3",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -83184,8 +84864,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "40f973dc42cab03a",
+      "en": "31d5db8511395f09",
+      "out": "580af3daaa431926",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -86308,6 +87988,46 @@
       "out": "3b7a4f8e67c14041",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "95f90697d78e2967",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "adaa290b07ac43ad",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "6db0a5ef2b6feffd",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "bbf2933ca30f64d2",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "c1c601158afb9469",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "017d02f66b972ce6",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "3d41a6fe39e4db8a",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "f4648c9ce181be43",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "c97ff5c231f2b255",
@@ -86366,6 +88086,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "209298d198289f41",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "5845b4276e8bd8e7",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "a3e59d076407521b",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -87338,6 +89068,36 @@
       "out": "b9507ee34a1c3a22",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "b3c472209b15443a",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "90708181a57cb8bc",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "97c1ffd7610d97c0",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "8116113af2c500e3",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "6ca9f910dc2c0997",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "c818b3597b045ce5",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "d9a4cb5e26bfe652",
@@ -87831,6 +89591,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "262145a37fa16eca",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "81022853b555c26b",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "b8d2d101a79b5027",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "099b8bdd39aab057",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "bb74f57a695aec1f",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "7a138a8e6fcae00e",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "5304f20244b7f223",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "727bbdf50992016a",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "a35b36a3255a3d8d",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -89121,8 +90921,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "fa17256589d8b676",
+      "en": "31d5db8511395f09",
+      "out": "76bb8ea92f54768a",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -92245,6 +94045,46 @@
       "out": "3457a5be70d07de4",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "3da40b85b54a9f60",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "2b405c664c3fccb1",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "bcced1d4964a625b",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "2105f55134be8845",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "35f12739b493c51d",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "ac2dd0c2c631bedc",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "ae1e357162abd549",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "580d95eff8fb81a7",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "796fb630906cdd47",
@@ -92303,6 +94143,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "bedf4df922a51cba",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "1c6b520542c6ff8c",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "b62298a4f511c1e5",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -93275,6 +95125,36 @@
       "out": "c9c7092ddc04e13e",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "dee9ea868a3e7027",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "95596d9498213cf8",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "8130fe9d5aa06f89",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "089336e86063ded0",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "9be0a7abc0a3829c",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "9f90dd6c24030ba2",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "fc53835e3167c9df",
@@ -93768,6 +95648,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "59edb4022688e0e7",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "150a5f80cba6b32f",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "f583f2f563ca72ba",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "1109be173f1e422c",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "0338abd5a2dd5fb3",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "735e7a501ba88c4a",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "489b3c7f155352c1",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "1024e45cbb2054a4",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "cef7244f30ae9a8b",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -95058,8 +96978,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "0b77e518c7cb2078",
+      "en": "31d5db8511395f09",
+      "out": "930d3cd2dcf822a5",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -98182,6 +100102,46 @@
       "out": "596bfd65cf3e2e28",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "e5248ed4f89fd34b",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "84a0d5b4d5219262",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "4909b713924935f3",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "d2a38ed308d54501",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "73385c5ea887abd1",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "e6666b2eb3327899",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "770de45df4a8dee2",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "1c164a719ffe3b73",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "c028313b905ca924",
@@ -98240,6 +100200,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "96fff2e26c8d1027",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "3dc8546d0b728515",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "bcff164cf3240dbf",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -99212,6 +101182,36 @@
       "out": "279df0f39f02fd0f",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "1d1cf8306ff2430d",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "d14917eff5ed988d",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "735d31ed2d1bd61d",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "c5fa7b9ce376e83b",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "4d35fe1e0cf0cbab",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "f45829c98ccc3a63",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "472efeee02bf2984",
@@ -99705,6 +101705,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "9bf12e9e9a2fcf5f",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "ec9c567cba9bdfa2",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "f5c7bf2ebd6aa918",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "70a1df3089147af1",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "4780dd3424b8e7e4",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "aa79d3f57d731fbf",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "e1cb0c58068bce3f",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "37ded8825b84464f",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "2d96e58d034d5967",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {
@@ -100995,8 +103035,8 @@
       "human": false
     },
     "controlPrompt.bodyCant": {
-      "en": "c5973ffbd30ef871",
-      "out": "68191606df9bc3cd",
+      "en": "31d5db8511395f09",
+      "out": "84ad988f1035d815",
       "human": false
     },
     "controlPrompt.browserMac": {
@@ -104119,6 +106159,46 @@
       "out": "bb4af8f6ce6f6a1a",
       "human": false
     },
+    "settings.otherApps.empty": {
+      "en": "4efd7ba05616e65b",
+      "out": "b30248b261855f5e",
+      "human": false
+    },
+    "settings.otherApps.intro": {
+      "en": "85b528734049aef5",
+      "out": "4a425275bd252a6b",
+      "human": false
+    },
+    "settings.otherApps.introPc": {
+      "en": "d0616bbfe4aaca05",
+      "out": "db0ec7856eed67a8",
+      "human": false
+    },
+    "settings.otherApps.more": {
+      "en": "3b2264bb5aa08463",
+      "out": "6d3d6d956db77d63",
+      "human": false
+    },
+    "settings.otherApps.morePc": {
+      "en": "b0e6d976beaff7e5",
+      "out": "c491ea91041ea8ca",
+      "human": false
+    },
+    "settings.otherApps.playing": {
+      "en": "976ccf88b6eaf052",
+      "out": "e6666b2eb3327899",
+      "human": false
+    },
+    "settings.otherApps.silent": {
+      "en": "a92c2c9abeca5a96",
+      "out": "770de45df4a8dee2",
+      "human": false
+    },
+    "settings.otherApps.title": {
+      "en": "07343bf69db20ed3",
+      "out": "e4271018cbf86d9b",
+      "human": false
+    },
     "settings.performance.battery.more": {
       "en": "b28998214b0c2a10",
       "out": "142d5732c5d95837",
@@ -104177,6 +106257,16 @@
     "settings.scoring.title": {
       "en": "9ea9bd2122aab52a",
       "out": "e6bc7b63888448e7",
+      "human": false
+    },
+    "settings.seasonal.sub": {
+      "en": "408db14429b4ce21",
+      "out": "5b85f53cd063cd89",
+      "human": false
+    },
+    "settings.seasonal.title": {
+      "en": "db1ca0cc39b0d585",
+      "out": "c731549579d5921f",
       "human": false
     },
     "settings.seeHow.hide": {
@@ -105149,6 +107239,36 @@
       "out": "69ac21878fe70da2",
       "human": false
     },
+    "sing.notices.otherApp.body": {
+      "en": "bf12fd94165a4916",
+      "out": "42d4f950427e1b08",
+      "human": false
+    },
+    "sing.notices.otherApp.bodyPc": {
+      "en": "9c301e6cdc7a7160",
+      "out": "63fe603d34dc8c4d",
+      "human": false
+    },
+    "sing.notices.otherApp.follow": {
+      "en": "641d1ef657bdfd9f",
+      "out": "d7f3bbe6fde3e227",
+      "human": false
+    },
+    "sing.notices.otherApp.never": {
+      "en": "e3db037150601098",
+      "out": "98f85628453dfe5d",
+      "human": false
+    },
+    "sing.notices.otherApp.notNow": {
+      "en": "a0e63d7c7125d29a",
+      "out": "59275de2fad284b3",
+      "human": false
+    },
+    "sing.notices.otherApp.title": {
+      "en": "090401b95a27dc7f",
+      "out": "3ee233f6aa1e4960",
+      "human": false
+    },
     "sing.notices.youtubeBlocked.body": {
       "en": "9ac387bcf6cad666",
       "out": "b3e4e48dbd5ab634",
@@ -105642,6 +107762,46 @@
     "starters.searchIn": {
       "en": "e6d4594c21bcbd15",
       "out": "54a8ee5943a6a998",
+      "human": false
+    },
+    "starters.why.christmas.blueChristmas": {
+      "en": "2f54fa223eb46ac4",
+      "out": "a249e26ec6c421a8",
+      "human": false
+    },
+    "starters.why.christmas.happyXmas": {
+      "en": "5959cfcd07690bfd",
+      "out": "f2290a535184cda4",
+      "human": false
+    },
+    "starters.why.christmas.harkTheHerald": {
+      "en": "a6bcab6049189974",
+      "out": "3e228119aea23dbb",
+      "human": false
+    },
+    "starters.why.christmas.hollyJollyChristmas": {
+      "en": "ac54a44f9004e8ef",
+      "out": "52a95bc9f992e2fc",
+      "human": false
+    },
+    "starters.why.christmas.joyToTheWorld": {
+      "en": "a7b0d11c860966c0",
+      "out": "7aa3dcd2291f9975",
+      "human": false
+    },
+    "starters.why.christmas.letItSnow": {
+      "en": "00eb8b4811b50c12",
+      "out": "087244cf9b642b10",
+      "human": false
+    },
+    "starters.why.christmas.oHolyNight": {
+      "en": "aecbed9136286a33",
+      "out": "f2e40ba566e8469d",
+      "human": false
+    },
+    "starters.why.christmas.silentNight": {
+      "en": "ec13d6c7f8c8d4e4",
+      "out": "341ed471e4ec60a9",
       "human": false
     },
     "starters.why.de.atemlosDurchDieNacht": {

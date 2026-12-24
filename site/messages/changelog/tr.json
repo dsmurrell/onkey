@@ -15,6 +15,9 @@
     "github": "Her değişiklik <link>GitHub</link>’da; OnKey orada açık kaynak."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey herhangi bir müzik uygulamasını dinleyerek takip edebiliyor, bir remiksin sözleri yerine şarkının kendi sözlerini seçiyor ve Noel için süslendi."
+    },
     "0-3-7": {
       "note": "OnKey şarkıcıyı daha iyi duyuyor, bu yüzden şarkılar daha az eksikle öğreniliyor ve kötü öğrenilen bir şarkı artık bunu söylüyor."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Her müzik uygulamasını takip edin",
+      "summary": "OnKey yalnızca Spotify, Apple Music ve YouTube’u takip edebiliyordu. Artık müzik çalan her uygulamayı, sesini dinleyerek takip edebiliyor.",
+      "p1": "Başka bir uygulama birkaç saniyedir çalıyorsa Söyle sayfası onu takip edip etmeyeceğini sorar. Uygulamaları Ayarlar’daki “Diğer müzik uygulamaları” bölümünden de açıp kapatabilirsiniz",
+      "p2": "OnKey bu uygulamalarda şarkı başlatamaz, duraklatamaz veya atlayamaz: bunu uygulamadan ya da klavyenizdeki oynat ve duraklat tuşlarıyla yapın",
+      "p3": "Daha önce öğrenilmiş şarkılar sesinden tanınır. Yeni bir şarkının adını Shazam bulur; Shazam’ı kapattıysanız bulmaz"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Remiksin değil, şarkının kendi sözleri",
+      "summary": "Bir şarkının birden fazla söz seçeneği olduğunda OnKey bazen bir remiksin veya başka bir sürümün sözlerini alıyordu; bu yüzden sözler şarkıcıyla uyuşmuyordu.",
+      "p1": "Şarkının başka bir sürümüne ait sözler artık şarkının kendi sözlerinden sonra geliyor",
+      "p2": "“Yeniden öğren” sözleri baştan seçer; böylece yanlış sözlerle öğrenilmiş bir şarkı düzeltilebilir"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Hoparlörün bastırdığı deneme artık bunu söylüyor",
+      "summary": "Hoparlörünüzden gelen şarkı mikrofonda sesinizden daha yüksekse “Şimdi bitir”e basınca boş bir sayfa çıkıyordu.",
+      "p1": "Artık bitiş kartı puansız olarak ve nedeniyle birlikte görünüyor; böylece müziği kısmanız veya kulaklık kullanmanız gerektiğini biliyorsunuz"
+    },
+    "a-little-christmas": {
+      "title": "Biraz Noel havası",
+      "summary": "Aralık boyunca OnKey’de biraz kar var, logosu da şapka takıyor.",
+      "p1": "OnKey İngilizce kullanılırken 26 Aralık’a kadar denenecek şarkılar, Silent Night’tan O Holy Night’a, söylemesi kolay sekiz Noel şarkısı ve ilahisi",
+      "p2": "Ocak ayında kendiliğinden kaybolur. Daha erken kapatmak için Ayarlar’da “Sezonluk görünüm”ü kapatın"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Küçük düzeltmeler",
+      "summary": "Biraz yanlış olan şeyler, artık yerli yerinde.",
+      "p1": "Spotify çalma listesindeki sonraki şarkıya geçtiğinde şarkı adsız ve sözsüz öğrenilebiliyordu",
+      "p2": "Baştan başlattığınız öğrenilmiş bir şarkı başka bir şarkı sanılıp yanlış adla yeniden öğrenilebiliyordu"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Nakaratlarda ve sessiz bölümlerde daha az eksik",
       "summary": "Şarkıcının sesi müziğin içinde kaybolduğunda ya da çok kısık olduğunda OnKey çoğu zaman hiçbir şey öğrenmiyordu: sözler vardı ama söylenecek nota yoktu.",

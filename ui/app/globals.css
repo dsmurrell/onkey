@@ -13,6 +13,8 @@
      notice        pale amber text: warnings and notices (no mic, an error, "experimental"), the lane's
                    top-verdict word and its star
      notice-fill   amber for the tint behind a notice, always at a low opacity (bg-notice-fill/8…/16)
+     candle        pale gold: the seasonal look's star and glow (lib/season.ts), outside the lane only; never
+                   red or green for the season, which mean off and on the note
    Dev-only tools stay stock fuchsia on purpose: purple means "not in releases". */
 @theme {
   --color-ink-950: #07080c;
@@ -36,6 +38,7 @@
   --color-aside: #f0a088;
   --color-notice: #fee685;
   --color-notice-fill: #ffb900;
+  --color-candle: #f6dcaa;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --animate-shimmer: shimmer 1.6s linear infinite;

@@ -19,9 +19,39 @@ pub fn exes_for(bundle: &str) -> &'static [&'static str] {
     MAP.iter().find(|(b, _)| bundle.starts_with(b)).map_or(&[], |(_, e)| e)
 }
 
+/// The program names that the text OnKey knows an app by means: a bundle id's (`exes_for`), or an app you chose in
+/// Settings, known by its media session's app id, which names its program (platform/players.rs).
+pub fn programs(bundle: &str) -> Vec<String> {
+    let known = exes_for(bundle);
+    if known.is_empty() {
+        return crate::platform::players::program(bundle).into_iter().collect();
+    }
+    known.iter().map(|e| e.to_string()).collect()
+}
+
+/// Whether a program (lower case) is one of an app OnKey knows by itself (Spotify, Apple Music, the browsers: each
+/// has its own switch in Settings), so never one of the "Other music apps".
+pub fn known_program(program: &str) -> bool {
+    crate::listen::APPS.iter().any(|(b, _)| exes_for(b).contains(&program))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::exes_for;
+    use super::{exes_for, known_program, programs};
+
+    #[test]
+    fn an_app_you_chose_is_its_own_program() {
+        assert_eq!(programs("TunePlayer.exe"), vec!["tuneplayer.exe"]);
+        assert_eq!(programs("com.spotify.client"), vec!["spotify.exe"]);
+        assert_eq!(programs("com.apple.Music"), vec!["applemusic.exe", "itunes.exe"]);
+        assert!(programs("Maker.TunePlayer_1a2b3c4d5e6f7!App").is_empty() && programs("").is_empty() && programs("com").is_empty());
+        // Spotify's, Apple Music's and a browser's own programs are never offered as another app
+        // (Opera and Vivaldi too on Windows, where listen.rs's list has them)
+        for p in ["spotify.exe", "itunes.exe", "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe"] {
+            assert!(known_program(p), "{p}");
+        }
+        assert!(!known_program("tuneplayer.exe") && !known_program(""));
+    }
 
     #[test]
     fn bundle_ids_map_to_programs() {

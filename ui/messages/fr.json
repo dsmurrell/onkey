@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey écoute seulement : il suit les chansons par leur son et ne touche à aucune appli. Sur {os}, cela se limite aux chansons déjà apprises : les nouvelles sont nommées par {apps} tant qu’elles sont activées ici.",
       "allOff": "Avec tout ceci désactivé, OnKey suit les chansons uniquement par leur son."
     },
+    "otherApps": {
+      "title": "Autres applis musicales",
+      "intro": "Toute autre appli qui joue de la musique. OnKey la suit en écoutant le son qu’elle joue, et ne peut ni lancer, ni relancer, ni passer de chansons dans celle-ci.",
+      "more": "Tant qu’une appli est activée ici, OnKey écoute le son de cette appli, quel qu’il soit : un son qu’il ne reconnaît pas peut partir vers Shazam sous forme de courte empreinte (jamais l’audio), sauf si Shazam est désactivé ci-dessous. Avec Shazam désactivé, seules les chansons déjà apprises sur ce Mac sont suivies dans ces applis. macOS ne demande aucune nouvelle autorisation.",
+      "introPc": "Toute autre appli qui joue de la musique et indique à {os} ce qu’elle joue. OnKey lit le nom de la chanson dans l’appli, écoute le son de celle-ci et peut y mettre en pause, relancer ou passer des chansons si l’appli le permet.",
+      "morePc": "Une appli apparaît ici pendant qu’elle joue, si elle affiche ce qu’elle joue dans les commandes multimédias de {os}. Tant qu’une appli est activée ici, OnKey suit ce qu’elle dit jouer et n’écoute que le son de cette appli. Rien n’est envoyé nulle part pour nommer une chanson. OnKey ne peut pas lancer une chanson depuis sa Bibliothèque dans ces applis : lancez-la dans l’appli.",
+      "empty": "Lancez une chanson dans l’appli qu’OnKey doit suivre, et elle apparaît ici.",
+      "playing": "En cours de lecture",
+      "silent": "Pas de lecture"
+    },
     "naming": {
       "title": "Nommer les chansons",
       "pc": "Les chansons que vous avez déjà chantées sont reconnues sur ce PC à leur son. Les nouvelles sont nommées par Spotify, Apple Music ou votre navigateur (avec YouTube activé), d’après ce qu’ils disent jouer. Rien n’est envoyé nulle part pour nommer une chanson.",
@@ -143,6 +153,10 @@
       "keep": "Continuer la lecture",
       "pauseAbout": "Quand votre appli musique passe à la chanson suivante, OnKey la met en pause au début et affiche votre score et quoi chanter ensuite. Les chansons que vous n’avez pas chantées et les premières lectures continuent comme d’habitude.",
       "keepAbout": "La chanson suivante démarre aussitôt, comme dans votre appli musique."
+    },
+    "seasonal": {
+      "title": "Décor de saison",
+      "sub": "Un peu de neige et une étoile dorée pour les fêtes. Il disparaît tout seul en janvier."
     },
     "voice": {
       "title": "Votre voix",
@@ -450,6 +464,14 @@
         "pc": "OnKey ne détecte les chansons de votre navigateur qu’une fois YouTube activé. Il suit alors la chanson que {browser} dit à {os} jouer, et l’apprend comme n’importe quelle autre.",
         "mac": "OnKey ne détecte les chansons de votre navigateur qu’une fois YouTube activé. macOS demande alors une fois à laisser OnKey contrôler {browser}, pour qu’il puisse lire où en est la vidéo.",
         "cantFollow": "OnKey ne peut pas suivre les chansons dans {browser}. Jouez-les dans <b>Chrome, Safari, Brave ou Edge</b> et activez YouTube (ici, ou dans les Réglages), ou activez le <b>mode écoute</b> dans les Réglages, qui fonctionne dans tout navigateur."
+      },
+      "otherApp": {
+        "title": "{app} joue de la musique. Suivre cette appli ?",
+        "body": "OnKey écouterait le son de {app} pour suivre les chansons qui y passent, sans pouvoir contrôler l’appli. Vous pouvez changer cela à tout moment dans les Réglages.",
+        "bodyPc": "OnKey suivrait les chansons que {app} dit jouer, écouterait le son de l’appli et pourrait y mettre en pause, relancer ou passer des chansons si {app} le permet. Vous pouvez changer cela à tout moment dans les Réglages.",
+        "follow": "Suivre",
+        "notNow": "Pas maintenant",
+        "never": "Ne pas demander pour cette appli"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Laisser OnKey contrôler {app} ?",
     "titleCant": "OnKey ne peut pas contrôler {app}",
     "bodyAllow": "OnKey écoute {app} sans le contrôler. Pour lancer des chansons, aller au chant et mettre en pause depuis OnKey, il a besoin de votre autorisation.{os, select, mac { macOS vous la demandera aussi une fois.} other {}}",
-    "bodyCant": "OnKey suit {app} à l’écoute seulement. Lecture, pause et passage se font là.",
+    "bodyCant": "OnKey suit {app} à l’écoute seulement. Lecture, pause et passage se font là, ou essayez les touches lecture et pause de votre clavier.",
     "browserPc": "OnKey peut alors suivre les chansons dans votre navigateur, et les lancer, les mettre en pause et avancer là.",
     "browserMac": "C’est l’autorisation la plus large : OnKey peut alors lire et contrôler l’onglet YouTube de votre navigateur, et il écoute le son de votre navigateur, quel qu’il soit (appels compris) : un son qu’il ne reconnaît pas peut partir vers Shazam sous forme de courte empreinte, jamais l’audio. Votre navigateur doit aussi avoir « Autoriser JavaScript à partir des événements Apple » activé.",
     "notNow": "Pas maintenant",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Une voix claire, un refrain qui s’envole",
         "hallelujah": "Lente et expressive : idéale pour la justesse",
         "iWillAlwaysLoveYou": "Le défi : une tessiture immense"
+      },
+      "christmas": {
+        "silentNight": "Facile : lente et douce",
+        "blueChristmas": "Facile : lente, grave et simple",
+        "letItSnow": "Courte et décontractée",
+        "hollyJollyChristmas": "Joyeuse et sautillante, à chanter en chœur",
+        "joyToTheWorld": "Éclatante, et moins de deux minutes",
+        "harkTheHerald": "Un peu plus aiguë et plus vive",
+        "happyXmas": "Celle que tout le monde reprend en chœur",
+        "oHolyNight": "Le défi : une tessiture immense"
       },
       "es": {
         "laCamisaNegra": "Facile : une mélodie resserrée et entraînante",

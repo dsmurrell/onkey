@@ -119,6 +119,16 @@
       "listenOnlyPc": "O OnKey está só ouvindo: ele acompanha as músicas pelo som e não mexe em nenhum app. No {os}, isso vale só para músicas que ele já aprendeu: as novas são identificadas pelo {apps} enquanto estiverem ativados aqui.",
       "allOff": "Com todos desativados, o OnKey acompanha as músicas só pelo som."
     },
+    "otherApps": {
+      "title": "Outros apps de música",
+      "intro": "Qualquer outro app que toque música. O OnKey acompanha pelo som, e não consegue iniciar, recomeçar ou pular músicas por lá.",
+      "more": "Enquanto um app está ativado aqui, o OnKey ouve o som dele, seja ele qual for: um som que ele não reconhece pode ir para o Shazam como uma impressão digital curta (nunca o áudio), a menos que o Shazam esteja desativado abaixo. Com o Shazam desativado, só as músicas já aprendidas neste Mac são acompanhadas nesses apps. O macOS não pede nenhuma permissão nova.",
+      "introPc": "Qualquer outro app que toque música e informe ao {os} o que está tocando. O OnKey lê o nome da música no app, ouve o som dele e pode pausar, recomeçar ou pular músicas por lá quando o app permite.",
+      "morePc": "Um app aparece aqui enquanto está tocando, se mostrar o que toca nos controles de mídia do {os}. Enquanto um app está ativado aqui, o OnKey acompanha o que o app diz que está tocando e ouve só o som desse app. Nada é enviado a lugar nenhum para identificar uma música. O OnKey não consegue iniciar uma música da Biblioteca nesses apps: inicie no próprio app.",
+      "empty": "Toque algo no app que você quer que o OnKey acompanhe, e ele aparece aqui.",
+      "playing": "Tocando agora",
+      "silent": "Não está tocando"
+    },
     "naming": {
       "title": "Identificar músicas",
       "pc": "Músicas que você já cantou são reconhecidas neste PC pelo som. Músicas novas são identificadas pelo Spotify, pelo Apple Music ou pelo seu navegador (com o YouTube ativado), a partir do que eles dizem que está tocando. Nada é enviado a lugar nenhum para identificar uma música.",
@@ -143,6 +153,10 @@
       "keep": "Continuar tocando",
       "pauseAbout": "Quando seu app de música passa para a próxima música, o OnKey a pausa no começo e mostra sua pontuação e o que cantar em seguida. As músicas que você não cantou e as que tocam pela primeira vez continuam como sempre.",
       "keepAbout": "A próxima música toca na hora, como no seu app de música."
+    },
+    "seasonal": {
+      "title": "Visual de fim de ano",
+      "sub": "Um pouco de neve e uma estrela dourada para as festas. Some sozinho em janeiro."
     },
     "voice": {
       "title": "Sua voz",
@@ -450,6 +464,14 @@
         "pc": "O OnKey só detecta músicas no seu navegador com o YouTube ativado. Depois ele acompanha a música que o {browser} informa ao {os} que está tocando, e a aprende como qualquer outra.",
         "mac": "O OnKey só detecta músicas no seu navegador com o YouTube ativado. O macOS então pergunta uma vez se o OnKey pode controlar o {browser}, para ele ler em que ponto o vídeo está.",
         "cantFollow": "O OnKey não consegue acompanhar músicas no {browser}. Toque-as no <b>Chrome, Safari, Brave ou Edge</b> e ative o YouTube (aqui ou em Ajustes), ou ative o <b>modo de escuta</b> em Ajustes, que funciona em qualquer navegador."
+      },
+      "otherApp": {
+        "title": "O {app} está tocando. Quer que o OnKey acompanhe?",
+        "body": "O OnKey ouviria o som do {app} para acompanhar as músicas que ele toca, sem poder controlar o app. Você pode mudar isso quando quiser em Ajustes.",
+        "bodyPc": "O OnKey acompanharia as músicas que o {app} diz que está tocando, ouviria o som dele e poderia pausar, recomeçar ou pular músicas por lá quando o {app} permitir. Você pode mudar isso quando quiser em Ajustes.",
+        "follow": "Acompanhar",
+        "notNow": "Agora não",
+        "never": "Não perguntar sobre este app"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "Deixar o OnKey controlar o {app}?",
     "titleCant": "O OnKey não consegue controlar o {app}",
     "bodyAllow": "O OnKey está ouvindo o {app}, não controlando. Para iniciar músicas, pular para a parte cantada e pausar a partir do OnKey, ele precisa da sua permissão.{os, select, mac { O macOS também vai perguntar uma vez.} other {}}",
-    "bodyCant": "O OnKey acompanha o {app} só pelo som. Toque, pause e pule por lá.",
+    "bodyCant": "O OnKey acompanha o {app} só pelo som. Toque, pause e pule por lá, ou tente as teclas de tocar e pausar do seu teclado.",
     "browserPc": "O OnKey passa então a acompanhar músicas no seu navegador, e a tocar, pausar e avançar nelas por lá.",
     "browserMac": "Esta é a permissão maior: o OnKey passa a ler e controlar a aba do YouTube no seu navegador, e ouve o som do navegador, seja ele qual for (chamadas também): um som que ele não reconhece pode ir para o Shazam como uma impressão digital curta, nunca o áudio. Seu navegador também precisa de “Permitir JavaScript de Eventos Apple” ativado.",
     "notNow": "Agora não",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "Uma voz clara, um refrão que sobe",
         "hallelujah": "Lenta e expressiva: ótima para afinação",
         "iWillAlwaysLoveYou": "O desafio: extensão enorme"
+      },
+      "christmas": {
+        "silentNight": "Fácil: lenta e delicada",
+        "blueChristmas": "Fácil: lenta, grave e simples",
+        "letItSnow": "Curta e tranquila",
+        "hollyJollyChristmas": "Alegre e animada, para cantar junto",
+        "joyToTheWorld": "Alegre e com menos de dois minutos",
+        "harkTheHerald": "Um pouco mais aguda e animada",
+        "happyXmas": "Uma que todo mundo canta junto",
+        "oHolyNight": "O desafio: extensão enorme"
       },
       "es": {
         "laCamisaNegra": "Fácil: melodia curta e grudenta",

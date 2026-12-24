@@ -119,6 +119,16 @@
       "listenOnlyPc": "OnKey 只在聆听：靠声音跟随歌曲，不碰任何应用。在 {os} 上，这样只能识别它已经学会的歌：新歌需要在这里开启 {apps} 才能被命名。",
       "allOff": "全部关闭时，OnKey 只靠声音跟随歌曲。"
     },
+    "otherApps": {
+      "title": "其他音乐应用",
+      "intro": "其他任何播放音乐的应用。OnKey 靠听声音来跟随它，无法在那里开始、重播或跳过歌曲。",
+      "more": "某个应用在这里开启期间，OnKey 会聆听它的全部声音：不认识的声音可能会以一小段指纹（绝不是音频本身）发送给 Shazam，除非下方关闭了 Shazam。关闭 Shazam 后，在这些应用里只能跟随这台 Mac 上已学会的歌。macOS 不会再要求新的权限。",
+      "introPc": "其他任何播放音乐、并会告诉 {os} 正在播放什么的应用。OnKey 从应用读取歌名，聆听它的声音，并可在应用允许时暂停、重播或跳过歌曲。",
+      "morePc": "如果应用会在 {os} 自带的媒体控件中显示播放内容，它播放时就会出现在这里。某个应用在这里开启期间，OnKey 会跟随它报告的正在播放的歌曲，并且只聆听这个应用的声音。识别歌名时不会向任何地方发送任何东西。OnKey 无法从资料库开始播放这些应用里的歌：请在应用里播放。",
+      "empty": "在想让 OnKey 跟随的应用里播放点什么，它就会出现在这里。",
+      "playing": "正在播放",
+      "silent": "未在播放"
+    },
     "naming": {
       "title": "识别歌名",
       "pc": "你唱过的歌会在这台电脑上靠声音识别。新歌由 Spotify、Apple Music 或浏览器（开启 YouTube 后）根据它们报告的播放内容命名。识别歌名不会向任何地方发送任何东西。",
@@ -143,6 +153,10 @@
       "keep": "继续播放",
       "pauseAbout": "音乐应用切到下一首时，OnKey 会让它在开头暂停，并显示你的评分和接下来可以唱的歌。你没有跟唱的歌和首次播放的歌照常继续。",
       "keepAbout": "下一首会立即播放，和在音乐应用里一样。"
+    },
+    "seasonal": {
+      "title": "节日装饰",
+      "sub": "节日期间飘点小雪，添一颗金色星星。到了一月会自动消失。"
     },
     "voice": {
       "title": "你的嗓子",
@@ -450,6 +464,14 @@
         "pc": "只有开启 YouTube 后，OnKey 才会识别浏览器里的歌。之后它会跟随 {browser} 告诉 {os} 正在播放的歌，并像其他歌一样学习它。",
         "mac": "只有开启 YouTube 后，OnKey 才会识别浏览器里的歌。之后 macOS 会询问一次是否允许 OnKey 控制 {browser}，以便读取视频播放到哪里。",
         "cantFollow": "OnKey 无法跟随 {browser} 里的歌。请在 <b>Chrome、Safari、Brave 或 Edge</b> 中播放并开启 YouTube（在这里或在设置里），或者在设置里开启<b>聆听模式</b>，它在任何浏览器里都能用。"
+      },
+      "otherApp": {
+        "title": "{app} 正在播放。要跟随它吗？",
+        "body": "OnKey 会聆听 {app} 的声音来跟随它播放的歌曲，但无法控制它。你可以随时在设置中更改。",
+        "bodyPc": "OnKey 会跟随 {app} 报告的正在播放的歌曲，聆听它的声音，并在 {app} 允许时暂停、重播或跳过。你可以随时在设置中更改。",
+        "follow": "跟随",
+        "notNow": "暂时不用",
+        "never": "不再询问此应用"
       }
     },
     "notASong": {
@@ -875,7 +897,7 @@
     "titleAllow": "允许 OnKey 控制 {app}？",
     "titleCant": "OnKey 无法控制 {app}",
     "bodyAllow": "OnKey 正在聆听 {app}，而不是控制它。要从 OnKey 开始歌曲、跳到开唱处和暂停，需要你的许可。{os, select, mac { macOS 也会再问你一次。} other {}}",
-    "bodyCant": "OnKey 只靠聆听来跟随 {app}。请在那里播放、暂停和跳过。",
+    "bodyCant": "OnKey 只靠聆听来跟随 {app}。请在那里播放、暂停和跳过，也可以试试键盘上的播放和暂停键。",
     "browserPc": "之后 OnKey 就能跟随浏览器里的歌，并在那里播放、暂停和跳转。",
     "browserMac": "这是更大的权限：之后 OnKey 可以读取并控制浏览器里的 YouTube 标签页，并聆听浏览器的全部声音（包括通话）：它不认识的声音可能会以一小段指纹发给 Shazam，绝不是音频本身。浏览器还需要打开“允许来自 Apple 事件的 JavaScript”。",
     "notNow": "暂时不用",
@@ -901,6 +923,16 @@
         "someoneLikeYou": "一个清晰的人声，副歌往上走",
         "hallelujah": "慢而富有表现力：很适合练音准",
         "iWillAlwaysLoveYou": "挑战：音域极宽"
+      },
+      "christmas": {
+        "silentNight": "简单：缓慢轻柔",
+        "blueChristmas": "简单：慢、低、旋律简洁",
+        "letItSnow": "短小轻松",
+        "hollyJollyChristmas": "明亮欢快，适合跟着唱",
+        "joyToTheWorld": "明亮，不到 2 分钟",
+        "harkTheHerald": "稍高一点，也更活泼",
+        "happyXmas": "大家都会一起唱的歌",
+        "oHolyNight": "挑战：音域极宽"
       },
       "es": {
         "laCamisaNegra": "简单：音域窄、旋律上口",

@@ -7,6 +7,7 @@ Everything OnKey asks of the OS, one folder per OS. Each folder has the same mod
 | module | what | macOS (`mac/`) | Windows (`windows/`) | Linux (`linux/`) |
 |---|---|---|---|---|
 | `spotify`, `music`, `youtube` | what the app plays, control, seek, play a track | AppleScript (`applescript.rs`), JavaScript in the browser's tab | one system media session reader (`media.rs`) for all three (`browsers.rs` for YouTube) | one MPRIS reader on the session D-Bus (`mpris.rs`; `browsers.rs` for YouTube); no Apple Music |
+| `player` | an app you chose in Settings ("Other music apps") that says itself what it plays: state, control, seek | none does (followed by its sound alone) | its media session (`player.rs`, read as a browser's) | its MPRIS player (`player.rs`, read as Spotify's) |
 | `shell` | open, reveal, clipboard, home, privacy settings | `open`, `open -R`, `pbcopy` | ShellExecute, Explorer, the clipboard API | `xdg-open`, the file manager's D-Bus, GTK's clipboard, the sound settings |
 | `sys` | memory, CPU, machine, region, preferred languages, power, priority, user names, app running, fonts | sysctl, rusage, NSLocale, IOKit, QoS | registry, process APIs, Toolhelp (`procs.rs`), GetUserDefaultGeoName, GetUserPreferredUILanguages | /proc, /sys, /etc/os-release, LANG, LANGUAGE, nice (`procs.rs`) |
 | `app` | menu, window buttons, Dock, OS-only events, report location | AppKit through Tauri | Tauri's decorations; no menu | as Windows |
@@ -23,6 +24,26 @@ Left in shared code on purpose (same job, small OS difference): store.rs's C tim
 `localtime_r` differently), report.rs's "Mac"/"PC" wording and its Windows profile-path redaction, listen.rs's app
 list (Windows adds Opera and Vivaldi), takeaudio.rs's tests of each OS's AAC encoder (skipped on Linux, which has
 none yet), and engine.rs's Windows-only "app vs sound" measurement (digest.rs, compiled on Windows and Linux).
+
+"Other music apps" (Settings: any app you choose is followed) is shared code too: listen.rs follows whatever
+`other_apps` in settings.json names, after the apps it knows. Two things are the platform's:
+- the list of apps playing now that could be chosen (`native::onkey_sounding_apps`, through
+  `capture::sounding_apps`): on the Mac the apps Core Audio says play sound; on Windows the apps with a media session
+  playing, on Linux those with an MPRIS player playing, in both only those whose own sound OnKey finds too
+  (`player::playing`), and never Spotify, Apple Music or a browser, which have their own switches;
+- what a chosen app says itself (`player`): nothing on the Mac, where it's followed by its sound alone (Shazam names
+  the song, no control). On Windows and Linux its media session or MPRIS player names the song and its place and
+  takes play, pause, next, previous and seek where the app allows them: read like a browser's session (Windows) and
+  like Spotify's player (Linux), as `Source::Other` with an id made from the song's names ("app:media-…"). What's
+  kept as the app's `bundle` in settings.json is the session's app id on Windows ("TunePlayer.exe": only apps whose
+  id names their program, which is what the capture finds their sound by) and "mpris:" with the player's name on
+  Linux ("mpris:vlc": its sound is found by the program that owns that name on the bus). The plain-text rules are in
+  platform/players.rs, tested on macOS.
+
+Not handled for a chosen app, on purpose (nothing Spotify's path does either): a title that's a file's name, no
+artist, a film in a video player (followed as a song; learning stops by itself only if it sounds like talking). Not
+yet: Store apps on Windows (their app id names no program), Flatpak players on Linux (their bus name belongs to a
+D-Bus proxy, so their sound isn't found). Neither has run on a real PC: see "Other music apps: hand tests" below.
 
 ## Adding an OS
 
@@ -135,3 +156,29 @@ printed, and say: your distribution, whether you're on Wayland or X11 (Settings 
 and your browser are installed (from the distribution, Snap or Flatpak). The live log is `/tmp/onkey.log`; each
 day's log is kept in `~/.local/share/audio.onkey.app/records/logs/` (OnKey's data folder: takes, songs learned,
 settings).
+
+### Other music apps: hand tests (Windows and Linux; never run on a real PC yet)
+
+Windows: a desktop player that shows in Windows' media controls (the volume flyout names the song): QQ Music, NetEase
+Cloud Music, PotPlayer, foobar2000, MusicBee, AIMP; VLC only shows there in its Store version, which isn't offered.
+Linux: VLC, Rhythmbox, Strawberry, Audacious, mpv with the mpris plugin; installed from the distribution, not Flatpak.
+
+1. Listening mode on (the default). Play a song in the player. Within about 10 s the Sing page offers "<app> is
+   playing. Follow it?"; Settings → Other music apps lists it too ("Playing now"). Follow it.
+2. The song's name and artist show as the player gives them, a take starts, the pitch line and (when found) lyrics
+   run. A first play learns the song; play it again and the bars are there.
+3. Pause and play from OnKey (Space), restart, the end card's "Sing it again", skip forward in a learned song: each
+   happens in the player, or does nothing where the player takes no position (the log's "seek not allowed").
+4. Play something else at the same time (a browser video, a game): OnKey must hear only the player.
+5. Spotify playing too: Spotify is followed first; stop it and the player is followed.
+6. Turn the app off in Settings: it's no longer followed, and listed again as one that could be.
+7. A film in a video player, a file with no tags: say what OnKey did (it's followed as a song; nothing special is
+   done yet).
+
+Send the report (Settings → Report a problem) and say which player and version. In the log (Windows): "other music
+apps: following the media session of …", "other music apps: \"…\" gave title …" (one per song: timeline, seek,
+how the position is found), "capture (Windows): only <program> (pid …)" (not "everything the default output
+plays"), "isn't offered: …" or "says it's playing, but no program of that name plays sound" for a player that never
+appears. Linux: "MPRIS: players on the session bus now: …" at launch, "other music apps: following the MPRIS player
+…", "MPRIS: <name> (…): …" (one per song), "capture (Linux): hearing only <program>'s stream #…, per-app" (not "the
+whole output").

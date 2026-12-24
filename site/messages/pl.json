@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "Czy OnKey dostarcza lub pobiera muzykę?",
-      "a": "Nie. Piosenkę odtwarza Twoja własna aplikacja muzyczna (Spotify, Apple Music lub YouTube w przeglądarce). OnKey słucha, aby nauczyć się nut wokalisty, i nigdy nie zapisuje muzyki."
+      "a": "Nie. Piosenkę odtwarza Twoja własna aplikacja muzyczna (Spotify, Apple Music, YouTube w przeglądarce lub inna aplikacja wybrana w Ustawieniach). OnKey słucha, aby nauczyć się nut wokalisty, i nigdy nie zapisuje muzyki."
     },
     "kept": {
       "q": "Co zostaje na moim Macu?",

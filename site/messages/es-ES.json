@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "¿OnKey ofrece o descarga música?",
-      "a": "No. Tu propia app de música reproduce la canción (Spotify, Apple Music o YouTube en un navegador). OnKey escucha para aprender las notas de la voz y nunca guarda la música."
+      "a": "No. Tu propia app de música reproduce la canción (Spotify, Apple Music, YouTube en un navegador u otra app que elijas en Ajustes). OnKey escucha para aprender las notas de la voz y nunca guarda la música."
     },
     "kept": {
       "q": "¿Qué guarda en mi Mac?",

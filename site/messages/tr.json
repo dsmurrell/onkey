@@ -199,7 +199,7 @@
     },
     "music": {
       "q": "OnKey müzik sağlıyor veya indiriyor mu?",
-      "a": "Hayır. Şarkıyı kendi müzik uygulamanız çalar (Spotify, Apple Music veya bir tarayıcıda YouTube). OnKey şarkıcının notalarını öğrenmek için dinler ve müziği hiçbir zaman kaydetmez."
+      "a": "Hayır. Şarkıyı kendi müzik uygulamanız çalar (Spotify, Apple Music, bir tarayıcıda YouTube veya Ayarlar’dan seçtiğiniz başka bir uygulama). OnKey şarkıcının notalarını öğrenmek için dinler ve müziği hiçbir zaman kaydetmez."
     },
     "kept": {
       "q": "Mac’imde ne saklıyor?",

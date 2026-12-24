@@ -21,6 +21,7 @@ extern "C" {
     pub fn onkey_output_uid(uid: *mut c_char, len: i32);
     pub fn onkey_output_name(name: *mut c_char, len: i32);
     pub fn onkey_app_sounding(bundle: *const c_char) -> i32;
+    pub fn onkey_sounding_apps(buf: *mut c_char, len: i32);
     pub fn onkey_webkit_separable() -> i32;
     pub fn onkey_wake_count() -> i32;
 }

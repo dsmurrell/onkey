@@ -68,7 +68,7 @@ export default function ControlPrompt() {
           </p>
         )}
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <button onClick={() => setAsk(null)} className="rounded-xl px-4 py-2 text-sm text-ink-300 transition hover:text-white">{t("controlPrompt.notNow")}</button>
+          <button onClick={() => setAsk(null)} className="rounded-xl px-4 py-2 text-sm text-ink-300 transition hover:text-white">{canAllow ? t("controlPrompt.notNow") : t("share.close")}</button>
           {ask.track && (
             <button onClick={open} className="rounded-xl bg-white/8 px-4 py-2 text-sm text-ink-100 transition hover:bg-white/12">
               {t("controlPrompt.openIn", { app: browser ? t("controlPrompt.yourBrowser") : ask.app })}
@@ -81,7 +81,8 @@ export default function ControlPrompt() {
             </button>
           )}
         </div>
-        <p className="mt-4 text-[11px] text-ink-500">{t("controlPrompt.changeLater")}</p>
+        {/* nothing to allow, so nothing to change later: an app followed by its sound alone */}
+        {canAllow && <p className="mt-4 text-[11px] text-ink-500">{t("controlPrompt.changeLater")}</p>}
       </div>
     </div>
   );

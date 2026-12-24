@@ -13,12 +13,13 @@ export const OFF = "#f2626b";
 export const ASIDE = "#f0a088";
 export const NOTICE = "#fee685";
 export const NOTICE_FILL = "#ffb900";
+export const CANDLE = "#f6dcaa";
 
 /** Every colour token by its CSS name (`--color-<name>`). */
 export const TOKENS: Record<string, string> = {
   ...Object.fromEntries(Object.entries(INK).map(([k, v]) => [`ink-${k}`, v])),
   ...Object.fromEntries(Object.entries(ACCENT).map(([k, v]) => [`accent-${k}`, v])),
-  good: GOOD, close: CLOSE, off: OFF, aside: ASIDE, notice: NOTICE, "notice-fill": NOTICE_FILL,
+  good: GOOD, close: CLOSE, off: OFF, aside: ASIDE, notice: NOTICE, "notice-fill": NOTICE_FILL, candle: CANDLE,
 };
 
 /** The palette the guides' drawings (components/guides) are made with, named for how they use it. */

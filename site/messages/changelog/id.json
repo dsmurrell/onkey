@@ -15,6 +15,9 @@
     "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
   },
   "releases": {
+    "0-3-8": {
+      "note": "OnKey bisa mengikuti aplikasi musik apa pun dengan mendengarkannya, memilih lirik lagu itu sendiri alih-alih lirik remix, dan tampil dengan nuansa Natal."
+    },
     "0-3-7": {
       "note": "OnKey mendengar lebih banyak suara penyanyi, jadi lagu dipelajari dengan lebih sedikit bagian yang kurang, dan lagu yang dipelajari dengan buruk kini memberi tahu."
     },
@@ -48,6 +51,36 @@
     }
   },
   "entries": {
+    "follow-any-music-app": {
+      "title": "Ikuti aplikasi musik apa pun",
+      "summary": "Dulu OnKey hanya bisa mengikuti Spotify, Apple Music dan YouTube. Kini OnKey bisa mengikuti aplikasi apa pun yang memutar musik, dengan mendengarkan suaranya.",
+      "p1": "Saat aplikasi lain sudah memutar musik selama beberapa detik, halaman Nyanyi menanyakan apakah aplikasi itu perlu diikuti. Anda juga bisa mengaktifkan dan mematikan aplikasi di Pengaturan, di bagian “Aplikasi musik lain”",
+      "p2": "OnKey tidak dapat memulai, menjeda atau melompati lagu di aplikasi ini: lakukan di aplikasinya, atau dengan tombol putar dan jeda di keyboard",
+      "p3": "Lagu yang sudah Anda pelajari dikenali dari suaranya. Nama lagu baru dicari lewat Shazam, kecuali jika Shazam Anda matikan"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Lirik lagu itu sendiri, bukan lirik remix",
+      "summary": "Saat sebuah lagu punya beberapa versi lirik, OnKey kadang mengambil lirik untuk remix atau versi lain, sehingga kata-katanya tidak seirama dengan nyanyiannya.",
+      "p1": "Lirik untuk versi lain kini berada di urutan bawah, setelah lirik lagu itu sendiri",
+      "p2": "“Pelajari lagi” memilih ulang liriknya, jadi lagu yang dipelajari dengan lirik yang salah bisa diperbaiki"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Take yang tertutup suara speaker kini ada keterangannya",
+      "summary": "Jika lagu dari speaker terdengar lebih keras di mikrofon daripada suara Anda, dulu menekan Selesai hanya menampilkan halaman kosong.",
+      "p1": "Kini yang muncul adalah kartu akhir lagu tanpa skor beserta alasannya, jadi Anda tahu perlu mengecilkan musik atau memakai headphone"
+    },
+    "a-little-christmas": {
+      "title": "Sedikit nuansa Natal",
+      "summary": "Sepanjang Desember ada sedikit salju di OnKey, dan logonya memakai topi.",
+      "p1": "Dengan OnKey berbahasa Inggris, sampai 26 Desember, lagu untuk dicoba adalah delapan lagu dan kidung Natal yang mudah dinyanyikan, dari Silent Night sampai O Holy Night",
+      "p2": "Tampilan ini hilang sendiri di bulan Januari. Untuk mematikannya lebih awal, nonaktifkan “Tampilan musiman” di Pengaturan"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Dulu, saat Spotify beralih ke lagu berikutnya di playlist, lagu itu bisa dipelajari tanpa nama dan tanpa lirik",
+      "p2": "Dulu, lagu yang sudah dipelajari lalu diulang dari awal bisa dikira lagu lain dan dipelajari lagi dengan nama yang salah"
+    },
     "fewer-gaps-in-choruses-and-quiet-parts": {
       "title": "Lebih sedikit yang kurang di reff dan bagian pelan",
       "summary": "Saat suara penyanyi tertutup musik atau sangat pelan, OnKey sering tidak mempelajari apa-apa: ada lirik, tetapi tidak ada nada untuk dinyanyikan.",

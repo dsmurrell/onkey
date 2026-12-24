@@ -9,10 +9,13 @@ import { useLanguageSetting, useT } from "@/lib/i18n";
 import LanguageSelect from "@/components/LanguageSelect";
 import { openFeedback } from "@/components/Feedback";
 import { DevTag } from "@/components/Dev";
+import { Hat, useSeasonal } from "@/components/Seasonal";
 
 export function Logo() {
   const t = useT();
   const path = usePathname();
+  // the seasonal look (lib/season.ts): the logo wears a Christmas hat
+  const seasonal = useSeasonal();
   // a preview (CI's Windows and Linux test builds, 0.3.0-preview.4): "Test build" beside the name, so a screenshot
   // or a tester's window can't be taken for a release
   // (and a test build of a release made for a tester, ONKEY_TEST_BUILD: the same tag, with its own explanation)
@@ -30,6 +33,7 @@ export function Logo() {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
           <path d="M3 14c2.5 0 2.5-6 5-6s2.5 8 5 8 2.5-10 5-10 2 4 3 4" />
         </svg>
+        {seasonal && <Hat className="absolute -left-[7px] -top-[9px] -rotate-[20deg] drop-shadow-[0_1px_1px_rgba(0,0,0,.35)]" />}
       </span>
       <span className="text-[15px] font-semibold tracking-tight">{t("nav.appName")}</span>
       {(preview || testBuild) && <span title={preview ? t("nav.testBuildTitle") : t("nav.testBuildOfRelease")} className="rounded-full bg-notice-fill/12 px-2 py-0.5 text-[11px] font-medium text-notice">{t("nav.testBuild")}</span>}
