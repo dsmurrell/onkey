@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
+use crate::messages::Line;
 use crate::platform::native::*;
 
 /// How long a clip is (s).
@@ -30,7 +31,11 @@ const PEAK: f32 = 0.89;
 const BIT_RATE: u32 = 128_000;
 /// The end card over the clip's last moments (s; a quarter of a short clip at most): what OnKey is, for what, where.
 const END_S: f64 = 1.5;
-const END: [&str; 3] = ["Sing on key", "Free for Mac", "singonkey.app"];
+/// Its lines: messages/<lang>.json `share.endCard` (in OnKey's language), then the site.
+fn end_card() -> [String; 3] {
+    let t = crate::messages::t;
+    [t("share.endCard.tagline"), t("share.endCard.free"), "singonkey.app".into()]
+}
 /// The footer's icon (the app icon, square: rounded when drawn).
 const ICON: &[u8] = include_bytes!("../../design/share-icon.png");
 
@@ -142,7 +147,7 @@ impl Take {
             json!([t, m, self.err.get(i).copied().flatten().map(f64::abs)])
         }).collect();
         json!({"title": title, "artist": artist, "footer": "SingOnKey.app", "seconds": secs, "lo": lo, "hi": hi,
-               "step": fs, "notes": notes, "line": line, "end": END, "end_s": END_S.min(secs / 4.0)})
+               "step": fs, "notes": notes, "line": line, "end": end_card(), "end_s": END_S.min(secs / 4.0)})
     }
 
     /// `u` (MIDI) moved by octaves next to the singer's line around frame `i` (half a second either way).
@@ -179,10 +184,25 @@ fn voice(samples: &[f32], rate: f64, rec0: f64, secs: f64) -> Vec<i16> {
     out
 }
 
+/// A song's title as part of a file name on any of the three systems: none of the characters Windows refuses
+/// (a title with a question mark made no video there), no dot or space at its end (Windows again), and at most
+/// 80 bytes, cut between letters (a long title in Japanese or Chinese went past the 255 a name may have).
+fn file_title(song: &str) -> String {
+    let clean: String = song.chars().map(|c| if matches!(c, '/' | ':' | '\\' | '?' | '*' | '"' | '<' | '>' | '|') || c.is_control() { ' ' } else { c }).collect();
+    let mut out = String::new();
+    for c in clean.trim().chars() {
+        if out.len() + c.len_utf8() > 80 {
+            break;
+        }
+        out.push(c);
+    }
+    let out = out.trim_end_matches(['.', ' ']).trim_start();
+    if out.is_empty() { "song".into() } else { out.to_string() }
+}
+
 /// A file name for the clip in `dir` that isn't taken: "OnKey - <song> - 1m05s.mp4", then " 2", " 3"…
 fn out_path(dir: &Path, song: &str, start: i64) -> PathBuf {
-    let clean: String = song.chars().map(|c| if matches!(c, '/' | ':' | '\\') || c.is_control() { ' ' } else { c }).collect();
-    let base = format!("OnKey - {} - {}m{:02}s", clean.trim(), start / 60, start % 60);
+    let base = format!("OnKey - {} - {}m{:02}s", file_title(song), start / 60, start % 60);
     (1..).map(|n| dir.join(if n == 1 { format!("{base}.mp4") } else { format!("{base} {n}.mp4") }))
         .find(|p| !p.exists()).unwrap()
 }
@@ -199,7 +219,9 @@ pub fn render(r: &Value, take_dir: &Path, start: i64, dir: &Path) -> Result<Path
     let rec0 = start as f64 - take.song_offset + take.latency_s;
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let out = out_path(dir, title, start);
-    let tmp_audio = dir.join(format!(".onkey-share-{}.m4a", std::process::id()));
+    // (the voice on its own, for the moment of the render: in the temp folder, under a name no other render has)
+    static RENDERS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let tmp_audio = std::env::temp_dir().join(format!("onkey-share-{}-{}.m4a", std::process::id(), RENDERS.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
     crate::takeaudio::write_m4a(&tmp_audio, &voice(&samples, rate, rec0, secs), rate, BIT_RATE).map_err(|e| format!("couldn't write the voice ({e})"))?;
     let spec = CString::new(take.spec(start, title, artist).to_string()).map_err(|e| e.to_string())?;
     let c = |p: &Path| CString::new(p.to_string_lossy().as_bytes()).map_err(|e| e.to_string());
@@ -219,19 +241,22 @@ pub fn tracks(path: &Path) -> Option<(i32, i32)> {
     (n >= 0).then_some((n / 10, n % 10))
 }
 
-/// The proud moment to ask for a share at: (kind, reason) for a take scoring `score` on `song`, after `earlier`
+/// The proud moment to ask for a share at: its kind, params and English reason for a take scoring `score` on `song`, after `earlier`
 /// (the scores of that song's earlier sung takes, oldest first). A first score over 80 (on a first go, or the first
 /// time past 80), a personal best, or a clear step up on the last take; nothing for a low score.
-pub fn proud(song: &str, score: i64, earlier: &[i64]) -> Option<(&'static str, String)> {
+pub fn proud(song: &str, score: i64, earlier: &[i64]) -> Option<Line> {
     let pts = |n: i64| format!("{n} point{}", if n == 1 { "" } else { "s" });
+    let line = |kind, text: String| Some(Line::new(kind, text).with("song", song).with("score", score.to_string()));
     let best = earlier.iter().copied().max();
     match (best, earlier.last()) {
-        (None, _) if score > PROUD_FIRST => Some(("first", format!("{score} on your first go at {song}"))),
+        (None, _) if score > PROUD_FIRST => line("first", format!("{score} on your first go at {song}")),
         (None, _) => None,
-        (Some(b), _) if score > PROUD_FIRST && b <= PROUD_FIRST => Some(("over80", format!("Your first score over {PROUD_FIRST} on {song}"))),
+        (Some(b), _) if score > PROUD_FIRST && b <= PROUD_FIRST =>
+            line("over80", format!("Your first score over {PROUD_FIRST} on {song}")).map(|l| l.with("over", PROUD_FIRST.to_string())),
         _ if score < PROUD_FLOOR => None,
-        (Some(b), _) if score > b => Some(("best", format!("Your best on {song} by {}", pts(score - b)))),
-        (_, Some(&l)) if score - l >= PROUD_STEP => Some(("up", format!("{} up on your last take of {song}", pts(score - l)))),
+        (Some(b), _) if score > b => line("best", format!("Your best on {song} by {}", pts(score - b))).map(|l| l.with("points", (score - b).to_string())),
+        (_, Some(&l)) if score - l >= PROUD_STEP =>
+            line("up", format!("{} up on your last take of {song}", pts(score - l))).map(|x| x.with("points", (score - l).to_string())),
         _ => None,
     }
 }
@@ -247,7 +272,7 @@ const PROUD_FRESH_S: u64 = 24 * 3600;
 /// In the take's folder once the ask has been shown: it's never shown again for that take.
 const PROUD_SEEN: &str = "share-prompted";
 
-/// The take page's ask for take `id`: {"kind", "reason"} when it's a proud moment (`proud`) and a clip can be made
+/// The take page's ask for take `id`: {"kind", "params", "reason"} when it's a proud moment (`proud`) and a clip can be made
 /// (its place in the song and its recording are kept), it's the latest sung take of its song, recent, and the ask
 /// hasn't been shown for it before.
 pub fn prompt(store: &crate::store::Store, id: &str) -> Option<Value> {
@@ -263,7 +288,7 @@ pub fn prompt(store: &crate::store::Store, id: &str) -> Option<Value> {
     if r["song_offset"].as_f64().is_none() || r["audio_kept"] == json!(false) {
         return None;
     }
-    let sung = |t: &Value| t["coverage"].as_f64().unwrap_or(0.0) >= 0.1;
+    let sung = |t: &Value| crate::store::counts(t);
     let key = |t: &Value| {
         let s = |k: &str| t["track"][k].as_str().unwrap_or("").to_string();
         store.song_key(&crate::source::Track { id: s("id"), name: s("name"), artist: s("artist"), ..Default::default() })
@@ -277,8 +302,8 @@ pub fn prompt(store: &crate::store::Store, id: &str) -> Option<Value> {
         return None;
     }
     let earlier: Vec<i64> = same.iter().rev().filter(|t| t["id"].as_str().unwrap_or("") < id).filter_map(|t| t["score"].as_i64()).collect();
-    let (kind, reason) = proud(this["track"]["name"].as_str().unwrap_or("this song"), this["score"].as_i64()?, &earlier)?;
-    Some(json!({"kind": kind, "reason": reason}))
+    let p = proud(this["track"]["name"].as_str().unwrap_or("this song"), this["score"].as_i64()?, &earlier)?;
+    Some(json!({"kind": p.kind, "params": p.json()["params"], "reason": p.text}))
 }
 
 /// The ask for take `id` has been shown: never again.
@@ -291,6 +316,18 @@ pub fn prompt_seen(store: &crate::store::Store, id: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_clips_file_name_is_one_every_system_takes() {
+        assert_eq!(file_title("What's Up?"), "What's Up");
+        assert_eq!(file_title("AC/DC: Back <in> \"Black\" | *live*"), "AC DC  Back  in   Black     live");
+        assert_eq!(file_title("Stand By Me"), "Stand By Me", "an ordinary title is as it was");
+        assert_eq!(file_title("Mr. Blue Sky..."), "Mr. Blue Sky");
+        assert_eq!(file_title("???"), "song");
+        let long = file_title(&"群青日和".repeat(30));
+        assert!(long.len() <= 80 && long.chars().all(|c| "群青日和".contains(c)), "cut between letters: {long}");
+        assert_eq!(long.chars().count(), 26);
+    }
 
     /// A take 60 s long starting 10.4 s into the song, at 100 frames a second, with hit notes where asked.
     fn take(hit_at: &[f64]) -> Take {
@@ -353,7 +390,8 @@ mod tests {
 
     #[test]
     fn the_share_ask_comes_at_a_proud_moment() {
-        let kind = |score, earlier: &[i64]| proud("Song", score, earlier).map(|p| p.0);
+        let kind = |score, earlier: &[i64]| proud("Song", score, earlier).map(|p| p.kind);
+        let proud = |song, score, earlier: &[i64]| proud(song, score, earlier).map(|p| (p.kind, p.text));
         assert_eq!(proud("Song", 84, &[]), Some(("first", "84 on your first go at Song".into())));
         assert_eq!(kind(80, &[]), None, "80 isn't over 80");
         assert_eq!(proud("Song", 82, &[60, 78]), Some(("over80", "Your first score over 80 on Song".into())));
@@ -361,6 +399,8 @@ mod tests {
         assert_eq!(proud("Song", 61, &[60]), Some(("best", "Your best on Song by 1 point".into())));
         assert_eq!(kind(88, &[90, 85]), None, "past 80 before and not a best: no ask");
         assert_eq!(proud("Song", 70, &[85, 58]), Some(("up", "12 points up on your last take of Song".into())));
+        assert_eq!(super::proud("Song", 72, &[60, 58]).unwrap().json()["params"], json!({"song": "Song", "score": "72", "points": "12"}));
+        assert_eq!(super::proud("Song", 82, &[60, 78]).unwrap().json()["params"], json!({"song": "Song", "score": "82", "over": "80"}));
         assert_eq!(kind(66, &[85, 58]), None, "8 up isn't a clear margin");
         assert_eq!(kind(45, &[30, 20]), None, "a best below 50 isn't asked about");
         assert_eq!(kind(55, &[90, 60]), None, "worse than last time");

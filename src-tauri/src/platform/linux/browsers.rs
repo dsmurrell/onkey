@@ -20,9 +20,12 @@ use crate::source::{Source, State, Track};
 
 /// The browsers, by a word in what their player says of itself (lower case): (that, bundle id OnKey names it by,
 /// name). Checked in order: Edge, Brave, Vivaldi and Opera before Chrome, as their players may say "chromium" too.
-const BROWSERS: [(&str, &str, &str); 9] = [
+const BROWSERS: [(&str, &str, &str); 11] = [
     ("msedge", "com.microsoft.edgemac", "Edge"),
     ("microsoft-edge", "com.microsoft.edgemac", "Edge"),
+    // (the Flatpak says "Microsoft Edge", desktop entry com.microsoft.Edge: it was taken for Chrome, never heard)
+    ("microsoft edge", "com.microsoft.edgemac", "Edge"),
+    ("com.microsoft.edge", "com.microsoft.edgemac", "Edge"),
     ("brave", "com.brave.Browser", "Brave"),
     ("vivaldi", "com.vivaldi.Vivaldi", "Vivaldi"),
     ("opera", "com.operasoftware.Opera", "Opera"),
@@ -121,6 +124,9 @@ struct Followed {
     clock: Clock,
     /// songs and players already logged (once each)
     said: Vec<String>,
+    /// the song followed, by name: which of the browser's sound streams to hear (a tab's stream is named after its
+    /// title, which names the song)
+    song: String,
 }
 
 static FOLLOWED: Mutex<Option<Followed>> = Mutex::new(None);
@@ -128,7 +134,7 @@ static FOLLOWED: Mutex<Option<Followed>> = Mutex::new(None);
 fn with<R>(f: impl FnOnce(&mut Followed) -> R) -> R {
     let mut g = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
     f(g.get_or_insert_with(|| Followed { app: None, bundle: "com.google.Chrome", exact: false, can_seek: false, began: HashMap::new(),
-                                         owner: HashMap::new(), clock: Clock::default(), said: Vec::new() }))
+                                         owner: HashMap::new(), clock: Clock::default(), said: Vec::new(), song: String::new() }))
 }
 
 /// Log `msg` once under `key`.
@@ -147,6 +153,11 @@ pub fn audio_bundle() -> &'static str {
     with(|f| f.bundle)
 }
 
+/// The name of the song followed in a browser ("" when none yet).
+pub fn song() -> String {
+    with(|f| f.song.clone())
+}
+
 /// The position followed comes from the browser's own player, seen current.
 pub fn exact_position() -> bool {
     with(|f| f.exact)
@@ -158,7 +169,7 @@ pub fn followable(bundle: &str) -> bool {
 }
 
 /// (Nothing to allow in a browser here: its MPRIS player needs no setting.)
-pub fn js_blocked() -> Option<(&'static str, &'static str)> {
+pub fn js_blocked() -> Option<(&'static str, &'static str, &'static str)> {
     None
 }
 
@@ -307,6 +318,7 @@ pub fn state() -> Option<State> {
         }
         f.app = Some(s.app.clone());
         f.bundle = bundle;
+        f.song = title.clone();
         f.can_seek = s.can_seek;
         f.exact = exact;
         once(f, format!("song:{id}"), || {
@@ -328,12 +340,22 @@ pub fn state() -> Option<State> {
 
 /// "restart", "next", "previous", "playpause", "pause" or "play" to the browser followed.
 pub fn control(action: &str) {
-    let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) else { return };
+    if let Some((app, can_seek)) = with(|f| f.app.clone().map(|a| (a, f.can_seek))) {
+        control_player(&app, can_seek, action);
+    }
+}
+
+/// `control` to the player with this bus name, which takes a new position or doesn't (`can_seek`): a browser's, or
+/// that of an app you chose in Settings (player.rs).
+pub fn control_player(app: &str, can_seek: bool, action: &str) {
     match action {
-        "restart" if can_seek => mpris::seek_app(&app, 0.0),
+        // (`control_app`'s restart: to 0, then Play)
+        "restart" if can_seek => mpris::control_app(app, "restart"),
         // (Firefox's player takes no position: Previous starts the video over, as its own button does)
-        "restart" => mpris::control_app(&app, "previous"),
-        a => mpris::control_app(&app, a),
+        "restart" => mpris::control_app(app, "previous"),
+        // (the end card's pause of the next video: a player that takes no position is paused where it is)
+        "pause_at_start" if !can_seek => mpris::control_app(app, "pause"),
+        a => mpris::control_app(app, a),
     }
 }
 

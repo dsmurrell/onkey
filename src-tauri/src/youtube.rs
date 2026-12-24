@@ -88,8 +88,15 @@ pub fn rename(id: &str, artist: &str, name: &str) -> Result<(), String> {
     }
     let mut guard = NAMES.lock().unwrap();
     let (file, names) = guard.as_mut().ok_or("OnKey couldn't read the names you gave videos, so it won't change them now")?;
-    names.insert(video.to_string(), (artist.to_string(), name.to_string()));
-    crate::store::write_atomic(file, &serde_json::to_vec_pretty(names).unwrap()).map_err(|e| e.to_string())
+    let was = names.insert(video.to_string(), (artist.to_string(), name.to_string()));
+    crate::store::write_atomic(file, &serde_json::to_vec_pretty(names).unwrap()).map_err(|e| e.to_string())?;
+    // a version of its lyrics picked by hand ("Wrong lyrics?") was picked among those found under the name it had:
+    // under another name its lyrics are looked up afresh (else the pick, kept by the video's id, came back as the
+    // renamed video's lyrics)
+    if was.as_ref().map_or(true, |w| (w.0.as_str(), w.1.as_str()) != (artist, name)) {
+        crate::lyrics::unchoose(id);
+    }
+    Ok(())
 }
 
 /// What YouTube is playing and where (None while YouTube is off).
@@ -133,7 +140,7 @@ pub fn exact_position() -> bool {
 
 /// The browser to tell the user about when YouTube is playing but its page can't be read, with where the
 /// setting is (macOS: its "Allow JavaScript from Apple Events").
-pub fn js_blocked() -> Option<(&'static str, &'static str)> {
+pub fn js_blocked() -> Option<(&'static str, &'static str, &'static str)> {
     if !enabled() {
         return None;
     }
@@ -324,6 +331,33 @@ fn clean_channel(c: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_renamed_video_forgets_the_lyrics_picked_for_it() {
+        let _one = crate::lyrics::test_cache();
+        let dir = std::env::temp_dir().join(format!("onkey-youtube-rename-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        crate::lyrics::use_lab_cache(&dir.join("lrclib"), true);
+        *NAMES.lock().unwrap() = Some((dir.join("youtube-names.json"), Names::new()));
+        let id = format!("{ID_PREFIX}abc123");
+        let pick = crate::lyrics::Version { id: 7, title: "Paper Lanterns".into(), artist: "Velvet Harbour".into(), album: String::new(),
+                                            duration: 201.0, lines: vec![(10.0, "made-up words".into()), (14.5, "more of them".into())] };
+        // picked under the name read from the video, which was wrong: renamed, the pick goes
+        crate::lyrics::choose(&id, &pick);
+        assert!(crate::lyrics::chosen(&id).is_some());
+        rename(&id, "Velvet Harbour", "Paper Lanterns").unwrap();
+        assert_eq!(named("abc123"), Some(("Velvet Harbour".into(), "Paper Lanterns".into())));
+        assert_eq!(crate::lyrics::chosen(&id), None);
+        // a pick made under that name stays when the same name is given again, and goes with the next one
+        crate::lyrics::choose(&id, &pick);
+        rename(&id, " Velvet Harbour ", "Paper Lanterns").unwrap();
+        assert!(crate::lyrics::chosen(&id).is_some());
+        rename(&id, "Velvet Harbour", "Paper Lanterns (Live)").unwrap();
+        assert_eq!(crate::lyrics::chosen(&id), None);
+        *NAMES.lock().unwrap() = None;
+        crate::lyrics::use_lab_cache(&dir, false);
+        let _ = std::fs::remove_dir_all(dir);
+    }
 
     #[test]
     fn titles() {

@@ -1,0 +1,513 @@
+{
+  "page": {
+    "title": "Co nowego",
+    "description": "Każda funkcja i poprawka OnKey, od najnowszych, z wydaniem, które ją przyniosło.",
+    "kicker": "Lista zmian",
+    "heading": "Co nowego w OnKey",
+    "intro": "Każda funkcja i poprawka, od najnowszych, oraz wydanie, które ją przyniosło. OnKey aktualizuje się sam, więc wszystko to dociera do Ciebie samo.",
+    "release": "OnKey {version}",
+    "latest": "Najnowsze",
+    "kind": {
+      "new": "Nowe",
+      "better": "Lepsze",
+      "fix": "Naprawione"
+    },
+    "github": "Każda zmiana jest na <link>GitHub</link>, gdzie OnKey ma otwarty kod."
+  },
+  "releases": {
+    "0-3-8": {
+      "note": "OnKey może śledzić każdą aplikację muzyczną, słuchając jej dźwięku, wybiera własny tekst piosenki zamiast tekstu remiksu i jest w świątecznym nastroju."
+    },
+    "0-3-7": {
+      "note": "OnKey słyszy więcej wokalu, więc piosenki mają mniej luk, a źle nauczona piosenka teraz to pokazuje."
+    },
+    "0-3-6": {
+      "note": "Następna linijka tekstu czeka we własnym rzędzie, OnKey może znów nauczyć się piosenki, której naukę przerwano, „Rzuć wyzwanie znajomemu” jest na karcie końcowej, a do opinii można dołączyć zgłoszenie problemu."
+    },
+    "0-3-5": {
+      "note": "„Zakończ teraz” od razu pokazuje Twój wynik, podejścia, w których może to nie Ty, są odkładane na bok, a do tego wiele poprawek po pełnym przeglądzie aplikacji."
+    },
+    "0-3-4": {
+      "note": "Gdy zaśpiewasz piosenkę do końca, OnKey wstrzymuje następną i pokazuje Twój wynik oraz co zaśpiewać dalej. Biblioteka pokazuje, których piosenek OnKey właśnie się uczy."
+    },
+    "0-3-3": {
+      "note": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie, wczesne puszczenie piosenki od nowa działa, a piosenki nie utykają już w połowie nauki."
+    },
+    "0-3-2": {
+      "note": "Stroik do ćwiczenia pojedynczych dźwięków oraz czystsza, stabilniejsza linia Twojego głosu."
+    },
+    "0-3-1": {
+      "note": "Opinie wysyłane prosto z aplikacji OnKey i teksty, które trzymają tempo, nawet gdy ich czasy przygotowano dla innej wersji piosenki."
+    },
+    "0-3-0": {
+      "note": "OnKey w 19 językach, a teksty po hiszpańsku, portugalsku, włosku, francusku i niemiecku trzymają tempo piosenki."
+    },
+    "0-2-0": {
+      "note": "Pobiera się i instaluje sam na Macach, na których OnKey już działa."
+    },
+    "0-1-0": {
+      "note": "Pierwsze publiczne wydanie.",
+      "link": "Premiera na Hacker News"
+    }
+  },
+  "entries": {
+    "follow-any-music-app": {
+      "title": "Śledź dowolną aplikację muzyczną",
+      "summary": "Dotąd OnKey mógł śledzić tylko Spotify, Apple Music i YouTube. Teraz może śledzić każdą aplikację, która odtwarza muzykę, słuchając jej dźwięku.",
+      "p1": "Gdy inna aplikacja gra od kilku sekund, strona Śpiewaj pyta, czy ją śledzić. Aplikacje możesz też włączać i wyłączać w Ustawieniach, w sekcji „Inne aplikacje muzyczne”",
+      "p2": "OnKey nie może włączać, wstrzymywać ani pomijać piosenek w tych aplikacjach: zrób to w samej aplikacji albo klawiszami odtwarzania i pauzy na klawiaturze",
+      "p3": "Piosenki, które są już nauczone, OnKey rozpoznaje po dźwięku. Nazwę nowej piosenki podaje Shazam, chyba że jest wyłączony"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Własny tekst piosenki, a nie remiksu",
+      "summary": "Gdy piosenka miała kilka wersji tekstu, OnKey czasem brał tę z remiksu lub innego wykonania i słowa rozmijały się ze śpiewem.",
+      "p1": "Teksty innej wersji piosenki są teraz na liście niżej niż jej własny",
+      "p2": "„Naucz się jeszcze raz” wybiera tekst od nowa, więc można naprawić piosenkę nauczoną ze złymi słowami"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Gdy głośniki zagłuszą podejście, OnKey o tym powie",
+      "summary": "Jeśli piosenka z głośników była w mikrofonie głośniejsza niż Twój głos, naciśnięcie „Zakończ teraz” pokazywało pustą stronę.",
+      "p1": "Teraz pojawia się karta końcowa bez wyniku, za to z powodem, więc wiadomo, że trzeba ściszyć muzykę lub użyć słuchawek"
+    },
+    "a-little-christmas": {
+      "title": "Trochę świąt",
+      "summary": "Przez cały grudzień w OnKey pada lekki śnieg, a logo nosi czapkę.",
+      "p1": "Gdy OnKey jest po angielsku, do 26 grudnia piosenki na start to osiem świątecznych piosenek i kolęd łatwych do zaśpiewania, od Silent Night po O Holy Night",
+      "p2": "W styczniu zniknie samo. Aby wyłączyć to wcześniej, wyłącz „Sezonowy wygląd” w Ustawieniach"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Gdy Spotify przechodziło do następnej piosenki na playliście, OnKey mógł nauczyć się jej bez nazwy i bez tekstu",
+      "p2": "Nauczona piosenka puszczona od nowa mogła zostać wzięta za inną i nauczona ponownie pod złą nazwą"
+    },
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Mniej luk w refrenach i cichych fragmentach",
+      "summary": "Tam, gdzie wokal ginął w miksie albo był bardzo cichy, OnKey często niczego się nie uczył: był tekst, ale nie było nut do śpiewania.",
+      "p1": "Ucząc się piosenki, OnKey słucha teraz jeszcze raz śpiewanych linijek, w których prawie nie słyszał wokalu, i uzupełnia większość z nich",
+      "p2": "Piosenki, które już masz, zostają takie, jak zostały nauczone. Aby mieć lepszą wersję, wybierz „Naucz się jeszcze raz” i odtwórz piosenkę raz w całości",
+      "p3": "Nauka może trwać trochę dłużej niż wcześniej: około pół minuty dłużej przy piosenkach, które zmierzyliśmy"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Zobacz, które piosenki mają luki",
+      "summary": "Niektóre piosenki są źle nauczone, a nic na ekranie o tym nie mówiło. Było to widać dopiero podczas śpiewania.",
+      "p1": "Źle nauczona piosenka ma teraz mały bursztynowy znacznik „Nauczona z lukami” obok tytułu i na swojej karcie w Bibliotece",
+      "p2": "Kliknij go na stronie Śpiewaj, aby zobaczyć powód, na przykład tekst, który może być z innej wersji, oraz przycisk „Naucz się jeszcze raz”",
+      "p3": "Piosenki, które już masz, są sprawdzane raz po aktualizacji, więc znacznik pojawia się także przy nich"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Linia wokalu trzyma się pasków",
+      "summary": "Tam, gdzie śpiewa kilka głosów naraz, linia wokalu mogła leżeć o oktawę albo o inny głos harmonii od pasków.",
+      "p1": "Podczas nauki piosenki linia pod paskiem przechodzi teraz na głos, za którym idzie pasek"
+    },
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Następna linijka tekstu czeka we własnym rzędzie",
+      "summary": "Linijka do zaśpiewania jako następna była mała, szara i ucięta pod bieżącą, a przeskakiwała w górę, gdy padało jej pierwsze słowo. Nie było czasu jej przeczytać.",
+      "p1": "Tekst na stronie Śpiewaj to teraz dwa rzędy, które linijki zajmują na zmianę, tak jak pokazują je maszyny do karaoke",
+      "p2": "Gdy śpiewasz jeden rząd, następna linijka jest już w drugim, cała i w pełnym rozmiarze",
+      "p3": "Gdy przychodzi jej kolej, zostaje tam, gdzie ją czytasz, a jej słowa podświetlają się w miarę śpiewania. Delikatna poświata oznacza rząd do zaśpiewania",
+      "p4": "Długa linijka jest pomniejszana, żeby zmieściła się w swoim rzędzie. Pasek trybu mini jest bez zmian"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "OnKey może znów nauczyć się piosenki, której naukę przerwano",
+      "summary": "Po „Przerwij naukę i usuń” ponowne włączenie tej samej piosenki nic nie dawało, a na ekranie nie było informacji, dlaczego ani co zrobić.",
+      "p1": "Gdy ta piosenka gra, strona Śpiewaj pokazuje „Nauka zatrzymana” z jej nazwą i przycisk „Naucz się jej”",
+      "p2": "„Naucz się jej” puszcza piosenkę od początku, żeby jedno odtworzenie wystarczyło do nauczenia się jej w całości",
+      "p3": "Zatrzymany film z YouTube pozostaje zatrzymany, dopóki nie naciśniesz „Naucz się jej”. Piosenki ze Spotify lub Apple Music OnKey uczy się ponownie także wtedy, gdy zagra inna piosenka, tak jak dotąd"
+    },
+    "attach-a-problem-report": {
+      "title": "Dołącz zgłoszenie problemu",
+      "summary": "Na opinię o tym, że coś poszło nie tak, trudno zareagować, nie wiedząc, co widział OnKey. Teraz można to dołączyć.",
+      "p1": "„Wyślij opinię” ma pole wyboru „Dołącz zgłoszenie problemu”, za każdym razem odznaczone",
+      "p2": "Po zaznaczeniu zgłoszenie idzie razem z opinią: dziennik OnKey z ostatnich trzech dni, podsumowanie każdego odtworzenia z tych dni (które piosenki, Twoje wyniki, czasy, który komputer) i Twoje ustawienia",
+      "p3": "Nigdy teksty, dźwięk ani pliki piosenek, bez nazwy użytkownika i folderu domowego. Przy polu jest napisane, co zostanie wysłane, zanim naciśniesz „Wyślij”"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Rzuć wyzwanie znajomemu z karty końcowej",
+      "summary": "„Rzuć wyzwanie znajomemu” było tylko na stronie podejścia, gdzie łatwo je przeoczyć.",
+      "p1": "Karta, która pokazuje Twój wynik po zakończeniu piosenki, ma teraz ten przycisk pod wynikiem",
+      "p2": "Przy nowym rekordzie jest zielony",
+      "p3": "Link jest taki sam jak wcześniej: zawiera tylko nazwę piosenki, wykonawcę, Twój wynik i Twoje imię, jeśli je wpiszesz",
+      "p4": "Link z wyzwaniem wklejony do czatu pokazuje teraz własny obrazek „Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube po Spotify i playlisty",
+      "summary": "Trzy sytuacje, w których OnKey nie śledził filmu z YouTube albo śledził go błędnie.",
+      "p1": "OnKey śledzi film włączony po karcie końcowej piosenki ze Spotify: teraz przechodzi do aplikacji, która gra, gdy ta, którą śledził, nie daje dźwięku",
+      "p2": "Przy dwóch profilach Chrome karta YouTube w profilu, w którym opcja „Zezwalaj na JavaScript ze zdarzeń Apple” jest wyłączona, nie zasłania już filmu grającego w drugim, a komunikat z prośbą o to ustawienie nie pokazuje się już, gdy jest ono włączone",
+      "p3": "Gdy playlista przechodzi dalej, następny film nie jest już śledzony pod nazwą poprzedniego, a jego nauka nie stoi już na 0%",
+      "p4": "Komunikat z prośbą, by pozwolić OnKey odczytać film, można zamknąć"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "„Przerwij naukę i usuń” działa na stałe: OnKey mógł od razu zacząć uczyć się piosenki od nowa, a ona wracała nauczona częściowo",
+      "p2": "Karta w „Uczy się teraz” ma przycisk kosza na samej karcie, zamiast menu z jedną pozycją",
+      "p3": "Piosenka, której nauka się kończy, zachowuje okładkę w „Uczy się teraz”",
+      "p4": "Trzeci panel karty końcowej wsuwa się, gdy pojawia się po dwóch pozostałych",
+      "p5": "Odtwarzanie piosenki ze Spotify lub Apple Music działa od razu, gdy aplikacja wolno się otwierała, zamiast zawodzić przez minutę",
+      "p6": "Włączenie piosenki z YouTube z OnKey nie zostawia już przeglądarki na wierzchu"
+    },
+    "finish-now-shows-your-score-at-once": {
+      "title": "„Zakończ teraz” pokazuje już wynik od razu",
+      "summary": "Naciśnięcie „Zakończ teraz” w nauczonej piosence pokazywało dotąd starą listę „Sesja zakończona”, a karta „Co dalej?” pojawiała się tylko wtedy, gdy piosenka dograła do końca. Teraz karta pojawia się od razu.",
+      "p1": "„Zakończ teraz” w nauczonej piosence, którą śpiewasz: karta „Co dalej?” otwiera się od razu z Twoim wynikiem, nad piosenką, która gra dalej",
+      "p2": "„Zaśpiewaj jeszcze raz” zaczyna piosenkę od początku na miejscu, jeśli Twoja aplikacja muzyczna nadal jest na tej piosence",
+      "p3": "Starego ekranu „Sesja zakończona” już nie ma: teraz jest jeden ekran końcowy"
+    },
+    "maybe-not-you": {
+      "title": "Może to nie Ty",
+      "summary": "Piosenka zostawiona włączona, gdy ludzie rozmawiają, mogła dostać wynik, jakby to był Twój śpiew, a ten wynik mógł stać się Twoim najlepszym. OnKey odkłada teraz takie podejścia na bok.",
+      "p1": "Podejście, co do którego OnKey nie ma pewności, że to Ty, zostaje zachowane i oznaczone „Może to nie Ty” w Historii, na podejściu i na karcie końcowej",
+      "p2": "Nie liczy się do Twojego najlepszego wyniku, skali głosu ani do opcji „Wygaszaj podpowiedzi” i nigdy nie jest nazywane nowym rekordem",
+      "p3": "„To ja” sprawia, że od tej chwili się liczy. „Usuń” usuwa je, ale najpierw pyta"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Karta końcowa już Cię nie przenosi",
+      "summary": "Gdy śpiewana przez Ciebie piosenka kończyła się podczas przeglądania Biblioteki, Historii lub Ustawień, okno przeskakiwało na stronę Śpiewaj, żeby pokazać kartę „Co dalej?”.",
+      "p1": "Zostajesz tam, gdzie jesteś: mały pasek na dole pokazuje Twój wynik i piosenkę, z przyciskiem „Co dalej?”, który otwiera kartę",
+      "p2": "× na pasku zamyka kartę"
+    },
+    "live-score-then-your-score": {
+      "title": "Wynik na żywo, potem Twój wynik",
+      "summary": "Liczba w prawym górnym rogu podczas śpiewania to szacunek, a wynik, który dostajesz potem, może być inny. Teraz jest napisane, na który z nich patrzysz.",
+      "p1": "Podczas śpiewania ma etykietę „Wynik na żywo”",
+      "p2": "Gdy odtworzenie zostanie ocenione, pokazuje wynik właśnie tego odtworzenia"
+    },
+    "a-steadier-tuner": {
+      "title": "Stabilniejszy Stroik",
+      "summary": "Nazwa dźwięku w Stroiku potrafiła migać między dwiema nazwami albo na chwilę przeskoczyć o oktawę.",
+      "p1": "W pobliżu połowy drogi między dwoma dźwiękami nazwa zostaje przy tym, który pokazywała",
+      "p2": "Chwila odczytana o oktawę obok nie zmienia już pokazywanej oktawy"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "„Sprawdź uaktualnienia” w menu",
+      "summary": "Sprawdzanie, czy jest nowa wersja, było tylko w Ustawieniach, a tamtejszy przycisk „Sprawdź teraz” potrafił nic nie robić.",
+      "p1": "Menu OnKey → „Sprawdź uaktualnienia…” uruchamia sprawdzanie i pokazuje wynik w Ustawieniach",
+      "p2": "„Sprawdź teraz” w Ustawieniach znowu działa"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Okno OnKey otwiera się szybciej: przy starcie nie czeka już na całą bibliotekę",
+      "p2": "Przypomnienie o odpoczynku dla głosu pojawia się po około 20 minutach śpiewania i nie liczy już jako śpiewania piosenek, których OnKey dopiero się uczy",
+      "p3": "Słuchawki podłączone w środku piosenki wyłączają usuwanie echa, tak jak na początku",
+      "p4": "Wybudzenie Maca, gdy piosenka jest wstrzymana, nie opóźnia już reszty podejścia",
+      "p5": "Linijka tekstu z zabłąkanym nawiasem zamykającym nie gubi już słów, które są po nim",
+      "p6": "Twoja linia na wykresie podejścia jest rysowana także przez przerwy, w których śpiewająca osoba odpoczywa",
+      "p7": "Karta w Bibliotece liczy też podejścia zapisane pod drugim identyfikatorem piosenki, więc jej odtworzenia i najlepszy wynik są kompletne",
+      "p8": "Okna dialogowe przejmują klawiaturę: Tab zostaje w środku, a po zamknięciu fokus wraca tam, gdzie był",
+      "p9": "Tekst wpisany w „Wyślij opinię” lub „Zgłoś problem” zostaje, jeśli okno zamknie przypadkowe kliknięcie",
+      "p10": "Konfiguracja wraca do swojego kroku po „Zakończ i otwórz ponownie” i sama się zamyka, gdy tylko zagra muzyka",
+      "p11": "Tekst piosenki zajmuje więcej szerokości okna, a klawisz nuty do zaśpiewania stoi w miejscu i delikatnie świeci na zielono, gdy w nią trafiasz",
+      "p12": "Linijka „o 4 więcej niż poprzednie 10” w Historii jest pokazywana w Twoim języku",
+      "p13": "Karta YouTube na stronie Śpiewaj jest dla nowych osób: znika po „Nie teraz” albo po trzech piosenkach zaśpiewanych gdzie indziej"
+    },
+    "what-to-sing-next": {
+      "title": "Co zaśpiewać dalej",
+      "summary": "Do tej pory, gdy piosenka się kończyła, aplikacja muzyczna od razu przechodziła do następnej i to ją śpiewało się dalej. Teraz, gdy nauczona piosenka, którą śpiewasz, dogra do końca, OnKey wstrzymuje następną na początku, a strona Śpiewaj pokazuje Twój wynik i co dalej.",
+      "p1": "Pod wynikiem: Twój najlepszy wynik w tej piosence i wynik z ostatniego razu, na przykład „najlepszy 58 · ostatnio 45”. Nowy rekord jest zielony i ma napis „nowy rekord”",
+      "p2": "Zaśpiewaj jeszcze raz: jeszcze raz od początku, póki masz ją na świeżo (naciśnij R). Pokazuje, jak wypada to podejście, na przykład „Tym razem 36 · Twój najlepszy 58” albo „Twój najlepszy wynik do tej pory”, a do tego linię wyników piosenki, gdy ma ona już dwa wyniki",
+      "p3": "Piosenka, do której przeszła Twoja aplikacja muzyczna, czeka na początku: naciśnij spację, aby ją odtworzyć. Nauczona piosenka ma podany powód, by ją zaśpiewać, tak jak piosenki z biblioteki poniżej. Jeśli OnKey jeszcze się jej nie nauczył, śpiewaj, gdy OnKey się jej uczy",
+      "p4": "Z Twojej biblioteki: do trzech nauczonych piosenek, każda z powodem, na przykład „Ostatnio Twój wynik to 62”, „Nieśpiewana od 2 tygodni”, „Nauczona, jeszcze nieśpiewana” albo „Jedna z Twoich ulubionych” (naciśnij 1, 2 lub 3)",
+      "p5": "Esc zamyka kartę. W trybie mini czekająca piosenka pokazuje się w jednej linii z przyciskiem odtwarzania",
+      "p6": "Karta pokazuje się tylko po nauczonej piosence, którą śpiewasz i która dograła do końca. Pierwsze odtworzenia przechodzą dalej do następnej piosenki, więc OnKey nadal uczy się playlisty ciągiem, i tak samo piosenki, których nie śpiewasz, piosenki pominięte i piosenka ustawiona na powtarzanie",
+      "p7": "Następna piosenka jest wstrzymywana w Spotify i Apple Music, gdy OnKey nimi steruje. W YouTube następny film też powinien zostać wstrzymany. Gdy OnKey tylko słucha, następna piosenka nie jest wstrzymywana: gra dalej, a karta zwykle znika, gdy OnKey rozpozna tę piosenkę",
+      "p8": "Gdy okno OnKey jest ukryte, zminimalizowane lub zasłonięte, karty nie ma: muzyka gra dalej i przechodzi do następnej piosenki, bez wstrzymania i bez ściszania",
+      "p9": "Przy włączonym płynnym przejściu (crossfade) w Spotify karty nie ma: następna piosenka zaczyna się, zanim ta się skończy, a OnKey nie utnie piosenki, którą jeszcze śpiewasz",
+      "p10": "Jeśli wstrzymasz piosenkę, którą śpiewasz, i naciśniesz „Zakończ teraz”, karta też się pokaże i zaproponuje odtworzenie następnej piosenki z Twojej aplikacji muzycznej",
+      "p11": "Aby muzyka grała dalej jak dotąd, wybierz Ustawienia → „Na końcu piosenki, którą śpiewasz” → „Odtwarzaj dalej”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Bez urywka następnej piosenki",
+      "summary": "Wstrzymanie następnej piosenki trwa chwilę, więc jej pierwsze nuty mogły być słyszalne, zanim pauza zadziałała. W Spotify i Apple Music OnKey ścisza teraz samą aplikację muzyczną na ostatnie pół sekundy piosenki, którą śpiewasz.",
+      "p1": "Głośność wraca w tym samym kroku, który wstrzymuje następną piosenkę na początku",
+      "p2": "To głośność aplikacji muzycznej, nie Twojego Maca, i dzieje się to tylko wtedy, gdy karta ma się zaraz pokazać",
+      "p3": "Jeśli następna piosenka się nie pojawi, wstrzymasz odtwarzanie, cofniesz piosenkę lub zamkniesz OnKey, głośność wraca właśnie wtedy. Jeśli OnKey został zamknięty w ciągu tego pół sekundy, głośność wróci przy następnym otwarciu OnKey, chyba że od tego czasu została zmieniona",
+      "p4": "Nie dotyczy YouTube: tam głośność się nie zmienia, więc początek następnego filmu może być słyszalny"
+    },
+    "learning-now-in-the-library": {
+      "title": "Uczy się teraz w Bibliotece",
+      "summary": "Piosenki, których OnKey się uczy, stały wśród kart Biblioteki tam, gdzie umieściło je sortowanie, więc przy sortowaniu innym niż Ostatnie, przy filtrze lub wyszukiwaniu nie było widać, czego OnKey się uczy. Teraz mają własny rząd „Uczy się teraz” nad kartami.",
+      "p1": "Widać go bez względu na sortowanie, filtry i wyszukiwanie. Gdy piosenek jest więcej, niż mieści się w jednym rzędzie, „+N więcej” mówi, ile ich jest",
+      "p2": "Jeden pasek postępu dla każdej piosenki: wypełnia się, gdy piosenka gra po raz pierwszy, rośnie dalej, gdy OnKey potem nad nią pracuje, i nigdy się nie cofa",
+      "p3": "Mała ikona pokazuje, co dzieje się z piosenką: słupki poruszające się z muzyką, gdy OnKey słyszy, jak piosenka gra, i powoli obracające się kółko zębate, gdy OnKey nad nią pracuje",
+      "p4": "Menu ⋯ zatrzymuje naukę. Gdy piosenka jest już nauczona, dołącza do kart poniżej"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Podejście puszczone wcześnie od nowa nie jest zachowywane",
+      "summary": "Puszczenie piosenki od nowa po kilku wersach kończyło się dotąd oceną zaśpiewanego kawałka i wpisem w Historii, jako niski wynik za piosenkę, której wcale nie miało się zamiaru dokończyć.",
+      "p1": "Nauczona piosenka puszczona od nowa, zanim zagrała połowa: to podejście nie jest oceniane i nie trafia do Historii",
+      "p2": "Od połowy podejście jest oceniane i zachowywane, jak dotąd",
+      "p3": "Pierwsze odtworzenie puszczone wcześnie od nowa: OnKey i tak uczy się z tego, co usłyszał, a żadne podejście nie jest zapisywane"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Następny wers tekstu jest większy",
+      "summary": "Na stronie Śpiewaj wers po tym, który jest właśnie śpiewany, jest teraz większy: w połowie między dawnym rozmiarem a wersem, który śpiewasz, więc łatwiej czytać z wyprzedzeniem."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Słowa tekstu podświetlają się na czas",
+      "summary": "W niektórych nauczonych piosenkach słowa wersu podświetlały się za późno, w dwóch miejscach naraz albo wszystkie razem. Teraz każde słowo podświetla się według własnych sylab, gdy są śpiewane, i to w dużo większej liczbie piosenek.",
+      "p1": "Wers zostaje na ekranie, aż jego ostatnie słowo zostanie zaśpiewane, zamiast być zastępowany, zanim podświetlą się jego ostatnie słowa",
+      "p2": "Podświetlone słowo leży dokładnie na swojej szarej kopii; wcześniej było trochę przesunięte w prawo, więc w pełni podświetlone słowa wyglądały na podwójne",
+      "p3": "W 358 nauczonych piosenkach odsetek słów, które podświetlają się nie dalej niż 0,3 sekundy od chwili zaśpiewania, wzrósł z 86% do 97%",
+      "p4": "Podziękowania dla altShiftDev za znalezienie przyczyny i przysłanie poprawki"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Start od nowa gra od początku",
+      "summary": "Naciśnięcie w OnKey przycisku startu od początku przy wstrzymanej piosence cofało Spotify do 0:00, ale zostawiało pauzę, a OnKey dalej pokazywał wstrzymane podejście i po minucie je oceniał.",
+      "p1": "Start od nowa przechodzi teraz na początek piosenki i ją odtwarza, niezależnie od tego, czy grała, czy była wstrzymana, w Spotify, Apple Music i YouTube",
+      "p2": "Jeśli w aplikacji muzycznej wrócisz na początek i zostawisz pauzę, podejście kończy się od razu, a nie po minucie"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Dwie kopie piosenki już się nie zamieniają",
+      "summary": "Gdy to samo nagranie jest w Twojej bibliotece dwa razy, na przykład piosenka i jej wersja edit, OnKey mógł w trakcie piosenki przeskakiwać z jednej kopii na drugą i z powrotem, za każdym razem kończąc Twoje podejście. Mogło się to zdarzyć niezależnie od tego, czy OnKey steruje aplikacją muzyczną, czy tylko słucha.",
+      "p1": "OnKey trzyma się teraz kopii, od której zaczął, aż piosenka się zmieni"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Nauczone piosenki szybciej zgrywają się z muzyką po przerwie",
+      "summary": "Gdy w OnKey przez jakiś czas panował spokój, pierwsza odtwarzana piosenka mogła zacząć się sekundę lub dwie przed muzyką. OnKey poprawiał to chwilę później, a potem cofał własną poprawkę.",
+      "p1": "Poprawka teraz zostaje, więc tekst i nuty częściej zgrywają się z muzyką w ciągu około sekundy",
+      "p2": "Przy niektórych piosenkach aplikacja muzyczna nadal podaje na początku miejsce trochę z przodu; OnKey zgrywa się wtedy z samą muzyką po kilku sekundach"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Piosenka puszczona od nowa na samym początku zaczyna się od zera",
+      "summary": "Gdy nauczona piosenka była puszczana od nowa w pierwszych sekundach, OnKey tego nie zauważał: tekst i nuty szły dalej od miejsca, w którym były, a muzyka zaczynała się od początku, i każde naciśnięcie to pogarszało.",
+      "p1": "Puszczenie piosenki od nowa po kilku sekundach zaczyna ją teraz od zera, od razu zgraną z muzyką"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Piosenka nie utyka już w połowie nauki",
+      "summary": "Jeśli pierwsze odtworzenie piosenki zostało wcześnie zatrzymane lub zaczęte od nowa, OnKey mógł zachować tylko ten krótki fragment. Późniejsze odtworzenie, którego nie dało się dopasować do tego fragmentu, było za każdym razem odkładane na bok dla bezpieczeństwa, więc piosenka zostawała przy pierwszym odtworzeniu, bez nut, do których można śpiewać.",
+      "p1": "Pełniejsze odtworzenie zastępuje teraz fragment zbyt krótki, by go śpiewać, tak jak zrobiłoby to Naucz się jeszcze raz. Piosenka, którą można już śpiewać, nigdy nie jest w ten sposób zastępowana",
+      "p2": "Piosenki, która utknęła, OnKey nauczy się teraz, gdy następnym razem odtworzysz ją w całości"
+    },
+    "tuner": {
+      "title": "Stroik",
+      "summary": "Nowa strona Stroik: zaśpiewaj lub zanuć dowolny dźwięk, bez grającej piosenki, i zobacz, jaki to dźwięk i jak daleko od niego jesteś. Pomysł wziął się z opinii jednej ze śpiewających osób.",
+      "p1": "Pokazuje nazwę dźwięku, o ile centów jesteś za wysoko lub za nisko, oraz wysokość Twojego głosu z ostatnich kilku sekund",
+      "p2": "Kliknij nutę, żeby ją usłyszeć i w nią celować, albo naciśnij „Daj mi dźwięk”",
+      "p3": "Rób ćwiczenia: pięć nut w górę i z powrotem, arpeggio i skok o oktawę; każdą nutę trzymasz po kolei i widzisz, ile nut trafionych i jak daleko było od każdej",
+      "p4": "Wybierz, jak długo trzymasz każdą nutę: od 1 do 5 sekund",
+      "p5": "Wskazówka: spróbuj z zamkniętymi oczami"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Czystsza linia Twojego głosu",
+      "summary": "Linia, która pokazuje Twój śpiew w nauczonej piosence, jest stabilniejsza i czystsza, więc pokazuje Twój głos, a nie błędy śledzenia wysokości dźwięku.",
+      "p1": "Trzymana nuta nie rozpada się już na kawałki: przerw jest mniej więcej o połowę mniej",
+      "p2": "Zniknęły przypadkowe okruchy linii od hałasu w tle",
+      "p3": "Niskie nuty, które czasem były rysowane o kwintę za wysoko i oznaczane na czerwono mimo czystego śpiewu, teraz leżą na nucie",
+      "p4": "Linia jest rysowana jako gładka krzywa, a kulka to jej czoło; przy szybkim skoku między nutami linia wygasa i pojawia się z powrotem tam, gdzie lądujesz",
+      "p5": "Na poziomie Łagodny linia układa się na nucie, gdy jesteś blisko. Na poziomach Pewny i Pro jest rysowana dokładnie tam, gdzie jest Twój głos, więc nigdy nie wygląda dobrze, gdy wynik mówi, że jesteś trochę obok. Opis każdego poziomu w Ustawieniach mówi, jak jest",
+      "p6": "Wynik za piosenkę jest liczony tak samo jak wcześniej"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Wskaźnik mikrofonu, gdy nie ma nut",
+      "summary": "Gdy OnKey uczy się piosenki przy pierwszym odtworzeniu oraz w podejściu na ślepo, nie ma nut, do których można śpiewać. Biała linia, która podążała tam za wysokością Twojego głosu, zniknęła, a mały wskaźnik pokazuje, że OnKey Cię słyszy.",
+      "p1": "Porusza się zależnie od głośności – czy śpiewasz, nucisz, czy mówisz",
+      "p2": "Przy pierwszym odtworzeniu jest na karcie Uczy się tej piosenki, a w podejściu na ślepo tuż pod torem",
+      "p3": "Nuta, którą śpiewasz, nadal podświetla się na klawiaturze"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Nuty robią się czerwone tylko przy śpiewie obok",
+      "summary": "Pasek nuty robił się czerwony zawsze, gdy zaśpiewany fragment nuty nie wystarczał, żeby pasek był zielony, nawet jeśli cały ten śpiew był na nucie. Dobrze zaśpiewana nuta zakończona przez Ciebie za wcześnie albo taka, w której wokalista przestał śpiewać pierwszy, robiła się czerwona.",
+      "p1": "Czerwony oznacza teraz, że przez co najmniej ćwierć nuty śpiew był obok niej",
+      "p2": "Zielony wymaga tylko tej części nuty, którą wokalista naprawdę śpiewa",
+      "p3": "Wyniki się nie zmieniają: chodzi o kolor pasków"
+    },
+    "music-turned-right-down": {
+      "title": "Mocno ściszona muzyka",
+      "summary": "Gdy aplikacja muzyczna była bardzo mocno ściszona, OnKey nie mógł oddzielić piosenki od Twojego głosu i nie oceniał podejścia. W słuchawkach Bluetooth piosenka nigdy nie trafia do mikrofonu, więc nie było to potrzebne.",
+      "p1": "W słuchawkach Bluetooth podejście z mocno ściszoną muzyką jest oceniane jak zwykle",
+      "p2": "Przy głośnikach lub słuchawkach przewodowych komunikat nadal się pojawia i można go teraz zamknąć"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Właściwy tekst do singla",
+      "summary": "Gdy świeżo wydanego singla nie było jeszcze w bibliotece tekstów, OnKey mógł pokazać piosenkę innego wykonawcy o tym samym tytule.",
+      "p1": "Dla singla tekst musi teraz pochodzić od tego samego wykonawcy. Jeśli takiego nie ma, OnKey mówi, że piosenka nie ma tekstu, a „Szukaj ponownie” znajdzie go, gdy zostanie dodany"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Usuwanie echa jest zawsze włączone, a jego przełącznik zniknął ze strony Śpiewaj. Po wyłączeniu OnKey mógł wziąć piosenkę z głośników za Twój głos",
+      "p2": "Po francusku, tajsku, wietnamsku i chińsku opisy poziomów oceniania w Ustawieniach podawały błędny margines na pełne punkty"
+    },
+    "send-feedback": {
+      "title": "Wyślij opinię",
+      "summary": "Powiedz Danielowi, który tworzy OnKey, jak Ci się sprawdza: kciuk w górę lub w dół i kilka słów, wysłane prosto z aplikacji.",
+      "p1": "Okno opinii otwiera dymek na górnym pasku; jest też w Ustawieniach, a strona podejścia co jakiś czas sama prosi o opinię",
+      "p2": "Dodaj swój e-mail, jeśli chcesz dostać odpowiedź",
+      "p3": "W oknie Wyślij opinię nic nie jest wysyłane, dopóki nie naciśniesz Wyślij, a okno pokazuje dokładnie, co zostanie wysłane: Twój kciuk, to, co napisano, Twój e-mail, jeśli go podano, wersję OnKey, Twój system i język aplikacji",
+      "p4": "Kciuk kliknięty na karcie na stronie podejścia jest wysyłany tym jednym kliknięciem, razem z wersją OnKey, Twoim systemem i językiem aplikacji"
+    },
+    "lyrics-timed-for-another-version-of-the-song": {
+      "title": "Teksty zsynchronizowane z inną wersją piosenki",
+      "summary": "Niektóre teksty mają czasy dopasowane do innego nagrania, na przykład koncertowego z dłuższą solówką, i po niej spóźniały się albo wyprzedzały śpiew o całe sekundy. Teraz OnKey dopasowuje je do głosu wokalisty w każdej części piosenki.",
+      "p1": "Po długiej przerwie instrumentalnej kolejne wersy trafiają tam, gdzie są śpiewane, nawet gdy przerwa jest dłuższa lub krótsza, niż zakłada tekst",
+      "p2": "OnKey nadąża też za czasami, które z biegiem piosenki rozjeżdżają się coraz bardziej",
+      "p3": "Dzieje się to, gdy OnKey uczy się piosenki. Przy piosence, której już się nauczył, wybierz Naucz się jeszcze raz w jej menu i odtwórz ją raz w całości"
+    },
+    "challenge-links-are-signed": {
+      "title": "Linki z wyzwaniem są podpisane",
+      "summary": "Link z wyzwaniem zapisywał wynik zwykłym tekstem, więc każdy mógł go podwyższyć w pasku adresu. Teraz OnKey podpisuje link, a singonkey.app pokazuje wynik jako sprawdzony tylko wtedy, gdy link jest taki, jaki utworzył OnKey.",
+      "p1": "Link, który zmieniono albo który utworzyła starsza wersja OnKey, nadal się otwiera, ale jego wynik jest oznaczony jako niesprawdzony",
+      "p2": "Sprawdzenie odbywa się w Twojej przeglądarce. Link nadal zawiera tylko piosenkę, wynik i wpisane imię, a nic z tego nie trafia na serwer"
+    },
+    "a-loopback-input-is-never-your-microphone": {
+      "title": "Wejście loopback nigdy nie jest Twoim mikrofonem",
+      "summary": "Niektóre interfejsy audio mają wejścia, które podają dźwięk z samego komputera. Gdy grała piosenka, to one były najgłośniejsze, więc OnKey mógł wziąć piosenkę za Twój głos i w ogóle nie słyszeć Twojego śpiewu.",
+      "p1": "OnKey rozpoznaje teraz, które wejścia są kopią muzyki, i nigdy nie używa ich do Twojego głosu",
+      "p2": "Wejście Twojego mikrofonu zostaje wybrane, gdy tylko pojawi się na nim dźwięk"
+    },
+    "small-fixes-0-3-1": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "„Zakończ i zobacz wynik” nie zostaje już na ekranie, nic nie robiąc, gdy YouTube przejdzie do następnego filmu",
+      "p2": "Słowa mieszczą się na przyciskach i w poradnikach w każdym języku"
+    },
+    "onkey-in-your-language": {
+      "title": "OnKey w Twoim języku",
+      "summary": "OnKey mówi teraz w 19 językach. Sam podąża za językiem Twojego Maca, albo wybierz język z globusa na górnym pasku, na ekranie powitalnym lub w Ustawieniach.",
+      "p1": "Sześć ma pełne wsparcie, z tekstami piosenek: hiszpański (Ameryka Łacińska i Hiszpania), portugalski, włoski, francuski i niemiecki",
+      "p2": "Dwanaście kolejnych to wczesne tłumaczenia: niderlandzki, japoński, chiński (uproszczony i tradycyjny), koreański, hindi, rosyjski, turecki, polski, indonezyjski, wietnamski i tajski. Każde o tym informuje, z linkiem do poprawiania",
+      "p3": "Na razie wszystkie są tłumaczeniami maszynowymi: jeśli coś brzmi dziwnie, link w Ustawieniach otwiera tekst do poprawy",
+      "p4": "Menu OnKey, prośby Maca o uprawnienia i okno zapisu też są w Twoim języku, a okładki pochodzą ze sklepu w Twoim kraju",
+      "p5": "Tak samo ta strona, jej poradniki i ta lista zmian: podąża za językiem przeglądarki, a globus w nagłówku go przełącza"
+    },
+    "lyrics-keep-time-in-more-languages": {
+      "title": "Teksty trzymają tempo w kolejnych językach",
+      "summary": "Słowa po hiszpańsku, portugalsku, włosku, francusku i niemiecku podświetlają się teraz w chwili, gdy są śpiewane. Litery z akcentami (corazón, Straße, cœur) są czytane poprawnie, a sylaby liczone według zasad każdego języka, a nie angielskiego.",
+      "p1": "Piosenki po japońsku, chińsku, koreańsku, w hindi, po rosyjsku, tajsku i w innych pismach pokazują całe wersy, w rytm piosenki, na razie bez dopasowania słowo po słowie",
+      "p2": "Angielskie teksty są dokładnie takie jak dotąd"
+    },
+    "songs-to-try-in-your-language": {
+      "title": "Piosenki na start w Twoim języku",
+      "summary": "Gdy wybrany jest hiszpański, portugalski, włoski, francuski lub niemiecki, strona Śpiewaj proponuje osiem piosenek w tym języku, od łatwych do trudnych, każdą z uzasadnieniem.",
+      "p1": "Kliknij proponowaną piosenkę, a zacznie się w Spotify, tak jak z karty w Bibliotece",
+      "p2": "Linki do znalezienia jej w Apple Music nadal są"
+    },
+    "when-a-song-has-no-lyrics": {
+      "title": "Gdy piosenka nie ma tekstu",
+      "summary": "Teksty pochodzą z LRCLIB, darmowej biblioteki, którą każdy może uzupełniać. Piosenka, dla której nic tam nie ma, mówi to teraz pod torem i na swojej stronie, z przyciskiem Szukaj ponownie, który od razu pyta LRCLIB.",
+      "p1": "Wcześniej OnKey pamiętał odpowiedź „brak” przez dobę, więc tekst, który ktoś właśnie dodał, pokazywał się dopiero następnego dnia",
+      "p2": "Gdy nie działa sam LRCLIB, strona Śpiewaj o tym mówi: nuty idą dalej, słowa dołączą, jeśli wróci, a piosenka nauczona w tym czasie dostanie tekst, gdy zaśpiewasz ją następnym razem"
+    },
+    "smoother-switching-in-spotify": {
+      "title": "Płynniejsze przełączanie w Spotify",
+      "summary": "Prośba o inną piosenkę, gdy jedna gra, wstrzymuje teraz pierwszą na chwilę, zanim zacznie się następna, więc zmiana jest czystsza."
+    },
+    "a-clearer-settings-page": {
+      "title": "Czytelniejsza strona Ustawienia",
+      "summary": "Mikrofon wybierasz z własnego menu OnKey, w którym urządzenia wirtualne i odłączony mikrofon są wymienione osobno. Menu otwierają się nad stroną, więc długa lista nigdy nie jest ucięta.",
+      "p1": "Na kartach w Bibliotece linia skali piosenki jest zielona, gdy piosenka do Ciebie pasuje, i brzoskwiniowa, gdy nie pasuje wprost (oktawę dalej, kilka nut poza skalą albo szersza)",
+      "p2": "Paski kroków w Konfiguracji pozostają równe, gdy nazwa kroku zajmuje dwie linie"
+    },
+    "small-fixes-0-3-0": {
+      "title": "Drobne poprawki",
+      "summary": "Rzeczy, które były trochę nie tak, teraz w porządku.",
+      "p1": "Kropka przy Co nowego pokazuje się po aktualizacji, aż je otworzysz, i nigdy po świeżej instalacji",
+      "p2": "Zgłoś problem zachowuje pole tekstowe na pełnej wysokości, a okno jest nieprzezroczyste nad Ustawieniami",
+      "p3": "Licznik powiadomień karty YouTube, „(3) Wykonawca - Tytuł”, nie przeszkadza już w nazwaniu piosenki"
+    },
+    "pause-listening": {
+      "title": "Wstrzymaj słuchanie",
+      "summary": "Oglądasz stream albo słuchasz podcastu? Wstrzymaj słuchanie OnKey, a przestanie słyszeć cokolwiek, aż je wznowisz. W tym czasie nic nie jest śledzone, rozpoznawane ani uczone.",
+      "p1": "Naciśnij ⌘⇧P, kliknij znaczek Na żywo na stronie Śpiewaj albo wybierz OnKey → Wstrzymaj słuchanie",
+      "p2": "Mała plakietka „Słuchanie wstrzymane · Wznów” zostaje u góry każdej strony, żeby nie zapomnieć",
+      "p3": "Po ponownym uruchomieniu słuchanie pozostaje wstrzymane, aż je wznowisz"
+    },
+    "see-when-a-paused-take-will-be-scored": {
+      "title": "Zobacz, kiedy wstrzymane podejście zostanie ocenione",
+      "summary": "Po pauzie w środku piosenki OnKey czeka minutę, na wypadek gdyby śpiew miał trwać dalej. Teraz o tym mówi i pozwala pominąć czekanie.",
+      "p1": "Strona Śpiewaj odlicza: „Wstrzymane · ocena za 0:45 · Zakończ teraz”",
+      "p2": "Historia pokazuje śpiewaną właśnie piosenkę jako pierwszą kartę, więc dopiero co wstrzymane odtworzenie nigdy nie wygląda na zgubione",
+      "p3": "Każda karta piosenki w Historii rysuje Twoje wyniki od drugiego odtworzenia"
+    },
+    "audio-interfaces-and-your-microphone-list": {
+      "title": "Interfejsy audio i lista mikrofonów",
+      "summary": "OnKey bierze teraz Twój głos z wejścia, na którym naprawdę jest, więc mikrofon na wejściu 2 interfejsu Focusrite (lub dowolnego z kilkoma wejściami) po prostu działa.",
+      "p1": "Bez żadnego ustawienia: OnKey podąża za wejściem, na którym jest Twój głos",
+      "p2": "Urządzenia wirtualne dodawane przez inne aplikacje (Krisp, Loopback, BlackHole, Zoom) są wymienione osobno od prawdziwych mikrofonów"
+    },
+    "listening-back-stays-in-step-after-a-skip": {
+      "title": "Odsłuch trzyma rytm po przeskoku",
+      "summary": "Po przeskoku w przód w trakcie śpiewania „Z piosenką” mogło odtwarzać część sprzed przeskoku nie w rytm. Teraz każda część podejścia gra równo z piosenką."
+    },
+    "reliability-fixes": {
+      "title": "Poprawki niezawodności",
+      "summary": "Rzeczy, które mogły pójść źle w środku piosenki, teraz naprawione.",
+      "p1": "Zakończ nie odrzuca już podejścia, gdy naciśniesz je w chwili, gdy OnKey sprawdza odtwarzacz",
+      "p2": "Piosenka nie może już na zawsze utknąć na „Czeka” lub „Ocenianie” po rzadkim błędzie",
+      "p3": "„Usuń wszystkie” w Bibliotece już się nie zawiesza, a „Przerwij naukę i usuń” usuwa tylko wybraną piosenkę",
+      "p4": "Skróty klawiszowe nie docierają już do muzyki za oknami dialogowymi",
+      "p5": "Wynik pojawia się od razu, gdy piosenka kończy się wstrzymana",
+      "p6": "Strumień radiowy lub wielogodzinny miks zatrzymuje się po 20 minutach, zamiast ciągnąć się jako jedno podejście",
+      "p7": "Zamykanie jest natychmiastowe: OnKey znika od razu, a to, czego się nauczył, dopisuje w tle"
+    },
+    "songs-start-cleanly": {
+      "title": "Piosenki startują czysto",
+      "summary": "Naciśnięcie Śpiewaj na karcie mogło uruchomić muzykę dwa razy albo odegrać urywek piosenki, zanim zaczęła się od nowa. Jedno naciśnięcie to teraz jeden czysty start."
+    },
+    "guides-and-help-and-beyond-pitch": {
+      "title": "Poradniki i pomoc oraz Nie tylko czystość",
+      "summary": "Ustawienia prowadzą teraz do tej dokumentacji. Nowy poradnik, Nie tylko czystość, opisuje to, czego OnKey nie słyszy (barwa, oddech, styl), i darmowych nauczycieli, od których można się tego uczyć."
+    },
+    "smoother-setup-and-youtube": {
+      "title": "Płynniejsza konfiguracja i YouTube",
+      "summary": "Poprawki pierwszych rzeczy, na które natknęli się nasi testerzy.",
+      "p1": "Krok aplikacji muzycznych w konfiguracji przechodzi dalej od razu, gdy macOS nie ma o co pytać",
+      "p2": "Karta YouTube uśpiona przez Chrome nie blokuje już OnKey",
+      "p3": "Niezainstalowana aplikacja muzyczna pokazuje się jako wyłączona, a nie włączona"
+    },
+    "learn-a-song-again": {
+      "title": "Naucz się piosenki jeszcze raz",
+      "summary": "Jeśli tekst lub nuty piosenki się rozjadą, pozwól OnKey nauczyć się jej od nowa: następne odtworzenie uczy jej na nowo i zastępuje starą kopię, gdy usłyszy wystarczająco dużo.",
+      "p1": "Wybierz Naucz się jeszcze raz z menu ⋯ w Bibliotece albo na stronie piosenki",
+      "p2": "OnKey sam to proponuje, gdy słowa piosenki rozjeżdżają się tak samo przy dwóch odtworzeniach"
+    },
+    "a-tidier-app-page-by-page": {
+      "title": "Porządniejsza aplikacja, strona po stronie",
+      "summary": "Każde podejście dostaje czytelniejszy raport, a po stronach Śpiewaj, Historia, Biblioteka i Ustawienia łatwiej się poruszać.",
+      "p1": "Śpiewaj proponuje „Wróć do ostatnio śpiewanych”: kilka ostatnich piosenek, każda z ostatnim wynikiem i przyciskiem Śpiewaj",
+      "p2": "Odtwórz w Bibliotece włącza piosenkę za Ciebie, a Śpiewaj pokazuje, że startuje (albo mówi, dlaczego nie może)"
+    },
+    "scoring-levels-relaxed-steady-and-pro": {
+      "title": "Poziomy oceniania: Łagodny, Pewny i Pro",
+      "summary": "Wybierz w Ustawieniach, jak surowo oceniane są Twoje podejścia. Łagodny to sposób, w jaki OnKey oceniał od zawsze; Pewny i Pro wymagają więcej.",
+      "p1": "Wibrato jest oceniane po środku nuty, więc dobre wibrato nie traci punktów na żadnym poziomie",
+      "p2": "Każde podejście pokazuje poziom, na którym zostało ocenione"
+    },
+    "leave-out-what-isn-t-the-melody": {
+      "title": "Pomiń to, co nie jest melodią",
+      "summary": "Jeśli OnKey złapał chórek albo wstawkę zamiast melodii, oznacz ten fragment jako „Nie melodia” na stronie podejścia. Zostanie pominięty w każdym wyniku dla tej piosenki, także we wcześniejszych podejściach."
+    },
+    "your-vocal-range": {
+      "title": "Twoja skala głosu",
+      "summary": "OnKey ustala Twoją skalę z piosenek, które śpiewasz, i pokazuje, jak każda piosenka do niej pasuje.",
+      "p1": "Historia pokazuje Twoją skalę na pasku klawiszy, z zaznaczonym wygodnym środkiem",
+      "p2": "Biblioteka pokazuje dopasowanie każdej piosenki, z filtrem piosenek w Twojej skali",
+      "p3": "Gdy piosenka leży wysoko lub nisko, OnKey mówi, czy śpiewanie jej oktawę dalej pasowałoby lepiej"
+    },
+    "challenge-a-friend-and-share-your-best-takes": {
+      "title": "Rzuć wyzwanie znajomemu i dziel się najlepszymi podejściami",
+      "summary": "Z podejścia skopiuj link, który mówi, jaki masz wynik, i prosi znajomego o pobicie go. Zawiera tylko piosenkę, wykonawcę, Twój wynik i, jeśli chcesz, Twoje imię.",
+      "p1": "Po najlepszym wyniku w piosence albo dużym skoku strona podejścia proponuje „Udostępnij to podejście”",
+      "p2": "Udostępniony klip kończy się kartą OnKey: Twój głos, nigdy muzyka"
+    },
+    "fade-the-guide": {
+      "title": "Wygaszaj podpowiedzi",
+      "summary": "Włącz w Ustawieniach, a w piosenkach, które już dobrze śpiewasz, Twoja linia głosu blednie, gdy trzymasz nutę, więc śpiewasz ze słuchu, nie z ekranu. Wraca w chwili, gdy odpływasz."
+    },
+    "lyrics-line-up-better": {
+      "title": "Tekst lepiej trzyma rytm",
+      "summary": "Wersy i słowa rozświetlają się teraz bliżej momentu, w którym są śpiewane, także wersy zaczynające się od „oh” lub „whoa”."
+    },
+    "onkey-s-first-release": {
+      "title": "Pierwsze wydanie OnKey",
+      "summary": "Darmowy, z otwartym kodem i wszystko na Twoim Macu.",
+      "p1": "Uczy się melodii każdej piosenki, którą włączysz w Spotify, Apple Music lub YouTube, już przy pierwszym odtworzeniu",
+      "p2": "Linia głosu na żywo nad nutami wokalisty, ze zsynchronizowanym tekstem i wynikiem za każde podejście",
+      "p3": "Podejścia do odsłuchania i krótki film z podejścia do udostępnienia: Twój głos, bez muzyki",
+      "p4": "Piosenki na start, biblioteka nauczonych piosenek i aktualizacje, które instalują się same"
+    }
+  }
+}

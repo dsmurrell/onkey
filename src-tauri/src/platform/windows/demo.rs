@@ -56,7 +56,14 @@ static DEMO: Mutex<Option<Stream<Song>>> = Mutex::new(None);
 pub fn open(path: &Path) -> f64 {
     let mut g = DEMO.lock().unwrap();
     *g = None;
-    let Ok(d) = super::mf::decode(path, false) else { return -1.0 };
+    let d = match super::mf::decode(path, false) {
+        Ok(d) => d,
+        Err(e) => {
+            // (the first-run song: on a PC without Media Foundation, Windows N, nothing said why it didn't play)
+            crate::engine::log(&format!("demo song: couldn't read it ({e:?})"));
+            return -1.0;
+        }
+    };
     if d.frames == 0 {
         return -1.0;
     }

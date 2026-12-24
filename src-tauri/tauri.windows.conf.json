@@ -12,6 +12,13 @@
       }
     ]
   },
+  "plugins": {
+    "updater": {
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
   "bundle": {
     "targets": ["nsis"],
     "resources": {

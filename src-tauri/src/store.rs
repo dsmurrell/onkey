@@ -83,6 +83,29 @@ pub fn valid_song_id(id: &str) -> bool {
     id.len() <= 255 && id.chars().any(|c| c.is_ascii_alphanumeric())
 }
 
+/// A file renamed over another, as an atomic write ends. On Windows the rename is refused (access denied, or a
+/// sharing violation) while another program has either file open: antivirus reading the temp file just written,
+/// the search indexer, OneDrive on a redirected folder. That passes in milliseconds, so there it's tried again
+/// for up to a third of a second; one refusal lost a take from History, a setting, or a report.
+pub(crate) fn rename_over(from: &Path, to: &Path) -> std::io::Result<()> {
+    retry_busy(|| std::fs::rename(from, to), cfg!(windows), |ms| std::thread::sleep(std::time::Duration::from_millis(ms)))
+}
+
+/// `op`, tried again after 10, 20, 40, 80 and 160 ms while it fails as a file held by another program does on
+/// Windows (errors 5 and 32), if `retry`; any other error, or the sixth refusal, is the answer.
+fn retry_busy(mut op: impl FnMut() -> std::io::Result<()>, retry: bool, mut wait: impl FnMut(u64)) -> std::io::Result<()> {
+    let mut delay = 10;
+    loop {
+        match op() {
+            Err(e) if retry && delay <= 160 && matches!(e.raw_os_error(), Some(5) | Some(32)) => {
+                wait(delay);
+                delay *= 2;
+            }
+            r => return r,
+        }
+    }
+}
+
 /// Write a file so that whoever reads it next (or a crash, a kill, a power cut mid-write) sees the old file or
 /// the new one, never part of one: written to a temp file beside it, named for this writer alone (process and
 /// a counter, so two writers never share one), flushed to disk, then renamed over it. Every file OnKey keeps
@@ -93,7 +116,7 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
         f.write_all(bytes)?;
         f.sync_all()?;
-        std::fs::rename(&tmp, path)
+        rename_over(&tmp, path)
     })();
     if written.is_err() {
         let _ = std::fs::remove_file(&tmp);
@@ -229,6 +252,16 @@ impl Store {
         self.root.join("takes")
     }
 
+    /// A learned song's singer line replaced by `midi` (its frames the same, nothing else changed): false when the
+    /// song isn't there, has another length now (a play merged meanwhile), or couldn't be written.
+    pub fn replace_line(&self, id: &str, midi: Vec<f32>) -> bool {
+        let _writing = writing();
+        match self.load_song(id) {
+            Some(l) if l.midi.len() == midi.len() => self.write_song(id, &Learned { midi, ..l }).is_ok(),
+            _ => false,
+        }
+    }
+
     pub fn load_song(&self, id: &str) -> Option<Learned> {
         let mut b = Vec::new();
         std::fs::File::open(self.song_path(id, "bin")).ok()?.read_to_end(&mut b).ok()?;
@@ -279,7 +312,8 @@ impl Store {
     /// partly learned, the new part is first lined up with it by fingerprint (start times can be off).
     /// Returns false when the new part was rejected: it overlaps what's learned but its fingerprint doesn't
     /// confirm where it belongs (merging it would overwrite good data with misplaced notes), or it couldn't be
-    /// written. Load, merge and write happen under the store's write lock, so two takes of the song finishing
+    /// written. One exception: what was learned is too little to sing and this play is fuller, so it replaces it
+    /// as Learn again would (issue #3; a singable copy is never replaced this way). Load, merge and write happen under the store's write lock, so two takes of the song finishing
     /// together are both kept.
     pub fn save_song(&self, track: &Track, midi: Vec<f32>, covered: Vec<bool>, onset: Vec<[f32; FP_BANDS]>) -> bool {
         self.save_song_noted(track, midi, covered, onset, (false, false))
@@ -303,7 +337,7 @@ impl Store {
             return false;
         }
         // learning it again: this play replaces what was learned (only once it learned enough to sing)
-        let again = self.learning_again(&track.id);
+        let mut again = self.learning_again(&track.id);
         if again && !(Learned { midi: midi.clone(), covered: covered.clone(), onset: onset.clone() }).ready(track.duration) {
             if !cfg!(test) {
                 crate::engine::log(&format!("{} - {}: learning it again, but this play heard too little of it to replace what was learned: the next play tries again",
@@ -311,18 +345,51 @@ impl Store {
             }
             return false;
         }
-        let old = if again { None } else { self.load_song(&track.id) };
+        let mut old = if again { None } else { self.load_song(&track.id) };
         let first = !self.song_path(&track.id, "json").exists();
-        if let Some(old) = &old {
-            if !old.onset.is_empty() && !onset.is_empty() {
-                let Some(sh) = fingerprint_shift(&onset, &old.onset, &covered, &old.covered) else { return false };
-                if sh != 0 {
-                    midi = shift(&midi, sh, f32::NAN);
-                    covered = shift(&covered, sh, false);
-                    onset = shift(&onset, sh, [0.0; FP_BANDS]);
+        let mut replace = false;
+        if let Some(had) = &old {
+            if !had.onset.is_empty() && !onset.is_empty() {
+                if let Some(sh) = fingerprint_shift(&onset, &had.onset, &covered, &had.covered) {
+                    if sh != 0 {
+                        midi = shift(&midi, sh, f32::NAN);
+                        covered = shift(&covered, sh, false);
+                        onset = shift(&onset, sh, [0.0; FP_BANDS]);
+                    }
+                } else {
+                    // Not lined up with what was learned before. That is kept only if it's enough to sing: a scrap
+                    // that isn't is replaced by a play that is, as Learn again would. Else every later play was
+                    // rejected the same way and the song stayed a blind first play for good (issue #3: a play
+                    // restarted 21 s in, mostly intro, then a 269 s play thrown away against it, "learned 7%").
+                    // Judged by the song's kept length, not this play's (a longer YouTube video under the song's id
+                    // made a singable copy look short), and never against a copy the Library lists as singable.
+                    // A guessed length or a video's play doesn't replace at all.
+                    let kept = self.song_duration(&track.id).unwrap_or(track.duration).max(1.0);
+                    let listed_ready = self.song_meta(&track.id).is_some_and(|m| m["fraction"].as_f64().unwrap_or(0.0) >= READY_COVERAGE);
+                    let had_f = had.fraction(kept).max(had.fraction(track.duration));
+                    let this_f = covered.iter().filter(|c| **c).count() as f64 * FRAME_S / kept.max(track.duration);
+                    // the fuller one kept, as when two copies of one song are merged (merge_into): this play
+                    // replaces a copy too small to sing when it's singable itself, or covers at least twice as much
+                    // and a third of the song (else plays of 50-69% stayed rejected against a 21 s scrap)
+                    let fuller = this_f >= READY_COVERAGE || (this_f >= 2.0 * had_f && this_f >= 1.0 / 3.0);
+                    if note.0 || note.1 || listed_ready || had_f >= READY_COVERAGE || !fuller {
+                        return false;
+                    }
+                    if !cfg!(test) {
+                        crate::engine::log(&format!("{} - {}: this play couldn't be lined up with the {:.0}% learned before, too little to sing: it replaces it with {:.0}%",
+                                                    track.artist, track.name, 100.0 * had_f, 100.0 * this_f));
+                    }
+                    replace = true;
                 }
             }
         }
+        if replace {
+            // as Learn again: the scrap's notes, and what was made from it (signature, syllable bars, lyric times),
+            // go; this play's are the song's
+            old = None;
+            again = true;
+        }
+        let replaced = replace;
         let merged = match old {
             Some(old) => {
                 let n = old.midi.len().max(midi.len());
@@ -358,6 +425,10 @@ impl Store {
                 let _ = std::fs::remove_file(self.song_path(&track.id, ext));
             }
             crate::lyrics::forget_learned(&track.id);
+            // the scrap's signature was loaded for listening: let listening reload, as asking Learn again does
+            if replaced && !cfg!(test) {
+                crate::listen::songs_changed();
+            }
         }
         {
             let mut track = track.clone();
@@ -379,9 +450,9 @@ impl Store {
             }
             if let Some(old) = self.song_meta(&track.id) {
                 // keep lyrics already lined up with this song, and its heart (learned again: not the lyric times,
-                // lined up with the copy replaced; this play lines them up afresh)
-                for k in ["lyric_times", "lyric_check", "lyric_lines", "lyrics", "lyrics_placed", "favorite", "favorited_at", "played_in", "aliases", "not_melody"] {
-                    if again && k.starts_with("lyric") {
+                // lined up with the copy replaced; this play lines them up afresh; nor how well that copy learned)
+                for k in ["lyric_times", "lyric_check", "lyric_lines", "lyrics", "lyrics_placed", "favorite", "favorited_at", "played_in", "aliases", "not_melody", "quality"] {
+                    if again && (k.starts_with("lyric") || k == "quality") {
                         continue;
                     }
                     if !old[k].is_null() {
@@ -416,6 +487,30 @@ impl Store {
                 let _ = write_atomic(&self.song_path(id, "json"), m.to_string().as_bytes());
             }
         }
+    }
+
+    /// A learned song kept with no name (or artist, or album) takes the play's: a song learned while Spotify hadn't
+    /// named it yet (platform/mac/spotify.rs, 24 Dec) stayed nameless in the Library however often it was played,
+    /// since a play of a learned song saves nothing of its track. Only what's blank is filled: a name the song has
+    /// is never changed here (keep_known decides that when a song is learned). True when something was filled.
+    pub fn name_from_play(&self, t: &Track) -> bool {
+        if t.name.trim().is_empty() {
+            return false;
+        }
+        let mut filled = false;
+        self.with_meta(&t.id, |m| {
+            if m["track"]["name"].as_str().is_some_and(|n| !n.trim().is_empty()) {
+                return false;
+            }
+            for (k, v) in [("name", &t.name), ("artist", &t.artist), ("album", &t.album)] {
+                if m["track"][k].as_str().is_none_or(|o| o.trim().is_empty()) && !v.trim().is_empty() {
+                    m["track"][k] = json!(v);
+                    filled = true;
+                }
+            }
+            filled
+        });
+        filled
     }
 
     /// A song kept as `id` was played (sung or learned) in `app`, as `played_as` there (Spotify's track id, Apple
@@ -728,6 +823,8 @@ impl Store {
             to_trash(&self.song_path(id, ext))?;
         }
         crate::lyrics::forget_learned(id);
+        // (and the version of them picked by hand, "Wrong lyrics?": learned again, it starts from OnKey's own choice)
+        crate::lyrics::unchoose(id);
         Ok(())
     }
 
@@ -936,15 +1033,18 @@ impl Store {
     /// One-off: songs kept twice (the same ISRC, or the same artist and title under two ids, learned before songs
     /// were kept under one id) are merged into one. Returns how many entries were merged away.
     pub fn merge_duplicates(&self) -> usize {
-        let before = self.learned_tracks().len();
+        let all = self.learned_tracks();
         let mut done: Vec<String> = Vec::new();
-        for t in self.learned_tracks() {
+        // Only a song kept under two ids needs a look, and that is told from the list read once. (`canonical`
+        // reads every song's file to find them: asked of every song at every launch, that was the square of the
+        // library in file reads, seconds before the window showed with 400 songs.)
+        for t in all.iter().filter(|t| kept_twice(t, &all)) {
             if done.contains(&t.id) || !self.song_path(&t.id, "json").exists() {
                 continue;
             }
-            done.push(self.canonical(&t).id);
+            done.push(self.canonical(t).id);
         }
-        before - self.learned_tracks().len()
+        if done.is_empty() { 0 } else { all.len().saturating_sub(self.learned_tracks().len()) }
     }
 
     /// Every learned song's track (id, name, artist, …) as saved with it.
@@ -954,6 +1054,25 @@ impl Store {
             .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
             .filter_map(|m| serde_json::from_value::<Track>(m["track"].clone()).ok())
             .collect()
+    }
+
+    /// "It was me": a take kept as maybe not you (`take::doubt`) is yours from now on. The doubt stays in its result
+    /// as it was judged, with `mine` beside it; `doubt_of` reads the two. False when there's no such take.
+    pub fn set_mine(&self, id: &str) -> bool {
+        let Some(p) = self.take_dir(id).map(|d| d.join("result.json")) else { return false };
+        let Some(mut r) = std::fs::read(&p).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) else { return false };
+        r["mine"] = json!(true);
+        let saved = write_atomic(&p, r.to_string().as_bytes()).is_ok();
+        // this take's summary alone is read again (every other take's is still good: emptying the whole cache
+        // had the next History or Library read every take's result, seconds with hundreds of takes)
+        if let (Some(c), Some(d)) = (SUMMARIES.lock().unwrap().as_mut(), p.parent()) {
+            c.remove(d);
+        }
+        // (and it's part of your range from now: range::Row::Doubt)
+        if let Some(d) = p.parent().filter(|_| saved) {
+            crate::range::forget(&self.root, d);
+        }
+        saved
     }
 
     /// Delete a take (to the Trash, so it can be recovered). Not a take id: refused; already gone: done; can't be
@@ -1086,6 +1205,22 @@ impl Store {
         }
     }
 
+    /// "Wrong lyrics?" gave a learned song other words: what was made for the old ones goes (their line times, the
+    /// syllable bars, the words heard and the learn score, which measured them). The song is then as one learned
+    /// before its lyrics were found: its melody stays, and its next play separates the singer, lines the new words
+    /// up with the singing and makes its bars (needs_bars; engine.rs make_syllables). The singer isn't kept, so
+    /// that can only be done on a play.
+    pub fn forget_lyrics(&self, id: &str) {
+        let _writing = writing();
+        self.with_meta(id, |m| {
+            let Some(o) = m.as_object_mut() else { return false };
+            ["lyric_times", "lyric_check", "lyric_lines", "lyrics", "lyrics_placed", "quality"].iter().fold(false, |c, k| o.remove(*k).is_some() || c)
+        });
+        for ext in ["syl.json", "words"] {
+            let _ = std::fs::remove_file(self.song_path(id, ext));
+        }
+    }
+
     /// The album cover kept for a learned song, and its Apple Music page if the cover is Apple's.
     pub fn cover(&self, id: &str) -> Option<crate::music::Cover> {
         let m = self.song_meta(id)?;
@@ -1135,7 +1270,51 @@ impl Store {
     /// A learned song's "Learn again" state, for its page: asked for, and `relearn` (see note_slips).
     pub fn song_state(&self, id: &str) -> Value {
         let m = self.song_meta(id).unwrap_or(Value::Null);
-        json!({"learned": !m.is_null(), "learn_again": m["learn_again"].is_string(), "relearn": m["relearn"]})
+        // lyrics: kept with the song (their times), or pinned to it (lyrics::keep_learned); without either, "Look again" is offered
+        let ready = !m.is_null() && !m["learn_again"].is_string()
+            && self.load_song(id).is_some_and(|l| l.ready(self.song_duration(id).unwrap_or(0.0)));
+        json!({"learned": !m.is_null(), "learn_again": m["learn_again"].is_string(), "relearn": m["relearn"],
+               "lyrics": !m.is_null() && (self.kept_lyrics(id).is_some() || crate::lyrics::learned(id).is_some()),
+               "quality": m["quality"], "partly_learned": crate::quality::partly_learned(&m["quality"], ready)})
+    }
+
+    /// Ready songs with no learn score kept (learned before songs were scored, or not scorable), by id.
+    pub fn unscored(&self) -> Vec<String> {
+        self.learned_tracks().into_iter().map(|t| t.id)
+            .filter(|id| self.song_meta(id).is_some_and(|m| m["quality"].is_null() && m["fraction"].as_f64().unwrap_or(0.0) >= READY_COVERAGE))
+            .collect()
+    }
+
+    /// A song's first learn score. False, and nothing written, when it got one meanwhile (learned just now: that
+    /// one measured what it keeps now).
+    pub fn save_first_quality(&self, id: &str, q: &crate::quality::Quality) -> bool {
+        let mut saved = false;
+        self.with_meta(id, |m| {
+            saved = m["quality"].is_null();
+            if saved {
+                m["quality"] = json!(q);
+            }
+            saved
+        });
+        saved
+    }
+
+    /// How well a song was learned (quality::measure), kept with it; None takes away what was kept.
+    pub fn save_quality(&self, id: &str, q: Option<&crate::quality::Quality>) {
+        self.with_meta(id, |m| {
+            let v = q.map_or(Value::Null, |q| json!(q));
+            if m["quality"] == v {
+                return false;
+            }
+            if v.is_null() {
+                if let Some(o) = m.as_object_mut() {
+                    o.remove("quality");
+                }
+            } else {
+                m["quality"] = v;
+            }
+            true
+        });
     }
 
     /// Ask for a song to be learned again on its next play (`on`), or take that back.
@@ -1194,15 +1373,24 @@ impl Store {
         let mut best_level: std::collections::HashMap<String, String> = Default::default();
         let mut last: std::collections::HashMap<String, String> = Default::default();
         let mut sung: std::collections::HashMap<String, u32> = Default::default();
+        let metas: Vec<Value> = std::fs::read_dir(self.root.join("songs")).into_iter().flatten().flatten()
+            .filter(|e| is_song_meta(&e.path()))
+            .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
+            .filter(|m| m["track"]["id"].is_string()).collect();
+        // a take saved under one of a song's other ids (Spotify's, before the song was kept by its ISRC) is that
+        // song's take: without this its plays and its best were missing from the song's card
+        let kept_as: std::collections::HashMap<String, String> = metas.iter()
+            .flat_map(|m| { let id = m["track"]["id"].as_str().unwrap_or("").to_string(); aliases(m).into_iter().map(move |a| (a, id.clone())) }).collect();
         for t in self.takes() {
-            let id = t["track"]["id"].as_str().unwrap_or("").to_string();
+            let id = t["track"]["id"].as_str().unwrap_or("");
+            let id = kept_as.get(id).map_or(id, |k| k.as_str()).to_string();
             if let Some(r) = t["recorded"].as_str() {
                 let e = last.entry(id.clone()).or_default();
                 if r > e.as_str() {
                     *e = r.to_string();
                 }
             }
-            if t["coverage"].as_f64().unwrap_or(0.0) >= 0.1 {
+            if counts(&t) {
                 *sung.entry(id.clone()).or_default() += 1;
                 // takes come newest first: the first one sets the level the best is taken at
                 let level = t["level"].as_str().unwrap_or("relaxed");
@@ -1214,10 +1402,7 @@ impl Store {
                 *e = (*e).max(s);
             }
         }
-        let mut rows: Vec<Value> = std::fs::read_dir(self.root.join("songs")).into_iter().flatten().flatten()
-            .filter(|e| is_song_meta(&e.path()))
-            .filter_map(|e| serde_json::from_slice::<Value>(&std::fs::read(e.path()).ok()?).ok())
-            .filter(|m| m["track"]["id"].is_string())
+        let mut rows: Vec<Value> = metas.into_iter()
             .map(|m| {
                 let id = m["track"]["id"].as_str().unwrap_or("").to_string();
                 let frac = m["fraction"].as_f64().unwrap_or(0.0);
@@ -1228,6 +1413,7 @@ impl Store {
                        "ready": frac >= READY_COVERAGE, "best": best.get(&id), "best_level": best_level.get(&id), "active": at,
                        "favorite": m["favorite"].as_bool().unwrap_or(false), "favorited_at": m["favorited_at"],
                        "learn_again": m["learn_again"].is_string(), "relearn": m["relearn"],
+                       "partly_learned": crate::quality::partly_learned(&m["quality"], frac >= READY_COVERAGE && !m["learn_again"].is_string()),
                        "app": pick_app(&id, &aliases(&m), m["played_in"].as_str().and_then(app_of_key), usual, None).app.name()})
             }).collect();
         rows.sort_by(|a, b| b["active"].as_str().unwrap_or("").cmp(a["active"].as_str().unwrap_or("")));
@@ -1265,6 +1451,10 @@ impl Store {
 
     /// Every take's summary, newest first.
     pub fn takes(&self) -> Vec<Value> {
+        // one listing at a time: a second asked for meanwhile (the window's, while the launch's still reads every
+        // take's result for the first time) waits and finds the summaries kept, instead of reading them all too
+        static LISTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = LISTING.lock().unwrap_or_else(|e| e.into_inner());
         let mut dirs: Vec<PathBuf> = std::fs::read_dir(self.takes_dir()).into_iter().flatten().flatten()
             .map(|e| e.path()).filter(|p| p.is_dir()).collect();
         dirs.sort();
@@ -1304,6 +1494,8 @@ impl Store {
         }
         // every take's recording is kept, up to a cap for them all (takeaudio::retain): past it the oldest go
         r["audio_kept"] = json!(crate::takeaudio::recording(&d).is_some());
+        // may it not be you (take::doubt)? Not once you've said it was
+        r["doubt"] = json!(doubt_of(&r));
         Some(r)
     }
 }
@@ -1520,6 +1712,11 @@ pub(crate) fn trash_into(p: &Path, trash: &Path) -> Result<(), String> {
 
 /// songs/<track>.json (not the .syl.json syllable files beside it)
 /// Two tracks with the same artist and title (letters and digits, any case): the same song under two ids.
+/// Is `t` one of two or more of `all` with its artist and title (under other ids)?
+fn kept_twice(t: &Track, all: &[Track]) -> bool {
+    all.iter().any(|k| k.id != t.id && same_title(k, t))
+}
+
 pub fn same_title(a: &Track, b: &Track) -> bool {
     // the demo song is its own entry: never merged with (or into) a song of the same name learned from an app
     if crate::demo::is_demo(&a.id) || crate::demo::is_demo(&b.id) {
@@ -1596,6 +1793,21 @@ fn take_summary(d: &Path) -> Option<Value> {
     Some(v)
 }
 
+/// Why a take (its result, or its summary) may not be you ("talk", "speaker": `take::doubt`), until you've said it
+/// was ("It was me", `Store::set_mine`).
+pub fn doubt_of(t: &Value) -> Option<&str> {
+    t["doubt"].as_str().filter(|_| t["mine"] != json!(true))
+}
+
+/// Does a take (its result, or its summary) count towards your bests, your trend and how many times you've sung a
+/// song? One that was sung (a tenth of the singer's notes) and isn't in doubt. Every best is taken through here:
+/// the Library's (`Store::library`), the end card's picker (endcard.rs `rows`), the recording kept as a song's best
+/// (takeaudio.rs), "share this one?" (share.rs) and "how's it going?" (feedback.rs); the window's own are in
+/// ui/lib/counts.ts.
+pub fn counts(t: &Value) -> bool {
+    t["coverage"].as_f64().unwrap_or(0.0) >= 0.1 && doubt_of(t).is_none()
+}
+
 fn take_summary_at(d: &Path, level: crate::dsp::Level) -> Option<Value> {
     let mut r: Value = serde_json::from_slice(&std::fs::read(d.join("result.json")).ok()?).ok()?;
     crate::analysis::at_level(&mut r, level);
@@ -1604,7 +1816,7 @@ fn take_summary_at(d: &Path, level: crate::dsp::Level) -> Option<Value> {
         "bias_cents": r["bias_cents"], "latency_ms": r["latency_ms"], "live_score": r["live"]["score"],
         "repeat": r["live"]["cached"].as_bool().unwrap_or(false), "mode": r["mode"], "blind": r["blind"],
         "notes_hit": r["notes_hit"], "notes_total": r["notes_total"], "app": r["app"], "rescored": r["rescored"],
-        "level": crate::dsp::Level::parse(r["level"].as_str()).name(), "sung_level": r["sung_level"], "sung_score": r["sung_score"]}))
+        "level": crate::dsp::Level::parse(r["level"].as_str()).name(), "sung_level": r["sung_level"], "sung_score": r["sung_score"], "doubt": doubt_of(&r)}))
 }
 
 pub fn now_iso() -> String {
@@ -2028,6 +2240,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_rename_refused_because_the_file_is_held_is_tried_again_on_windows_only() {
+        let busy = |code| std::io::Error::from_raw_os_error(code);
+        let run = |fails: &[i32], retry: bool| {
+            let (mut calls, mut waited) = (0usize, Vec::new());
+            let r = retry_busy(|| { calls += 1; fails.get(calls - 1).map_or(Ok(()), |c| Err(busy(*c))) }, retry, |ms| waited.push(ms));
+            (r.is_ok(), calls, waited)
+        };
+        assert_eq!(run(&[], true), (true, 1, vec![]), "the usual: one call, no wait");
+        assert_eq!(run(&[5, 32], true), (true, 3, vec![10, 20]), "held twice, then free");
+        assert_eq!(run(&[5, 32], false), (false, 1, vec![]), "not on the Mac or Linux: as before");
+        assert_eq!(run(&[2], true), (false, 1, vec![]), "another error (no such file) is the answer at once");
+        assert_eq!(run(&[5; 9], true), (false, 6, vec![10, 20, 40, 80, 160]), "held throughout: given up after a third of a second");
+    }
+
+    #[test]
     fn a_jump_seen_again_at_the_same_place_suggests_a_relearn() {
         // Take On Me, 28 Oct: +1.27 s at 2:06 on every play
         assert_eq!(repeated_slip(&[vec![(126.4, 1.27)]]), None);
@@ -2136,6 +2363,51 @@ mod tests {
     }
 
     #[test]
+    fn a_play_that_cant_be_lined_up_replaces_a_scrap_too_small_to_sing_but_never_a_singable_copy() {
+        // issue #3: a play restarted 21 s in (mostly intro) was kept; the next play, 269 s of a 314 s song, didn't
+        // line up with it by fingerprint and was thrown away, and so was every play after: "learned 7%" for good
+        let dir = std::env::temp_dir().join(format!("onkey-scrap-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "spotify:track:scrap".into(), name: "Stolen Dance".into(), artist: "M".into(), duration: 314.0, ..Default::default() };
+        let n = (314.0 / FRAME_S) as usize;
+        // fingerprints that don't line up with each other (two unrelated noises)
+        let noise = |seed: u64| -> Vec<[f32; FP_BANDS]> {
+            let mut x = seed;
+            (0..n).map(|_| std::array::from_fn(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (x >> 40) as f32 / (1u64 << 24) as f32 })).collect()
+        };
+        let upto = |f: usize| (0..n).map(|i| i < f).collect::<Vec<bool>>();
+        assert!(store.save_song(&song, vec![60.0; n], upto(2100), noise(1)));
+        store.save_signature(&song.id, b"sig", 0.0, 21.0);
+        // a play of 25% that doesn't line up: not singable, and under a third of the song: the scrap stays
+        assert!(!store.save_song(&song, vec![61.0; n], upto(n / 4), noise(2)));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 60.0);
+        // 50%: not singable either, but far fuller than the scrap: it replaces it (the fuller one kept)
+        let half: Vec<bool> = (0..n).map(|i| i >= 500 && i < 500 + n / 2).collect();   // overlaps the scrap by 16 s: checked
+        assert!(store.save_song(&song, vec![61.0; n], half, noise(5)));
+        let now = store.load_song(&song.id).unwrap();
+        assert!(!now.covered[0], "replaced, not merged: the scrap's frames are gone");
+        assert!(store.signature(&song.id).is_none(), "what was made from the scrap goes with it");
+        // 269 s that doesn't line up: singable, it replaces the half
+        assert!(store.save_song(&song, vec![62.0; n], upto(26900), noise(3)));
+        let now = store.load_song(&song.id).unwrap();
+        assert_eq!(now.midi[0], 62.0);
+        assert!(now.ready(song.duration));
+        // now a singable copy: a play that doesn't line up is rejected as before, whatever it heard
+        assert!(!store.save_song(&song, vec![63.0; n], vec![true; n], noise(4)));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 62.0);
+        // ... also when the play is longer than the song (a YouTube video under its id), which made the copy look
+        // short against the play's length
+        let video = Track { duration: 600.0, ..song.clone() };
+        let m = (600.0 / FRAME_S) as usize;
+        let mut x = 7u64;
+        let long_noise: Vec<[f32; FP_BANDS]> = (0..m).map(|_| std::array::from_fn(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (x >> 40) as f32 / (1u64 << 24) as f32 })).collect();
+        assert!(!store.save_song(&video, vec![64.0; m], vec![true; m], long_noise));
+        assert_eq!(store.load_song(&song.id).unwrap().midi[0], 62.0);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn learning_again_replaces_the_copy_once_a_play_learned_enough() {
         let dir = std::env::temp_dir().join(format!("onkey-learnagain-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
@@ -2166,6 +2438,71 @@ mod tests {
         assert!(!store.learning_again(&song.id));
         assert!(store.signature(&song.id).is_none());
         assert_eq!(store.song_meta(&song.id).unwrap()["favorite"], true);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_ready_song_that_learned_badly_is_partly_learned_until_learned_again() {
+        let dir = std::env::temp_dir().join(format!("onkey-quality-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "isrc:GBQ".into(), name: "Song".into(), artist: "A".into(), duration: 100.0, ..Default::default() };
+        let n = (100.0 / FRAME_S) as usize;
+        let q = |score: f64| crate::quality::Quality { score, empty_lines: 5, sung_lines: 10, bars_off: 0, bars: 50, past_end: 0, v: 1 };
+        // half learned, scoring badly: still learning, not marked
+        assert!(store.save_song(&song, vec![60.0; n], (0..n).map(|i| i < n / 2).collect(), vec![[1.0; FP_BANDS]; n]));
+        store.save_quality(&song.id, Some(&q(40.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        assert_eq!(store.library()[0]["partly_learned"], false);
+        // a fuller play replaces that copy (as Learn again would): its measure goes with it
+        assert!(store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]));
+        assert!(store.song_state(&song.id)["quality"].is_null());
+        // learned through and measured: marked, on its page and in the Library
+        store.save_quality(&song.id, Some(&q(40.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], true);
+        // a later play of the ready copy (merged in or not) keeps the measure
+        let _ = store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]);
+        assert_eq!(store.song_state(&song.id)["quality"]["empty_lines"], 5);
+        assert_eq!(store.song_state(&song.id)["partly_learned"], true);
+        assert_eq!(store.library()[0]["partly_learned"], true);
+        // scoring well: not marked
+        store.save_quality(&song.id, Some(&q(80.0)));
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        // asked to learn again: not marked meanwhile; the copy replaced, its measure goes with it
+        store.save_quality(&song.id, Some(&q(40.0)));
+        store.set_learn_again(&song.id, true).unwrap();
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        assert_eq!(store.library()[0]["partly_learned"], false);
+        assert!(store.save_song(&song, vec![62.0; n], vec![true; n], vec![[2.0; FP_BANDS]; n]));
+        assert!(store.song_state(&song.id)["quality"].is_null());
+        // none measured: never marked; None takes a kept one away
+        assert_eq!(store.song_state(&song.id)["partly_learned"], false);
+        store.save_quality(&song.id, Some(&q(40.0)));
+        store.save_quality(&song.id, None);
+        assert!(store.song_meta(&song.id).unwrap().get("quality").is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_ready_songs_without_a_score_get_a_first_one() {
+        let dir = std::env::temp_dir().join(format!("onkey-first-quality-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let n = (100.0 / FRAME_S) as usize;
+        let song = |id: &str, heard: usize| {
+            let t = Track { id: id.into(), name: id.into(), artist: "A".into(), duration: 100.0, ..Default::default() };
+            assert!(store.save_song(&t, vec![60.0; n], (0..n).map(|i| i < heard).collect(), vec![[1.0; FP_BANDS]; n]));
+        };
+        song("isrc:OLD", n);
+        song("isrc:HALF", n / 2);
+        assert_eq!(store.unscored(), ["isrc:OLD"]);
+        let q = |score: f64| crate::quality::Quality { score, empty_lines: 5, sung_lines: 10, bars_off: 0, bars: 50, past_end: 0, v: 1 };
+        assert!(store.save_first_quality("isrc:OLD", &q(40.0)));
+        assert!(store.unscored().is_empty());
+        assert_eq!(store.song_state("isrc:OLD")["partly_learned"], true);
+        // one it has already is left alone
+        assert!(!store.save_first_quality("isrc:OLD", &q(90.0)));
+        assert_eq!(store.song_state("isrc:OLD")["quality"]["score"], 40.0);
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2591,6 +2928,30 @@ mod tests {
         assert_eq!(usual_app(&[take("isrc:A", None), take("shazam:1", None)]), None);
     }
 
+    /// Learned while Spotify hadn't named it (a playlist's next song, 24 Dec): the next play names it.
+    #[test]
+    fn a_song_learned_with_no_name_takes_the_name_of_its_next_play() {
+        let dir = std::env::temp_dir().join(format!("onkey-nameless-{}", std::process::id()));
+        let store = Store::new(dir.clone());
+        let n = (100.0 / crate::dsp::FRAME_S) as usize;
+        let onset: Vec<[f32; FP_BANDS]> = (0..n).map(|i| [((i * 37 % 101) as f32) / 10.0; FP_BANDS]).collect();
+        let t = |id: &str, name: &str, artist: &str| Track { id: id.into(), name: name.into(), artist: artist.into(), duration: 100.0, ..Default::default() };
+        let track = |id: &str| serde_json::from_value::<Track>(store.song_meta(id).unwrap()["track"].clone()).unwrap();
+
+        let nameless = t("spotify:track:04ND", "", "");
+        assert!(store.save_song(&nameless, vec![60.0; n], vec![true; n], onset.clone()));
+        assert!(!store.name_from_play(&nameless), "a play that has no name either changes nothing");
+        assert!(store.name_from_play(&Track { album: "Paper Lanterns".into(), ..t("spotify:track:04ND", "Lantern Song", "The Lamplighters") }));
+        let named = track("spotify:track:04ND");
+        assert_eq!((named.name.as_str(), named.artist.as_str(), named.album.as_str()), ("Lantern Song", "The Lamplighters", "Paper Lanterns"));
+        assert_eq!(named.duration, 100.0, "nothing else of the song is touched");
+        // a song with a name keeps it, whatever a play calls it; one never learned gets no file
+        assert!(!store.name_from_play(&t("spotify:track:04ND", "Lantern Song - Remastered", "Someone Else")));
+        assert_eq!(track("spotify:track:04ND").name, "Lantern Song");
+        assert!(!store.name_from_play(&t("spotify:track:XXXX", "Another", "Band")) && store.song_meta("spotify:track:XXXX").is_none());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     #[test]
     fn where_a_song_played_is_kept_with_it() {
         let dir = std::env::temp_dir().join(format!("onkey-played-in-{}", std::process::id()));
@@ -2730,6 +3091,53 @@ mod tests {
         assert!(!is_apple_art("https://evil.example/x.mzstatic.com/y"));
     }
 
+    /// The launch's look for songs kept twice reads the library once and looks closer only at those with a twin.
+    #[test]
+    fn only_songs_with_a_twin_are_looked_at_for_merging() {
+        let t = |id: &str, name: &str, artist: &str| Track { id: id.into(), name: name.into(), artist: artist.into(), ..Default::default() };
+        let all = vec![t("spotify:track:a", "Shallow", "Lady Gaga"), t("isrc:USUM71813192", "Shallow", "Lady Gaga & Bradley Cooper"),
+                       t("spotify:track:b", "Stand By Me", "Ben E. King"), t("spotify:track:c", "Stand by Me!", "Oasis")];
+        assert_eq!(all.iter().map(|k| kept_twice(k, &all)).collect::<Vec<_>>(), vec![true, true, false, false]);
+        assert!(!kept_twice(&all[2], &all[2..3]), "never its own twin");
+    }
+
+    #[test]
+    fn a_take_that_may_not_be_you_is_kept_but_isnt_your_best_until_you_say_it_was() {
+        let dir = std::env::temp_dir().join(format!("onkey-doubt-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let store = Store::new(dir.clone());
+        let song = Track { id: "t:doubt".into(), name: "Behind the Wall".into(), artist: "Tracy Chapman".into(), duration: 110.0, ..Default::default() };
+        let n = 11_000;
+        assert!(store.save_song(&song, vec![60.0; n], vec![true; n], vec![[1.0; FP_BANDS]; n]));
+        // sung once for 20; then left playing while people talked: kept, scored 33, in doubt
+        for (name, score, coverage, doubt) in [("20261205-200000-x", 20, 0.5, Value::Null), ("20261206-171500-x", 33, 0.293, json!("talk"))] {
+            let (d, _) = store.new_take_dir(name).unwrap();
+            let r = json!({"track": {"id": song.id, "name": song.name, "artist": song.artist}, "recorded": format!("2026-12-{}T20:00:00Z", &name[6..8]),
+                           "score": score, "accuracy": 0.5, "coverage": coverage, "doubt": doubt, "elsewhere": 0.263, "echo": 0.1});
+            std::fs::write(d.join("result.json"), r.to_string()).unwrap();
+        }
+        let best = || store.library().into_iter().find(|r| r["track"]["id"] == "t:doubt").map(|r| (r["best"].clone(), r["takes"].clone()));
+        let doubts = || store.takes().iter().map(|t| t["doubt"].clone()).collect::<Vec<_>>();
+        assert_eq!(doubts(), vec![json!("talk"), Value::Null], "both kept, the newest first");
+        assert_eq!(best().unwrap().0, json!(20), "the doubted 33 isn't the best");
+        // a take saved under the song's id in an app (kept as an alias) is the song's take too
+        store.note_alias("t:doubt", "spotify:track:6WALL");
+        let (d, _) = store.new_take_dir("20261204-200000-x").unwrap();
+        std::fs::write(d.join("result.json"), json!({"track": {"id": "spotify:track:6WALL", "name": song.name, "artist": song.artist},
+            "recorded": "2026-12-04T20:00:00Z", "score": 61, "accuracy": 0.6, "coverage": 0.5}).to_string()).unwrap();
+        assert_eq!(best().unwrap(), (json!(61), json!(2)), "its best and its count, on the song's card");
+        std::fs::remove_dir_all(&d).unwrap();
+        assert_eq!(store.take_result("20261206-171500-x").unwrap()["doubt"], "talk");
+        // "It was me": for good
+        assert!(store.set_mine("20261206-171500-x"));
+        assert_eq!(doubts(), vec![Value::Null, Value::Null]);
+        assert_eq!(best().unwrap().0, json!(33));
+        let r = store.take_result("20261206-171500-x").unwrap();
+        assert_eq!((r["doubt"].clone(), r["mine"].clone(), r["elsewhere"].clone()), (Value::Null, json!(true), json!(0.263)), "what was measured stays");
+        assert!(!store.set_mine("../songs") && !store.set_mine("20260101-000000-none"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn two_takes_saved_the_same_second_get_their_own_folders() {
         let dir = std::env::temp_dir().join(format!("onkey-takedirs-{}", std::process::id()));
@@ -2765,6 +3173,30 @@ mod tests {
         std::fs::File::options().write(true).open(&stale).unwrap().set_modified(hour_ago).unwrap();
         Store::new(dir.clone());
         assert!(!stale.exists() && fresh.exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_forgotten_song_forgets_the_lyrics_picked_for_it() {
+        // (no song files here, so nothing goes to the Trash: only what's kept with LRCLIB's answers)
+        let _one = crate::lyrics::test_cache();
+        let dir = std::env::temp_dir().join(format!("onkey-forget-pick-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        crate::lyrics::use_lab_cache(&dir.join("lrclib"), true);
+        let store = Store::new(dir.clone());
+        let lines = vec![(10.0, "made-up words".to_string()), (14.5, "more of them".to_string())];
+        let pick = crate::lyrics::Version { id: 7, title: "Paper Lanterns".into(), artist: "Velvet Harbour".into(), album: String::new(),
+                                            duration: 201.0, lines: lines.clone() };
+        for id in ["isrc:TEST00000042", "isrc:TEST00000043"] {
+            crate::lyrics::choose(id, &pick);
+            crate::lyrics::keep_learned(id, &lines);
+        }
+        store.forget("isrc:TEST00000042").unwrap();
+        // learned again, it starts from OnKey's own choice; another song's pick is left alone
+        assert_eq!(crate::lyrics::chosen("isrc:TEST00000042"), None);
+        assert_eq!(crate::lyrics::learned("isrc:TEST00000042"), None);
+        assert!(crate::lyrics::chosen("isrc:TEST00000043").is_some());
+        crate::lyrics::use_lab_cache(&dir, false);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -4,7 +4,8 @@
 # same version. It checks:
 #   - the disk image holds OnKey.app, an Applications link and its install window's layout, nothing else
 #   - the app holds only the files a release should (binary, Info.plist, icon, notices, models.rs's models, the
-#     demo song's files that git tracks in src-tauri/demo/, signature, ticket, provisioning profile)
+#     demo song's files that git tracks in src-tauri/demo/, each language's permission prompts (InfoPlist.strings
+#     for every src-tauri/messages/<lang>.json), signature, ticket, provisioning profile)
 #   - scripts/check-release.sh: no development-only code, every model with its expected SHA-256 (and the version)
 #   - no data files (recordings, event logs, lyrics) built into the window's pages
 #   - no paths from the build machine, no private keys or tokens
@@ -70,12 +71,17 @@ if git -C "$ROOT" rev-parse --git-dir > /dev/null 2>&1; then
 else
   DEMO=$(cd "$ROOT/src-tauri" && ls demo 2>/dev/null | sed 's|^|Contents/Resources/demo/|')
 fi
+# each language's permission prompts (build.rs writes them from src-tauri/messages/<lang>.json, under the Mac's
+# name for the language: build.rs lproj_name, es-419 for our es and es for our es-ES)
+lproj_name() { case "$1" in es) echo es-419;; es-ES) echo es;; *) echo "$1";; esac; }
+LPROJ=$(cd "$ROOT/src-tauri/messages" && for f in [a-z]*.json; do echo "Contents/Resources/$(lproj_name "${f%.json}").lproj/InfoPlist.strings"; done)
 EXPECTED="Contents/Info.plist
 Contents/MacOS/onkey
 Contents/Resources/icon.icns
 Contents/Resources/THIRD_PARTY_NOTICES.md
 $MODELS
-$DEMO"
+$DEMO
+$LPROJ"
 SIGNED="Contents/_CodeSignature/CodeResources
 Contents/CodeResources
 Contents/embedded.provisionprofile"
@@ -90,6 +96,12 @@ done <<< "$EXPECTED"
 if [ "$ADHOC" != 1 ]; then
   while IFS= read -r f; do [ -e "$APP/$f" ] || bad "missing from the signed app: $f"; done <<< "$SIGNED"
 fi
+while IFS= read -r f; do
+  [ -f "$APP/$f" ] && { plutil -lint -s "$APP/$f" > /dev/null || bad "$f doesn't read as strings"; }
+done <<< "$LPROJ"
+langs=$(cd "$ROOT/src-tauri/messages" && for f in [a-z]*.json; do lproj_name "${f%.json}"; done | LC_ALL=C sort | tr '\n' ' ')
+got=$(/usr/bin/python3 -I -c 'import plistlib,sys; print(" ".join(sorted(plistlib.load(open(sys.argv[1],"rb")).get("CFBundleLocalizations", []))) + " ")' "$APP/Contents/Info.plist")
+[ "$got" = "$langs" ] || bad "Info.plist's CFBundleLocalizations is '$got', expected '$langs'"
 
 # --- development-only code, models, version
 "$ROOT/scripts/check-release.sh" "$APP" $WANT_VERSION > /dev/null || bad "check-release.sh failed (above)"
@@ -101,9 +113,10 @@ STR="$TMP/strings"; strings -a "$BIN" > "$STR"
 # the window's pages are built in: their file names are kept as text. Only pages, scripts, styles, fonts and
 # images belong there; a data file (an event log, recording or lyrics) means the build picked up a stray file
 # (a name can run into the bytes around it in the binary, so match it anywhere in a line)
+# (the base64 alphabet, "…0123456789+/", can sit right before a plain file name: its "/" isn't a path's)
 # Not pages: web addresses (//host/…) and the files OnKey keeps in its own data folder, named in its code
 APP_DATA_FILES='^/takesmeta\.json$'
-if grep -oE '/[A-Za-z0-9_./@-]+\.(ndjson|jsonl|json|lrc|wav|m4a|mp3|f32|csv|txt)([^A-Za-z0-9]|$)' "$STR" \
+if grep -oE '/[A-Za-z0-9_./@-]+\.(ndjson|jsonl|json|lrc|wav|m4a|mp3|f32|csv|txt)([^A-Za-z0-9]|$)' <(sed 's|0123456789+/|0123456789+ |g' "$STR") \
      | sed -E 's/[^A-Za-z0-9]$//' | grep -vE "^//|^/_next/|^/[a-z0-9-]+\.txt$|$APP_DATA_FILES" | sort -u > "$TMP/assets" && [ -s "$TMP/assets" ]; then
   while IFS= read -r a; do bad "data file built into the window's pages: $a"; done < "$TMP/assets"
 fi

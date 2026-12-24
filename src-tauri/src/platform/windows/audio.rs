@@ -1,14 +1,13 @@
-//! Audio on Windows through WASAPI: what the default output plays (loopback) together with the microphone, as the
-//! engine wants it ([music L, music R, mic] frames at one rate, given to a callback), the microphones there are,
-//! and a level meter for setup's mic check.
+//! Audio on Windows through WASAPI: what the music app plays (its process's loopback, else the whole default
+//! output's) together with the microphone, as the engine wants it ([music L, music R, mic] frames at one rate,
+//! given to a callback), the microphones there are, and a level meter for setup's mic check.
 //!
-//! First version, not yet run on a Windows machine:
-//! - loopback is of the whole default output, not just the music app's (per-process loopback, Windows 10 2004+,
-//!   through ActivateAudioInterfaceAsync with AUDIOCLIENT_ACTIVATION_PARAMS, is the next step); so anything else
-//!   playing, OnKey's own sounds included, is heard too;
-//! - music and mic are two WASAPI clients asked for the same rate (Windows converts), lined up by the mic's clock;
-//!   they aren't sample-aligned the way macOS's aggregate device makes them, so a small, steady offset between them
-//!   is likely and has to be measured (the engine already learns an output's latency).
+//! Music and mic are two WASAPI clients on two devices with two clocks, asked for the same rate (Windows
+//! converts), delivered at different times. They aren't sample-aligned the way macOS's aggregate device makes
+//! them, so they're paired by when each packet was captured: WASAPI stamps every packet with the performance
+//! counter time of its first frame, and platform/interleave.rs lines the two up on one timeline from those,
+//! following each device's clock against the counter (drift), filling gaps and dropping overlaps by time, and
+//! says in the log how it went.
 use std::collections::VecDeque;
 use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering};
@@ -149,6 +148,29 @@ struct Stream {
     client: IAudioClient,
     capture: IAudioCaptureClient,
     channels: usize,
+    /// silence for a packet flagged SILENT (its data is to be taken as zeros)
+    zeros: Vec<f32>,
+}
+
+/// The performance counter now, in 100 ns ticks: the clock WASAPI's packet positions are on.
+pub fn qpc_now() -> i64 {
+    use ::windows::Win32::System::Performance::{QueryPerformanceCounter, QueryPerformanceFrequency};
+    static FREQ: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    let f = *FREQ.get_or_init(|| {
+        let mut f = 0i64;
+        let _ = unsafe { QueryPerformanceFrequency(&mut f) };
+        f.max(1)
+    });
+    let mut c = 0i64;
+    let _ = unsafe { QueryPerformanceCounter(&mut c) };
+    (c / f) * 10_000_000 + (c % f) * 10_000_000 / f
+}
+
+/// A packet's stamp as trusted: not 0, not flagged wrong, and within 2 s of now (a device whose stamps are on some
+/// other clock is timed by arrival instead).
+fn stamp(qpc: u64, flags: u32, now: i64) -> Option<i64> {
+    let t = qpc as i64;
+    (qpc != 0 && flags & (AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR.0 as u32) == 0 && (now - t).abs() < 20_000_000).then_some(t)
 }
 
 impl Stream {
@@ -192,27 +214,46 @@ impl Stream {
             }
             let capture: IAudioCaptureClient = client.GetService()?;
             client.Start()?;
-            Ok(Stream { client, capture, channels: channels as usize })
+            Ok(Stream { client, capture, channels: channels as usize, zeros: Vec::new() })
         }
     }
 
-    /// Everything captured since last asked, onto the end of `out`.
-    fn read(&self, out: &mut VecDeque<f32>) -> ::windows::core::Result<()> {
+    /// Every packet captured since last asked, each with its time (see `stamp`) and flags, to `f`. `now` is the
+    /// performance counter at this read (`qpc_now`).
+    fn read(&mut self, now: i64, mut f: impl FnMut(crate::platform::interleave::Packet)) -> ::windows::core::Result<()> {
         unsafe {
+            // frames queued: those behind a packet say when it was captured if the device doesn't (best effort: a
+            // client that won't say leaves the packets timed from the read alone)
+            let mut queued = self.client.GetCurrentPadding().unwrap_or(0) as usize;
             while self.capture.GetNextPacketSize()? > 0 {
                 let mut data: *mut u8 = std::ptr::null_mut();
-                let (mut frames, mut flags) = (0u32, 0u32);
-                self.capture.GetBuffer(&mut data, &mut frames, &mut flags, None, None)?;
+                let (mut frames, mut flags, mut pos, mut qpc) = (0u32, 0u32, 0u64, 0u64);
+                self.capture.GetBuffer(&mut data, &mut frames, &mut flags, Some(&mut pos), Some(&mut qpc))?;
                 let n = frames as usize * self.channels;
-                if flags & (AUDCLNT_BUFFERFLAGS_SILENT.0 as u32) != 0 || data.is_null() {
-                    out.extend(std::iter::repeat(0.0).take(n));
+                let samples: &[f32] = if flags & (AUDCLNT_BUFFERFLAGS_SILENT.0 as u32) != 0 || data.is_null() {
+                    self.zeros.resize(self.zeros.len().max(n), 0.0);
+                    &self.zeros[..n]
                 } else {
-                    out.extend(std::slice::from_raw_parts(data as *const f32, n).iter().copied());
-                }
+                    std::slice::from_raw_parts(data as *const f32, n)
+                };
+                queued = queued.saturating_sub(frames as usize);
+                f(crate::platform::interleave::Packet {
+                    time: stamp(qpc, flags, now),
+                    read_at: now,
+                    behind: queued,
+                    discontinuity: flags & (AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY.0 as u32) != 0,
+                    samples,
+                });
                 self.capture.ReleaseBuffer(frames)?;
             }
         }
         Ok(())
+    }
+
+    /// Everything captured since last asked, onto the end of `out` (the meter: no times needed).
+    fn drain(&mut self, out: &mut VecDeque<f32>) -> ::windows::core::Result<()> {
+        let now = qpc_now();
+        self.read(now, |p| out.extend(p.samples.iter().copied()))
     }
 }
 
@@ -264,7 +305,9 @@ fn process_loopback_client(pid: u32) -> ::windows::core::Result<IAudioClient> {
     unsafe {
         let op = ActivateAudioInterfaceAsync(VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK, &IAudioClient::IID, Some(&*pv), &handler)?;
         let (done, cv) = &*signal;
-        let (finished, _) = cv.wait_timeout_while(done.lock().unwrap(), Duration::from_secs(5), |d| !*d).unwrap();
+        // (2 s, under the 5 s `start` waits for this thread: at the same 5 s, an activation that hung never got
+        // as far as the whole-output fallback below. It normally answers in milliseconds)
+        let (finished, _) = cv.wait_timeout_while(done.lock().unwrap(), Duration::from_secs(2), |d| !*d).unwrap();
         if !*finished {
             // still running: it may read the parameters later, so they're never freed (a few bytes, rarely)
             std::mem::forget(params);
@@ -288,10 +331,31 @@ struct Running {
 
 static CURRENT: Mutex<Option<Running>> = Mutex::new(None);
 
+/// Where the music comes from, to open its stream (again, if it stops).
+#[derive(Clone)]
+enum Source {
+    /// one process and the programs it started (per-process loopback)
+    Process(u32),
+    /// the whole default output
+    Output,
+}
+
+fn open_music(source: &Source, rate: u32) -> ::windows::core::Result<Stream> {
+    match source {
+        Source::Process(pid) => Stream::open_process(*pid, 2, rate),
+        Source::Output => Stream::open(&unsafe { enumerator()?.GetDefaultAudioEndpoint(eRender, eConsole)? }, true, 2, rate),
+    }
+}
+
+fn open_mic(uid: &str, rate: u32) -> ::windows::core::Result<Stream> {
+    let d = mic_device(uid).ok_or_else(|| ::windows::core::Error::from(::windows::Win32::Foundation::E_FAIL))?;
+    Stream::open(&d, false, 1, rate)
+}
+
 /// Start capturing (see the module's notes): 0 with the rate, else 1 (the app isn't running), 3 (a device failed).
 pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -> i32 {
     stop();
-    if !bundle.is_empty() && !super::procs::exes_for(bundle).is_empty() && !super::procs::running(bundle) {
+    if !bundle.is_empty() && !super::procs::programs(bundle).is_empty() && !super::procs::running(bundle) {
         return 1;
     }
     let mic = chosen_mic();
@@ -305,7 +369,7 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
     let bundle = bundle.to_string();
     let thread = std::thread::spawn(move || {
         super::com();
-        let opened = (|| -> ::windows::core::Result<(Stream, Option<Stream>, u32)> {
+        let opened = (|| -> ::windows::core::Result<(Stream, Source, Option<Stream>, u32)> {
             let out = unsafe { enumerator()?.GetDefaultAudioEndpoint(eRender, eConsole)? };
             let rate = mix_rate(&out)?;
             // the app alone where Windows can; else everything the default output plays
@@ -313,16 +377,16 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
                 Some(pid) => Stream::open_process(pid, 2, rate).map_err(|e| format!("per-process loopback of pid {pid} failed: {e}")),
                 None => Err("no process of it found".into()),
             };
-            let (music, how) = match process {
+            let (music, source, how) = match process {
                 Ok(s) => {
                     *MODE.lock().unwrap() = "process";
-                    let exes = super::procs::exes_for(&bundle);
+                    let exes = super::procs::programs(&bundle);
                     let who = if exes.is_empty() { "OnKey itself".to_string() } else { exes.join(" / ") };
-                    (s, format!("only {who} (pid {}) and the programs it started (per-process loopback)", root.unwrap_or(0)))
+                    (s, Source::Process(root.unwrap_or(0)), format!("only {who} (pid {}) and the programs it started (per-process loopback)", root.unwrap_or(0)))
                 }
                 Err(why) => {
                     *MODE.lock().unwrap() = "system";
-                    (Stream::open(&out, true, 2, rate)?, format!("everything the default output plays, other apps and OnKey's own sounds too (whole-output loopback; {why})"))
+                    (Stream::open(&out, true, 2, rate)?, Source::Output, format!("everything the default output plays, other apps and OnKey's own sounds too (whole-output loopback; {why})"))
                 }
             };
             // no mic, or one that won't open: the mic channel is silent (as on macOS with no input device)
@@ -333,11 +397,11 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
                 (Some(d), None) => format!("mic '{}' ({}) wouldn't open: its channel is silent", device_name(d), mix_format(d)),
                 _ => "no mic: its channel is silent".into(),
             };
-            crate::engine::log(&format!("capture (Windows): {how}; output \"{}\" ({}); {mic_said}; all taken at {rate} Hz, 32-bit float",
+            crate::engine::log(&format!("capture (Windows): {how}; output \"{}\" ({}); {mic_said}; all taken at {rate} Hz, 32-bit float, paired by capture time",
                                         crate::digest::device_name(&device_name(&out)), mix_format(&out)));
-            Ok((music, mic, rate))
+            Ok((music, source, mic, rate))
         })();
-        let (music, mic, rate) = match opened {
+        let (music, source, mic, rate) = match opened {
             Ok(x) => x,
             Err(e) => {
                 crate::engine::log(&format!("capture (Windows): couldn't open the output or the mic: {e}"));
@@ -346,13 +410,17 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
             }
         };
         let _ = tx.send(Ok((rate as f64, mic.is_some())));
-        pump(&music, mic.as_ref(), rate, cb, ctx as *mut c_void, &flag);
+        let mic_uid = mic.is_some().then(|| mic_uid.unwrap_or_default());
+        pump(music, source, mic, mic_uid, rate, cb, ctx as *mut c_void, &flag);
     });
     match rx.recv_timeout(Duration::from_secs(5)) {
-        Ok(Ok((rate, mic_open))) => {
+        Ok(Ok((rate, _mic_open))) => {
             *out_rate = rate;
-            // a mic that wouldn't open isn't the one listened to: none, so the window says there's no microphone
-            let mic = if mic_open { mic.unwrap_or_default() } else { Default::default() };
+            // the chosen mic, whether or not it opened (the log says when it didn't). Reported as none when it
+            // wouldn't open (the privacy switch off, another app holding it in exclusive mode), it never matched
+            // the chosen mic the engine compares it with each round: the capture restarted and the take ended
+            // with "the microphone changed", round after round
+            let mic = mic.unwrap_or_default();
             *CURRENT.lock().unwrap() = Some(Running { stop: stop_flag, thread, mic });
             0
         }
@@ -363,53 +431,79 @@ pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -
     }
 }
 
-/// Hands the engine [music L, music R, mic] frames every 10 ms. The mic's clock leads when there's a mic (the
-/// loopback client sends nothing at all while nothing plays); with none, the wall clock does, so the engine's
-/// clock never stops either way. The music is held back by a fixed cushion and cut back to it when it runs ahead
-/// (clock drift): platform/interleave.rs.
-fn pump(music: &Stream, mic: Option<&Stream>, rate: u32, cb: Callback, ctx: *mut c_void, stop: &AtomicBool) {
-    let mut m = crate::platform::interleave::Interleave::new(rate);
-    let mut v = VecDeque::<f32>::new();
+/// A capture stream read every tick, opened again (every 2 s, as long as the capture runs) when a read fails: the
+/// app's stream ending and starting again, a device going away and back. The other stream carries on meanwhile
+/// (its frames get silence for this one), and the engine's frames never stop.
+struct Fed {
+    name: &'static str,
+    stream: Option<Stream>,
+    retry_at: Option<Instant>,
+    /// the failure logged (once), so the recovery is too
+    failed: bool,
+}
+
+impl Fed {
+    fn new(name: &'static str, stream: Option<Stream>) -> Fed {
+        Fed { name, stream, retry_at: None, failed: false }
+    }
+
+    fn read(&mut self, now: i64, open: impl Fn() -> ::windows::core::Result<Stream>, f: impl FnMut(crate::platform::interleave::Packet)) {
+        match &mut self.stream {
+            Some(s) => {
+                if let Err(e) = s.read(now, f) {
+                    crate::engine::log(&format!("capture (Windows): the {} stream stopped ({e}); opening it again", self.name));
+                    self.stream = None;
+                    self.failed = true;
+                    self.retry_at = Some(Instant::now() + Duration::from_secs(2));
+                }
+            }
+            None => {
+                if self.retry_at.is_some_and(|at| Instant::now() >= at) {
+                    match open() {
+                        Ok(s) => {
+                            crate::engine::log(&format!("capture (Windows): the {} stream is open again", self.name));
+                            self.stream = Some(s);
+                            self.retry_at = None;
+                        }
+                        Err(_) => self.retry_at = Some(Instant::now() + Duration::from_secs(2)),
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Hands the engine [music L, music R, mic] frames every 10 ms, paired by capture time (platform/interleave.rs):
+/// the output runs on the performance counter at the rate, a little behind now, so the engine's clock never stops
+/// whether or not anything plays or a mic is there. Every 10 minutes and at the end, one line says what was
+/// captured and how the two were lined up (offset at delivery, drift, gaps, the delay), for a tester's report.
+#[allow(clippy::too_many_arguments)]
+fn pump(music: Stream, source: Source, mic: Option<Stream>, mic_uid: Option<String>, rate: u32, cb: Callback, ctx: *mut c_void, stop: &AtomicBool) {
+    let mut al = crate::platform::interleave::Aligner::new(rate);
     let mut frame = Vec::<f32>::new();
-    let started = Instant::now();
-    let mut given: u64 = 0;
-    // what was captured: logged when it stops, and every 10 minutes while it runs
     let mut seen = crate::digest::Captured::default();
     let mut said_at = Instant::now();
+    let mut music = Fed::new("music", Some(music));
+    let mut mic = Fed::new("mic", mic);
     while !stop.load(Ordering::SeqCst) {
         if said_at.elapsed() > Duration::from_secs(600) {
             said_at = Instant::now();
-            crate::engine::log(&format!("capture (Windows) so far: {}", seen.line(0.01)));
+            crate::engine::log(&format!("capture (Windows) so far: {}; {}", seen.line(0.01), al.summary()));
         }
         std::thread::sleep(Duration::from_millis(10));
-        if music.read(&mut m.music).is_err() {
-            break;
+        let now = qpc_now();
+        music.read(now, || open_music(&source, rate), |p| al.push_music(p));
+        if let Some(uid) = &mic_uid {
+            mic.read(now, || open_mic(uid, rate), |p| al.push_mic(p));
         }
-        let n = match mic {
-            Some(s) => {
-                if s.read(&mut v).is_err() {
-                    break;
-                }
-                v.len()
-            }
-            None => {
-                let due = (started.elapsed().as_secs_f64() * rate as f64) as u64;
-                let n = due.saturating_sub(given) as usize;
-                v.extend(std::iter::repeat(0.0).take(n));
-                n
-            }
-        };
         frame.clear();
-        let took = m.take(n, &mut v, &mut frame);
-        seen.dropped += took.cut as u64;
-        seen.short += took.short as u64;
+        let n = al.take(now, &mut frame);
         if n > 0 {
             cb(frame.as_ptr(), n as i32, ctx);
-            given += n as u64;
             seen.add(&frame);
         }
     }
-    crate::engine::log(&format!("capture (Windows) stopped: {}", seen.line(0.01)));
+    crate::engine::log(&format!("capture (Windows) stopped: {}; {}", seen.line(0.01), al.summary()));
 }
 
 pub fn stop() {
@@ -419,7 +513,8 @@ pub fn stop() {
     }
 }
 
-/// The mic the running capture listens to: (id, name), "" for both when none (or it wouldn't open).
+/// The mic the running capture listens to: (id, name), "" for both when none. (One that wouldn't open is still
+/// named: `start`.)
 pub fn capture_mic() -> (String, String) {
     CURRENT.lock().unwrap().as_ref().map(|r| r.mic.clone()).unwrap_or_default()
 }
@@ -485,6 +580,26 @@ fn active_session_pids() -> Vec<u32> {
 static METER_STOP: Mutex<Option<Arc<AtomicBool>>> = Mutex::new(None);
 static METER_LEVEL: AtomicU32 = AtomicU32::new(0xC2F0_0000);   // -120.0
 static METER_BLOCKS: AtomicI32 = AtomicI32::new(0);
+/// The mic's latest sound (mono, 48 kHz; a second at most), for the tuner (tuner.rs, through `meter_samples`).
+static METER_SOUND: Mutex<VecDeque<f32>> = Mutex::new(VecDeque::new());
+const METER_RATE: f64 = 48_000.0;
+
+fn meter_keep(x: impl Iterator<Item = f32>) {
+    let mut s = METER_SOUND.lock().unwrap();
+    s.extend(x);
+    let over = s.len().saturating_sub(METER_RATE as usize);
+    s.drain(..over);
+}
+
+/// The mic's sound since the last call (see `METER_SOUND`): up to `cap` samples into `out`, and its rate.
+pub fn meter_samples(out: &mut [f32]) -> (usize, f64) {
+    let mut s = METER_SOUND.lock().unwrap();
+    let n = s.len().min(out.len());
+    for (o, v) in out.iter_mut().zip(s.drain(..n)) {
+        *o = v;
+    }
+    (n, METER_RATE)
+}
 
 /// Start (true) or stop the meter: 0 if it's running afterwards (or stopped when asked), 1 no input device, 2 it
 /// wouldn't open.
@@ -494,6 +609,7 @@ pub fn meter(on: bool) -> i32 {
     }
     METER_LEVEL.store((-120f32).to_bits(), Ordering::SeqCst);
     METER_BLOCKS.store(0, Ordering::SeqCst);
+    METER_SOUND.lock().unwrap().clear();
     if !on {
         return 0;
     }
@@ -503,15 +619,22 @@ pub fn meter(on: bool) -> i32 {
     let flag = stop.clone();
     std::thread::spawn(move || {
         super::com();
-        let Some(s) = mic_device(&uid).and_then(|d| Stream::open(&d, false, 1, 48_000).ok()) else {
-            let _ = tx.send(false);
-            return;
+        let opened = mic_device(&uid).map(|d| Stream::open(&d, false, 1, 48_000));
+        let mut s = match opened {
+            Some(Ok(s)) => s,
+            other => {
+                crate::engine::log(&format!("mic check (Windows): the mic wouldn't open ({})",
+                                            other.and_then(|r| r.err()).map_or("no such device".to_string(), |e| format!("{e:?}"))));
+                let _ = tx.send(false);
+                return;
+            }
         };
         let _ = tx.send(true);
         let mut buf = VecDeque::new();
         while !flag.load(Ordering::SeqCst) {
             std::thread::sleep(Duration::from_millis(20));
-            if s.read(&mut buf).is_err() {
+            if let Err(e) = s.drain(&mut buf) {
+                crate::engine::log(&format!("mic check (Windows): the mic stopped ({e:?})"));
                 break;
             }
             if buf.is_empty() {
@@ -521,7 +644,7 @@ pub fn meter(on: bool) -> i32 {
             let db = if ms > 0.0 { (10.0 * ms.log10()).max(-120.0) } else { -120.0 };
             METER_LEVEL.store(db.to_bits(), Ordering::SeqCst);
             METER_BLOCKS.fetch_add(1, Ordering::SeqCst);
-            buf.clear();
+            meter_keep(buf.drain(..));
         }
     });
     if rx.recv_timeout(Duration::from_secs(3)).unwrap_or(false) {
@@ -539,4 +662,112 @@ pub fn meter_level() -> f32 {
 
 pub fn meter_blocks() -> i32 {
     METER_BLOCKS.load(Ordering::SeqCst)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::platform::interleave::{Aligner, TICKS};
+
+    /// What one stream's stamps look like over a second of reading.
+    #[derive(Default)]
+    struct Stamps {
+        packets: u64,
+        untimed: u64,
+        discontinuities: u64,
+        frames: u64,
+        /// ticks between a packet's stamp and the read (min, max)
+        lag: Option<(i64, i64)>,
+        /// a packet's stamp against the previous one's plus its frames, in ticks (min, max): the stamps' jitter
+        step: Option<(i64, i64)>,
+        last: Option<(i64, u64)>,
+        backwards: u64,
+    }
+
+    impl Stamps {
+        fn add(&mut self, p: &crate::platform::interleave::Packet, ch: usize, period: f64) {
+            let n = (p.samples.len() / ch) as u64;
+            self.packets += 1;
+            self.frames += n;
+            self.discontinuities += p.discontinuity as u64;
+            let Some(t) = p.time else {
+                self.untimed += 1;
+                return;
+            };
+            let lag = p.read_at - t;
+            self.lag = Some(self.lag.map_or((lag, lag), |(a, b)| (a.min(lag), b.max(lag))));
+            if let Some((pt, pn)) = self.last {
+                let step = t - (pt + (pn as f64 * period).round() as i64);
+                self.step = Some(self.step.map_or((step, step), |(a, b)| (a.min(step), b.max(step))));
+                self.backwards += (t < pt) as u64;
+            }
+            self.last = Some((t, n));
+        }
+
+        fn line(&self, name: &str) -> String {
+            let us = |(a, b): (i64, i64)| format!("{:+.0}..{:+.0} µs", a as f64 / 10.0, b as f64 / 10.0);
+            format!("{name}: {} packets ({} frames) in a second, {} untimed, {} discontinuities, {} stamps going backwards; stamp to read {}; stamp against the previous packet's end {}",
+                    self.packets, self.frames, self.untimed, self.discontinuities, self.backwards,
+                    self.lag.map_or("n/a".into(), us), self.step.map_or("n/a".into(), us))
+        }
+    }
+
+    /// What this PC's WASAPI stamps its packets with, for the CI log and a developer's PC: the default output's
+    /// loopback and the default mic read for a second, how their stamps behave (given at all, in order, how far
+    /// from the counter at the read, the step between packets against their frames), and what the aligner makes
+    /// of them. A PC with no audio device (GitHub's runners) says so and passes. The lines go to
+    /// %TEMP%\onkey-wasapi-timing.txt, which the Windows workflow prints.
+    #[test]
+    fn wasapi_packet_times_on_this_pc() {
+        super::super::com();
+        const RATE: u32 = 48_000;
+        let period = TICKS / RATE as f64;
+        let mut lines = vec![format!("WASAPI packet times (QPC) on this PC; devices: {}", describe_devices())];
+        let open = |flow, loopback, ch| -> Result<Stream, String> {
+            let d = unsafe { enumerator().and_then(|e| e.GetDefaultAudioEndpoint(flow, eConsole)) }.map_err(|e| format!("no default device: {e}"))?;
+            Stream::open(&d, loopback, ch, RATE).map_err(|e| format!("wouldn't open: {e}"))
+        };
+        let mut music = open(eRender, true, 2);
+        let mut mic = open(eCapture, false, 1);
+        if let Err(e) = &music {
+            lines.push(format!("output loopback: {e}"));
+        }
+        if let Err(e) = &mic {
+            lines.push(format!("mic: {e}"));
+        }
+        let (mut sm, mut sv) = (Stamps::default(), Stamps::default());
+        let mut al = Aligner::new(RATE);
+        let mut frames = Vec::new();
+        let mut given = 0usize;
+        let started = Instant::now();
+        while started.elapsed() < Duration::from_secs(1) {
+            std::thread::sleep(Duration::from_millis(10));
+            let now = qpc_now();
+            if let Ok(s) = music.as_mut() {
+                let _ = s.read(now, |p| {
+                    sm.add(&p, 2, period);
+                    al.push_music(p);
+                });
+            }
+            if let Ok(s) = mic.as_mut() {
+                let _ = s.read(now, |p| {
+                    sv.add(&p, 1, period);
+                    al.push_mic(p);
+                });
+            }
+            frames.clear();
+            given += al.take(now, &mut frames);
+        }
+        if music.is_ok() {
+            lines.push(sm.line("output loopback"));
+        }
+        if mic.is_ok() {
+            lines.push(sv.line("mic"));
+        }
+        lines.push(format!("aligner over that second: {given} frames given; {}", al.summary()));
+        let text = lines.join("\n");
+        println!("{text}");
+        let _ = std::fs::write(std::env::temp_dir().join("onkey-wasapi-timing.txt"), &text);
+        assert_eq!((sm.backwards, sv.backwards), (0, 0), "stamps went backwards: {text}");
+    }
 }

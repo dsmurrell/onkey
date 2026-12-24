@@ -17,13 +17,25 @@
 //!   fade_guide       "Fade the guide": on a song you've sung well before, your own pitch line on the Sing screen
 //!                    fades (the window decides how far, from your past takes: ui/lib/guideFade.ts); off unless
 //!                    turned on
+//!   end_card         "At the end of a song you sang": pause the next song and show what's next (endcard.rs); on
+//!                    unless you chose "Keep playing" (an install from before it has no choice kept: on)
+//!   end_mute         not a choice: the music app's volume to put back ({"app", "volume"}), written while OnKey has it
+//!                    muted for a song's last moment (endmute.rs) and removed once it's back, so a mute OnKey didn't
+//!                    live to undo is undone at the next launch
 //!   listening_paused "Pause listening": OnKey follows nothing (no capture, nothing named, recognised or learned,
 //!                    no take) until you resume it (engine.rs); off unless turned on, and it stays paused across
 //!                    restarts
 //!   auto_update      check GitHub Releases for a new OnKey on launch and daily (updater.rs); on unless turned off
 //!   scoring_level    how strictly takes are scored: "steady" or "pro" (dsp::LEVELS); none: Relaxed, the default
+//!   language         the window's language: a language code ("en", "zh", "pt-BR"…) chosen in Settings; none:
+//!                    "auto", following the computer's own language (the window reads navigator.language), then
+//!                    English (ui/lib/i18n.ts)
 //!   output_timing    per output device (Core Audio uid): your tap-along check of its delay, and whether its
 //!                    suggestion to check was dismissed (timing.rs)
+//!   other_apps       "Other music apps": apps you chose to have followed by their sound alone, each as
+//!                    {"bundle": the bundle id its sound is known by, "name": its name}, in the order chosen
+//!                    (listen.rs `chosen`). macOS only so far: nothing lists apps to choose on Windows or Linux
+//!   other_apps_never apps the Sing page won't offer to follow again ("Don't ask for this app"): bundle ids
 //! Control of Spotify and Apple Music is on by default (setup asks macOS for it; its "Listen only" turns both off),
 //! YouTube's is off until you allow it; installs from before that keep what they had: off unless they allowed it.
 //! Listen only (follow songs by their sound alone, touching no app) has no setting of its own: it's Spotify,
@@ -199,6 +211,44 @@ pub fn try_set_value(key: &str, value: Value) -> Result<(), String> {
     Ok(())
 }
 
+/// "Other music apps": the apps you chose to have followed by their sound (bundle id, name), in the order chosen.
+pub fn other_apps() -> Vec<(String, String)> {
+    other_apps_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
+}
+
+fn other_apps_in(v: &Value) -> Vec<(String, String)> {
+    v["other_apps"].as_array().into_iter().flatten()
+        .filter_map(|a| Some((a["bundle"].as_str()?.to_string(), a["name"].as_str()?.to_string()))).collect()
+}
+
+/// Follow the app `bundle` (called `name`) by its sound from now on, or no longer.
+pub fn set_other_app(bundle: &str, name: &str, on: bool) -> Result<(), String> {
+    let apps = with_other_app(other_apps(), bundle, name, on);
+    try_set_value("other_apps", if apps.is_empty() { Value::Null } else { json!(apps.iter().map(|(b, n)| json!({"bundle": b, "name": n})).collect::<Vec<_>>()) })
+}
+
+fn with_other_app(mut apps: Vec<(String, String)>, bundle: &str, name: &str, on: bool) -> Vec<(String, String)> {
+    apps.retain(|(b, _)| b != bundle);
+    if on {
+        apps.push((bundle.to_string(), name.to_string()));
+    }
+    apps
+}
+
+/// Apps the Sing page won't offer to follow again (bundle ids).
+pub fn other_apps_never() -> Vec<String> {
+    get_value("other_apps_never").as_array().into_iter().flatten().filter_map(|b| b.as_str().map(String::from)).collect()
+}
+
+/// "Don't ask for this app".
+pub fn never_offer(bundle: &str) -> Result<(), String> {
+    let mut never = other_apps_never();
+    if !never.iter().any(|b| b == bundle) {
+        never.push(bundle.to_string());
+    }
+    try_set_value("other_apps_never", json!(never))
+}
+
 /// Listening mode: songs are followed by listening (see listen.rs), and by asking the apps OnKey may control.
 /// Off: the music apps are only asked. On unless you turned it off.
 pub fn listening() -> bool {
@@ -216,6 +266,16 @@ pub fn show_lyrics() -> bool {
     get_opt("show_lyrics").unwrap_or(true)
 }
 
+/// "At the end of a song you sang": pause the song the music app moves on to and show what's next (the end card);
+/// on unless you chose "Keep playing". Nothing kept (a new install, or one from before the setting) is on.
+pub fn end_card() -> bool {
+    end_card_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
+}
+
+fn end_card_in(v: &Value) -> bool {
+    v["end_card"].as_bool().unwrap_or(true)
+}
+
 /// "Pause listening": off unless you paused it; kept until you resume, also across restarts.
 pub fn listening_paused() -> bool {
     listening_paused_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
@@ -230,9 +290,92 @@ pub fn fade_guide() -> bool {
     get_opt("fade_guide").unwrap_or(false)
 }
 
+/// "Language": "auto" (follow the computer's language) unless a language code was chosen in Settings.
+pub fn language() -> String {
+    language_in(VALUES.lock().unwrap().as_ref().unwrap_or(&Value::Null))
+}
+
+fn language_in(v: &Value) -> String {
+    v["language"].as_str().and_then(language_code).unwrap_or_else(|| "auto".into())
+}
+
+/// A language code as kept ("en", "zh-Hans", "pt-BR": letters, digits and dashes, a 2–3 letter language first),
+/// or None for "auto" and anything that isn't a code.
+pub fn language_code(code: &str) -> Option<String> {
+    let code = code.trim();
+    let mut parts = code.split(['-', '_']);
+    let lang = parts.next()?;
+    let ok = code.len() <= 35
+        && (2..=3).contains(&lang.len())
+        && lang.chars().all(|c| c.is_ascii_alphabetic())
+        && parts.all(|p| (1..=8).contains(&p.len()) && p.chars().all(|c| c.is_ascii_alphanumeric()));
+    (ok && !code.eq_ignore_ascii_case("auto")).then(|| code.replace('_', "-"))
+}
+
+/// Choose the window's language: a code, or "auto" (kept as no setting at all). Something that isn't a code is "auto".
+pub fn set_language(code: &str) -> Result<(), String> {
+    try_set_value("language", language_code(code).map_or(Value::Null, Value::String))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn language_is_auto_unless_a_code_was_chosen_and_a_choice_outlasts_a_restart() {
+        assert_eq!(language_in(&json!({})), "auto", "a new install follows the computer");
+        assert_eq!(language_in(&json!({"setup_done": true})), "auto", "an existing one too");
+        assert_eq!(language_in(&json!({"language": "zh"})), "zh");
+        assert_eq!(language_in(&json!({"language": "pt_BR"})), "pt-BR");
+        assert_eq!(language_in(&json!({"language": "../../etc"})), "auto", "not a code: auto");
+        assert_eq!(language_in(&json!({"language": 7})), "auto");
+        for bad in ["", "auto", "AUTO", "e", "english", "en--", "zh-", "1a", "en-<b>"] {
+            assert_eq!(language_code(bad), None, "{bad}");
+        }
+        for (good, kept) in [("en", "en"), ("zh-Hans", "zh-Hans"), ("es-419", "es-419"), ("pt_BR", "pt-BR"), (" ja ", "ja")] {
+            assert_eq!(language_code(good).as_deref(), Some(kept));
+        }
+        let dir = std::env::temp_dir().join(format!("onkey-settings-language-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("settings.json");
+        for (chosen, back) in [(Some("es"), "es"), (None, "auto")] {
+            let mut v = json!({"setup_done": true});
+            if let Some(c) = chosen {
+                v["language"] = json!(c);
+            }
+            save(&file, &v).unwrap();
+            let (read_back, _) = load(&dir);
+            assert_eq!(language_in(&read_back), back, "read back as saved");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn other_music_apps_are_kept_in_the_order_chosen_and_gone_once_turned_off() {
+        assert!(other_apps_in(&json!({})).is_empty(), "none chosen");
+        assert!(other_apps_in(&json!({"other_apps": "x"})).is_empty() && other_apps_in(&json!({"other_apps": [7, {"bundle": "a"}]})).is_empty(), "not a list of apps: none");
+        let s = |b: &str, n: &str| (b.to_string(), n.to_string());
+        let apps = with_other_app(with_other_app(vec![], "app.example.player", "Player", true), "org.videolan.vlc", "VLC", true);
+        assert_eq!(apps, vec![s("app.example.player", "Player"), s("org.videolan.vlc", "VLC")]);
+        // chosen twice: once, with the name as it is now
+        assert_eq!(with_other_app(apps.clone(), "org.videolan.vlc", "VLC media player", true), vec![s("app.example.player", "Player"), s("org.videolan.vlc", "VLC media player")]);
+        assert_eq!(with_other_app(apps.clone(), "app.example.player", "Player", false), vec![s("org.videolan.vlc", "VLC")]);
+        // as kept in the file, and read back
+        assert_eq!(other_apps_in(&json!({"other_apps": [{"bundle": "app.example.player", "name": "Player"}]})), vec![s("app.example.player", "Player")]);
+    }
+
+    #[test]
+    fn the_end_card_is_on_unless_you_chose_to_keep_playing() {
+        assert!(end_card_in(&json!({})), "a new install");
+        assert!(end_card_in(&json!({"setup_done": true, "control_spotify": true})), "an install from before the setting: nothing kept, so on");
+        assert!(!end_card_in(&json!({"end_card": false})), "Keep playing");
+        assert!(end_card_in(&json!({"end_card": true})));
+        // an existing install's migration writes nothing for it: the default stays the default
+        let mut v = json!({"setup_done": true});
+        migrate(&mut v, true);
+        assert!(v["end_card"].is_null() && end_card_in(&v));
+    }
 
     #[test]
     fn fade_the_guide_is_off_unless_turned_on() {

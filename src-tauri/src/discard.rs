@@ -23,8 +23,8 @@ static UNTIL_CHANGE: Mutex<Option<String>> = Mutex::new(None);
 static DROPPED: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
 /// Learns that can be stopped: (watch key, the ids the song goes by, its learner's stop flag).
 static WATCHED: Mutex<Vec<(u64, Vec<String>, Arc<AtomicBool>)>> = Mutex::new(Vec::new());
-/// The name of what plays now, if it's ignored (for the status line: "Not learning <name>").
-static PLAYING_IGNORED: Mutex<Option<String>> = Mutex::new(None);
+/// What plays now (id, name), if it's ignored (for the status line: "Not learning <name>", and its "Learn it").
+static PLAYING_IGNORED: Mutex<Option<(String, String)>> = Mutex::new(None);
 static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
 
 fn is_video(id: &str) -> bool {
@@ -101,12 +101,13 @@ pub fn now_playing(id: &str) {
 
 /// What the music app plays now (`None`: nothing), and whether it's ignored: what `playing_ignored` says.
 pub fn note_playing(id_name: Option<(&str, &str)>) {
-    let n = id_name.filter(|(id, _)| ignored(id)).map(|(_, name)| name.to_string());
+    let n = id_name.filter(|(id, _)| ignored(id)).map(|(id, name)| (id.to_string(), name.to_string()));
     *PLAYING_IGNORED.lock().unwrap() = n;
 }
 
-/// The name of the song playing now that you stopped learning (or a video that isn't a song), if one is.
-pub fn playing_ignored() -> Option<String> {
+/// The song playing now that you stopped learning (or a video that isn't a song), if one is: its id (what `undo`
+/// takes, for the status line's "Learn it") and name.
+pub fn playing_ignored() -> Option<(String, String)> {
     PLAYING_IGNORED.lock().unwrap().clone()
 }
 
@@ -193,6 +194,21 @@ mod tests {
         assert!(ignored("spotify:track:1"), "still playing: still ignored");
         now_playing("spotify:track:2");
         assert!(!ignored("spotify:track:1"), "another track played: it can be learned again");
+    }
+
+    #[test]
+    fn what_plays_ignored_is_told_by_id_so_it_can_be_learned_after_all() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        reset_for_test(&dir("playing"));
+        discard("spotify:track:1", 3);
+        // stopped, then the same song started again with no other in between: still ignored, and said so by id
+        note_playing(Some(("spotify:track:1", "Yesterday")));
+        assert_eq!(playing_ignored(), Some(("spotify:track:1".to_string(), "Yesterday".to_string())));
+        undo(&playing_ignored().unwrap().0);                // "Learn it"
+        note_playing(Some(("spotify:track:1", "Yesterday")));
+        assert_eq!(playing_ignored(), None);
+        assert!(!ignored("spotify:track:1"));
+        note_playing(None);
     }
 
     #[test]

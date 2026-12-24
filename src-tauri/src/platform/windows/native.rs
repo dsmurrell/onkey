@@ -75,6 +75,13 @@ pub unsafe fn onkey_app_sounding(bundle: *const c_char) -> i32 {
     audio::app_sounding(&from_c(bundle)) as i32
 }
 
+/// The apps playing now that could be chosen, for "Other music apps" in Settings and the Sing page's offer: those
+/// with a media session playing whose sound OnKey can hear alone (player.rs `playing`).
+pub unsafe fn onkey_sounding_apps(buf: *mut c_char, len: i32) {
+    let list: Vec<_> = super::player::playing().into_iter().map(|(bundle, name)| serde_json::json!({"bundle": bundle, "name": name})).collect();
+    copy_out(&serde_json::Value::Array(list).to_string(), buf, len);
+}
+
 /// (macOS only: WebKit's shared GPU process. Browsers on Windows play in their own processes.)
 pub unsafe fn onkey_webkit_separable() -> i32 {
     0
@@ -125,6 +132,18 @@ pub unsafe fn onkey_mic_level() -> f32 {
 
 pub unsafe fn onkey_mic_blocks() -> i32 {
     audio::meter_blocks()
+}
+
+/// The mic's sound since the last call, for the tuner (audio's `meter_samples`).
+pub unsafe fn onkey_mic_samples(out: *mut f32, cap: i32, rate: *mut f64) -> i32 {
+    if out.is_null() || cap <= 0 {
+        return 0;
+    }
+    let (n, r) = audio::meter_samples(std::slice::from_raw_parts_mut(out, cap as usize));
+    if !rate.is_null() {
+        *rate = r;
+    }
+    n as i32
 }
 
 /// Controlling an app through its media session needs no permission: granted while it runs.

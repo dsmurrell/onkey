@@ -1,0 +1,513 @@
+{
+  "page": {
+    "title": "What's new",
+    "description": "Every OnKey feature and fix, newest first, with the release that brought it.",
+    "kicker": "Changelog",
+    "heading": "What’s new in OnKey",
+    "intro": "Every feature and fix, newest first, and the release that brought it. OnKey updates itself, so these reach you on their own.",
+    "release": "OnKey {version}",
+    "latest": "Latest",
+    "kind": {
+      "new": "New",
+      "better": "Better",
+      "fix": "Fixed"
+    },
+    "github": "Every change is on <link>GitHub</link>, where OnKey is open source."
+  },
+  "releases": {
+    "0-3-8": {
+      "note": "OnKey can follow any music app by listening to it, chooses a song’s own lyrics over a remix’s, and is dressed for Christmas."
+    },
+    "0-3-7": {
+      "note": "OnKey hears more of the singer, so songs learn with fewer gaps, and a song that learned badly now says so."
+    },
+    "0-3-6": {
+      "note": "The next lyric line waits in its own row, a song you stopped learning can be learned again, Challenge a friend is on the end card, and feedback can carry a problem report."
+    },
+    "0-3-5": {
+      "note": "Finish shows your score at once, takes that may not be you are set aside, and many fixes from a full review of the app."
+    },
+    "0-3-4": {
+      "note": "When you've sung a song to its end, OnKey pauses the next one and shows how you did and what to sing next. The Library shows which songs are being learned."
+    },
+    "0-3-3": {
+      "note": "Learned songs line up sooner after a break, restarting a song early works, and songs no longer get stuck half-learned."
+    },
+    "0-3-2": {
+      "note": "A Tuner for practising single notes, and a cleaner, steadier line for your voice."
+    },
+    "0-3-1": {
+      "note": "Send feedback from inside OnKey, and lyrics that stay in time when their timings were made for another version of the song."
+    },
+    "0-3-0": {
+      "note": "OnKey in 19 languages, and lyrics that keep time in Spanish, Portuguese, Italian, French and German."
+    },
+    "0-2-0": {
+      "note": "Downloads and installs itself on Macs already running OnKey."
+    },
+    "0-1-0": {
+      "note": "The first public release.",
+      "link": "Launched on Hacker News"
+    }
+  },
+  "entries": {
+    "follow-any-music-app": {
+      "title": "Follow any music app",
+      "summary": "OnKey could only follow Spotify, Apple Music and YouTube. Now it can follow any app that plays music, by listening to its sound.",
+      "p1": "When another app has been playing for a few seconds, the Sing page asks whether to follow it. You can also turn apps on and off in Settings, under “Other music apps”",
+      "p2": "OnKey can’t start, pause or skip songs in these apps: do that in the app, or with the play and pause keys on your keyboard",
+      "p3": "Songs you have already learned are recognised by their sound. A new song is named by Shazam, unless you have turned Shazam off"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "A song’s own lyrics, not a remix’s",
+      "summary": "When a song had several sets of lyrics, OnKey sometimes took the ones for a remix or another version, so the words ran out of step with the singing.",
+      "p1": "Lyrics for another version of the song now rank below the song’s own",
+      "p2": "“Learn again” chooses the lyrics afresh, so a song that learned with the wrong words can be put right"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "A take the speakers drowned out says so",
+      "summary": "If the song from your speakers was louder in the microphone than your voice, pressing Finish showed an empty page.",
+      "p1": "It now shows the end card with no score and the reason, so you know to turn the music down or use headphones"
+    },
+    "a-little-christmas": {
+      "title": "A little Christmas",
+      "summary": "Through December OnKey has a little snow, and its logo wears a hat.",
+      "p1": "Until 26 December, the songs to try are eight Christmas songs and carols that are easy to sing, from Silent Night to O Holy Night",
+      "p2": "It goes away by itself in January. To turn it off sooner, switch off “Seasonal look” in Settings"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "When Spotify moved to the next song in a playlist, the song could be learned with no name and no lyrics",
+      "p2": "A learned song you restarted could be taken for another song and learned again under the wrong name"
+    },
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Fewer gaps in choruses and quiet parts",
+      "summary": "Where the singer was buried in the mix or very quiet, OnKey often learned nothing, so there were lyrics but no notes to sing to.",
+      "p1": "When a song is learned, OnKey now listens again to the sung lines where it heard hardly any singing, and fills in most of them",
+      "p2": "Songs you already have stay as they were learned. To get the better version of one, choose “Learn again” and play it through once",
+      "p3": "Learning can take a little longer than before: about half a minute more on the songs we timed"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "See which songs learned with gaps",
+      "summary": "Some songs learn badly, and nothing on screen said so. You only found out by singing them.",
+      "p1": "A song that learned badly now has a small amber mark, “Learned with gaps”, beside its title and on its card in the Library",
+      "p2": "Click it on the Sing page for the reason, such as lyrics that may be for another version, and a “Learn again” button",
+      "p3": "Songs you already have are checked once after the update, so the mark shows on those too"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "The singer’s line stays with the note bars",
+      "summary": "Where several voices sing at once, the singer’s pitch line could sit an octave or a harmony away from the note bars.",
+      "p1": "When a song is learned, the line under a bar now moves to the voice the bar follows"
+    },
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "The next lyric line waits in its own row",
+      "summary": "The line to sing next was small, grey and cut short under the current one, and jumped up as its first word was sung. There was no time to read it.",
+      "p1": "The Sing page’s lyrics are now two rows that the lines take in turn, as karaoke machines show them",
+      "p2": "While you sing one row, the next line is already in the other, whole and at full size",
+      "p3": "When its turn comes it stays where you read it, and its words light up as they’re sung. A soft glow marks the row to sing",
+      "p4": "A long line is set smaller to fit its row. The mini bar is unchanged"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "A song you stopped learning can be learned again",
+      "summary": "After “Stop learning and delete”, playing the same song again did nothing, and nothing on screen said why or what to do.",
+      "p1": "While that song plays, the Sing page says “Not learning” with its name, and has a “Learn it” button",
+      "p2": "Learn it starts the song over, so that one play learns the whole of it",
+      "p3": "A YouTube video you stopped stays stopped until you press Learn it. A Spotify or Apple Music song is also learned again once another song has played, as before"
+    },
+    "attach-a-problem-report": {
+      "title": "Attach a problem report",
+      "summary": "Feedback about something going wrong is hard to act on without knowing what OnKey saw. Now you can send that along.",
+      "p1": "Send feedback has a box, “Attach a problem report”, unticked every time",
+      "p2": "Ticked, the report goes with your feedback: OnKey’s log for the last three days, a summary of each play in them (which songs, your scores, timings, which computer) and your settings",
+      "p3": "Never lyrics, audio or song files, and no user name or home folder. The box says what will be sent before you press Send"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Challenge a friend from the end card",
+      "summary": "“Challenge a friend” was only on a take’s own page, which is easy to miss.",
+      "p1": "The card that shows your score when a song ends now has the button, under the score",
+      "p2": "On a new best it’s in green",
+      "p3": "The link is the same as before: it holds only the song’s name, the artist, your score, and your first name if you type one",
+      "p4": "A challenge link pasted into a chat now shows its own picture, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube after Spotify, and playlists",
+      "summary": "Three ways a YouTube video could go unfollowed or be followed wrongly.",
+      "p1": "A video started after a Spotify song’s end card is followed: OnKey now moves to an app that’s playing when the one it was following sends no sound",
+      "p2": "With two Chrome profiles, a YouTube tab in a profile where “Allow JavaScript from Apple Events” is off no longer hides the video playing in the other, and the notice asking for that setting no longer shows when it’s on",
+      "p3": "When a playlist moves on, the next video is no longer followed under the last one’s name, and its learning no longer stays at 0%",
+      "p4": "The notice asking to let OnKey read the video can be closed"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "“Stop learning and delete” sticks: the song could start learning again at once and come back partly learned",
+      "p2": "A Learning now card has its trash button on the card, in place of a menu with one item",
+      "p3": "A song finishing its learning keeps its cover in Learning now",
+      "p4": "The end card’s third panel slides in when it arrives after the other two",
+      "p5": "Play on a Spotify or Apple Music song works at once after the app was slow to open, instead of failing for a minute",
+      "p6": "Starting a YouTube song from OnKey no longer leaves the browser in front"
+    },
+    "finish-now-shows-your-score-at-once": {
+      "title": "Finish now shows your score at once",
+      "summary": "Pressing Finish on a learned song used to show an old “Session finished” list, and the What’s next card came only if the song played out. Now the card comes straight away.",
+      "p1": "Finish on a learned song you sang: the What’s next card opens at once with your score, over the song as it plays on",
+      "p2": "Sing it again starts the song over in place when your music app is still on it",
+      "p3": "The old “Session finished” screen is gone: there is one end screen now"
+    },
+    "maybe-not-you": {
+      "title": "Maybe not you",
+      "summary": "A song left playing while people talk could be scored as if you had sung it, and that score could become your best. OnKey now sets such takes aside.",
+      "p1": "A take OnKey isn’t sure was you is kept and marked “Maybe not you” in History, on the take and on the end card",
+      "p2": "It doesn’t count towards your best, your vocal range or Fade the guide, and is never called a new best",
+      "p3": "“It was me” counts it from then on. “Remove” deletes it, after asking"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "The end card no longer moves you",
+      "summary": "When a song you sang ended while you were in the Library, History or Settings, the window jumped to the Sing page for the What’s next card.",
+      "p1": "You stay where you are: a small bar at the bottom shows your score and the song, with a “What’s next?” button that opens the card",
+      "p2": "× on the bar closes the card"
+    },
+    "live-score-then-your-score": {
+      "title": "Live score, then your score",
+      "summary": "The number at the top right while you sing is an estimate, and the score you get afterwards can differ. It now says which one you’re looking at.",
+      "p1": "While you sing it’s labelled “Live score”",
+      "p2": "When the play is scored, it shows that play’s own score"
+    },
+    "a-steadier-tuner": {
+      "title": "A steadier Tuner",
+      "summary": "The Tuner’s note name could flash between two names, or jump an octave for a moment.",
+      "p1": "Near the half-way point between two notes, the name holds on the one it was showing",
+      "p2": "A moment read an octave out no longer changes the octave shown"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Check for Updates in the menu",
+      "summary": "Checking for a new version was only in Settings, and its “Check now” button could do nothing.",
+      "p1": "OnKey menu → “Check for Updates…” runs the check and shows the result in Settings",
+      "p2": "“Check now” in Settings works again"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "OnKey’s window opens sooner: it no longer waits for the whole library at launch",
+      "p2": "The reminder to rest your voice comes after about 20 minutes of singing, and no longer counts songs being learned as singing",
+      "p3": "Headphones connected in the middle of a song switch echo cancelling off, as they do at the start",
+      "p4": "Waking the Mac while a song is paused no longer shifts the rest of the take late",
+      "p5": "A lyric line with a stray closing bracket no longer loses the words after it",
+      "p6": "Your line on a take’s graph is drawn through the gaps where the singer rests",
+      "p7": "A Library card counts takes saved under the song’s other id, so its plays and best are complete",
+      "p8": "Dialogs take the keyboard: Tab stays inside, and focus goes back where it was when they close",
+      "p9": "Text typed into Send feedback or Report a problem stays if the dialog is closed by a stray click",
+      "p10": "Setup carries on from its step after Quit & Reopen, and closes by itself once music plays",
+      "p11": "Lyrics use more of the window’s width, and the key for the note to sing stays steady, with a soft green glow while you’re on it",
+      "p12": "History’s “up 4 on the 10 before” line is shown in your language",
+      "p13": "The YouTube card on the Sing page is for newcomers: it goes after “Not now” or three songs sung elsewhere"
+    },
+    "what-to-sing-next": {
+      "title": "What to sing next",
+      "summary": "Until now, when a song ended your music app went straight on to the next one, and that was what you sang next. Now, after a learned song you sang plays to its end, OnKey pauses the next song at its start and the Sing page shows your score and what's next.",
+      "p1": "Under your score: your best on the song and your score last time, such as “best 58 · last time 45”. A new best is green and says “new best”",
+      "p2": "Sing it again: once more from the top, while it's fresh (press R). It says how this take stands, such as “This time 36 · your best 58” or “Your best yet”, with the song's score line once it has two scores",
+      "p3": "The song your music app moved on to, waiting at its start: press Space to play it. A learned song comes with a reason to sing it, as the library's songs below do. If OnKey hasn't learned it yet, sing along while it learns it",
+      "p4": "From your library: up to three learned songs, each with a reason, such as “You scored 62 last time”, “Not sung for 2 weeks”, “Learned, not sung yet” or “One of your favourites” (press 1, 2 or 3)",
+      "p5": "Esc closes the card. In mini mode the waiting song shows in a line with a play button",
+      "p6": "It shows only after a learned song that you sang and that played to its end. First plays carry on to the next song, so a playlist is still learned straight through, and so do songs you didn't sing along to, songs you skipped, and a song set to repeat",
+      "p7": "The next song is paused in Spotify and Apple Music when OnKey controls them. In YouTube the next video should be paused too. When OnKey only listens, the next song isn't paused: it plays on, and the card usually goes once OnKey recognises it",
+      "p8": "While OnKey's window is hidden, minimised or covered there is no card: the music plays on to the next song, not paused and not turned down",
+      "p9": "With crossfade on in Spotify there is no card: the next song starts before this one has ended, and OnKey won't cut off a song you're still singing",
+      "p10": "If you pause a song you've been singing and press Finish, the card shows too, and offers to play your music app's next song",
+      "p11": "To have the music carry on as before, choose Settings → “At the end of a song you sang” → “Keep playing”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "No blip of the next song",
+      "summary": "Pausing the next song takes a moment, so its first notes could be heard before the pause landed. For Spotify and Apple Music, OnKey now turns the music app's own volume down for the last half second of the song you sang.",
+      "p1": "The volume is put back in the same step that pauses the next song at its start",
+      "p2": "It's the music app's volume, not your Mac's, and it happens only when the card is about to show",
+      "p3": "If the next song doesn't appear, you pause, seek back or quit OnKey, the volume is put back then. If OnKey was closed in that half second, it's put back the next time OnKey opens, unless you've changed it since",
+      "p4": "Not for YouTube: its volume isn't changed, so the start of the next video may be heard"
+    },
+    "learning-now-in-the-library": {
+      "title": "Learning now in the Library",
+      "summary": "Songs being learned sat among the Library's cards wherever the sort put them, so with any sort but Recent, a filter or a search you couldn't see what was being learned. They now have a row of their own, “Learning now”, above the cards.",
+      "p1": "It shows whatever the sort, the filters and the search. When there are more songs than fit in one row, “+N more” says how many",
+      "p2": "One progress bar for each song: it fills as the song plays for the first time, carries on while OnKey works on the song afterwards, and never goes backwards",
+      "p3": "A small icon says what the song is doing: bars that move with the music while OnKey hears it play, and a slowly turning cog while OnKey works on it",
+      "p4": "The ⋯ menu stops the learning. Once a song is learned, it joins the cards below"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "A take restarted early is not kept",
+      "summary": "Restarting a song a few lines in used to score the bit you had sung and put it in History, as a low score for a song you never meant to finish.",
+      "p1": "A learned song restarted before half of it has played: that take isn't scored and doesn't go in History",
+      "p2": "From halfway on, the take is scored and kept, as before",
+      "p3": "A first play restarted early: OnKey still learns from what it heard, and no take is saved"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "The next lyric line is larger",
+      "summary": "On the Sing page, the line after the one being sung is now larger, halfway between its old size and the line you're singing, so it's easier to read ahead."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Lyric words light up on time",
+      "summary": "On some learned songs the words of a line lit up late, in two places at once, or all together. Each word now lights up from its own syllables as they're sung, on many more songs.",
+      "p1": "A line stays up until its last word has been sung, instead of being replaced before its last words lit",
+      "p2": "A lit word sits exactly on its grey copy; it used to sit a little to the right, so fully lit words looked doubled",
+      "p3": "Across 358 learned songs, words that light up within 0.3 seconds of being sung went from 86% to 97%",
+      "p4": "Thanks to altShiftDev, who found the cause and sent the fix"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Restart plays from the top",
+      "summary": "Pressing restart in OnKey while the song was paused put Spotify back at 0:00 but left it paused, and OnKey kept showing the paused take, then scored it a minute later.",
+      "p1": "Restart now goes to the start of the song and plays, whether it was playing or paused, in Spotify, Apple Music and YouTube",
+      "p2": "If you go back to the start in your music app and leave it paused, the take ends straight away instead of a minute later"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Two copies of a song no longer swap",
+      "summary": "When the same recording is in your library twice, for example a song and an edit of it, OnKey could swap from one copy to the other and back mid-song, ending your take each time. It could happen whether OnKey controls your music app or only listens.",
+      "p1": "OnKey now stays with the copy it started with until the song changes"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Learned songs line up sooner after a break",
+      "summary": "When OnKey had been quiet for a while, the first song you played could start a second or two ahead of the music. OnKey corrected it a moment later, then undid its own correction.",
+      "p1": "The correction now stays, so the lyrics and notes line up within about a second more often",
+      "p2": "On some songs the music app still reports a place a little ahead at first; OnKey then lines up from the music itself, a few seconds in"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Restarting a song early starts it afresh",
+      "summary": "Restarting a learned song in its first few seconds wasn't noticed: the lyrics and notes carried on from where they were while the music started again, and each press made it worse.",
+      "p1": "A restart a few seconds in now starts the song afresh, lined up straight away"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "A song no longer gets stuck half-learned",
+      "summary": "If a song's first play was stopped or restarted early, OnKey could keep only that short bit of it. A later play that couldn't be lined up with that bit was set aside to be safe, every time, so the song stayed a first play with no notes to sing against.",
+      "p1": "A fuller play now replaces a bit too short to sing, as Learn again would. A song you can already sing is never replaced this way",
+      "p2": "A song that's stuck now gets learned the next time you play it through"
+    },
+    "tuner": {
+      "title": "Tuner",
+      "summary": "A new Tuner page: sing or hum any note, with no song playing, and see which note it is and how far off you are. It came from a singer's feedback.",
+      "p1": "It shows the note's name, how many cents sharp or flat you are, and your pitch over the last few seconds",
+      "p2": "Click a note to hear it and aim for it, or press Give me a note",
+      "p3": "Practise patterns: five notes up and back, an arpeggio and an octave jump, each note held in turn, with how many you hit and how far off each was",
+      "p4": "Choose how long each note is held, from 1 to 5 seconds",
+      "p5": "Tip: try it with your eyes closed"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "A cleaner line for your voice",
+      "summary": "The line that shows your singing on a learned song is steadier and cleaner, so it shows your voice and not the pitch tracker's mistakes.",
+      "p1": "A held note no longer breaks up into pieces: there are about half as many gaps",
+      "p2": "Stray specks of line from background noise are gone",
+      "p3": "Low notes that were sometimes drawn a fifth too high, and marked red though you sang them right, now sit on the note",
+      "p4": "The line is drawn as a smooth curve, and the ball is its leading end; in a quick leap between notes it fades out and back in where you land",
+      "p5": "At Relaxed the line settles on the note when you're close. At Steady and Pro it's drawn exactly where your voice is, so it never looks right when the score says you're a little off. Each level in Settings says which",
+      "p6": "Your score for a song is worked out just as before"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "A mic meter when there are no notes",
+      "summary": "While a song is learned on its first play, and in a blind take, there are no notes to sing against. The white line that followed your pitch there is gone, and a small meter shows that OnKey hears you.",
+      "p1": "It moves with how loud you are, whether you sing, hum or talk",
+      "p2": "On a first play it's on the card that says Learning this song; in a blind take it's just under the lane",
+      "p3": "The note you're singing still lights up on the keyboard"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Notes go red only when you sing them off",
+      "summary": "A note's bar went red whenever you sang some of it but not enough to turn it green, even if everything you sang was on the note. A note sung well that you ended early, or where the singer stopped first, turned red.",
+      "p1": "Red now means you were off the note for at least a quarter of it",
+      "p2": "Green asks only for the part of the note the singer actually sings",
+      "p3": "Your scores are unchanged: this is the colour of the bars"
+    },
+    "music-turned-right-down": {
+      "title": "Music turned right down",
+      "summary": "With the music app turned down very low, OnKey couldn't separate the song from your voice and didn't score the take. On Bluetooth headphones the song never reaches the mic, so that wasn't needed.",
+      "p1": "On Bluetooth headphones, a take with the music turned right down is scored as usual",
+      "p2": "Over speakers or wired headphones the notice still shows, and you can now close it"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "The right lyrics for a single",
+      "summary": "When a newly released single wasn't in the lyrics library yet, OnKey could show another artist's song with the same title.",
+      "p1": "For a single, the lyrics must now be by the same artist. If none are found, OnKey says the song has no lyrics, and Look again finds them once they're added"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "Echo cancelling is always on, and its switch is gone from the Sing page. Turned off, it let OnKey take the song from your speakers for your voice",
+      "p2": "In French, Thai, Vietnamese and Chinese, the scoring levels' descriptions in Settings gave the wrong margin for full credit"
+    },
+    "send-feedback": {
+      "title": "Send feedback",
+      "summary": "Tell Daniel, who makes OnKey, how it's going: a thumb up or down and a few words, sent from inside the app.",
+      "p1": "The speech bubble in the top bar opens it; it's in Settings too, and a take's page asks now and then",
+      "p2": "Add your email if you'd like a reply",
+      "p3": "From the Send feedback box, nothing is sent until you press Send, and it shows exactly what goes: your thumb, what you wrote, your email if you gave one, OnKey's version, your system and the app's language",
+      "p4": "A thumb tapped on the card on a take's page is sent with that one tap, with OnKey's version, your system and the app's language"
+    },
+    "lyrics-timed-for-another-version-of-the-song": {
+      "title": "Lyrics timed for another version of the song",
+      "summary": "Some lyrics come timed for a different recording, say a live one with a longer solo, and ran seconds late or early after it. OnKey now lines them up with the singer in each part of the song.",
+      "p1": "After a long instrumental break, the lines that follow are placed where they're sung, even when the break is longer or shorter than the lyrics expect",
+      "p2": "Timings that drift further out as the song goes on are followed too",
+      "p3": "It happens when a song is learned. For a song you've already learned, choose Learn again in its menu and play it through once"
+    },
+    "challenge-links-are-signed": {
+      "title": "Challenge links are signed",
+      "summary": "A challenge link said its score in plain text, so anyone could raise it in the address bar. OnKey now signs the link, and singonkey.app shows a score as checked only when the link is as OnKey made it.",
+      "p1": "A link that was changed, or made by an older version of OnKey, still opens, with its score marked as not checked",
+      "p2": "The check happens in your browser. The link still holds only the song, the score and the name you typed, and none of it is sent to a server"
+    },
+    "a-loopback-input-is-never-your-microphone": {
+      "title": "A loopback input is never your microphone",
+      "summary": "Some audio interfaces have inputs that carry the computer's own sound. With a song playing, those were the loudest inputs, so OnKey could take the song for your voice and hear none of your singing.",
+      "p1": "OnKey now tells which inputs are a copy of the music and never uses them for your voice",
+      "p2": "Your microphone's input is picked as soon as there's sound on it"
+    },
+    "small-fixes-0-3-1": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "\"Finish and see your score\" no longer stays on screen, doing nothing, after YouTube moves on to the next video",
+      "p2": "Words fit their buttons and guides in every language"
+    },
+    "onkey-in-your-language": {
+      "title": "OnKey in your language",
+      "summary": "OnKey now speaks 19 languages. It follows your Mac's language on its own, or pick one from the globe in the top bar, on the welcome screen or in Settings.",
+      "p1": "Six have full support, lyrics included: Spanish (Latin America and Spain), Portuguese, Italian, French and German",
+      "p2": "Twelve more are early translations: Dutch, Japanese, Chinese (Simplified and Traditional), Korean, Hindi, Russian, Turkish, Polish, Indonesian, Vietnamese and Thai. Each says so, with a link to improve it",
+      "p3": "All are machine translations for now: if something reads oddly, the link in Settings opens it for fixing",
+      "p4": "The OnKey menu, the Mac's permission prompts and the save dialog are in your language too, and covers come from your own country's store",
+      "p5": "So is this website, its guides and this changelog: it follows your browser's language, and a globe in the header switches it"
+    },
+    "lyrics-keep-time-in-more-languages": {
+      "title": "Lyrics keep time in more languages",
+      "summary": "Words in Spanish, Portuguese, Italian, French and German now light up as they're sung. Accented letters (corazón, Straße, cœur) are read properly, and syllables are counted by each language's rules rather than English's.",
+      "p1": "Songs in Japanese, Chinese, Korean, Hindi, Russian, Thai and other scripts show their lines whole, in time with the song, without word-by-word timing for now",
+      "p2": "English lyrics are exactly as before"
+    },
+    "songs-to-try-in-your-language": {
+      "title": "Songs to try in your language",
+      "summary": "With Spanish, Portuguese, Italian, French or German chosen, the Sing page suggests eight songs in that language, from easy to hard, with a reason for each.",
+      "p1": "Click a suggested song and it starts in Spotify, as a Library card does",
+      "p2": "The links to find it in Apple Music are still there"
+    },
+    "when-a-song-has-no-lyrics": {
+      "title": "When a song has no lyrics",
+      "summary": "Lyrics come from LRCLIB, a free library anyone can add to. A song it has nothing for now says so under the lane and on the song's page, with a Look again button that asks LRCLIB straight away.",
+      "p1": "Before, OnKey remembered a \"none\" answer for a day, so lyrics someone had just added didn't show until tomorrow",
+      "p2": "When LRCLIB itself is down, the Sing page tells you: the notes carry on, the words join if it comes back, and a song learned meanwhile gets its words next time you sing it"
+    },
+    "smoother-switching-in-spotify": {
+      "title": "Smoother switching in Spotify",
+      "summary": "Asking for a different song while one plays now pauses the first for a moment before starting the next, so the switch is cleaner."
+    },
+    "a-clearer-settings-page": {
+      "title": "A clearer Settings page",
+      "summary": "The microphone is chosen from OnKey's own menu, with virtual devices and a disconnected mic listed apart. Menus open over the page, so a long list is never cut off.",
+      "p1": "On Library cards, a song's range line is green when it fits you and peach when it doesn't simply fit (an octave away, a few notes out, or wider)",
+      "p2": "Setup's step bars stay level when a step's name takes two lines"
+    },
+    "small-fixes-0-3-0": {
+      "title": "Small fixes",
+      "summary": "Things that were a little off, now right.",
+      "p1": "The What's new dot shows after an update until you open it, and never on a fresh install",
+      "p2": "Report a problem keeps its text box at full height, and the dialog is solid over Settings",
+      "p3": "A YouTube tab's notification count, \"(3) Artist - Title\", no longer gets in the way of naming the song"
+    },
+    "pause-listening": {
+      "title": "Pause listening",
+      "summary": "Watching a stream or a podcast? Pause OnKey's listening, and it stops hearing anything until you resume. Nothing is followed, named or learned in the meantime.",
+      "p1": "Press ⌘⇧P, click the Live chip on the Sing page, or choose OnKey → Pause Listening",
+      "p2": "A small \"Listening paused · Resume\" pill stays at the top of every page, so you don't forget",
+      "p3": "It stays paused after a restart, until you resume"
+    },
+    "see-when-a-paused-take-will-be-scored": {
+      "title": "See when a paused take will be scored",
+      "summary": "Pause mid-song and OnKey waits a minute in case you carry on. It now tells you, and lets you skip the wait.",
+      "p1": "The Sing page counts down: \"Paused · scored in 0:45 · Finish now\"",
+      "p2": "History shows the song you're singing as its first card, so a play you just paused never looks lost",
+      "p3": "Every song card in History draws your scores from the second play"
+    },
+    "audio-interfaces-and-your-microphone-list": {
+      "title": "Audio interfaces and your microphone list",
+      "summary": "OnKey now takes your voice from the input it's actually on, so a mic on input 2 of a Focusrite (or any interface with several inputs) just works.",
+      "p1": "No setting needed: OnKey follows the input your voice is on",
+      "p2": "Virtual devices other apps add (Krisp, Loopback, BlackHole, Zoom) are listed apart from your real mics"
+    },
+    "listening-back-stays-in-step-after-a-skip": {
+      "title": "Listening back stays in step after a skip",
+      "summary": "If you skipped ahead while singing, \"Play with the song\" could play the part before the skip out of time. Every part of the take now plays in step with the song."
+    },
+    "reliability-fixes": {
+      "title": "Reliability fixes",
+      "summary": "Things that could go wrong mid-song, now fixed.",
+      "p1": "Finish no longer throws a take away if pressed while OnKey checks the player",
+      "p2": "A song can no longer stay at \"Waiting\" or \"Scoring\" for good after a rare failure",
+      "p3": "Library's Delete all no longer sticks, and \"Stop learning and delete\" only deletes the song you picked",
+      "p4": "Keyboard shortcuts no longer reach the music behind dialogs",
+      "p5": "The score arrives straight away when a song ends paused",
+      "p6": "A radio stream or hours-long mix stops at 20 minutes rather than running on as one take",
+      "p7": "Quitting is instant: OnKey disappears at once and finishes saving what it learned out of sight"
+    },
+    "songs-start-cleanly": {
+      "title": "Songs start cleanly",
+      "summary": "Pressing Sing on a card could start the music twice, or play a blip of the song before it restarted. One press now means one clean start."
+    },
+    "guides-and-help-and-beyond-pitch": {
+      "title": "Guides and help, and Beyond pitch",
+      "summary": "Settings now links to these docs. A new guide, Beyond pitch, covers what OnKey can't hear (tone, breath, style) and free teachers to learn it from."
+    },
+    "smoother-setup-and-youtube": {
+      "title": "Smoother setup and YouTube",
+      "summary": "Fixes for the first things our testers ran into.",
+      "p1": "Setup's music apps step goes straight on when there's nothing for macOS to ask",
+      "p2": "A YouTube tab that Chrome put to sleep no longer holds OnKey up",
+      "p3": "A music app you don't have installed shows as off, rather than on"
+    },
+    "learn-a-song-again": {
+      "title": "Learn a song again",
+      "summary": "If a song's lyrics or notes slip, have OnKey learn it afresh: its next play learns it, and replaces the old copy once it's heard enough.",
+      "p1": "Choose Learn again from the Library's ⋯ menu or the song's page",
+      "p2": "OnKey suggests it when a song's words drift the same way on two plays"
+    },
+    "a-tidier-app-page-by-page": {
+      "title": "A tidier app, page by page",
+      "summary": "Each take gets a clearer report, and Sing, History, Library and Settings are easier to find your way around.",
+      "p1": "Sing offers \"Pick up where you left off\": your last few songs, each with its last score and a Sing button",
+      "p2": "Library's Play starts the song for you, and Sing shows it starting (or says why it can't)"
+    },
+    "scoring-levels-relaxed-steady-and-pro": {
+      "title": "Scoring levels: Relaxed, Steady and Pro",
+      "summary": "Choose how strictly your takes are scored in Settings. Relaxed is how OnKey has always scored; Steady and Pro ask for more.",
+      "p1": "Vibrato is judged on the centre of the note, so a good vibrato isn't marked down at any level",
+      "p2": "Each take shows the level it was scored at"
+    },
+    "leave-out-what-isn-t-the-melody": {
+      "title": "Leave out what isn't the melody",
+      "summary": "If OnKey picked up a backing vocal or an ad-lib instead of the tune, mark that stretch \"Not the melody\" on the take's page. It's left out of every score for that song, past takes included."
+    },
+    "your-vocal-range": {
+      "title": "Your vocal range",
+      "summary": "OnKey works out your range from the songs you sing, and shows how each song fits it.",
+      "p1": "History shows your range on a strip of keys, with your comfortable middle marked",
+      "p2": "The Library shows each song's fit, with a filter for songs in your range",
+      "p3": "When a song sits high or low, it says whether singing it an octave away would fit you better"
+    },
+    "challenge-a-friend-and-share-your-best-takes": {
+      "title": "Challenge a friend, and share your best takes",
+      "summary": "From a take, copy a link that says what you scored and asks a friend to beat it. It carries only the song, the artist, your score and, if you like, your first name.",
+      "p1": "After a best on a song or a big step up, the take's page offers \"Share this take\"",
+      "p2": "A shared clip ends on an OnKey card: your voice, never the music"
+    },
+    "fade-the-guide": {
+      "title": "Fade the guide",
+      "summary": "Turn it on in Settings, and on songs you already sing well your pitch line fades while you're on the note, so you sing by ear and not by eye. It comes back the moment you drift."
+    },
+    "lyrics-line-up-better": {
+      "title": "Lyrics line up better",
+      "summary": "Lines and words now light up closer to when they're sung, including lines that open on an \"oh\" or \"whoa\"."
+    },
+    "onkey-s-first-release": {
+      "title": "OnKey's first release",
+      "summary": "Free, open source, and everything on your Mac.",
+      "p1": "Learns the melody of any song you play in Spotify, Apple Music or YouTube, the first time you play it",
+      "p2": "A live pitch line over the singer's notes, with synced lyrics and a score for every take",
+      "p3": "Takes to hear back, and a short video of a take to share: your voice, no music",
+      "p4": "Starter songs, a library of what you've learned, and updates that install themselves"
+    }
+  }
+}

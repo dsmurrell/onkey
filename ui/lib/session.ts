@@ -3,10 +3,16 @@
 // Pitch frames (10 ms) live in plain arrays read by the canvas every frame; React only sees the slow-moving
 // parts (song, takes, status, score) through useSession().
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { learnNow, learnTakes } from "./learnState";
+import { learnNow, learnTakes, sameSong } from "./learnState";
+import { learnProgress, playFraction, saysPct } from "./learnProgress";
 import { updateArrived } from "./perf";
 import { SAME_SONG_MS, startingView, type Starting, type StartingView } from "./starting";
 import { demoFrom, type DemoSong } from "./demo";
+import { setLanguageSetting, t } from "./i18n";
+import { EngineError } from "./engineText";
+import { readCard, type EndCard } from "./endCard";
+import type { Quality } from "./learnQuality";
+import type { OtherApp } from "./otherApps";
 export { firstPlayGoing, learnNow, learnOf } from "./learnState";
 
 /** The longest the notes stay dimmed while the place is being confirmed (Live.lockDim). */
@@ -20,11 +26,17 @@ export type Track = { id: string; name: string; artist: string; album: string; d
 export type Bar = [number, number, number]; // [start frame, end frame, midi]
 export type Take = { name: string; artist: string; track_id?: string; status: "learning" | "scoring" | "done" | "learned" | "partly" | "failed";
                      score: number | null; live: number | null; report: string | null; notes_hit?: number | null; notes_total?: number | null;
-                     mode?: "learn" | "sing"; blind?: boolean; ready?: boolean; learned?: number };
+                     mode?: "learn" | "sing"; blind?: boolean; ready?: boolean; learned?: number;
+                     /** kept as "Maybe not you" (take.rs doubt), until you say it was you */
+                     doubt?: "talk" | "speaker" | null;
+                     /** which take it is (the engine's count: the song event's, and the end card's) */
+                     version?: number };
 /** `player`: the music app being followed (Spotify, Apple Music or YouTube) and what it's playing.
  *  `youtube_blocked`: YouTube is playing in a browser that won't let OnKey read the page, and where to allow it.
  *  `browser_sounding`: YouTube is off and a browser plays sound: which, and whether turning YouTube on would let
  *  OnKey sing along to it (Firefox and Arc only when listening).
+ *  `app_sounding`: an app OnKey isn't following has been playing for a while, with nothing it follows playing:
+ *  the Sing page offers to follow it by its sound ("Other music apps" in Settings).
  *  `mic`, `audio`: the microphone's and system audio recording's permission. `automation_denied`: the app macOS
  *  won't let OnKey control. `models`: whether new songs can be learned (the learning models are there).
  *  `lyrics_down`: LRCLIB, where lyrics come from, isn't working right now (songs learned meanwhile have no words yet).
@@ -32,21 +44,27 @@ export type Take = { name: string; artist: string; track_id?: string; status: "l
  *  `mic_device`: the microphone OnKey listens to (the same one setup's mic check used); null: none connected.
  *  `output_ms`: how long after the music app plays you hear it, as allowed for; `output`: the output device and
  *  its timing check (see OutputTiming). */
-export type Status = { echo_cancel?: boolean; pause_ends_ms?: number | null; player: null | { state: string; name: string; artist: string; app: string }; output_ms?: number;
+/** `player.app`: the music app's name, or null for one OnKey has no name for (the window says "your music app"). */
+export type Status = { echo_cancel?: boolean; pause_ends_ms?: number | null; player: null | { state: string; name: string; artist: string; app: string | null }; output_ms?: number;
                        output?: OutputTiming;
-                       youtube_blocked?: null | { browser: string; setting: string }; youtube?: boolean; listening?: boolean;
+                       /** `setting`: the engine's English; `setting_kind` (safari, chromium) says it in the window's language */
+                       youtube_blocked?: null | { browser: string; setting: string; setting_kind?: string }; youtube?: boolean; listening?: boolean;
                        /** "Pause listening": OnKey follows nothing until resumed (setListeningPaused) */
                        listening_paused?: boolean;
                        browser_sounding?: null | { browser: string; works: boolean };
+                       app_sounding?: null | { bundle: string; name: string };
                        mic?: Perm; audio?: Perm; automation_denied?: string | null; not_answering?: string | null; lyrics_down?: boolean; mic_device?: string | null;
-                       music_quiet?: null | { app: string; level_db: number; volume?: number | null };
-                       models?: { state: "ready" | "missing" | "broken"; error?: string } };
+                       /** `app`: null for an app OnKey has no name for ("your music app", said by the window) */
+                       music_quiet?: null | { app: string | null; level_db: number; volume?: number | null };
+                       models?: { state: "ready" | "missing" | "broken"; code?: "files_bad" | "unloadable" | "pitch_model"; error?: string } };
 
 /** What listening mode is doing, in words. `kind`: "finding" (music heard, being named), "new_song" (the song
  *  changed, the next being named), "unnamed" (couldn't name it), "no_shazam" (only songs learned here are
  *  recognised), "shazam_off" (not a song learned here, and Shazam is switched off), "learning" (a first play of the
- *  song shown). */
-export type Line = { kind: "finding" | "new_song" | "unnamed" | "no_shazam" | "shazam_off" | "podcast" | "learning" | "elsewhere" | "stopped"; text: string };
+ *  song shown)… `params`: its values (`app`, `song`); `text`: the engine's English (lib/engineText.ts says it in
+ *  the window's language; src-tauri/messages/KINDS.md lists every kind). */
+export type Line = { kind: "finding" | "new_song" | "unnamed" | "no_shazam" | "shazam_off" | "podcast" | "learning" | "elsewhere" | "stopped";
+                     params?: Record<string, string>; text: string };
 
 /** A song being learned (src-tauri/src/progress.rs): its stage and how much of the whole learn is done (0..1),
  *  from the work actually done (music separated, words timed, bars made); `fraction` is null while the song still
@@ -56,24 +74,24 @@ export type Line = { kind: "finding" | "new_song" | "unnamed" | "no_shazam" | "s
 export type LearnJob = { track_id: string; name: string; artist: string; fraction: number | null;
                          stage: "playing" | "waiting" | "queued" | "paused" | "separating" | "pitch" | "scoring" | "words" | "bars" | "notes" | "saving" };
 
+const coverKey = (t: { name: string; artist: string }) => `${t.artist}\n${t.name}`.toLowerCase();
+
 /** How early (s) each lyric line (and the upcoming-line preview under it) shows before its sung time. Learned
  *  plays store line times on the singing (median +0.02..+0.05 s, bench/lyrics-late), so 0.15 s felt late; first
  *  plays (LRCLIB's times) showed lines ~0.75 s early, and early reads better than late. Only the line change uses
  *  it: the word fill and the note bars stay on the singing. The align eval's "right line showing" uses the same. */
 export const LINE_LEAD = 0.4;
 
-const LEARN_STAGE: Record<LearnJob["stage"], string> = {
-  playing: "Learning as it plays", waiting: "Waiting its turn", queued: "Waiting to learn", paused: "Waiting while you sing", separating: "Separating the singer", pitch: "Following the melody",
-  scoring: "Scoring your take", words: "Timing the words", bars: "Making the note bars", notes: "Finding each note", saving: "Saving",
-};
-/** What a learn is doing, in words. */
-export const learnStage = (j: LearnJob) => LEARN_STAGE[j.stage] ?? "Learning";
-/** How much of the learn is done, as a whole percentage; null while the song plays, or while it waits to be learned
- *  behind another song (a percentage standing still for minutes read as stuck). */
-export const learnPct = (j: LearnJob) => j.fraction == null || j.stage === "queued" ? null : Math.floor(100 * j.fraction);
+/** What a learn is doing, in words (messages/en.json learn.stage, by stage; "Learning" for a stage it doesn't know). */
+export const learnStage = (j: LearnJob) => t.has(`learn.stage.${j.stage}`) ? t(`learn.stage.${j.stage}`) : t("learn.stage.other");
+/** How far the learn is, as a whole percentage of its one bar (lib/learnProgress.ts: the first play is its first
+ *  60%, by `play`, how far along the song it is; the learning after the play the rest). Null while the song plays
+ *  and `play` isn't given, or while it waits to be learned behind another song (a percentage standing still for
+ *  minutes read as stuck). */
+export const learnPct = (j: LearnJob, play: number | null = null) => saysPct(j) ? learnProgress(j, play) : null;
 /** "Learning… 40%" ("Learning…" while the song plays, "Waiting to learn" while another song is learned first). */
-export const learnLabel = (j: LearnJob) => j.stage === "queued" ? "Waiting to learn"
-  : learnPct(j) == null ? "Learning…" : `Learning… ${learnPct(j)}%`;
+export const learnLabel = (j: LearnJob) => j.stage === "queued" ? t("learn.label.queued")
+  : learnPct(j) == null ? t("learn.label.going") : t("learn.label.percent", { pct: learnPct(j)! });
 
 /** The music's shape for the lane's light ribbon (src-tauri/src/viz.rs), one frame every 1/60 s: `f` on the lane's
  *  clock (frames of 10 ms, as the notes), loudness and four bands 0..1, `beat` (jumps on a beat, decays) and
@@ -92,6 +110,9 @@ export type SongState = {
   /** first-play takes of this song already in the list when it started: one more means this play has ended
    *  (learnState.firstPlayGoing) */
   learnTakes?: number;
+  /** LRCLIB was asked and had none (a "lyrics" event with no lines): "No lyrics for this song yet" with Look again;
+   *  false while they're still being looked for */
+  lyricsNone?: boolean;
 };
 
 /** The events that belong to the song playing (engine.rs keep_for_catch_up), not all of which say its version. */
@@ -107,6 +128,14 @@ class Live {
   songOffset: number | null = null;
   /** how loud you are (dB over the room's background) in the latest update; null when you're not heard */
   level: number | null = null;
+  /** how loud the mic is (dB over the room's background) in the latest update, whatever the sound, and when that
+   *  update came (the mic meter: components/MicMeter.tsx) */
+  mic: number | null = null;
+  micAt = 0;
+  /** how loud the music is (dB over its own level of the last few seconds; null: none) in the latest update, and
+   *  when that update came (the "Learning now" tile's meter: MicMeter with source "music") */
+  music: number | null = null;
+  musicAt = 0;
   levelAt = 0;      // as shown: glides to the engine's value (offTarget) on small corrections
   private offTarget: number | null = null;
   private offPerf = 0;
@@ -132,6 +161,11 @@ class Live {
   drowned = false;
   /** a YouTube video OnKey stopped learning because it sounded like talk, not a song (until dismissed) */
   notSong: { track_id: string; name: string } | null = null;
+  /** the end card (lib/endCard.ts): you sang a learned song to its end and the music app moved on, or finished its
+   *  take; null when none is up. The engine puts it up and takes it down (when another take starts); closing it
+   *  here is `dismissEndCard` */
+  endCard: EndCard | null = null;
+  private endCardClosed: number | null = null;
   private songPerf = 0;
   private readyPerf: number | null = null;
   private clockOffset: number | null = null;
@@ -162,6 +196,7 @@ class Live {
   private take(ev: any, perf: number) {
     switch (ev.type) {
       case "song":
+        if (ev.track?.art) { this.covers.set(ev.track.id, ev.track); this.covers.set(coverKey(ev.track), ev.track); }
         this.rawLyrics = ev.lyrics || []; this.rawBarText = ev.bar_text || [];
         this.song = { version: ev.version, track: ev.track, lyrics: this.shownLyrics(), heard: ev.heard, cached: ev.cached,
                       cache: ev.cached ? ev.cache : null, cacheBars: ev.cache_bars || [], barText: this.shownBarText(), beats: ev.beats || null, mode: ev.mode || "sing",
@@ -202,6 +237,8 @@ class Live {
         if (this.offTarget == null || this.songOffset == null || Math.abs(this.offTarget - this.songOffset) > 4) this.songOffset = this.offTarget;
         this.lag = ev.lag;
         this.level = ev.level ?? null; this.levelAt = perf; this.score = ev.score;
+        this.mic = ev.mic ?? null; this.micAt = perf;
+        this.music = ev.music ?? null; this.musicAt = perf;
         if (ev.heard != null && ev.heard !== this.song.heard) this.song = { ...this.song, heard: ev.heard };
         this.blind = !!ev.blind; this.aligned = !!ev.aligned; this.place = ev.place ?? "exact";
         if (!!ev.locking !== this.locking) {
@@ -210,7 +247,8 @@ class Live {
         }
         if (ev.usr) {
           put(this.usr, ev.usr[0], ev.usr[1]);
-          this.countSinging(ev.usr[1], perf);
+          // (only a song you're singing: while one is learned the mic hears the music, and that counted as you)
+          if (this.song.mode === "sing") this.countSinging(ev.usr[1], perf);
         }
         const drowned = !!ev.drowned && !this.drowned;
         if (drowned) this.drowned = true;
@@ -230,7 +268,7 @@ class Live {
       case "lyrics":
         if (this.song && ev.version === this.song.version) {
           this.rawLyrics = ev.lyrics || [];
-          this.song = { ...this.song, lyrics: this.shownLyrics(), pace: ev.pace ?? this.song.pace }; this.changed();
+          this.song = { ...this.song, lyrics: this.shownLyrics(), pace: ev.pace ?? this.song.pace, lyricsNone: this.rawLyrics.length === 0 }; this.changed();
         }
         break;
       case "notes":           // the notes, now only where the lyrics are (the take carries on)
@@ -241,6 +279,14 @@ class Live {
         break;
       case "problem": this.problem = ev.kind; this.changed(); break;
       case "not_a_song": this.notSong = { track_id: ev.track_id, name: ev.name }; this.changed(); break;
+      case "end_card": {                              // up, changed (its songs to suggest, a cover found) or taken down
+        const card = readCard(ev.card);
+        // (on another page, the Library or a take, it's a slim bar that leads to the Sing page:
+        // components/EndCardBar.tsx. The window used to jump there by itself)
+        // (one you closed stays closed when the engine adds to it)
+        this.endCard = card && card.version !== this.endCardClosed ? card : null;
+        this.changed(); break;
+      }
       case "listen":                                  // the status line: what listening is doing now
         if (ev.line?.text !== this.line?.text) { this.line = ev.line ?? null; this.changed(); }
         break;
@@ -253,7 +299,7 @@ class Live {
         this.lastStatus = said;
         this.lowPower = !!ev.low_power;
         this.draw30 = !!ev.draw_30;
-        this.status = { player: ev.player, output_ms: ev.output_ms, output: ev.output, echo_cancel: ev.echo_cancel, youtube_blocked: ev.youtube_blocked ?? null, browser_sounding: ev.browser_sounding ?? null, youtube: !!ev.youtube, listening: !!ev.listening, listening_paused: !!ev.listening_paused,
+        this.status = { player: ev.player, output_ms: ev.output_ms, output: ev.output, echo_cancel: ev.echo_cancel, youtube_blocked: ev.youtube_blocked ?? null, browser_sounding: ev.browser_sounding ?? null, app_sounding: ev.app_sounding ?? null, youtube: !!ev.youtube, listening: !!ev.listening, listening_paused: !!ev.listening_paused,
                                      mic: ev.mic, audio: ev.audio, automation_denied: ev.automation_denied ?? null, not_answering: ev.not_answering ?? null, lyrics_down: ev.lyrics_down ?? false, models: ev.models,
                                      mic_device: ev.mic_device, music_quiet: ev.music_quiet ?? null, pause_ends_ms: ev.pause_ends_ms ?? null };
         this.line = ev.listening ? ev.line ?? null : null;
@@ -293,11 +339,19 @@ class Live {
   }
   /** The syllable for bar i (same order as bars()), or "". */
   barText(i: number) { return this.song?.barText?.[i] ?? ""; }
+  /** The song's bars in the take's frames. The same list until the song's bars or its place change (the lane
+   *  asks several times a frame: built afresh each time, that was a few thousand new arrays a frame). Don't
+   *  change it in place. */
   bars(): Bar[] {
     if (!this.song?.cache || this.songOffset == null) return [];
-    const k = this.songOffset * 100;
-    return this.song.cacheBars.map(([s, e, m]) => [s - k, e - k, m]);
+    const from = this.song.cacheBars, at = this.songOffset;
+    if (this.barsMade?.from !== from || this.barsMade.at !== at) {
+      const k = at * 100;
+      this.barsMade = { from, at, bars: from.map(([s, e, m]) => [s - k, e - k, m]) };
+    }
+    return this.barsMade.bars;
   }
+  private barsMade: { from: Bar[]; at: number; bars: Bar[] } | null = null;
   /** In a quiet stretch (intro, instrumental break) of a learned song: seconds until the singing resumes and
    *  the song time to jump to (2 s before it), or null when singing is near. */
   lull(perf: number): { wait: number; to: number } | null {
@@ -354,7 +408,16 @@ class Live {
   private makeSnapshot() {
     return { song: this.song, takes: this.takes, learning: this.learning, status: this.status, score: this.score, connected: this.connected,
              ended: this.ended, lag: this.lag, blind: this.blind, aligned: this.aligned, problem: this.problem, line: this.line,
-             drowned: this.drowned, notSong: this.notSong };
+             drowned: this.drowned, notSong: this.notSong, endCard: this.endCard };
+  }
+  /** Close the end card (its ×, Esc, or one of its choices taken). */
+  dismissEndCard() {
+    if (!this.endCard) return;
+    const version = this.endCardClosed = this.endCard.version;
+    this.endCard = null; this.changed();
+    // the engine is told: it does nothing more for a card that's closed (the song after one still playing out
+    // isn't paused for it)
+    if (inApp()) void invoke("end_card_closed", { version }).catch(() => {});
   }
   /** "Pause listening" switched here: shown at once, before the engine's next status says so. */
   listeningPaused(on: boolean) {
@@ -464,6 +527,15 @@ class Live {
   }
 
   /** The lyric line showing at song time t (the Lyrics component uses this: LINE_LEAD s early), or -1. */
+  /** The songs seen playing since the window opened, with their covers, by id and by name and artist: a song
+   *  still finishing its learning after its play is known only by those (LearnJob), and isn't in the library yet. */
+  private covers = new Map<string, Track>();
+  /** `t` with the cover (and its link) it had when it played, if it has none and was seen playing. */
+  withCover<T extends { id: string; name: string; artist: string; art?: string | null; link?: string | null }>(t: T): T {
+    const seen = t.art ? null : this.covers.get(t.id) ?? this.covers.get(coverKey(t));
+    return seen ? { ...t, art: seen.art, link: seen.link } : t;
+  }
+
   lyricIndex(t: number) {
     let i = -1;
     for (const [k, [at]] of (this.song?.lyrics ?? []).entries()) if (at <= t + LINE_LEAD) i = k;
@@ -524,6 +596,10 @@ export const live = new Live();
 if (typeof window !== "undefined") {
   (window as any).__live = live;
   document.addEventListener("visibilitychange", live.recheck);
+  // the engine leaves a song's end alone (no mute, no pause, no end card) while the window can't be seen
+  const seen = () => { if (inApp()) void invoke("ui_visible", { visible: document.visibilityState === "visible" }).catch(() => {}); };
+  document.addEventListener("visibilitychange", seen);
+  setTimeout(seen, 0);
 }
 
 export function useSession() {
@@ -537,6 +613,22 @@ export function useLearn(t: { id: string; name: string; artist: string } | null 
   const { learning, takes, song, ended } = useSession();
   // (a play that ended, by Finish, a stop from the Library or its end, isn't learning as it plays any more)
   return t ? learnNow(learning, takes, ended ? null : song, t) : null;
+}
+
+/** How far along the song this learn's first play is (0..1), while it's the song playing; null otherwise (its play
+ *  is over, or it's another song). Looked at again once a second while the song moves in a window that can be seen. */
+export function usePlayFraction(job: LearnJob | null): number | null {
+  const { song, ended } = useSession();
+  const moving = usePlaying();
+  const on = !!job && job.stage === "playing" && !!song && !ended && song.mode === "learn"
+    && (song.track.id === job.track_id || sameSong(song.track, job));
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!on || !moving) return;
+    const id = setInterval(() => tick(n => n + 1), 1000);
+    return () => clearInterval(id);
+  }, [on, moving]);
+  return on && song ? playFraction(live.songTime(live.frozenPerf ?? performance.now()), song.track.duration) : null;
 }
 
 /** Whether a song is playing in a window that can be seen (see live.playing). */
@@ -578,6 +670,22 @@ export async function allowControl(key: string) {
   if (inApp()) await invoke("allow_control", { key });
 }
 
+/** "Other music apps" (lib/otherApps.ts): the apps chosen to be followed by their sound, then the other apps playing
+ *  sound now. None on Windows and Linux yet. */
+export async function getOtherApps(): Promise<OtherApp[]> {
+  return inApp() ? ((await invoke("other_apps")) as OtherApp[]) : [];
+}
+
+/** Follow an app by its sound from now on, or no longer. */
+export async function setOtherApp(app: { bundle: string; name: string }, on: boolean) {
+  if (inApp()) await invoke("set_other_app", { bundle: app.bundle, name: app.name, on });
+}
+
+/** The Sing page's offer to follow an app: "Don't ask for this app". */
+export async function neverOfferApp(bundle: string) {
+  if (inApp()) await invoke("other_app_never", { bundle });
+}
+
 /** Open a song in its app with an ordinary link (no control): you press play there, OnKey hears it. The app is
  *  the one it was last played in (by its id there when known), else the one you usually sing from. */
 export async function openInApp(trackId: string) {
@@ -591,7 +699,7 @@ export async function openApp(trackId: string): Promise<string | null> {
 
 /** Saved settings: listening mode and the per-app control conveniences. */
 /** `listen_only`: OnKey controls no app (Spotify, Apple Music and YouTube all off): it follows songs by their sound alone. */
-export type Settings = { listening: boolean; control_spotify: boolean; control_music: boolean; youtube: boolean; listen_only?: boolean; hide_starters?: boolean;
+export type Settings = { listening: boolean; control_spotify: boolean; control_music: boolean; youtube: boolean; listen_only?: boolean; hide_starters?: boolean; hide_youtube_offer?: boolean;
   /** the learning models stay loaded between songs (on by default with 32 GB or more; never on an 8 GB Mac) */
   keep_models?: boolean; small_mac?: boolean;
   /** on battery, the lane draws at most 30 times a second (on by default) */
@@ -605,13 +713,34 @@ export type Settings = { listening: boolean; control_spotify: boolean; control_m
   /** how strictly takes are scored (Relaxed by default) */
   scoring_level?: "relaxed" | "steady" | "pro";
   /** "Fade the guide": on a song you've sung well, your own pitch line fades (lib/guideFade.ts); off by default */
-  fade_guide?: boolean };
+  fade_guide?: boolean;
+  /** "At the end of a song you sang": pause the next song and show what's next (the end card); on by default.
+   *  Off: "Keep playing" */
+  end_card?: boolean;
+  /** the window's language: "auto" (the computer's own, then English) or a code chosen in Settings (lib/i18n.ts) */
+  language?: string };
+/** The computer's preferred languages, most preferred first ("en-GB", "zh-Hans-CN"…), as the engine reads them
+ *  from the system (lib.rs `ui_locale`); null outside the app. */
+export async function uiLocale(): Promise<string[] | null> {
+  return inApp() ? ((await invoke("ui_locale")) as string[]) : null;
+}
+
+/** The computer's region (ISO country code, lower case: "mx"), as the engine reads it (lib.rs `ui_region`); null
+ *  outside the app or when the system names none. */
+export async function uiRegion(): Promise<string | null> {
+  return inApp() ? (((await invoke("ui_region")) as string | null) ?? null) : null;
+}
+
 export async function getSettings(): Promise<Settings | null> {
   if (mirror()) return (await fetch("/api/settings")).json();
   return inApp() ? ((await invoke("settings_now")) as Settings) : null;
 }
-export async function setSetting(key: "listening" | "control_spotify" | "control_music" | "hide_starters" | "keep_models" | "battery_30fps" | "voice_breaks" | "shazam" | "show_lyrics" | "fade_guide", on: boolean) {
-  if (inApp()) await invoke("set_setting", { key, on });
+/** A setting the engine couldn't save (it rejects only when the settings file couldn't be written): code
+ *  setting_unsaved, the engine's English kept (KINDS.md). */
+const unsaved = (e: unknown): never => { throw new EngineError("setting_unsaved", typeof e === "string" ? e : String((e as Error)?.message ?? e)); };
+
+export async function setSetting(key: "listening" | "control_spotify" | "control_music" | "hide_starters" | "hide_youtube_offer" | "keep_models" | "battery_30fps" | "voice_breaks" | "shazam" | "show_lyrics" | "fade_guide" | "end_card", on: boolean) {
+  if (inApp()) await invoke("set_setting", { key, on }).catch(unsaved);
   if (key === "show_lyrics") live.showLyrics(on);
 }
 
@@ -628,6 +757,12 @@ export async function setListeningPaused(on: boolean) {
 /** How strictly takes are scored, from the next take on. */
 export async function setScoringLevel(level: "relaxed" | "steady" | "pro") {
   if (inApp()) await invoke("set_scoring_level", { level });
+}
+
+/** The window's language: a code ("en", "zh"…) or "auto" (the computer's own). Shown at once, kept across restarts. */
+export async function setLanguage(code: string) {
+  setLanguageSetting(code);
+  if (inApp()) await invoke("set_language", { code }).catch(unsaved);
 }
 
 /** A microphone (an input device): Core Audio's id for it and its name. */
@@ -657,7 +792,9 @@ export async function getOutputTiming(): Promise<OutputTiming | null> {
 export type TimingRun = { clicks: number[]; stamps: [number, number][]; now: [number, number][]; taps: [number, number][]; kinds: string[];
   base_latency: number | null; output_latency: number | null; sample_rate: number };
 /** A check's result: kept (ok), one more to confirm it (confirm; before_ms: the check before, which didn't agree), or what to say. */
-export type TimingResult = { ok?: boolean; confirm?: boolean; before_ms?: number | null; error?: string; measured_ms?: number; reported_ms?: number;
+export type TimingResult = { ok?: boolean; confirm?: boolean; before_ms?: number | null; error?: string;
+  /** a refused check's code (KINDS.md: few_taps, uneven…), for lib/engineText.ts; `error` is the engine's English */
+  code?: string; measured_ms?: number; reported_ms?: number;
   correction_ms?: number; spread_ms?: number };
 /** A timing check of output `uid` done. */
 export async function checkOutputTiming(uid: string, run: TimingRun): Promise<TimingResult> {
@@ -681,7 +818,8 @@ export function skipToSinging(): boolean {
 
 /** How "Play with the song" works for a take's track. `play_id`: the id its app plays it by (a song kept by its
  *  ISRC is played by its Spotify or Apple Music id), null when none is known. */
-export type AlongMode = { control: boolean; app: string; key: string | null; play_id?: string | null };
+/** `app`: its name, or null with `app_kind` (music_app, browser) for the window to say ("your music app"). */
+export type AlongMode = { control: boolean; app: string | null; app_kind?: "app" | "music_app" | "browser"; key: string | null; play_id?: string | null };
 /** How "Play with the song" works for a track: `control` (OnKey starts it, one click) or join in (listening mode
  *  without control: you play it in `app`, OnKey hears where it is and plays your recording in step). */
 export async function alongMode(track: string): Promise<AlongMode | null> {
@@ -727,6 +865,49 @@ export const voiceStop = () => inApp() ? invoke("voice_stop") : Promise.resolve(
 export const voiceClose = () => inApp() ? invoke("voice_close") : Promise.resolve();
 export const voiceGain = (db: number) => inApp() ? invoke("voice_gain", { db }) : Promise.resolve();
 
+/** "Look again" under "No lyrics for this song yet": LRCLIB asked about the song once more, forgetting the "none"
+ *  answer kept for it (lyrics someone has added since show up now, not in a day). "found" (the play under way shows
+ *  them; a learned song keeps them for its next play), "none", "unreachable" (LRCLIB isn't answering) or "unknown". */
+export type LookAgain = "found" | "none" | "unreachable" | "unknown";
+export async function lyricsLookAgain(id: string): Promise<LookAgain> {
+  if (!inApp()) return "unreachable";
+  try {
+    return (await invoke("lyrics_look_again", { id })) as LookAgain;
+  } catch (e) {
+    void invoke("ui_log", { msg: `look again ${id}: ${String(e)}` }).catch(() => {});
+    return "unreachable";
+  }
+}
+
+/** "Wrong lyrics?": one of the different lyrics LRCLIB has for a song: LRCLIB's id for it, its names and length (s),
+ *  its first two lines to tell it by, whether it's the one the song has now (`current`) and the one OnKey chooses
+ *  itself (`auto`). */
+export type LyricVersion = { id: number; title: string; artist: string; album: string; duration: number; first: string[]; current: boolean; auto: boolean };
+/** The versions to choose from, best match first; `chosen`: one was picked by hand before. "unreachable": LRCLIB
+ *  isn't answering; "unknown": no such song. */
+export type LyricVersions = { state: "ok"; chosen: boolean; versions: LyricVersion[] } | { state: "unreachable" | "unknown" };
+export async function lyricVersions(id: string): Promise<LyricVersions> {
+  if (!inApp()) return { state: "unreachable" };
+  try {
+    return (await invoke("lyric_versions", { id })) as LyricVersions;
+  } catch (e) {
+    void invoke("ui_log", { msg: `lyric versions ${id}: ${String(e)}` }).catch(() => {});
+    return { state: "unreachable" };
+  }
+}
+/** Keep a version as the song's lyrics (`version`: its id), or let OnKey choose again (null). "shown": done (a play
+ *  under way shows them at once); "next_play": a learned song, whose next play lines them up with the singing. */
+export type LyricPick = "shown" | "next_play" | "unreachable" | "unknown";
+export async function lyricsPick(id: string, version: number | null): Promise<LyricPick> {
+  if (!inApp()) return "unreachable";
+  try {
+    return (await invoke("lyrics_pick", { id, version })) as LyricPick;
+  } catch (e) {
+    void invoke("ui_log", { msg: `lyrics pick ${id}: ${String(e)}` }).catch(() => {});
+    return "unreachable";
+  }
+}
+
 /** Score this play now (the lyrics are over), without waiting for the song to end. */
 export async function finishTake() {
   if (inApp()) await invoke("finish_take");
@@ -747,8 +928,16 @@ export async function setEchoCancel(on: boolean) {
   if (inApp()) await invoke("set_echo_cancel", { on });
 }
 
+/** The end card's "Sing it again", in the music app as it is (your playlist stays as it was): the song started over
+ *  when the app is still on it (a take you finished, its song playing on), or the app's previous track, played,
+ *  while the next song waits at its start. False when that isn't the song (or can't be asked): start it by its id. */
+export async function singAgainPrevious(trackId: string): Promise<boolean> {
+  if (!inApp()) return false;
+  return !!(await invoke("sing_again_previous", { id: trackId }).catch(() => false));
+}
+
 /** Play, pause, skip or start over, in the music app being followed. */
-export async function control(action: "restart" | "next" | "previous" | "playpause", why = "") {
+export async function control(action: "restart" | "next" | "previous" | "playpause" | "play" | "next_play", why = "") {
   if (inApp()) {
     // logged with what asked for it, so a song that pauses or restarts by itself shows whether a key or click did
     if (why) void invoke("ui_log", { msg: `${action} from the ${why} (window ${document.hasFocus() ? "focused" : "not focused"})` }).catch(() => {});
@@ -864,6 +1053,9 @@ export type TakeSummary = {
   sung_level?: "relaxed" | "steady" | "pro" | null; sung_score?: number | null;
   /** when it was scored again, with a stretch of the song marked "Not the melody" left out (none: as first scored) */
   rescored?: string | null;
+  /** kept as "Maybe not you" (lib/counts.ts): a voice between the singer's lines too ("talk"), or mostly the song's
+   *  own singer from the speakers ("speaker"). None once you've said "It was me". */
+  doubt?: "talk" | "speaker" | null;
 };
 
 export async function setBlind(on: boolean) {
@@ -893,11 +1085,18 @@ export type LibrarySong = { track: Track; learned: string | null; fraction: numb
                             /** its next play learns it afresh ("Learn again" asked for: see learnAgain) */
                             learn_again?: boolean;
                             /** its learned copy looks off: the same jump seen on two plays (where, by how much, s) */
-                            relearn?: Relearn | null };
+                            relearn?: Relearn | null;
+                            /** ready, but it learned badly (quality.rs): marked "Partly learned" */
+                            partly_learned?: boolean };
 
 export type Relearn = { at: number; by: number; since?: string };
 /** A learned song's "Learn again" state: asked for, and where its learned copy looks off (null: nowhere seen). */
-export type LearnAgainState = { learned: boolean; learn_again: boolean; relearn: Relearn | null };
+export type LearnAgainState = { learned: boolean; learn_again: boolean; relearn: Relearn | null;
+                                /** a learned song has lyrics kept or pinned to it; a learned song without is offered "Look again" */
+                                lyrics?: boolean;
+                                /** how well it learned (quality.rs; null: not measured), and whether that marks it
+                                 *  "Partly learned" (ready, scoring under the threshold; never while learning) */
+                                quality?: Quality | null; partly_learned?: boolean };
 
 export type FitKey = "fits" | "few_above" | "few_below" | "octave_lower" | "octave_higher" | "above" | "below" | "wider";
 
@@ -963,10 +1162,12 @@ export async function getTake(id: string): Promise<any | null> {
 }
 
 /** "Report a problem" (components/ReportProblem.tsx): what the zip of OnKey's records will hold. */
-export type ReportContents = { folder: string; bytes: number; files: { name: string; bytes: number; what: string }[] };
+/** Each file's `what` is the engine's English; `what_kind` (log, take, take_reported, builds, summary, about) and
+ *  `what_params` (artist, name) say it in the window's language (lib/engineText.ts reportWhat). */
+export type ReportContents = { folder: string; bytes: number; files: { name: string; bytes: number; what: string; what_kind?: string; what_params?: Record<string, string> }[] };
 
 export async function prepareReport(take: string | null): Promise<ReportContents> {
-  if (!inApp()) throw new Error("Reports are made in the OnKey app.");
+  if (!inApp()) throw new Error(t("errors.reportsInApp"));
   return (await invoke("report_prepare", { take })) as ReportContents;
 }
 
@@ -1010,6 +1211,11 @@ export async function setNotMelody(songId: string, stretches: [number, number][]
 /** Delete a take (it goes to the Trash). Rejects with the engine's message if it couldn't (nothing is deleted). */
 export async function deleteTake(id: string) {
   if (inApp()) await invoke("delete_take", { id });
+}
+
+/** "It was me", on a take kept as "Maybe not you": it counts as yours from now on. */
+export async function takeIsMine(id: string): Promise<boolean> {
+  return inApp() ? ((await invoke("take_is_mine", { id })) as boolean) : false;
 }
 
 /** Forget a learned song; it will be learned again the next time it plays. Your takes stay. Rejects if it couldn't
@@ -1127,13 +1333,28 @@ export async function shareWindow(id: string, t?: number): Promise<ShareWindow |
 }
 /** The take page's "Share this take" ask at a proud moment (a best, a clear step up, a first score over 80), or
  *  null. Shown once per take: `sharePromptSeen` once it's on screen. */
-export type SharePrompt = { kind: "first" | "over80" | "best" | "up"; reason: string };
+export type SharePrompt = { kind: "first" | "over80" | "best" | "up"; params?: Record<string, string>; reason: string };
 export async function sharePrompt(id: string): Promise<SharePrompt | null> {
   if (!inApp()) return null;
   return (await invoke("share_prompt", { id })) as SharePrompt | null;
 }
 export async function sharePromptSeen(id: string): Promise<void> {
   if (inApp()) await invoke("share_prompt_seen", { id });
+}
+/** The take page's "How's OnKey working for you?" card: the ask stage (after the 3rd sung take, then the 20th), or
+ *  null. `feedbackAsked` once it's on screen, so it's asked once per stage (feedback.rs). */
+export async function feedbackAsk(id: string): Promise<number | null> {
+  if (!inApp()) return null;
+  return (await invoke("feedback_ask", { id })) as number | null;
+}
+export async function feedbackAsked(stage: number): Promise<void> {
+  if (inApp()) await invoke("feedback_asked", { stage });
+}
+export type Mood = "up" | "down";
+/** "Send feedback": a thumb and/or words to OnKey's maker (feedback.rs says exactly what goes). Throws if it couldn't. */
+export async function sendFeedback(f: { mood: Mood | null; text: string; email: string; from: "take" | "settings" | "bar"; language: string; report?: boolean }): Promise<void> {
+  if (!inApp()) throw new Error("not in the app");
+  await invoke("feedback_send", { mood: f.mood, text: f.text, email: f.email, from: f.from, language: f.language, report: f.report ?? false });
 }
 /** Makes the share video into Downloads (shown in Finder; the song's start time copied). Its path. */
 export async function shareTake(id: string, start: number): Promise<{ path: string; at: string }> {

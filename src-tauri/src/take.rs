@@ -27,6 +27,41 @@ impl Mode {
     }
 }
 
+/// A take counts as sung when you sang this share of the song's sung notes or more (its coverage).
+pub const SUNG_COVERAGE: f64 = 0.1;
+
+/// Was a take sung? Its `coverage` (the share of the song's sung notes you sang) is `SUNG_COVERAGE` or more, and the
+/// music wasn't too quiet to trust for most of it (`quiet_s` of its `seconds`: then what the mic heard can't be told
+/// from the room). A learned song's take that wasn't is "unsung": no score, nothing in History. One test, for the
+/// score after the song (engine.rs `score_take`) and for the take as it ends (`Take::sung_so_far`).
+pub fn sung(coverage: f64, quiet_s: f64, seconds: f64) -> bool {
+    coverage >= SUNG_COVERAGE && quiet_s <= 0.5 * seconds
+}
+
+/// A kept take that may not be you singing, and why: nothing is dropped or scored differently for it. It's kept with
+/// the reason (`doubt` in its result), shown as "Maybe not you" until you say it was, and meanwhile doesn't count
+/// towards your bests. Reported 6 Dec 2026: an album left playing over a MacBook's speakers while people talked,
+/// five first plays kept as takes scoring 14-33.
+///
+/// "talk": a voice was heard between the singer's phrases too. `elsewhere` (`dsp::sung_elsewhere`: the share of the
+/// take away from the singer's part with a voice in it; None: too little of the take is away from it to tell) is over
+/// 0.4 times the `coverage`, and the coverage under `SUNG_COVERAGE` more than it. Those five plays: coverage 10-29%,
+/// elsewhere 6-26%; the two takes really sung that evening: 85% and 55% against 1% and 4%.
+///
+/// "speaker": `echo` (`dsp::echo_share`), the share of the frames counted as sung that were mostly the song's own
+/// echo from the speakers, is `ECHO_SHARE` or more. On 137 recorded speaker takes: 0-29% where someone sang,
+/// 45-100% where it was the song alone.
+pub fn doubt(coverage: f64, elsewhere: Option<f64>, echo: Option<f64>) -> Option<&'static str> {
+    if elsewhere.is_some_and(|e| coverage - e < SUNG_COVERAGE && e > 0.4 * coverage) {
+        Some("talk")
+    } else if echo.is_some_and(|e| e >= ECHO_SHARE) {
+        Some("speaker")
+    } else {
+        None
+    }
+}
+pub const ECHO_SHARE: f64 = 0.4;
+
 /// One move of a take's place by the music's fingerprint (`Take::moves`): song offsets before and after (s), the
 /// check's confidence, the rule that allowed it, whether two checks 4 s apart agreed, whether the music matched was
 /// short, and where the place came from (the music app's own position, listening's settled place).
@@ -101,6 +136,14 @@ pub struct Take {
     mic_db: Vec<f32>,
     /// take frames tracked while the music was too quiet to tell from what the mic hears (never scored live)
     quiet_at: Vec<bool>,
+    /// The voice at the mic is the private checkout's development singer now (devtest::own_voice, set by the engine
+    /// with each block; never in a build of the published source). Noted per frame as it's tracked (`own_at`),
+    /// because the take is scored after it ends, by when the singer may have stopped.
+    pub own_voice: bool,
+    /// take frames tracked while the development singer sang: these pass the singing check whatever their loudness
+    /// (see `sung_loud`). Its voice from the speakers never goes quiet, so `dsp::singing_gate`, 10 dB over the take's
+    /// quietest fifth, sat over the voice itself (4 Dec: bar -24.7 dB, voice -29 to -34 dB, 3 of 95 notes hit).
+    own_at: Vec<bool>,
     /// over speakers, the song has drowned the singer out (see `check_drowned`): a hint for the Sing page only
     drowned: bool,
     drowned_checked: f64,
@@ -171,7 +214,7 @@ impl Take {
             // no bleed guard with Bluetooth headphones (latency over 100 ms): nothing reaches the mic
             canceller: (heard < 10 && crate::devtest::knob!("ONKEY_NO_BLEED_GUARD").is_none()).then(crate::bleed::Canceller::default), ref16: Vec::new(),
             mic_rs: Resampler::new(rate, SR as f64), ref_rs: Resampler::new(rate, SR as f64),
-            usr: Vec::new(), usr_raw: (Vec::new(), Vec::new()), usr_done: 0, sent_usr: 0, live: LivePitch::default(), mic_db: Vec::new(), quiet_at: Vec::new(), drowned: false, drowned_checked: 0.0,
+            usr: Vec::new(), usr_raw: (Vec::new(), Vec::new()), usr_done: 0, sent_usr: 0, live: LivePitch::default(), mic_db: Vec::new(), quiet_at: Vec::new(), own_voice: false, own_at: Vec::new(), drowned: false, drowned_checked: 0.0,
             song_offset: None, aligned: false, provisional: false, align_conf: 0.0, last_try: None, tries: Vec::new(), moves: Vec::new(),
             align_at: -1e9, lag: heard.max(5), skipped: Vec::new(), left_out: Vec::new(), before_jumps: Vec::new(), audio_from: 0, skip_base: None, resume_check: false, lag_locked: true, lag_at: 0.0, exact_place: false, app_guess: false, tracker: Some(crate::tracker::Tracker::new()), place_sure: false,
         }
@@ -179,6 +222,13 @@ impl Take {
 
     pub fn seconds(&self) -> f64 {
         self.n as f64 / self.rate
+    }
+
+    /// Seconds of the song this take played through: its sound, less the stretches jumped over and filled with
+    /// silence (a skip to singing, a drag ahead, a gap in the capture). Time paused was never in the take.
+    pub fn played_s(&self) -> f64 {
+        let jumped: i64 = self.skipped.iter().map(|&(a, b)| b - a).sum();
+        (self.seconds() - jumped as f64 * FRAME_S).max(0.0)
     }
 
     /// Rough song position from Spotify's: its position now minus the audio this take has already received.
@@ -393,8 +443,10 @@ impl Take {
         self.mic_db.extend((from..newest).map(|j| dsp::frame_db(&self.mic16, j)));
         self.quiet_at.resize(newest - k, true);
         self.quiet_at.extend(std::iter::repeat(self.music_quiet).take(k));
+        self.own_at.resize(newest - k, false);
+        self.own_at.extend(std::iter::repeat(self.own_voice).take(k));
         // (music too quiet to tell from what the mic hears: no live line)
-        let shown = self.live.push(&fs);
+        let shown = self.live.push(&fs, self.speakers);
         let music_quiet = self.music_quiet;
         self.usr.extend(shown.into_iter().map(|v| if music_quiet { f32::NAN } else { v }));
         self.usr_done = newest;
@@ -715,6 +767,27 @@ impl Take {
 
     /// Running score over the take so far (None until there's something to score).
     pub fn running(&self) -> Option<f32> {
+        self.tally().map(|(acc, cov)| dsp::score(acc, cov))
+    }
+
+    /// Was the take sung, as far as it has got: by the same test the score after the song uses (`sung`), on the live
+    /// score's own count of the notes you sang (which ends where the final one does: `usr_scored`). Asked as a take
+    /// ends, before it's scored: what happens next (the end card, engine.rs) can't wait for the score.
+    pub fn sung_so_far(&self) -> bool {
+        self.tally().is_some_and(|(_, cov)| sung(cov as f64, self.quiet_s, self.seconds()))
+    }
+
+    /// Is the take past the singing (the outro, where the window offers to finish): `endcard::lyrics_over`, by its
+    /// last lyric line with words and its last note.
+    pub fn lyrics_over(&self) -> bool {
+        let last_line = self.lyrics.iter().rev().find(|l| !l.1.trim().is_empty()).map(|l| l.0);
+        let last_note = self.bars.iter().map(|b| b.1).max().map(|f| f as f64 * FRAME_S);
+        crate::endcard::lyrics_over(self.song_time(), last_line, last_note)
+    }
+
+    /// The live score's two parts over the take so far: how close the notes you sang were (accuracy, 0..1) and the
+    /// share of the song's sung notes you sang (coverage, 0..1). None until there's something to score.
+    fn tally(&self) -> Option<(f32, f32)> {
         let end = (self.usr_done as i64 - self.lag).min(self.ref_known_until());
         if end <= 0 || !self.aligned {
             return None;
@@ -743,9 +816,7 @@ impl Take {
         if both == 0 {
             return None;
         }
-        let acc = (cr / both as f64) as f32;
-        let cov = both as f32 / voiced as f32;
-        Some(dsp::score(acc, cov))
+        Some(((cr / both as f64) as f32, both as f32 / voiced as f32))
     }
 
     /// Your pitch for take frames [0, end) as the live score counts it (`lag` frames later in the take: you hear
@@ -762,10 +833,34 @@ impl Take {
         let gate = dsp::singing_gate(&self.mic_db) + margin * (1.0 - heard_s / ease).max(0.0) as f32;
         (0..end.max(0) as usize).map(|i| {
             let j = i + self.lag as usize;
-            let sung = conf.get(j).is_some_and(|c| *c > 0.45) && self.mic_db.get(j).is_some_and(|d| *d > gate)
+            let sung = conf.get(j).is_some_and(|c| *c > 0.45) && self.mic_db.get(j).is_some_and(|d| self.sung_loud(j, *d, gate))
                 && self.quiet_at.get(j).is_some_and(|q| !q);
             if sung { midi[j] } else { f32::NAN }
         }).collect()
+    }
+
+    /// The singing check's loudness rule for take frame `j`, `db` loud: over the bar (`dsp::singing_gate`), or a
+    /// frame the development singer sang (`own_at`: none in a build of the published source).
+    fn sung_loud(&self, j: usize, db: f32, gate: f32) -> bool {
+        db > gate || self.own_at.get(j).is_some_and(|o| *o)
+    }
+
+    /// Whether the development singer sang any of this take (never in a build of the published source).
+    pub fn own_sung(&self) -> bool {
+        self.own_voice || self.own_at.iter().any(|o| *o)
+    }
+
+    /// For the after-song score of a take the development singer sang some of (analysis::Input::voiced): per take
+    /// frame, whether it passes the singing check's loudness rule, as live (`sung_loud`). None for every other take:
+    /// the score then applies the bar itself, as ever.
+    pub fn own_voiced(&self) -> Option<Vec<bool>> {
+        if !self.own_at.iter().any(|o| *o) {
+            return None;
+        }
+        let n = self.usr_raw.0.len();
+        let db: Vec<f32> = (0..n).map(|j| dsp::frame_db(&self.mic16, j)).collect();
+        let gate = dsp::singing_gate(&db);
+        Some((0..n).map(|j| self.sung_loud(j, db[j], gate)).collect())
     }
 
     pub fn learned(&self) -> Option<&Learned> {
@@ -801,6 +896,11 @@ impl Take {
     /// notes and says it's lining up): from the start of a take and after each skip, restart or resume.
     pub fn locking(&self) -> bool {
         self.fp.is_some() && self.tracker.as_ref().is_some_and(|t| !t.confirmed())
+    }
+
+    /// Whether the speaker hint came up during this take (`drowned`, as last checked): for its record.
+    pub fn was_drowned(&self) -> bool {
+        self.drowned
     }
 
     /// Over speakers, whether the song is drowning the singer out: for the last DROWNED_WINDOW_S of the singer's part
@@ -849,7 +949,7 @@ impl Take {
                 sung_part += 1;
                 if conf[j] > 0.45 {
                     voiced += 1;
-                    if self.mic_db[j] > gate {
+                    if self.sung_loud(j, self.mic_db[j], gate) {
                         passed += 1;
                     }
                 }
@@ -868,6 +968,11 @@ impl Take {
         let mut ev = json!({"type": "update", "version": version, "tap_now": self.seconds() / FRAME_S, "heard": self.heard,
             "song_offset": self.song_offset, "lag": self.lag, "score": score.map(|s| s.round()), "blind": self.blind,
             "aligned": self.aligned, "locking": self.locking()});
+        // how loud the mic is now, in dB over the room's background, whatever the sound (the mic meter shown
+        // while there are no notes: sung, spoken or shouted, it moves)
+        if let Some(db) = self.live.loudness_db() {
+            ev["mic"] = json!((db * 10.0).round() / 10.0);
+        }
         // how loud you are now, in dB over the room's background (only while you're heard singing)
         if self.usr.last().is_some_and(|v| !v.is_nan()) {
             if let Some(&r) = self.live.rms_hist.last() {
@@ -968,7 +1073,46 @@ pub struct LivePitch {
     n: usize,
     /// the last frame's pure tone (MIDI or NaN)
     tone: f32,
+    /// the line's last frame: its pitch (MIDI) and which frame it was (counted as `n`), for keeping a note going
+    line: Option<(f32, usize)>,
+    /// how many frames in a row have been put back down from an overtone (see OVERTONES)
+    slips: usize,
 }
+
+/// Keeping a note going. CREPE-tiny dips under 0.45 for a frame or three in the middle of a held note, mostly
+/// with the right pitch (on 20 recorded takes, 79% of the gaps inside sung notes were frames it was 0.25-0.45 sure
+/// of), and each dip was a break in the line: 39 a minute of singing. So a frame it is only fairly sure of is
+/// shown too when it carries on from the line: within KEEP_SEMIS of the line's last frame, at most KEEP_FRAMES
+/// back. How loud that frame must be depends on whether the song can reach the mic: over Bluetooth headphones it
+/// can't, so the noise gate is enough; with wired output or speakers what the echo canceller leaves of the song
+/// is unsure frames too, but quiet ones, so there the frame must be CAREFUL_OVER times the gate (at 4x, music
+/// alone draws no more line than before; at 1x it drew half as much again).
+/// Measured by lab/bench/live-line (README there; sweep.py's "split" is this rule): breaks 39 -> 19 a minute on
+/// headphones, 65 -> 45 over speakers, the right-note share and the line with nobody singing unchanged.
+const KEEP_CONF: f32 = 0.25;
+const KEEP_SEMIS: f32 = 2.0;
+const KEEP_FRAMES: usize = 5;
+const CAREFUL_OVER: f32 = 4.0;
+
+/// How sure the model must be of the frame a line begins on (a line begins when its last frame is more than
+/// KEEP_FRAMES back); once going, 0.45 as before. Most stray bits of line (a few frames on their own, far from
+/// any note) begin on a frame it was 0.45-0.6 sure of: at 0.6 they went from 1.3 to 0.1 a minute on headphones,
+/// and music alone over speakers drew 17% of a line where it drew 24%, for breaks 19 -> 22 a minute; past 0.6
+/// the breaks rise fast and the stray bits don't fall further (lab/bench/live-line/sweep.py, 19 Nov 2026).
+const START_CONF: f32 = 0.6;
+
+/// Overtone slips. On a low note CREPE-tiny sometimes takes the 3rd overtone for the note (an octave and a fifth
+/// up: +19 semitones), less often the 5th (+28) or 6th (+31): the bottom of a low voice is weak in a laptop's mic,
+/// and a frame holds only five cycles of an E2. The lane forgives whole octaves, so what was left was a line a
+/// fifth off, drawn red, on a note sung right: 3.1% of frames below A2 on 20 recorded takes, 0.8% with this.
+/// A frame that lands one of these intervals (within SLIP_TOL) above the line's last frame is the same note
+/// misheard, and is put back down by that interval. For at most SLIP_FRAMES in a row: nobody leaps an octave and
+/// a fifth and back within a hundredth of a second, but someone might leap there and stay, and then it's theirs.
+/// Only a slip in the middle of a line is caught: a note misheard from its first frame has nothing to be compared
+/// with. Whole octaves are left alone (the lane and the scoring fold them anyway).
+const OVERTONES: [f32; 3] = [19.0, 28.0, 31.0];
+const SLIP_TOL: f32 = 0.7;
+const SLIP_FRAMES: usize = 15;
 
 impl LivePitch {
     /// Frames judged so far.
@@ -981,25 +1125,62 @@ impl LivePitch {
         (3.0 * dsp::percentile(&self.rms_hist, 5.0)).clamp(0.002, 0.015)
     }
 
-    /// The next frames, in order: the pitch shown for each (NaN: none).
-    pub fn push(&mut self, fs: &[crate::pitch::Frame]) -> Vec<f32> {
+    /// How loud the mic is now, in dB over the noise gate: the loudest of the last 0.1 s (a frame alone can fall
+    /// in the dip between two syllables). None before any frame.
+    pub fn loudness_db(&self) -> Option<f32> {
+        let recent = &self.rms_hist[self.rms_hist.len().saturating_sub(10)..];
+        let peak = recent.iter().copied().fold(f32::NAN, f32::max);
+        if peak.is_nan() { return None; }
+        Some(20.0 * (peak / self.floor()).max(1e-6).log10())
+    }
+
+    /// The next frames, in order: the pitch shown for each (NaN: none). `careful`: the song can reach the mic
+    /// (wired output or speakers: Take::speakers), so a note is kept going only through loud frames (KEEP_CONF).
+    pub fn push(&mut self, fs: &[crate::pitch::Frame], careful: bool) -> Vec<f32> {
         self.rms_hist.extend(fs.iter().map(|f| f.rms));
         if self.rms_hist.len() > 3000 {
             let cut = self.rms_hist.len() - 3000;
             self.rms_hist.drain(..cut);
         }
         let floor = self.floor();
+        let first = self.n;
         self.n += fs.len();
-        fs.iter().map(|f| {
+        let keep_over = floor * if careful { CAREFUL_OVER } else { 1.0 };
+        fs.iter().enumerate().map(|(k, f)| {
+            let i = first + k;
             let t1 = std::mem::replace(&mut self.tone, f.tone);
             // 28-96: E1 to C7, any voice
-            if f.confidence >= 0.45 && f.rms >= floor && (28.0..=96.0).contains(&f.midi) {
-                return f.midi;
+            let voice = (28.0..=96.0).contains(&f.midi);
+            let going = self.line.is_some_and(|(_, at)| i - at <= KEEP_FRAMES);
+            // an overtone of the line's note: the note itself (see OVERTONES)
+            let mut midi = f.midi;
+            let mut slip = false;
+            if let (true, Some((last, _))) = (going && voice && f.confidence >= KEEP_CONF && self.slips < SLIP_FRAMES, self.line) {
+                if let Some(h) = OVERTONES.iter().find(|h| (f.midi - last - **h).abs() <= SLIP_TOL) {
+                    midi -= h;
+                    slip = true;
+                }
             }
-            // a pure tone held steady (two frames in a row within 30 cents): the room's background spreads over the
-            // whole spectrum, so a tone holding half the energy is well above it even when quieter than the gate
-            let steady = (f.tone - t1).abs() <= 0.3;
-            if steady && f.rms >= 0.002 && f.tone <= 96.0 { f.tone } else { f32::NAN }
+            let shown = if f.confidence >= (if going { 0.45 } else { START_CONF }) && f.rms >= floor && voice {
+                midi
+            } else {
+                // a pure tone held steady (two frames in a row within 30 cents): the room's background spreads over
+                // the whole spectrum, so a tone holding half the energy is well above it even when quieter than the gate
+                let steady = (f.tone - t1).abs() <= 0.3;
+                if steady && f.rms >= 0.002 && f.tone <= 96.0 {
+                    f.tone
+                } else if f.confidence >= KEEP_CONF && f.rms >= keep_over && voice
+                    && self.line.is_some_and(|(m, at)| i - at <= KEEP_FRAMES && (midi - m).abs() <= KEEP_SEMIS) {
+                    midi        // the note going on (see KEEP_CONF)
+                } else {
+                    f32::NAN
+                }
+            };
+            if !shown.is_nan() {
+                self.line = Some((shown, i));
+                self.slips = if slip { self.slips + 1 } else { 0 };
+            }
+            shown
         }).collect()
     }
 }
@@ -1100,6 +1281,23 @@ mod tests {
     }
 
     #[test]
+    fn a_place_read_again_from_the_music_app_isnt_undone_by_the_first_check() {
+        // live, 1 Dec, I See Fire: placed at +0.50 s as it started (Spotify's first position, ahead of its sound after
+        // a quiet spell), at -1.28 s a second in (right), and the first check, 3 s in, put the first place back
+        let mut take = take_of(5000);
+        take.song_offset = None;
+        take.push(&vec![0.0; 1440 * 3]);            // 0.03 s
+        take.place(0.53);
+        take.push(&vec![0.0; 44640 * 3]);           // 0.96 s
+        take.place(-0.32);
+        assert!((take.song_offset.unwrap() + 1.28).abs() < 0.001);
+        assert!((take.tracker.as_ref().unwrap().offset().unwrap() + 1.28).abs() < 0.001, "the tracker shows the place read again");
+        // (the check writes back what the tracker shows: take.rs `track`)
+        take.tracker.as_mut().unwrap().observe(&[(3.0, 0.2), (5.0, 0.19)], 3.0);
+        assert!((take.tracker.as_ref().unwrap().offset().unwrap() + 1.28).abs() < 0.001);
+    }
+
+    #[test]
     fn what_is_learned_before_a_jump_keeps_its_place() {
         // the place after a jump moved by 0.2 s (its allowance for landing late); the 10 s before it were heard at
         // the place they had, and are learned there
@@ -1186,6 +1384,48 @@ mod tests {
     }
 
     #[test]
+    fn the_development_singers_frames_pass_the_singing_check_and_no_others() {
+        // its voice from the speakers, as loud all through (-30 dB): the bar sits over it, and nothing is sung
+        let n = 8000;
+        let mut take = take_of(n + 100);
+        take.lag = 0;
+        take.usr_raw = ((0..n).map(|k| (k % 1000) as f32).collect(), vec![0.9; n]);
+        take.usr_done = n;
+        take.quiet_at = vec![false; n];
+        take.mic_db = vec![-30.0; n];
+        take.mic16 = vec![0.03; n * 160];
+        assert!(take.usr_scored(n as i64).iter().all(|v| v.is_nan()), "a take of anyone else: under the bar, unsung");
+        assert!(!take.own_sung() && take.own_voiced().is_none(), "and scored after the song by the bar, as ever");
+        // the development singer sang its second half: those frames count, live and after the song; the first
+        // half's are judged by the bar as before
+        take.own_at = (0..n).map(|k| k >= n / 2).collect();
+        let usr = take.usr_scored(n as i64);
+        assert!(usr[..n / 2].iter().all(|v| v.is_nan()), "not its frames: still by the bar");
+        assert!(usr[n / 2..].iter().all(|v| !v.is_nan()), "its frames: sung");
+        assert!(take.own_sung());
+        let voiced = take.own_voiced().unwrap();
+        assert_eq!(voiced.len(), n);
+        assert!(voiced[..n / 2].iter().all(|v| !v) && voiced[n / 2..].iter().all(|v| *v));
+        // frames of anyone else's over the bar pass as they did
+        take.mic16[..n / 4 * 160].iter_mut().for_each(|v| *v = 0.9);
+        let voiced = take.own_voiced().unwrap();
+        assert!(voiced[10..n / 4 - 10].iter().all(|v| *v) && voiced[n / 4 + 10..n / 2].iter().all(|v| !v));
+        // a quiet frame it didn't sing is no more drowned out than before; one it sang isn't drowned out
+        let drowned = |own: bool| {
+            let n = 6000;
+            let mut take = take_of(n + 100);
+            take.lag = 0;
+            take.n = (n as f64 * FRAME_S * take.rate) as usize;
+            take.usr_raw = ((0..n).map(|k| (k % 1000) as f32).collect(), vec![0.9; n]);
+            take.quiet_at = vec![false; n];
+            take.own_at = vec![own; n];
+            take.mic_db = vec![-30.0; n];
+            take.drowned()
+        };
+        assert!(drowned(false) && !drowned(true));
+    }
+
+    #[test]
     fn a_stretch_left_out_isnt_scored_live() {
         // sung right for 30 s, then 30 s on other notes (the learned notes there a backing vocal's)
         let n = 6000;
@@ -1210,6 +1450,93 @@ mod tests {
         // the take 10 s into the song: the stretch lands 10 s earlier in it
         take.song_offset = Some(10.0);
         assert_eq!(take.left_out(), vec![(2000, 5100)]);
+    }
+
+    #[test]
+    fn a_take_is_sung_from_a_tenth_of_the_songs_notes_unless_the_music_was_too_quiet() {
+        assert!(sung(0.1, 0.0, 200.0) && sung(0.9, 90.0, 200.0));
+        assert!(!sung(0.09, 0.0, 200.0), "a few notes hummed in passing");
+        assert!(!sung(0.9, 101.0, 200.0), "the music too quiet to trust for most of it");
+        // as the take ends, before it's scored: a learned song played through with nobody singing isn't sung; one sung
+        // for a third of its notes is (the end card follows only that one: endcard.rs)
+        let n = 6000;
+        let song = Learned { midi: vec![60.0; n + 100], covered: vec![true; n + 100], onset: vec![[0.0; dsp::FP_BANDS]; n + 100] };
+        let track = Track { id: "t".into(), name: "t".into(), duration: (n + 100) as f64 * FRAME_S, ..Default::default() };
+        let mut take = Take::new(track, Some(song), false, 48000.0, 3);
+        take.song_offset = Some(0.0);
+        take.aligned = true;
+        take.set_speakers(false);
+        take.lag = 0;
+        take.n = (n as f64 * FRAME_S * take.rate) as usize;
+        take.usr_raw = (vec![f32::NAN; n], vec![0.0; n]);
+        take.usr_done = n;
+        take.quiet_at = vec![false; n];
+        take.mic_db = vec![-60.0; n];
+        assert!(!take.sung_so_far(), "nobody sang");
+        take.usr_raw = ((0..n).map(|k| if k < n / 3 { 60.0 } else { f32::NAN }).collect(), (0..n).map(|k| if k < n / 3 { 0.9 } else { 0.0 }).collect());
+        take.mic_db = (0..n).map(|k| if k < n / 3 && k % 2 == 0 { -20.0 } else { -40.0 }).collect();
+        assert!(take.sung_so_far(), "sang the first third");
+        take.quiet_s = 0.6 * take.seconds();
+        assert!(!take.sung_so_far(), "the music was too quiet for most of it");
+    }
+
+    #[test]
+    fn a_take_that_may_not_be_you_is_doubted_and_why() {
+        // 6 Dec 2026, an album left playing over a MacBook's speakers while people talked: each first play's share
+        // of the singer's notes "sung", and of the take away from the singer's part with a voice in it too
+        for (song, coverage, elsewhere) in [("Across the Lines", 0.136, 0.116), ("Behind the Wall", 0.293, 0.263),
+                                            ("Baby Can I Hold You", 0.107, 0.108), ("Mountains O' Things", 0.103, 0.057),
+                                            ("Wonderwall", 0.117, 0.101)] {
+            assert_eq!(doubt(coverage, Some(elsewhere), Some(0.1)), Some("talk"), "{song}: nobody sang it");
+            assert!(sung(coverage, 0.0, 200.0), "{song}: kept all the same");
+        }
+        // the two takes sung that evening, same room and mic
+        assert_eq!(doubt(0.846, Some(0.008), Some(0.02)), None, "Baby Can I Hold You, sung");
+        assert_eq!(doubt(0.547, Some(0.043), Some(0.09)), None, "Wonderwall, sung");
+        // singing through the breaks as well (ad-libs, a part the learned line doesn't have) is singing along, when
+        // the singer's part got a tenth more of it than the rest did; so is a little, sung where the singer sings
+        assert_eq!(doubt(0.76, Some(0.48), None), None);
+        assert_eq!(doubt(0.12, Some(0.045), None), None);
+        // a song with hardly a break in the singing: nothing to tell by
+        assert_eq!(doubt(0.12, None, None), None);
+        // the song's own singer from the speakers: Fast Car, 18 Oct (11% "sung", 92% of that the song's echo);
+        // someone singing over speakers: 29% at most
+        assert_eq!(doubt(0.11, Some(0.008), Some(0.92)), Some("speaker"));
+        assert_eq!(doubt(0.65, Some(0.2), Some(0.29)), None);
+        assert_eq!(doubt(0.5, None, Some(0.4)), Some("speaker"));
+    }
+
+    #[test]
+    fn a_voice_between_the_singers_phrases_is_counted_away_from_them() {
+        // the singer: 2 s phrases with 4 s between them; away from the singer's part = over 0.5 s from any note
+        let n = 6000;
+        let singer: Vec<bool> = (0..n).map(|i| i % 600 < 200).collect();
+        // someone singing along, a little late and holding each phrase 0.3 s longer: nothing away from the part
+        let along: Vec<bool> = (0..n).map(|i| (20..230).contains(&(i % 600))).collect();
+        assert_eq!(dsp::sung_elsewhere(&singer, &along), Some(0.0));
+        // talk: a voice in a third of the frames, wherever the singer is
+        let talk: Vec<bool> = (0..n).map(|i| i % 90 < 30).collect();
+        let e = dsp::sung_elsewhere(&singer, &talk).unwrap();
+        assert!((e - 1.0 / 3.0).abs() < 0.02, "{e}");
+        let on = (0..n).filter(|&i| singer[i] && talk[i]).count() as f64 / singer.iter().filter(|s| **s).count() as f64;
+        assert_eq!(doubt(on, Some(e as f64), None), Some("talk"));
+        assert_eq!(doubt(1.0, dsp::sung_elsewhere(&singer, &along).map(|e| e as f64), None), None);
+        // singing nearly all through (1.2 s breaks: 2 s of the minute away from the part): too little to tell by
+        let busy: Vec<bool> = (0..n).map(|i| i % 600 < 480).collect();
+        assert_eq!(dsp::sung_elsewhere(&busy, &talk), None);
+    }
+
+    #[test]
+    fn what_a_take_played_leaves_out_what_it_jumped_over() {
+        // 10 s played, a skip of 20 s, 5 s more: 35 s on the take's clock, 15 s of the song played
+        let mut take = take_of(6000);
+        let ten = vec![0f32; 48_000 * 10 * 3];
+        take.push(&ten);
+        assert!((take.played_s() - 10.0).abs() < 0.01, "{}", take.played_s());
+        take.skip(20.0);
+        take.push(&ten[..48_000 * 5 * 3]);
+        assert!((take.seconds() - 35.0).abs() < 0.01, "{}", take.seconds());
+        assert!((take.played_s() - 15.0).abs() < 0.02, "{}", take.played_s());
     }
 
     #[test]

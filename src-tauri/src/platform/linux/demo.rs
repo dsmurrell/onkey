@@ -54,7 +54,7 @@ static DEMO: Mutex<Option<Stream<Song>>> = Mutex::new(None);
 /// Open the demo's audio file (anything audiofile.rs reads), ready to play from the start: its length (s), or -1
 /// if it can't be opened (or there's no output).
 pub fn open(path: &Path) -> f64 {
-    let mut g = DEMO.lock().unwrap();
+    let mut g = DEMO.lock().unwrap_or_else(|e| e.into_inner());
     *g = None;
     let Ok(d) = super::audiofile::decode(path, false) else { return -1.0 };
     if d.frames == 0 {
@@ -72,7 +72,7 @@ pub fn open(path: &Path) -> f64 {
 }
 
 fn with(f: impl FnOnce(&mut Song)) {
-    if let Some(s) = DEMO.lock().unwrap().as_ref() {
+    if let Some(s) = DEMO.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         s.with(f);
     }
 }
@@ -106,13 +106,13 @@ pub fn seek(seconds: f64) {
 
 /// Stop and let the file go.
 pub fn close() {
-    *DEMO.lock().unwrap() = None;
+    *DEMO.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 /// Where the player is (s) and whether it plays: 1 playing, 0 paused, 2 came to its end by itself (then the position
 /// is the song's length), -1 nothing open.
 pub fn state(position: &mut f64) -> i32 {
-    let g = DEMO.lock().unwrap();
+    let g = DEMO.lock().unwrap_or_else(|e| e.into_inner());
     let Some(stream) = g.as_ref() else {
         *position = 0.0;
         return -1;

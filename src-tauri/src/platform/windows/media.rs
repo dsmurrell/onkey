@@ -1,7 +1,7 @@
 //! The music apps on Windows through the system media session (GlobalSystemMediaTransportControlsSessionManager):
 //! what Spotify and Apple Music are playing and where, and their controls (`spotify` and `music` below). What
 //! AppleScript does on macOS (platform/mac), with no permission to ask for. The browsers' sessions too
-//! (`sessions`: browsers.rs).
+//! (`sessions`: browsers.rs), and those of the apps you chose in Settings (`said_of`: player.rs).
 //!
 //! What it can't give that AppleScript does:
 //! - Spotify's track id: the session has only title, artist and album, so the id is made from those
@@ -57,7 +57,14 @@ fn session(name: &str) -> Option<Session> {
 /// Every app's session now.
 fn all() -> Vec<Session> {
     super::com();
-    let Some(list) = within("media sessions", Manager::RequestAsync()).and_then(|m| m.GetSessions().ok()) else { return Vec::new() };
+    let asked = Manager::RequestAsync();
+    if let Err(e) = &asked {
+        // (said once: without it, a PC whose media sessions can't be asked showed "Play a song…" for ever with
+        // nothing in the log)
+        static SAID: std::sync::Once = std::sync::Once::new();
+        SAID.call_once(|| crate::engine::log(&format!("media session: Windows' media sessions can't be asked ({e:?}): no music app can be followed")));
+    }
+    let Some(list) = within("media sessions", asked).and_then(|m| m.GetSessions().ok()) else { return Vec::new() };
     (0..list.Size().unwrap_or(0)).filter_map(|i| list.GetAt(i).ok()).collect()
 }
 
@@ -88,6 +95,11 @@ pub struct Said {
 /// What every app's session says now (those naming something).
 pub fn sessions() -> Vec<Said> {
     all().iter().filter_map(said).collect()
+}
+
+/// What the session of the app with exactly this app id says now (an app you chose in Settings: player.rs).
+pub fn said_of(app: &str) -> Option<Said> {
+    said(&session_of(app)?)
 }
 
 fn said(s: &Session) -> Option<Said> {
@@ -219,15 +231,24 @@ pub fn control(name: &str, action: &str) {
 fn act(s: &Session, action: &str) {
     let r = match action {
         "restart" => s.TryChangePlaybackPositionAsync(0),
-        "next" => s.TrySkipNextAsync(),
-        "previous" => s.TrySkipPreviousAsync(),
+        // (the end card's "Play the next song": on to it, then played, below)
+        "next" | "next_play" => s.TrySkipNextAsync(),
+        "previous" | "previous_play" => s.TrySkipPreviousAsync(),
         "playpause" => s.TryTogglePlayPauseAsync(),
-        "pause" => s.TryPauseAsync(),
+        // the song it just moved on to, held at its start for the end card (endcard.rs): paused, then put back to 0 (below)
+        "pause" | "pause_at_start" => s.TryPauseAsync(),
         "play" => s.TryPlayAsync(),
         _ => return,
     };
     if let Ok(app) = s.SourceAppUserModelId() {
         within(&app.to_string(), r);
+        // restart is from the top and playing, as on macOS: a paused song stayed paused at 0:00
+        if action == "restart" || action == "next_play" || action == "previous_play" {
+            within(&app.to_string(), s.TryPlayAsync());
+        }
+        if action == "pause_at_start" {
+            within(&app.to_string(), s.TryChangePlaybackPositionAsync(0));
+        }
     }
 }
 
@@ -250,14 +271,17 @@ fn seek_in(s: &Session, seconds: f64) {
 pub mod spotify {
     use crate::source::{Source, State, Track};
 
-    /// What Spotify's media session says it plays.
+    /// What Spotify's media session says it plays, with a cover from Apple's iTunes Search (the session's own
+    /// thumbnail isn't a link the window can show), as Apple Music's and a browser's songs get theirs.
     pub fn state() -> Option<State> {
         let (playing, name, artist, album, duration, position) = super::now_playing("spotify")?;
         let made = super::media_id(crate::trackids::SPOTIFY_MEDIA, &artist, &name, &album);
         let id = crate::trackids::resolve(&made, &artist, &name).unwrap_or(made);
+        let cover = crate::music::cover_cached(&id, &artist, &name);
+        let (art, link) = cover.map_or((None, None), |c| (Some(c.art), c.link));
         Some(State {
             playing,
-            track: Track { id, name, artist, album, duration, art: None, link: None },
+            track: Track { id, name, artist, album, duration, art, link },
             position,
             source: Source::Spotify,
         })

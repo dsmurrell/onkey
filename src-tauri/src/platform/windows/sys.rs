@@ -75,9 +75,30 @@ pub fn machine(name: &str) -> Option<String> {
 /// How the OS is named before its version in the log's first line: nothing ("Windows 11 24H2 (build …)" says it).
 pub const OS_NAME: &str = "";
 
-/// (Not read on Windows yet: GetUserDefaultGeoName would give it. Without it Apple Music links have no store code.)
+/// The PC's region (Settings → Time & language → Region: GetUserDefaultGeoName), as Apple Music's store code ("gb").
+/// A region with no two-letter code (a UN M.49 number such as "001", the world) is none.
 pub fn region() -> Option<String> {
-    None
+    let mut buf = [0u16; 16];
+    let n = unsafe { ::windows::Win32::Globalization::GetUserDefaultGeoName(&mut buf) };
+    // (n counts the closing nul)
+    let cc = String::from_utf16_lossy(&buf[..(n.max(1) as usize - 1).min(buf.len())]).to_ascii_lowercase();
+    (cc.len() == 2 && cc.chars().all(|c| c.is_ascii_alphabetic())).then_some(cc)
+}
+
+/// The user's preferred display languages, most preferred first ("en-GB", "zh-CN": GetUserPreferredUILanguages),
+/// for OnKey's own words (messages.rs) and the window's (lib.rs `ui_locale`).
+pub fn preferred_languages() -> Vec<String> {
+    use ::windows::Win32::Globalization::{GetUserPreferredUILanguages, MUI_LANGUAGE_NAME};
+    let (mut count, mut len) = (0u32, 0u32);
+    if unsafe { GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &mut count, None, &mut len) }.is_err() || len == 0 {
+        return Vec::new();
+    }
+    let mut buf = vec![0u16; len as usize];
+    if unsafe { GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &mut count, Some(::windows::core::PWSTR(buf.as_mut_ptr())), &mut len) }.is_err() {
+        return Vec::new();
+    }
+    // a list of nul-ended names, ended by another nul
+    buf.split(|&c| c == 0).filter(|s| !s.is_empty()).map(String::from_utf16_lossy).collect()
 }
 
 /// (Not read on Windows: the window always draws at full rate.)

@@ -12,6 +12,7 @@ test("a song's scores: this song's takes, newest first, sung ones only", () => {
     take(90, "2026-10-22T10:00:00"),
     take(99, "2026-10-21T10:00:00", { coverage: 0.05 }),                    // hardly sung: not counted
     take(null, "2026-10-23T10:00:00"),                                       // no score
+    take(97, "2026-10-23T12:00:00", { doubt: "talk" }),                      // may not be you: not counted
     take(85, "2026-10-24T10:00:00", { track: { id: "music:9", name: "Clocks", artist: "Coldplay" } }),
     take(60, "2026-10-25T10:00:00", { track: { id: "isrc:GB1", name: " yellow", artist: "COLDPLAY " } }),  // same song, other id
   ];

@@ -59,6 +59,8 @@ pub struct Learnt {
     pub vocal16: Vec<f32>,
     pub midi: Vec<f32>,
     pub periodicity: Vec<f32>,
+    /// frames of a sung lyric line with the singer in them, by the music's level over the line (`sung_frames`)
+    pub sung: Vec<bool>,
 }
 
 /// Learners alive now: learning a song as it plays, or finishing one that ended (for the log).
@@ -307,6 +309,8 @@ pub struct Learner {
     job: Arc<Mutex<Option<crate::progress::Job>>>,
     /// separate in short chunks for now (chunk_s)
     quick: Arc<AtomicBool>,
+    /// when the song's sung lyric lines are, in take time (`sung`)
+    sung: Arc<Mutex<Vec<(f64, f64)>>>,
 }
 
 impl Learner {
@@ -338,24 +342,32 @@ impl Learner {
         let reports = job.clone();
         let quick = Arc::new(AtomicBool::new(false));
         let quick_run = quick.clone();
+        let sung = Arc::new(Mutex::new(Vec::new()));
+        let sung_run = sung.clone();
         let handle = std::thread::Builder::new().name("onkey-learn".into()).spawn(move || {
             lower_priority();
             // (a panic anywhere in it still counts this learner done, so the models can be let go and a quit
             // doesn't wait on it)
-            let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&mut workers, rate, rx, &shared, &stop, defer, &reports, &quick_run)))
+            let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&mut workers, rate, rx, &shared, &stop, defer, &reports, &quick_run, &sung_run)))
                 .unwrap_or_else(|_| Err("learning crashed".into()));
             reports.lock().unwrap_or_else(|e| e.into_inner()).take();
             workers.release();
             RUNNING.fetch_sub(1, Ordering::SeqCst);
             r
         }).expect("learner thread");
-        Learner { vocal_so_far, tx: Some(tx), handle: Some(handle), cancel, job, quick }
+        Learner { vocal_so_far, tx: Some(tx), handle: Some(handle), cancel, job, quick, sung }
     }
 
     /// Separate in short chunks (chunk_s) while `on`: a first play lining its lyrics up with the singer, until
     /// that has settled (and not while another song is learned: `learning_now`).
     pub fn quick(&self, on: bool) {
         self.quick.store(on, Ordering::SeqCst);
+    }
+
+    /// When the song's sung lyric lines are, in take time (`sung_lines`): music separated from now on is separated
+    /// again, as mono, where one of them comes out with hardly any singer (`again_as_mono`).
+    pub fn sung(&self, lines: Vec<(f64, f64)>) {
+        *self.sung.lock().unwrap_or_else(|e| e.into_inner()) = lines;
     }
 
     /// Report this learner's work to `job` (the song's learn, shown in the window).
@@ -414,7 +426,7 @@ impl Drop for Learner {
 #[allow(clippy::too_many_arguments)]
 fn run(workers: &mut Workers, rate: f64, rx: Receiver<Vec<f32>>,
        so_far: &std::sync::Mutex<Vec<f32>>, cancel: &AtomicBool, defer: bool,
-       job: &Mutex<Option<crate::progress::Job>>, quick: &AtomicBool) -> Result<Learnt, String> {
+       job: &Mutex<Option<crate::progress::Job>>, quick: &AtomicBool, sung: &Mutex<Vec<(f64, f64)>>) -> Result<Learnt, String> {
     use crate::progress::{part, stage, Stage};
     let quick_now = |done: usize, total: usize| quick.load(Ordering::SeqCst) && chunk_s(done as f64 / rate, true) < CHUNK_S
         && (total as f64) < QUICK_HEARD_S * rate && !learning_now();
@@ -425,7 +437,7 @@ fn run(workers: &mut Workers, rate: f64, rx: Receiver<Vec<f32>>,
     let mut base = 0usize;
     let mut done = 0usize;                  // samples separated so far
     let mut total = 0usize;
-    let mut out = Learnt { vocal16: Vec::new(), midi: Vec::new(), periodicity: Vec::new() };
+    let mut out = Learnt { vocal16: Vec::new(), midi: Vec::new(), periodicity: Vec::new(), sung: Vec::new() };
     let mut finished = false;
     let keep = |b: Vec<f32>, buf: &mut Vec<f32>, held: &mut Vec<i16>| -> usize {
         let n = b.len() / 2;
@@ -471,7 +483,7 @@ fn run(workers: &mut Workers, rate: f64, rx: Receiver<Vec<f32>>,
             yield_to_singing(Some(cancel));
             let (at, sep_to, to) = piece_parts(done, end, total);
             let _whole = part(at, to);
-            let (piece, m, p) = workers.with(|sep, pitch| {
+            let (piece, m, p, in_line) = workers.with(|sep, pitch| {
                 // (a learner dropped while it waited its turn stops here)
                 if cancel.load(Ordering::SeqCst) {
                     return Err("stopped: its take wasn't kept".to_string());
@@ -485,11 +497,33 @@ fn run(workers: &mut Workers, rate: f64, rx: Receiver<Vec<f32>>,
                 stage(Stage::Pitch);
                 let _pitch_part = part(sep_to, to);
                 let (m, p) = pitch.track(&piece)?;
-                Ok((piece, m, p))
+                // [chorus-lines] a sung lyric line with hardly any singer under it: the piece again, as mono
+                let db: Vec<f32> = (0..piece.len() / HOP).map(|i| crate::dsp::frame_db(&piece, i)).collect();
+                let nf = db.len().min(p.len());
+                let frame = |t: f64| ((((t - done as f64 / rate) * 100.0).max(0.0)) as usize).min(nf);
+                let at = |f: usize| (2 * (done - s0 + (f as f64 * rate / 100.0) as usize)).min(seg.len());
+                let lines: Vec<(usize, usize, f32)> = sung.lock().unwrap_or_else(|e| e.into_inner()).iter()
+                    .map(|(a, b)| (frame(*a), frame(*b))).filter(|(a, b)| b > a)
+                    .map(|(a, b)| (a, b, music_db(&seg[at(a)..at(b)]))).collect();
+                let quiet = quiet_lines(&lines, &p, &db);
+                if quiet.is_empty() {
+                    let in_line = sung_frames(&lines, &piece, &p);
+                    return Ok((piece, m, p, in_line));
+                }
+                stage(Stage::Separating);
+                let mono: Vec<f32> = seg.chunks_exact(2).flat_map(|s| { let v = 0.5 * (s[0] + s[1]); [v, v] }).collect();
+                let voc = sep.separate(&mono, rate)?;
+                let again: Vec<f32> = (0..want).map(|i| voc.get(keep0 + i).copied().unwrap_or(0.0)).collect();
+                stage(Stage::Pitch);
+                let (m2, p2) = pitch.track(&again)?;
+                let (piece, m, p) = again_as_mono(&quiet, (piece, m, p), (again, m2, p2));
+                let in_line = sung_frames(&lines, &piece, &p);
+                Ok((piece, m, p, in_line))
             })?;
             let nf = piece.len() / HOP;
             out.midi.extend(m.into_iter().chain(std::iter::repeat(f32::NAN)).take(nf));
             out.periodicity.extend(p.into_iter().chain(std::iter::repeat(0.0)).take(nf));
+            out.sung.extend(in_line.into_iter().chain(std::iter::repeat(false)).take(nf));
             so_far.lock().unwrap().extend_from_slice(&piece);
             out.vocal16.extend(piece);
             done = end;
@@ -508,6 +542,88 @@ fn run(workers: &mut Workers, rate: f64, rx: Receiver<Vec<f32>>,
             return if cancel.load(Ordering::SeqCst) { Err("stopped: its take wasn't kept".into()) } else { Ok(out) };
         }
     }
+}
+
+/// A frame of a lyric line with the singer in it: the pitch tracker sure of a note, and the separated singer within
+/// 30 dB of the music's level over the line (`music`). (A singer is 3-12 dB under the music; what's left of a chorus
+/// the separator took for backing vocals is 24-37 dB under it. On 7 songs this rule found all 54 lyric lines that
+/// were learned with no pitch line, and 3 of the 262 learned with one.)
+fn singer(p: f32, db: f32, music: f32) -> bool {
+    p > 0.45 && db > music - 30.0
+}
+
+/// A lyric line counts as having hardly any singer under this share of its frames (`singer`).
+const QUIET_LINE: f64 = 0.25;
+
+/// The level of stereo music (dB, of its left and right together), as dsp::frame_db gives a frame's.
+fn music_db(stereo: &[f32]) -> f32 {
+    let power = stereo.chunks_exact(2).map(|s| (0.5 * (s[0] + s[1]) as f64).powi(2)).sum::<f64>() / (stereo.len() / 2).max(1) as f64;
+    20.0 * ((power.sqrt() + 1e-9).log10()) as f32
+}
+
+/// When a song's sung lyric lines are, in take time: each from 0.3 s before it starts to the next line's start, 8 s
+/// at most. `lyrics`: (song time, text), `off`: the take's place in the song (s). A line with no letter or digit
+/// outside brackets ("[Instrumental]", "♪") isn't sung.
+pub fn sung_lines(lyrics: &[(f64, String)], off: f64) -> Vec<(f64, f64)> {
+    let sung = |text: &str| {
+        let mut depth = 0;
+        text.chars().any(|c| {
+            match c {
+                '[' | '(' => depth += 1,
+                ']' | ')' => depth = (depth - 1).max(0),
+                _ => {}
+            }
+            depth == 0 && c.is_alphanumeric()
+        })
+    };
+    lyrics.iter().enumerate().filter(|(_, l)| sung(&l.1)).map(|(i, l)| {
+        let end = lyrics.get(i + 1).map_or(l.0 + 4.0, |n| n.0).min(l.0 + 8.0);
+        (l.0 - 0.3 - off, end - off)
+    }).collect()
+}
+
+/// A piece's frames with the singer in a sung lyric line (`singer`: by the music's level over the line, not the
+/// song's loudest singing: a quiet passage's lines had no pitch line, Everglow's last verse among them).
+fn sung_frames(lines: &[(usize, usize, f32)], vocal16: &[f32], p: &[f32]) -> Vec<bool> {
+    let mut out = vec![false; p.len()];
+    for &(a, b, music) in lines {
+        for i in a..b.min(p.len()) {
+            out[i] = out[i] || singer(p[i], crate::dsp::frame_db(vocal16, i), music);
+        }
+    }
+    out
+}
+
+/// Of a piece's sung lyric lines (`lines`: [from, to) frames of the piece and the music's level over them), those
+/// 0.8 s or longer with hardly any singer (`p`: the pitch tracker's sureness, `db`: the separated singer's
+/// loudness, a frame). The karaoke separator takes a chorus sung by several voices, spread left and right, for
+/// backing vocals and all but removes it: 17% of sung lines had no pitch line on 16 songs.
+fn quiet_lines(lines: &[(usize, usize, f32)], p: &[f32], db: &[f32]) -> Vec<(usize, usize, f32)> {
+    lines.iter().copied().filter(|&(a, b, music)| {
+        b >= a + 80 && ((a..b).filter(|&i| singer(p[i], db[i], music)).count() as f64) < QUIET_LINE * (b - a) as f64
+    }).collect()
+}
+
+/// A piece (its singer at 16 kHz, pitch and sureness a frame) with each of its `quiet` lines taken from the same
+/// music separated as mono (`again`), where that has more of a singer in the line: as mono, voices spread left
+/// and right sit in the middle with the lead, and the separator keeps them. Only under those lines: elsewhere
+/// mono lets backing voices into the lead (twice the pitch line where there are no lyrics, on 4 songs).
+fn again_as_mono(quiet: &[(usize, usize, f32)], piece: (Vec<f32>, Vec<f32>, Vec<f32>), again: (Vec<f32>, Vec<f32>, Vec<f32>))
+                 -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let (mut v, mut m, mut p) = piece;
+    let n = m.len().min(p.len()).min(again.1.len()).min(again.2.len());
+    let count = |x: &[f32], per: &[f32], a: usize, b: usize, music: f32| (a..b).filter(|&i| singer(per[i], crate::dsp::frame_db(x, i), music)).count();
+    for &(a, b, music) in quiet {
+        let b = b.min(n);
+        if a >= b || count(&again.0, &again.2, a, b, music) <= count(&v, &p, a, b, music) {
+            continue;
+        }
+        m[a..b].copy_from_slice(&again.1[a..b]);
+        p[a..b].copy_from_slice(&again.2[a..b]);
+        let (s0, s1) = (a * HOP, (b * HOP).min(v.len()).min(again.0.len()));
+        v[s0..s1].copy_from_slice(&again.0[s0..s1]);
+    }
+    (v, m, p)
 }
 
 /// Of a learner's work so far (`total` samples of music), the piece from `done` to `end`: where it starts, where
@@ -539,6 +655,74 @@ pub(crate) mod tests {
         fn track(&mut self, v: &[f32]) -> Result<(Vec<f32>, Vec<f32>), String> {
             Ok((vec![f32::NAN; v.len() / HOP], vec![0.0; v.len() / HOP]))
         }
+    }
+
+    /// A separator that hears a singer (a 220 Hz tone) only in mono music: left and right the same.
+    struct MonoOnly;
+
+    impl Separator for MonoOnly {
+        fn separate(&mut self, stereo: &[f32], rate: f64) -> Result<Vec<f32>, String> {
+            let mono = stereo.chunks_exact(2).all(|s| s[0] == s[1]);
+            let n = ((stereo.len() / 2) as f64 / rate * SR as f64).round() as usize;
+            Ok((0..n).map(|i| if mono { 0.5 * (i as f32 * 220.0 * std::f32::consts::TAU / SR as f32).sin() } else { 0.0 }).collect())
+        }
+    }
+
+    /// A pitch tracker sure of an A (57) wherever the singer isn't silent.
+    struct Loud;
+
+    impl VocalPitch for Loud {
+        fn track(&mut self, v: &[f32]) -> Result<(Vec<f32>, Vec<f32>), String> {
+            let on: Vec<bool> = v.chunks(HOP).take(v.len() / HOP).map(|c| c.iter().any(|x| x.abs() > 0.01)).collect();
+            Ok((on.iter().map(|o| if *o { 57.0 } else { f32::NAN }).collect(), on.iter().map(|o| if *o { 0.9 } else { 0.0 }).collect()))
+        }
+    }
+
+    #[test]
+    fn a_sung_line_with_no_singer_is_learned_from_the_music_as_mono_and_nothing_else_is() {
+        // 40 s of music, left and right different; a lyric line sung from 5 s to 9 s
+        let music: Vec<f32> = (0..2 * 8000 * 40).map(|i| if i % 2 == 0 { 0.1 } else { -0.2 }).collect();
+        let l = Learner::start(Box::new(MonoOnly), Box::new(Loud), 8000.0);
+        l.sung(sung_lines(&[(15.0, "la la la".to_string()), (18.7, "[Instrumental]".to_string()), (25.0, "(ooh)".to_string())], 9.7));
+        l.push(music.clone());
+        let out = l.finish().expect("learned");
+        assert_eq!(out.vocal16.len(), 40 * SR);
+        let sure: Vec<usize> = (0..out.periodicity.len()).filter(|&i| out.periodicity[i] > 0.45).collect();
+        assert_eq!((sure[0], sure[sure.len() - 1] + 1, sure.len()), (500, 900, 400), "the line, from 0.3 s before it to the next line");
+        assert!(out.midi[500..900].iter().all(|m| *m == 57.0));
+        assert!(out.vocal16[500 * HOP..900 * HOP].iter().any(|v| v.abs() > 0.3) && out.vocal16[900 * HOP..].iter().all(|v| *v == 0.0));
+        // no lyric lines known: nothing is separated twice
+        let l = Learner::start(Box::new(MonoOnly), Box::new(Loud), 8000.0);
+        l.push(music);
+        assert!(l.finish().expect("learned").periodicity.iter().all(|p| *p == 0.0));
+    }
+
+    #[test]
+    fn a_line_keeps_its_singer_when_mono_has_no_more_of_one() {
+        let (n, music) = (300, -10.0);
+        let tone = |amp: f32| -> Vec<f32> { (0..n * HOP).map(|i| amp * (i as f32 * 0.1).sin()).collect() };
+        // the line (frames 100..300) has a faint singer; as mono there is none at all
+        let piece = (tone(0.001), vec![60.0; n], vec![0.9; n]);
+        let db: Vec<f32> = (0..n).map(|i| crate::dsp::frame_db(&piece.0, i)).collect();
+        assert_eq!(quiet_lines(&[(100, 300, music), (0, 50, music), (0, 100, -40.0)], &piece.2, &db), vec![(100, 300, music)],
+                   "(a line under 0.8 s isn't judged; nor is one sung over music as quiet)");
+        let kept = again_as_mono(&[(100, 300, music)], piece.clone(), (vec![0.0; n * HOP], vec![f32::NAN; n], vec![0.0; n]));
+        assert_eq!(kept.1, piece.1);
+        // and takes it from mono when that has a singer
+        let got = again_as_mono(&[(100, 300, music)], piece.clone(), (tone(0.3), vec![64.0; n], vec![0.9; n]));
+        assert!(got.1[..100].iter().all(|m| *m == 60.0) && got.1[100..].iter().all(|m| *m == 64.0));
+        assert!(got.0[..100 * HOP] == piece.0[..100 * HOP] && got.0[100 * HOP..] == tone(0.3)[100 * HOP..]);
+    }
+
+    #[test]
+    fn the_singer_in_a_lyric_line_is_judged_by_the_music_there() {
+        // a quiet passage: the singer at -60 dB over music at -45 dB; frames 0..100 are a lyric line, the rest isn't
+        let v: Vec<f32> = (0..200 * HOP).map(|i| 0.0014 * (i as f32 * 0.1).sin()).collect();
+        let sung = sung_frames(&[(0, 100, -45.0)], &v, &[0.9; 200]);
+        assert!(sung[..100].iter().all(|s| *s) && sung[100..].iter().all(|s| !*s));
+        // not where the pitch tracker isn't sure, nor a singer 30 dB under the music
+        assert!(sung_frames(&[(0, 100, -45.0)], &v, &[0.3; 200]).iter().all(|s| !*s));
+        assert!(sung_frames(&[(0, 100, -20.0)], &v, &[0.9; 200]).iter().all(|s| !*s));
     }
 
     fn learner(secs: f64) -> Learner {

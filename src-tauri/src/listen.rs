@@ -16,6 +16,7 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Mutex;
 use std::time::Instant;
 
+use crate::messages::Line;
 use crate::recognize::{Match, Recognizer, SR};
 use crate::source::{Source, State, Track};
 
@@ -93,6 +94,10 @@ const NEAR_END_S: f64 = 3.0;
 
 /// another recording of the song playing, this close to the clock (s), is the same song
 const ALIAS_S: f64 = 3.0;
+
+/// another song learned here, found by its signature this close to the clock (s), is another entry of the recording
+/// playing (a different song was named after this one had played 2.4 s or more, and is that far from its clock)
+const TWIN_S: f64 = 1.0;
 
 /// Two tracks that are the same song (as far as following it goes): the same artist, and titles that share most
 /// words once versions and features are left out ("Somewhere Over the Rainbow" and "Over the Rainbow / What a
@@ -333,22 +338,22 @@ impl Listener {
         self.song_ended_at = Some(self.t);
     }
 
-    /// What listening is doing, for the window's status line, while no song is being followed: (kind, words).
+    /// What listening is doing, for the window's status line, while no song is being followed: its kind and words
+    /// (messages.rs `Line`; every kind in src-tauri/messages/KINDS.md).
     /// None: a song is followed (the engine says what it's doing with it), or nothing sounds.
-    pub fn status(&self) -> Option<(&'static str, String)> {
+    pub fn status(&self) -> Option<Line> {
         if self.cur.is_some() || self.sound_run < 0.3 {
             return None;
         }
-        let s = |k, w: &str| Some((k, w.to_string()));
-        if self.fails >= GIVE_UP_AFTER {
-            s("unnamed", "Couldn’t name this song")
+        Some(if self.fails >= GIVE_UP_AFTER {
+            Line::new("unnamed", "Couldn’t name this song")
         } else if self.shazam_resting {
-            s("no_shazam", "Shazam unavailable: only songs learned here are recognised")
+            Line::new("no_shazam", NO_SHAZAM)
         } else if self.song_ended_at.is_some_and(|e| self.t - e < 60.0) {
-            s("new_song", "New song… finding it")
+            Line::new("new_song", "New song… finding it")
         } else {
-            s("finding", "Hearing music… finding the song")
-        }
+            Line::new("finding", "Hearing music… finding the song")
+        })
     }
 
     /// OnKey itself moved the song to `pos` (its restart, skip or seek): the clock goes there at once. The sound
@@ -788,9 +793,14 @@ impl Listener {
                 self.next_verify = t + verify_every(c.by);
                 // another recording of this song (a single and its album version, or a medley of it) that Shazam
                 // names by turns: the same song, where its place agrees with the clock
-                if let Some(m) = other.as_ref().filter(|m| m.track.id != c.track.id && same_song(&m.track, &c.track) && (pos - c.pos).abs() <= ALIAS_S) {
-                    self.notes.push((t, format!("Shazam names {} ({}) at {pos:.1} s: another recording of {} (clock {:.1} s), kept as it is",
-                                                m.track.name, m.track.id, c.track.name, c.pos)));
+                // ...and another song learned here, whatever it's called, that the catalog on this Mac finds right
+                // where the clock is: the same recording, learned under two entries (live, 4 Dec: Take On Me - MTV
+                // Unplugged and a second catalogue entry of it, "… / Edit"). Its places are exact, and a song that
+                // really is another one isn't at the clock's place: it started after this one was named
+                if let Some(m) = other.as_ref().filter(|m| m.track.id != c.track.id
+                        && ((same_song(&m.track, &c.track) && (pos - c.pos).abs() <= ALIAS_S) || (m.by != "shazam" && (pos - c.pos).abs() <= TWIN_S))) {
+                    self.notes.push((t, format!("{} names {} ({}) at {pos:.1} s: another recording of {} (clock {:.1} s), kept as it is",
+                                                if m.by == "shazam" { "Shazam" } else { "the catalog here" }, m.track.name, m.track.id, c.track.name, c.pos)));
                     self.suspect = None;
                     return;
                 }
@@ -842,9 +852,16 @@ impl Listener {
                 // in a day "after a gap" found the song where it was, and each would have let one wrong answer
                 // change the song)
                 let new_track = self.last_gap >= PAUSE_S || (pos - (t - self.gap_back)).abs() <= 1.5;
-                let need = if c.unsure || (gap && !(same && shazam) && (same || new_track)) { 1 }  // after a gap
+                // (another song that only Shazam names, while a song learned here plays: not on one answer, as when a
+                // song is first named. Shazam can name the recording by another catalogue entry, under another
+                // artist: live, a learned song restarted in the player, a 0.5 s gap, was "another song" on one
+                // answer; its take ended and 27 s of it were learned as that entry, until the catalog here placed
+                // the learned song again. The checks that follow find the learned song, or lose it: what plays
+                // is then named as any song is first named)
+                let stranger = !same && shazam && c.by != "shazam";
+                let need = if !stranger && (c.unsure || (gap && !(same && shazam) && (same || new_track))) { 1 }  // after a gap
                            else if same && shazam && !gap { 3 }                         // a jump, by Shazam's place
-                           else { 2 };                                                  // another song, no gap
+                           else { 2 };                                                  // another song: no gap, or by Shazam alone
                 let start = req.t_end - len;
                 let mut count = 1;
                 // ...and a jump by Shazam's place with no gap, answers over 20 s at least: a phrase repeated every
@@ -979,15 +996,46 @@ pub const APPS: [(&str, &str); 10] = [
 /// WebKit's shared sound process: Safari's, and also OnKey's own window's (and Mail's).
 const WEBKIT: &str = "com.apple.WebKit.GPU";
 
-/// Whether the sound of `bundle` may be listened to (and so fingerprinted). Spotify and Apple Music, always. A
-/// browser, only while `youtube` (YouTube control is on, or a YouTube song is in use). WebKit's, never while
-/// OnKey plays a take back (`take_playing`), unless OnKey's own window can be told apart from Safari
-/// (`separable`): OnKey's playback must never be heard as music.
-pub fn allowed(bundle: &str, youtube: bool, take_playing: bool, separable: bool) -> bool {
+/// An app OnKey knows by itself (`APPS`: the music apps and the browsers, each with its own switch in Settings),
+/// or one of its helper processes: never one of the "Other music apps".
+pub fn known(bundle: &str) -> bool {
+    APPS.iter().any(|(a, _)| bundle.starts_with(a))
+}
+
+/// Text kept for as long as OnKey runs: the bundle ids and names of the apps you chose, so they go where `APPS`'s
+/// do (a handful: one of each app ever chosen).
+fn kept(s: &str) -> &'static str {
+    static KEPT: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
+    let mut k = KEPT.lock().unwrap();
+    if let Some(have) = k.iter().find(|have| **have == s) {
+        return have;
+    }
+    let new: &'static str = Box::leak(s.to_string().into_boxed_str());
+    k.push(new);
+    new
+}
+
+/// "Other music apps" in Settings: the apps you chose to have followed (bundle id prefix, name), in the order
+/// chosen. On macOS listened to like any app OnKey doesn't control: Shazam names the song, its sound places it. On
+/// Windows and Linux the app names the song itself and takes controls (platform/*/player.rs: what's kept as its
+/// bundle id there is its media session's app id, or "mpris:" and its MPRIS player's name).
+pub fn chosen() -> Vec<(&'static str, &'static str)> {
+    chosen_of(&crate::settings::other_apps())
+}
+
+fn chosen_of(apps: &[(String, String)]) -> Vec<(&'static str, &'static str)> {
+    apps.iter().filter(|(b, _)| !b.is_empty() && !known(b)).map(|(b, n)| (kept(b), kept(n))).collect()
+}
+
+/// Whether the sound of `bundle` may be listened to (and so fingerprinted). Spotify and Apple Music, always. An
+/// app you chose in Settings (`chosen`), always. A browser, only while `youtube` (YouTube control is on, or a
+/// YouTube song is in use). WebKit's, never while OnKey plays a take back (`take_playing`), unless OnKey's own
+/// window can be told apart from Safari (`separable`): OnKey's playback must never be heard as music.
+pub fn allowed(bundle: &str, chosen: bool, youtube: bool, take_playing: bool, separable: bool) -> bool {
     match bundle {
         "com.spotify.client" | "com.apple.Music" => true,
         WEBKIT if take_playing && !separable => false,
-        b => youtube && APPS.iter().any(|(a, _)| *a == b),
+        b => chosen || (youtube && APPS.iter().any(|(a, _)| *a == b)),
     }
 }
 
@@ -1014,7 +1062,7 @@ fn youtube_in_use() -> bool {
 /// `allowed`, now.
 pub fn may_listen(bundle: &str) -> bool {
     let playing = TAKE_PLAYING.load(std::sync::atomic::Ordering::Relaxed);
-    allowed(bundle, youtube_in_use(), playing, bundle != WEBKIT || crate::capture::webkit_separable())
+    allowed(bundle, chosen().iter().any(|(b, _)| *b == bundle), youtube_in_use(), playing, bundle != WEBKIT || crate::capture::webkit_separable())
 }
 
 /// A browser making sound while OnKey isn't listening to browsers (YouTube off and not in use lately): its name,
@@ -1029,7 +1077,8 @@ pub fn browser_unheard() -> Option<(&'static str, bool)> {
     unheard_browser(|b| (b != WEBKIT || webkit) && crate::capture::app_sounding(b), crate::settings::listening())
 }
 
-/// `browser_unheard`'s choice: a browser OnKey can follow first, then the others.
+/// `browser_unheard`'s choice: a browser OnKey can follow first, then the others. Only ever one of `APPS`: an app
+/// you chose yourself is never named here (YouTube isn't what would let OnKey hear it).
 fn unheard_browser(sounding: impl Fn(&str) -> bool, listening: bool) -> Option<(&'static str, bool)> {
     let followable = crate::youtube::followable;
     let browsers = || APPS.iter().filter(|(b, _)| !matches!(*b, "com.spotify.client" | "com.apple.Music"));
@@ -1049,25 +1098,93 @@ pub fn source_of(bundle: &str) -> Source {
 }
 
 pub fn app_name(bundle: &str) -> &'static str {
-    APPS.iter().find(|(b, _)| *b == bundle).map_or("your music app", |(_, n)| n)
+    app_name_known(bundle).unwrap_or("your music app")
+}
+
+/// As `app_name`, but None for an app OnKey has no name for: what goes to the window, which says "your music app"
+/// in its own language.
+pub fn app_name_known(bundle: &str) -> Option<&'static str> {
+    APPS.iter().find(|(b, _)| *b == bundle).map(|(_, n)| *n).or_else(|| chosen().iter().find(|(b, _)| *b == bundle).map(|(_, n)| *n))
 }
 
 /// The app playing sound now (the one already followed while it still plays), of those that may be listened
-/// to. No AppleScript: only Core Audio.
-pub fn sounding(prefer: Option<&str>) -> Option<&'static str> {
+/// to. No AppleScript: only Core Audio. `silent`: nothing at all has come from the app followed for a few
+/// seconds; another app that sounds is then the one (see `pick`).
+pub fn sounding(prefer: Option<&str>, silent: bool) -> Option<&'static str> {
     // development builds: the simulated player is what sounds (ONKEY_SIM_LISTEN)
     if let Some(on) = crate::devtest::sim_sounding() {
         let _ = crate::capture::app_sounding(APPS[0].0);      // (what the real look costs)
         return on.then_some(APPS[0].0);
     }
-    if let Some(p) = prefer {
-        if let Some((b, _)) = APPS.iter().find(|(b, _)| *b == p) {
-            if may_listen(b) && crate::capture::app_sounding(b) {
-                return Some(b);
-            }
-        }
+    let chosen: Vec<&'static str> = chosen().iter().map(|(b, _)| *b).collect();
+    pick(prefer, silent, &chosen, |b| may_listen(b) && crate::capture::app_sounding(b))
+}
+
+/// Which app to follow: the one already followed (`prefer`) while it sounds, else the first that does. Sounding
+/// is Core Audio's word that the app is sending sound, and for the app followed that isn't enough: with nothing
+/// at all coming from it (`silent`, see `set_tap_silent`) it gives way to another that sounds. Core Audio goes on
+/// counting Spotify as sending sound after the end card paused its next song (live, 2-9 Dec: a YouTube video
+/// started then was never followed, the capture restarted on a silent Spotify for as long as it stayed open).
+/// The apps OnKey knows come first, in `APPS`'s order, then the apps you chose (`chosen`), in the order chosen.
+fn pick(prefer: Option<&str>, silent: bool, chosen: &[&'static str], sounds: impl Fn(&str) -> bool) -> Option<&'static str> {
+    let all = || APPS.iter().map(|(b, _)| *b).chain(chosen.iter().copied());
+    let prefer = prefer.and_then(|p| all().find(|b| *b == p));
+    let other = || all().find(|b| Some(*b) != prefer && sounds(b));
+    match prefer.filter(|p| sounds(p)) {
+        Some(p) if silent => other().or(Some(p)),
+        Some(p) => Some(p),
+        None => other(),
     }
-    APPS.iter().map(|(b, _)| *b).find(|b| may_listen(b) && crate::capture::app_sounding(b))
+}
+
+/// Apps that play sound that's never music to sing along to: the Sing page doesn't offer to follow them (you can
+/// still choose one in Settings). Calls (Zoom, FaceTime, Teams, Slack, Discord), and browsers OnKey doesn't know:
+/// a browser's sound is anything, and YouTube has its own switch.
+const NEVER_OFFERED: [&str; 7] = ["us.zoom.xos", "com.apple.FaceTime", "com.microsoft.teams", "com.tinyspeck.slackmacgap",
+    "com.hnc.Discord", "com.operasoftware.Opera", "com.vivaldi.Vivaldi"];
+
+/// How long (s) an app OnKey isn't following has to go on playing before the Sing page offers to follow it: not
+/// for a notification's sound or a clip.
+const OFFER_AFTER_S: f64 = 5.0;
+
+/// "Other music apps" in Settings: the apps you chose (kept listed while silent, so they can be turned off), then
+/// the other apps playing sound now. (bundle, name, chosen, playing sound now.)
+pub fn others() -> Vec<(String, String, bool, bool)> {
+    others_of(&crate::settings::other_apps(), &crate::capture::sounding_apps())
+}
+
+fn others_of(chosen: &[(String, String)], sounding: &[(String, String)]) -> Vec<(String, String, bool, bool)> {
+    let chosen = chosen_of(chosen);
+    let plays = |b: &str| sounding.iter().any(|(s, _)| s == b);
+    chosen.iter().map(|(b, n)| (b.to_string(), n.to_string(), true, plays(b)))
+        .chain(sounding.iter().filter(|(b, _)| !known(b) && !chosen.iter().any(|(c, _)| c == b)).map(|(b, n)| (b.clone(), n.clone(), false, true)))
+        .collect()
+}
+
+/// The app the Sing page may offer to follow: (bundle, name, playing since, s on `start_clock`).
+static OFFER: Mutex<Option<(String, String, f64)>> = Mutex::new(None);
+
+/// An app OnKey isn't following that has been playing sound for a while, with nothing OnKey follows playing: the
+/// Sing page offers to follow it ("Other music apps"). Never an app OnKey knows (a browser has the YouTube hint),
+/// one of `NEVER_OFFERED`, or one you said not to ask about. Core Audio only.
+pub fn other_unheard() -> Option<(String, String)> {
+    let idle = crate::settings::listening() && !crate::settings::listening_paused() && !sounding_now();
+    let playing = if idle { crate::capture::sounding_apps() } else { Vec::new() };
+    let first = offerable(&playing, &crate::settings::other_apps(), &crate::settings::other_apps_never());
+    offer(&mut OFFER.lock().unwrap(), first, start_clock())
+}
+
+/// The first app playing sound that could be offered.
+fn offerable(sounding: &[(String, String)], chosen: &[(String, String)], never: &[String]) -> Option<(String, String)> {
+    sounding.iter().find(|(b, _)| !known(b) && !NEVER_OFFERED.iter().any(|n| b.starts_with(n))
+        && !chosen.iter().any(|(c, _)| c == b) && !never.contains(b)).cloned()
+}
+
+/// `first` (the app that could be offered, as it is `now`), once it has played for `OFFER_AFTER_S` without a break.
+fn offer(playing: &mut Option<(String, String, f64)>, first: Option<(String, String)>, now: f64) -> Option<(String, String)> {
+    let since = playing.as_ref().filter(|(b, _, _)| first.as_ref().is_some_and(|(f, _)| f == b)).map_or(now, |p| p.2);
+    *playing = first.map(|(b, n)| (b, n, since));
+    playing.as_ref().filter(|_| now - since >= OFFER_AFTER_S).map(|(b, n, _)| (b.clone(), n.clone()))
 }
 
 struct Host {
@@ -1247,23 +1364,26 @@ pub fn lead_in(id: &str) -> f64 {
 static AWAY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// What listening is doing while no song is followed, for the status line (see `Listener::status`).
-pub fn status_line() -> Option<(&'static str, String)> {
+pub fn status_line() -> Option<Line> {
     if AWAY.load(std::sync::atomic::Ordering::Relaxed) {
         if let Some(b) = want_bundle() {
-            return Some(("elsewhere", format!("{} is playing, but not on this Mac", app_name(b))));
+            let app = app_name(b);
+            return Some(Line::new("elsewhere", format!("{app} is playing, but not on this Mac")).with("app", app));
         }
     }
     let g = HOST.lock().unwrap();
     let st = g.as_ref()?.l.status()?;
-    if std::env::var("ONKEY_NO_SHAZAM").is_ok() && st.0 != "unnamed" {
-        return Some(("no_shazam", "Shazam unavailable: only songs learned here are recognised".into()));
+    if std::env::var("ONKEY_NO_SHAZAM").is_ok() && st.kind != "unnamed" {
+        return Some(Line::new("no_shazam", NO_SHAZAM));
     }
     // switched off in Settings: a song not learned here is never named, and that's why
-    if !crate::settings::shazam() && matches!(st.0, "unnamed" | "no_shazam") {
-        return Some(("shazam_off", "Not a song learned here: Shazam is off in Settings".into()));
+    if !crate::settings::shazam() && matches!(st.kind, "unnamed" | "no_shazam") {
+        return Some(Line::new("shazam_off", "Not a song learned here: Shazam is off in Settings"));
     }
     Some(st)
 }
+
+const NO_SHAZAM: &str = "Shazam unavailable: only songs learned here are recognised";
 
 /// Song `id` came to its end (rather than being lost for a moment), and nothing's been named since.
 pub fn is_over(id: &str) -> bool {
@@ -1356,6 +1476,14 @@ pub fn want_bundle() -> Option<&'static str> {
     *WANT.lock().unwrap()
 }
 
+/// The app followed isn't playing as far as is known, Core Audio says it's sending sound, and its capture has
+/// delivered nothing at all for a few seconds (capture::Watchdog::silent, told by the engine each block).
+static TAP_SILENT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_tap_silent(silent: bool) {
+    TAP_SILENT.store(silent, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// Whether an app that may be listened to was playing sound when `follow` last looked.
 static SOUNDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -1368,7 +1496,7 @@ pub fn sounding_now() -> bool {
 /// position, as outside listening mode); otherwise the song is the one recognised by its sound.
 pub fn follow() -> Option<State> {
     let prev = *WANT.lock().unwrap();
-    let now = sounding(prev);
+    let now = sounding(prev, TAP_SILENT.load(std::sync::atomic::Ordering::Relaxed));
     SOUNDING.store(now.is_some(), std::sync::atomic::Ordering::Relaxed);
     match now {
         Some(b) => *WANT.lock().unwrap() = Some(b),
@@ -1377,9 +1505,15 @@ pub fn follow() -> Option<State> {
         None => {}
     }
     let src = want_bundle().map(source_of);
-    let app = src.filter(|s| *s != Source::Other && crate::source::controllable(*s)).and_then(|s| s.state());
+    let app = match src {
+        // an app you chose that says itself what it plays (Windows' media session, Linux's MPRIS player; none does
+        // on macOS: platform/*/player.rs), asked as Spotify is
+        Some(Source::Other) => want_bundle().and_then(crate::platform::player::state),
+        s => s.filter(|s| crate::source::controllable(*s)).and_then(|s| s.state()),
+    };
     // Spotify or Apple Music, controlled, says what it plays (a song, or a podcast): Shazam isn't asked about it
-    let music_app = matches!(src, Some(Source::Spotify | Source::Music));
+    // (nor about an app you chose that says so itself)
+    let music_app = matches!(src, Some(Source::Spotify | Source::Music | Source::Other));
     if let Some(s) = app.as_ref().filter(|_| music_app) {
         *APP_SAID.lock().unwrap() = Some((s.clone(), Instant::now()));
         if let Some(h) = HOST.lock().unwrap().as_mut() {
@@ -1422,12 +1556,16 @@ pub fn follow() -> Option<State> {
     if away {
         return None;
     }
+    // (is the song's name listening's, not the music app's own word?)
+    let mut heard = false;
     let st = match app {
         Some(st) => Some(known_here(st)),
         // the music app didn't answer: listening's word, else (for a few seconds, while it still sounds) the app's
         // last, run on
-        None => state().or_else(|| {
+        None => state().inspect(|_| heard = true).or_else(|| {
             let held = APP_SAID.lock().unwrap().as_ref().filter(|_| !ignored && music_app && now.is_some() && crate::source::controllable(src.unwrap()))
+                // (an app you chose never carries on with what Spotify or Apple Music last said, nor they with its)
+                .filter(|(s, _)| (s.source == Source::Other) == (src == Some(Source::Other)))
                 .and_then(|(s, t)| app_held(s, t.elapsed().as_secs_f64()));
             if held.is_some() {
                 FROM_APP.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -1438,9 +1576,21 @@ pub fn follow() -> Option<State> {
     // the same song from the other source (the app didn't answer once, and listening said what plays, by its
     // ISRC; or back): it stays the song it was, its id, name and cover, so its take carries on and the window
     // shows no other release; only where its place comes from changes
-    static LAST: Mutex<Option<Track>> = Mutex::new(None);
+    // (also another entry of the same recording, named by listening where the song followed is: see `as_followed`)
+    static LAST: Mutex<Option<Followed>> = Mutex::new(None);
     let st = st.map(|mut s| {
-        s.track = as_followed(&mut LAST.lock().unwrap(), s.track);
+        let named = s.track.clone();
+        s.track = as_followed(&mut LAST.lock().unwrap(), s.track, s.position, s.playing, heard, start_clock());
+        if s.track.id != named.id && !crate::store::same_title(&s.track, &named) {
+            static SAID: Mutex<Option<(String, String)>> = Mutex::new(None);
+            let pair = (named.id.clone(), s.track.id.clone());
+            let mut said = SAID.lock().unwrap();
+            if said.as_ref() != Some(&pair) {
+                crate::engine::log(&format!("listening names {} ({}) at {:.1} s, where {} is: the same recording under another entry, still followed as {}",
+                                            named.name, named.id, s.position, s.track.name, s.track.name));
+                *said = Some(pair);
+            }
+        }
         s
     });
     // a YouTube song being followed keeps its browser listened to
@@ -1488,16 +1638,46 @@ pub fn app_held(said: &State, ago: f64) -> Option<State> {
     (ago <= APP_HOLD_S).then(|| State { position: said.position + if said.playing { ago } else { 0.0 }, ..said.clone() })
 }
 
-/// `t` as the song followed so far, when it's that song under another id (the music app's, or listening's ISRC):
-/// the same artist and title. Otherwise `t`, followed from now on.
-pub fn as_followed(last: &mut Option<Track>, t: Track) -> Track {
-    match last.as_ref() {
-        Some(l) if l.id != t.id && crate::store::same_title(l, &t) => l.clone(),
-        _ => {
-            *last = Some(t.clone());
-            t
-        }
-    }
+/// The song `follow` followed last: where it was (song s, as said then), when (s on a steady clock) and whether
+/// it played.
+#[derive(Debug, Clone)]
+pub struct Followed {
+    pub track: Track,
+    pub pos: f64,
+    pub at: f64,
+    pub playing: bool,
+}
+
+/// Listening naming another song this close (s) to where the song followed is names the same recording (the
+/// music app's position runs up to a second ahead of the sound; a song that really is another one was named
+/// after the one before played for 2.4 s at least, and is that far from its clock, or minutes)
+pub const SAME_PLACE_S: f64 = 2.0;
+
+/// ...if the song followed was last said this short a time ago (s)
+pub const SAME_PLACE_AGE_S: f64 = 3.0;
+
+/// `t` (said at `pos`, at time `now`) as the song followed so far, when it's that song under another id:
+///   - the same artist and title (the music app's id, or listening's ISRC), or
+///   - named by listening (`heard`: not the music app's own word) at the place the song followed is at: another
+///     entry of the same recording (live, 4 Dec: "Take On Me - MTV Unplugged" and a second catalogue entry of it,
+///     "… / Edit", both learned. Spotify said the one, listening's catalog named the other, and each poll Spotify
+///     didn't answer ended the take and started one of the other entry, then back within a second). A different
+///     song isn't at the same place, and a song the music app itself names is always taken as it says.
+/// Otherwise `t`, followed from now on.
+pub fn as_followed(last: &mut Option<Followed>, t: Track, pos: f64, playing: bool, heard: bool, now: f64) -> Track {
+    let same = last.as_ref().is_some_and(|l| l.track.id != t.id && (crate::store::same_title(&l.track, &t) || {
+        let there = l.pos + if l.playing { now - l.at } else { 0.0 };
+        heard && now - l.at <= SAME_PLACE_AGE_S && (pos - there).abs() <= SAME_PLACE_S
+            // (the entry followed has that place: one that's shorter, over, gives way)
+            && (l.track.duration <= 0.0 || pos < l.track.duration)
+            && !crate::demo::is_demo(&l.track.id) && !crate::demo::is_demo(&t.id)
+    }));
+    let track = match last.as_ref() {
+        Some(l) if same => l.track.clone(),
+        _ => t,
+    };
+    *last = Some(Followed { track: track.clone(), pos, at: now, playing });
+    track
 }
 
 /// OnKey asked the music app to play a song (its own id there), at this time (s): until the app really plays it
@@ -1629,6 +1809,114 @@ pub fn reset() {
 mod tests {
     use super::*;
 
+    #[test]
+    fn an_app_sending_no_real_sound_gives_way_to_one_that_sounds() {
+        let (spotify, chrome) = ("com.spotify.client", "com.google.Chrome");
+        let both = |b: &str| b == spotify || b == chrome;
+        // followed, its sound heard: kept, whatever else sounds
+        assert_eq!(pick(Some(spotify), false, &[], both), Some(spotify));
+        assert_eq!(pick(Some(chrome), false, &[], both), Some(chrome));
+        // nothing coming from it (paused, though Core Audio counts it as sounding), a video playing in Chrome: Chrome
+        assert_eq!(pick(Some(spotify), true, &[], both), Some(chrome));
+        // nothing coming from it and nothing else sounds: still followed
+        assert_eq!(pick(Some(spotify), true, &[], |b| b == spotify), Some(spotify));
+        // not sounding: the first that is, or none
+        assert_eq!(pick(Some(spotify), false, &[], |b| b == chrome), Some(chrome));
+        assert_eq!(pick(None, false, &[], both), Some(spotify));
+        assert_eq!(pick(Some(spotify), true, &[], |_| false), None);
+    }
+
+    #[test]
+    fn an_app_you_chose_is_followed_after_the_apps_onkey_knows_and_not_once_removed() {
+        let (spotify, chrome, player, other) = ("com.spotify.client", "com.google.Chrome", "app.example.player", "org.videolan.vlc");
+        let apps = vec![(player.to_string(), "Player".to_string())];
+        let chosen: Vec<&'static str> = chosen_of(&apps).iter().map(|(b, _)| *b).collect();
+        assert_eq!(chosen, [player]);
+        // chosen and playing: followed; an app not chosen never is, though it plays
+        assert_eq!(pick(None, false, &chosen, |b| b == player || b == other), Some(player));
+        assert_eq!(pick(None, false, &chosen, |b| b == other), None);
+        // Spotify (or a browser playing YouTube) playing too: the app OnKey knows comes first...
+        assert_eq!(pick(None, false, &chosen, |b| b == player || b == spotify), Some(spotify));
+        assert_eq!(pick(None, false, &chosen, |b| b == player || b == chrome), Some(chrome));
+        // ...but the app already followed is kept while it sounds, and gives way only when nothing comes from it
+        assert_eq!(pick(Some(player), false, &chosen, |b| b == player || b == spotify), Some(player));
+        assert_eq!(pick(Some(player), true, &chosen, |b| b == player || b == spotify), Some(spotify));
+        assert_eq!(pick(Some(spotify), true, &chosen, |b| b == player || b == spotify), Some(player));
+        // turned off in Settings: no longer followed, though it was and still plays
+        assert_eq!(pick(Some(player), false, &[], |b| b == player), None);
+        // it may be listened to whatever YouTube's switch says, and only while chosen
+        assert!(allowed(player, true, false, false, false) && allowed(player, true, false, true, false));
+        assert!(!allowed(player, false, false, false, false) && !allowed(player, false, true, false, true));
+        // its sound is an app OnKey can't control: listened to, nothing more
+        assert_eq!(source_of(player), Source::Other);
+        // an app OnKey knows (or its helper) is never one of the chosen, whatever the settings file says
+        let odd = vec![("com.spotify.client.helper".to_string(), "Spotify".to_string()), ("com.google.Chrome".to_string(), "Chrome".to_string()), (String::new(), "?".to_string())];
+        assert!(chosen_of(&odd).is_empty());
+    }
+
+    /// Windows and Linux: what's kept for an app you chose is its media session's app id, or "mpris:" and its MPRIS
+    /// player's name (platform/players.rs). It's followed where any chosen app is: after the apps OnKey knows.
+    #[test]
+    fn an_app_chosen_by_its_media_session_or_mpris_player_is_followed_after_the_apps_onkey_knows() {
+        let s = |b: &str, n: &str| (b.to_string(), n.to_string());
+        let (win, linux, spotify) = ("TunePlayer.exe", "mpris:vlc", "com.spotify.client");
+        let apps = vec![s(win, "TunePlayer"), s(linux, "VLC media player")];
+        let chosen: Vec<&'static str> = chosen_of(&apps).iter().map(|(b, _)| *b).collect();
+        assert_eq!(chosen, [win, linux], "neither is taken for an app with its own switch");
+        for b in [win, linux] {
+            assert_eq!(source_of(b), Source::Other);
+            assert!(allowed(b, true, false, false, false) && !allowed(b, false, true, false, false), "listened to only while chosen");
+            assert_eq!(pick(None, false, &chosen, |x| x == b), Some(b));
+            // Spotify playing too comes first; the app already followed is kept while it sounds
+            assert_eq!(pick(None, false, &chosen, |x| x == b || x == spotify), Some(spotify));
+            assert_eq!(pick(Some(b), false, &chosen, |x| x == b || x == spotify), Some(b));
+            // turned off in Settings: no longer followed, and listed again as one that could be
+            assert_eq!(pick(Some(b), false, &[], |x| x == b), None);
+            assert_eq!(others_of(&[], &[s(b, "Player")]), vec![(b.to_string(), "Player".to_string(), false, true)]);
+            assert_eq!(offerable(&[s(b, "Player")], &[], &[]), Some(s(b, "Player")));
+            assert_eq!(offerable(&[s(b, "Player")], &[], &[b.to_string()]), None, "Don't ask for this app");
+        }
+        // chosen and paused: still listed, to be turned off
+        assert_eq!(others_of(&apps, &[s(linux, "VLC media player")]),
+                   vec![(win.to_string(), "TunePlayer".to_string(), true, false), (linux.to_string(), "VLC media player".to_string(), true, true)]);
+    }
+
+    #[test]
+    fn settings_lists_the_apps_chosen_then_the_others_playing() {
+        let s = |b: &str, n: &str| (b.to_string(), n.to_string());
+        let chosen = vec![s("app.example.player", "Player")];
+        let sounding = vec![s("com.spotify.client", "Spotify"), s("com.google.Chrome.helper", "Google Chrome"), s("org.videolan.vlc", "VLC")];
+        // the app chosen stays listed while silent (to be turned off); Spotify and the browser have their own rows
+        assert_eq!(others_of(&chosen, &sounding), vec![("app.example.player".to_string(), "Player".to_string(), true, false),
+                                                       ("org.videolan.vlc".to_string(), "VLC".to_string(), false, true)]);
+        // playing: listed once, as chosen
+        assert_eq!(others_of(&chosen, &[s("app.example.player", "Player")]), vec![("app.example.player".to_string(), "Player".to_string(), true, true)]);
+        assert!(others_of(&[], &[]).is_empty());
+    }
+
+    #[test]
+    fn an_app_playing_unfollowed_is_offered_after_a_few_seconds_and_never_a_call_or_a_browser() {
+        let s = |b: &str, n: &str| (b.to_string(), n.to_string());
+        let player = s("app.example.player", "Player");
+        // what may be offered: not Spotify or a browser (their own switches), a call, an app chosen already, or one
+        // you said not to ask about
+        assert_eq!(offerable(&[s("com.spotify.client", "Spotify"), s("org.mozilla.firefox", "Firefox"), s("us.zoom.xos", "zoom.us"),
+                               s("com.microsoft.teams2", "Microsoft Teams"), s("com.vivaldi.Vivaldi", "Vivaldi"), player.clone()], &[], &[]), Some(player.clone()));
+        assert_eq!(offerable(&[player.clone()], &[player.clone()], &[]), None);
+        assert_eq!(offerable(&[player.clone()], &[], &["app.example.player".to_string()]), None);
+        // only once it has played for a while without a break
+        let mut st = None;
+        assert_eq!(offer(&mut st, Some(player.clone()), 100.0), None);
+        assert_eq!(offer(&mut st, Some(player.clone()), 103.0), None);
+        assert_eq!(offer(&mut st, Some(player.clone()), 106.0), Some(player.clone()));
+        // it stopped (or OnKey follows something now): the offer goes, and the wait starts again
+        assert_eq!(offer(&mut st, None, 109.0), None);
+        assert_eq!(offer(&mut st, Some(player.clone()), 112.0), None);
+        // another app takes its place: that one's own wait
+        assert_eq!(offer(&mut st, Some(s("org.videolan.vlc", "VLC")), 118.0), None);
+        assert_eq!(offer(&mut st, Some(s("org.videolan.vlc", "VLC")), 124.0), Some(s("org.videolan.vlc", "VLC")));
+    }
+
     /// A recogniser that never names anything (and may be resting after errors), counting what it's asked.
     struct Nameless {
         resting: Option<f64>,
@@ -1740,7 +2028,7 @@ mod tests {
         // asked every 3 s (only the songs on this Mac, while Shazam rests), never given up on
         assert!(r.asked >= 15, "{}", r.asked);
         assert!(!l.events.iter().any(|(_, e)| *e == Event::NotRecognised));
-        assert_eq!(l.status().unwrap().0, "no_shazam");
+        assert_eq!(l.status().unwrap().kind, "no_shazam");
     }
 
     /// A recogniser still waiting for its answer (Shazam slow after a fresh install), never naming anything.
@@ -1769,7 +2057,7 @@ mod tests {
         // asked again every second, never given up on, and the status line still says it's finding the song
         assert!(r.asked >= 20, "{}", r.asked);
         assert!(!l.events.iter().any(|(_, e)| *e == Event::NotRecognised));
-        assert_eq!(l.status().unwrap().0, "finding");
+        assert_eq!(l.status().unwrap().kind, "finding");
     }
 
     #[test]
@@ -1789,21 +2077,21 @@ mod tests {
     #[test]
     fn only_music_sources_are_listened_to() {
         // the music apps, always
-        assert!(allowed("com.spotify.client", false, false, false));
-        assert!(allowed("com.apple.Music", false, true, false));
+        assert!(allowed("com.spotify.client", false, false, false, false));
+        assert!(allowed("com.apple.Music", false, false, true, false));
         // a browser only while YouTube is in use
         for b in ["com.google.Chrome", "com.apple.WebKit.GPU", "org.mozilla.firefox"] {
-            assert!(!allowed(b, false, false, true), "{b}");
-            assert!(allowed(b, true, false, true), "{b}");
+            assert!(!allowed(b, false, false, false, true), "{b}");
+            assert!(allowed(b, false, true, false, true), "{b}");
         }
         // apps that aren't a music source, never
         for b in ["org.videolan.vlc", "com.tidal.desktop", "us.zoom.xos", "com.apple.mail"] {
-            assert!(!allowed(b, true, false, true), "{b}");
+            assert!(!allowed(b, false, true, false, true), "{b}");
         }
         // OnKey playing a take back: WebKit's sound isn't listened to unless OnKey's own can be told apart
-        assert!(!allowed("com.apple.WebKit.GPU", true, true, false));
-        assert!(allowed("com.apple.WebKit.GPU", true, true, true));
-        assert!(allowed("com.google.Chrome", true, true, false));
+        assert!(!allowed("com.apple.WebKit.GPU", false, true, true, false));
+        assert!(allowed("com.apple.WebKit.GPU", false, true, true, true));
+        assert!(allowed("com.google.Chrome", false, true, true, false));
     }
 
     #[test]
@@ -1819,6 +2107,8 @@ mod tests {
         assert_eq!(unheard_browser(|b| b == "org.mozilla.firefox", false), Some(("Firefox", cfg!(not(target_os = "macos")))));
         // Arc and Chrome both sounding: Chrome, which works either way
         assert_eq!(unheard_browser(|b| b == "company.thebrowser.Browser" || b == "com.google.Chrome", false), Some(("Chrome", true)));
+        // an app you chose yourself playing (or any other app): never named, YouTube has nothing to do with it
+        assert_eq!(unheard_browser(|b| b == "app.example.player" || b == "org.videolan.vlc", true), None);
     }
 
     // ------------------------------------------------------------ a music app playing songs, and Shazam naming them
@@ -1893,6 +2183,9 @@ mod tests {
             let (p, pos) = self.at(self.t_end - self.len).map(|(p, pos)| (p.clone(), pos))?;
             self.n += 1;
             let (id, name, offset) = (self.quirk)(&p, pos, self.n)?;
+            if !id.starts_with("cat:") && (x16.len() as f64) < 3.0 * SR as f64 {
+                return None;        // (a check's 2.5 s of a learned song, that only Shazam could name)
+            }
             Some(Match { track: Track { id: id.into(), name: name.into(), artist: p.artist.into(), duration: p.len, ..Default::default() },
                          offset, apple_music_id: None, by: if id.starts_with("fp:") { "fingerprint" } else if id.starts_with("cat:") { "catalog" } else { "shazam" } })
         }
@@ -1973,7 +2266,7 @@ mod tests {
         let mut r = Radio::new(vec![song(0.0, "isrc:A", "A", 40.0), song(40.4, "isrc:B", "B", 200.0)]);
         let x = r.audio(50.0);
         let mut l = Listener::new();
-        let kind = |l: &Listener| l.status().map(|s| s.0);
+        let kind = |l: &Listener| l.status().map(|s| s.kind);
         listen_to(&mut l, &mut r, &x[..2 * SR], 1.0, |_, _| {});
         assert_eq!(kind(&l), Some("finding"));
         listen_to(&mut l, &mut r, &x[2 * SR..40 * SR], 1.0, |_, _| {});
@@ -2255,17 +2548,91 @@ mod tests {
     }
 
     #[test]
+    fn another_entry_of_the_recording_named_at_the_clock_doesnt_change_the_song() {
+        // live, 4 Dec: Take On Me - MTV Unplugged learned under two entries (the second one Shazam's "… / Edit" of
+        // it). The catalog here answers with either; nothing in the names need say they're one song. Listen only
+        fn twin(p: &Play, pos: f64, n: usize) -> Option<(&'static str, &'static str, f64)> {
+            if p.id == "cat:full" && n > 4 { Some(("cat:edit", "MTV Unplugged / Edit", pos)) } else { Some((p.id, p.name, pos)) }
+        }
+        let mut r = Radio::new(vec![song(0.0, "cat:full", "Take On Me", 254.0), song(90.0, "cat:other", "Crying in the Rain", 260.0)]);
+        r.quirk = twin;
+        assert!(!same_song(&Track { name: "Take On Me".into(), artist: "A".into(), ..Default::default() },
+                           &Track { name: "MTV Unplugged / Edit".into(), artist: "A".into(), ..Default::default() }));
+        let x = r.audio(120.0);
+        let mut l = Listener::new();
+        listen_to(&mut l, &mut r, &x[..80 * SR], 0.05, |_, _| {});
+        // every check from the fifth answer on names the other entry, at the clock's place: still the song it was
+        assert!(r.n > 10, "{} answers", r.n);
+        assert_eq!(l.events.iter().filter(|(_, e)| matches!(e, Event::Started { .. } | Event::Changed { .. } | Event::Lost | Event::Jumped { .. })).count(), 1, "{:?}", l.events);
+        let c = l.now().unwrap();
+        assert_eq!(c.track.id, "cat:full");
+        assert!((c.pos - 80.0).abs() < 0.3, "{}", c.pos);
+        assert!(l.notes.iter().any(|(_, n)| n.contains("another recording of Take On Me")), "{:?}", l.notes);
+        // a different song then starts (no gap): named somewhere else than the clock, it is the song now
+        listen_to(&mut l, &mut r, &x[80 * SR..], 0.05, |_, _| {});
+        let c = l.now().unwrap();
+        assert_eq!(c.track.id, "cat:other", "{:?}", l.events);
+        assert!((c.pos - 30.0).abs() < 0.3, "{}", c.pos);
+    }
+
+    #[test]
     fn a_song_from_the_other_source_stays_the_song_followed() {
         // Spotify didn't answer once mid-song (a lone -1743): listening said what plays, by ISRC, then Spotify again.
         // One song throughout (its take carries on, no other release's cover); a new song is taken as it comes
         let t = |id: &str, name: &str, art: &str| Track { id: id.into(), name: name.into(), artist: "ABBA".into(), art: Some(art.into()), ..Default::default() };
         let spotify = t("spotify:track:6zk4", "When I Kissed The Teacher", "spotify-cover");
         let mut last = None;
-        assert_eq!(as_followed(&mut last, spotify.clone()).id, spotify.id);
-        let heard = as_followed(&mut last, t("isrc:SEAYD7601010", "When I Kissed the Teacher", "compilation-cover"));
+        assert_eq!(as_followed(&mut last, spotify.clone(), 60.0, true, false, 0.0).id, spotify.id);
+        let heard = as_followed(&mut last, t("isrc:SEAYD7601010", "When I Kissed the Teacher", "compilation-cover"), 60.0, true, true, 0.4);
         assert_eq!((heard.id.as_str(), heard.art.as_deref()), (spotify.id.as_str(), Some("spotify-cover")));
-        assert_eq!(as_followed(&mut last, spotify.clone()).id, spotify.id);
-        assert_eq!(as_followed(&mut last, t("spotify:track:dq", "Dancing Queen", "dq")).id, "spotify:track:dq");
+        assert_eq!(as_followed(&mut last, spotify.clone(), 61.3, true, false, 0.8).id, spotify.id);
+        assert_eq!(as_followed(&mut last, t("spotify:track:dq", "Dancing Queen", "dq"), 0.3, true, false, 1.2).id, "spotify:track:dq");
+    }
+
+    #[test]
+    fn another_entry_of_the_recording_heard_at_the_same_place_stays_the_song_followed() {
+        // live, 4 Dec: two entries of one recording learned; Spotify says the one, listening's catalog the other
+        let t = |id: &str, name: &str, d: f64| Track { id: id.into(), name: name.into(), artist: "a-ha".into(), duration: d, ..Default::default() };
+        let (full, edit) = (t("spotify:track:7htt", "Take On Me - MTV Unplugged", 254.0), t("spotify:track:2MQv", "Take On Me - MTV Unplugged / Edit", 222.8));
+        assert!(!crate::store::same_title(&full, &edit));
+        // Spotify says the full one; it doesn't answer once, and listening names the edit where the song is: one song
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.6, true, false, 10.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.5, true, true, 10.4).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.9, true, true, 10.8).id, full.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 101.8, true, false, 11.2).id, full.id);
+        // ...for as long as Spotify doesn't answer, and while the song is paused
+        for k in 0..100 {
+            assert_eq!(as_followed(&mut last, edit.clone(), 101.4 + 0.4 * k as f64, true, true, 11.6 + 0.4 * k as f64).id, full.id);
+        }
+        assert_eq!(as_followed(&mut last, edit.clone(), 141.0, false, true, 52.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 141.0, false, true, 54.0).id, full.id);
+        // listen only: listening itself changes to the other entry, at the same place
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, edit.clone(), 50.0, true, true, 0.0).id, edit.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 50.2, true, true, 0.15).id, edit.id);
+        // past the end of the entry followed (the edit is shorter): the other entry's from there
+        assert_eq!(as_followed(&mut last, edit.clone(), 222.0, true, true, 172.0).id, edit.id);
+        assert_eq!(as_followed(&mut last, full.clone(), 223.5, true, true, 173.4).id, full.id);
+
+        // another song is another song: named by listening somewhere else in it (a switch mid-song, autoplay)...
+        let other = t("spotify:track:hunting", "Hunting High and Low", 225.0);
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.0, true, true, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 4.0, true, true, 0.4).id, other.id);
+        // ...or, skipped to as soon as the first was named (2.4 s of it), by the time it's named itself
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 5.4, true, true, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 3.0, true, true, 0.15).id, other.id);
+        // ...or said by the music app itself, wherever it is (the next song at the same place: yours to choose)
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 0.4, true, false, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, other.clone(), 0.2, true, false, 0.4).id, other.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 0.6, true, false, 0.8).id, edit.id);
+        // ...or heard long after the song followed was last said (nothing followed meanwhile)
+        let mut last = None;
+        assert_eq!(as_followed(&mut last, full.clone(), 100.0, false, false, 0.0).id, full.id);
+        assert_eq!(as_followed(&mut last, edit.clone(), 100.0, true, true, 30.0).id, edit.id);
     }
 
     #[test]
@@ -2409,6 +2776,60 @@ mod tests {
         assert_eq!(j.len(), 1, "{:?}", l.events);
         assert!(j[0].0 - 27.0 < 5.0, "followed {:.1} s later", j[0].0 - 27.0);
         assert!((l.cur.as_ref().unwrap().pos - (0.4 + 45.0 - 27.17)).abs() < 0.3, "clock {:.2}", l.cur.as_ref().unwrap().pos);
+    }
+
+    #[test]
+    fn a_learned_song_restarted_is_not_another_song_on_one_answer_from_shazam() {
+        // live: a learned song restarted in the player 56 s in (a 0.5 s gap). The catalog here couldn't place its
+        // first seconds, and Shazam named the recording by another catalogue entry (another artist's, 3.3 s further
+        // in): believed at once, so the take ended and a first play of that entry began, until the catalog placed
+        // the learned song again 5 s later. That one answer isn't believed, and the catalog's answers come next
+        fn other_entry(p: &Play, pos: f64, _n: usize) -> Option<(&'static str, &'static str, f64)> {
+            if p.from > 0.0 && pos < p.from + 1.0 { Some(("isrc:OTHER", "Tribute Hits", pos + 3.3)) } else { Some((p.id, p.name, pos)) }
+        }
+        let mut r = Radio::new(vec![song(0.0, "cat:P", "Paper Lanterns", 230.0),
+                                    Play { at: 56.5, id: "cat:P", name: "Paper Lanterns", artist: "A", len: 230.0, from: 2.0 }]);
+        r.quirk = other_entry;
+        let mut x = r.audio(80.0);
+        x[56 * SR..56 * SR + SR / 2].fill(0.0);
+        let mut l = Listener::new();
+        listen_to(&mut l, &mut r, &x, 0.2, |_, _| {});
+        assert!(l.notes.iter().any(|(_, n)| n.contains("isrc:OTHER at") && n.contains("1 of 2")), "{:?} {:?}", l.events, l.notes);
+        assert!(!l.events.iter().any(|(_, e)| matches!(e, Event::Changed { .. } | Event::Lost)), "{:?}", l.events);
+        assert_eq!(l.events.iter().filter(|(_, e)| matches!(e, Event::Started { .. })).count(), 1, "{:?}", l.events);
+        // the place is corrected once two of the catalog's answers agree on it
+        let j = jumps(&l);
+        assert_eq!(j.len(), 1, "{:?}", l.events);
+        assert!(j[0].0 - 56.5 < 10.0, "followed {:.1} s later", j[0].0 - 56.5);
+        let c = l.cur.as_ref().unwrap();
+        assert_eq!(c.track.id, "cat:P");
+        assert!((c.pos - (2.0 + 80.0 - 56.5)).abs() < 0.3, "clock {:.2}", c.pos);
+    }
+
+    #[test]
+    fn a_skip_from_a_learned_song_to_one_only_shazam_knows_is_followed() {
+        // you skip 60 s into a learned song to one not learned (a 0.5 s gap), at its start or partway in. Shazam's
+        // first answer isn't believed alone; the learned song isn't found by the next two checks (their 2.5 s is too
+        // little for Shazam) and is lost, and the new song is named as any song is first named: 9.1 and 11.1 s in
+        // here, where every answer takes 1 s (4.1 s on one answer; the app's own checks answer at once, 2 s sooner).
+        // Its take still holds it from where it began
+        for (from, within) in [(0.0, 10.0), (80.0, 12.0)] {
+            let mut r = Radio::new(vec![song(0.0, "cat:P", "Paper Lanterns", 230.0),
+                                        Play { at: 60.5, id: "isrc:N", name: "Night Ferry", artist: "A", len: 200.0, from }]);
+            let mut x = r.audio(85.0);
+            x[60 * SR..60 * SR + SR / 2].fill(0.0);
+            let mut l = Listener::new();
+            let mut named = Vec::new();
+            listen_to(&mut l, &mut r, &x, 1.0, |l, e| match e {
+                Event::Started { id, .. } | Event::Changed { id, .. } if id == "isrc:N" => named.push((l.t, take_starts(l))),
+                _ => {}
+            });
+            assert_eq!(named.len(), 1, "from {from}: {:?}", l.events);
+            let (t, starts) = named[0];
+            assert!(t - 60.5 < within, "from {from}: followed {:.1} s in", t - 60.5);
+            assert!((starts - from).abs() <= 1.0, "from {from}: the take would start at {starts:.2} s");
+            assert_eq!(l.cur.as_ref().unwrap().track.id, "isrc:N");
+        }
     }
 
     #[test]

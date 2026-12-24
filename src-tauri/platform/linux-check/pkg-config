@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stand-in pkg-config for type-checking the Linux target from a Mac: every library "exists", nothing is linked.
+for a in "$@"; do case "$a" in --modversion|--version) echo 99.0; exit 0;; esac; done
+exit 0

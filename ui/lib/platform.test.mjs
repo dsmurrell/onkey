@@ -44,5 +44,7 @@ test("where a report was saved, in words", () => {
   assert.equal(savedFolder("~\\Desktop\\OnKey-report-2026-10-28-101500.zip"), "your Desktop");
   assert.equal(savedFolder("~/Desktop/OnKey-report.zip"), "your Desktop");
   assert.equal(savedFolder("~/OnKey-report.zip"), "your home folder");
-  assert.equal(savedFolder("~/Bureau/OnKey-report.zip"), "Bureau");
+  // Linux names the Desktop in its own language (XDG): a folder known only by name is said as one
+  assert.equal(savedFolder("~/Bureau/OnKey-report.zip"), "the folder Bureau");
+  assert.equal(savedFolder("/home/ann/Рабочий стол/OnKey-report.zip"), "the folder Рабочий стол");
 });

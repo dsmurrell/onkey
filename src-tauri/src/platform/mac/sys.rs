@@ -55,6 +55,12 @@ pub fn region() -> Option<String> {
     (cc.len() == 2).then_some(cc)
 }
 
+/// The Mac's preferred languages, most preferred first (System Settings → General → Language & Region:
+/// "en-GB", "zh-Hans-CN"…), for OnKey's own words (messages.rs) and the window's (lib.rs `ui_locale`).
+pub fn preferred_languages() -> Vec<String> {
+    objc2_foundation::NSLocale::preferredLanguages().iter().map(|l| l.to_string()).collect()
+}
+
 /// macOS Low Power Mode is on.
 pub fn low_power() -> bool {
     unsafe {

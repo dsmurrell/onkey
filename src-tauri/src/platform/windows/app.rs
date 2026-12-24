@@ -8,13 +8,21 @@ pub fn menu(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     builder
 }
 
+/// (No menu bar to put in another language.)
+pub fn relabel(_app: &tauri::AppHandle) {}
+
 /// The window's buttons are its title bar (decorations): shown or hidden.
 pub fn window_buttons(window: &tauri::WebviewWindow, visible: bool) -> Result<(), String> {
     window.set_decorations(visible).map_err(|e| e.to_string())
 }
 
 /// (The app isn't hidden again yet.)
-pub fn hide_if_front(_window: &tauri::WebviewWindow, _bundle: &'static str) {}
+pub fn hide_if_front(_window: &tauri::WebviewWindow, _bundle: &'static str, _hide: bool) {}
+
+/// (Nothing comes to the front here to take the focus back from.)
+pub fn browser_bundle() -> Option<&'static str> {
+    None
+}
 
 /// (No Dock.)
 pub fn hide_dock(_app: &tauri::AppHandle) {}
@@ -31,7 +39,11 @@ pub fn relaunch() {}
 pub fn report_destination(app: &tauri::AppHandle) -> Option<PathBuf> {
     use tauri::Manager;
     let name = format!("OnKey-report-{}.zip", crate::store::format_time(std::time::SystemTime::now(), "%Y-%m-%d-%H%M%S"));
-    Some(app.path().desktop_dir().ok()?.join(name))
+    // (a Desktop that isn't there, redirected to a OneDrive or a share since unlinked: the home folder, as on
+    // Linux. With neither, None read as a cancelled dialog and the tester had no report)
+    let dir = app.path().desktop_dir().ok().filter(|d| d.is_dir())
+        .or_else(|| Some(PathBuf::from(super::shell::home())).filter(|h| h.is_dir()))?;
+    Some(dir.join(name))
 }
 
 /// A report was saved to the Desktop with no dialog: shown selected in File Explorer, ready to attach.

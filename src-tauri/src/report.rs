@@ -237,7 +237,9 @@ fn recent_days(days: u32) -> Vec<String> {
 
 /// Put a report together in a folder of its own (the last one prepared is replaced): logs from the last `days` days,
 /// the plays' summaries from those days and the record of `take` (a take id from History), the builds seen, and
-/// about.json. What's in it, for the window to list: {"folder", "files": [{name, bytes, what}], "bytes"}.
+/// about.json. What's in it, for the window to list: {"folder", "files": [{name, bytes, what, what_kind, what_params}],
+/// "bytes"}: `what` is English; `what_kind` (log, take, take_reported, builds, summary, about) and `what_params`
+/// (artist, name) let the window say it in its language (src-tauri/messages/KINDS.md).
 pub fn prepare(data: &Path, take: Option<&str>, days: u32) -> Result<Value, String> {
     let dir = std::env::temp_dir().join(format!("onkey-report-{}", crate::store::format_time(std::time::SystemTime::now(), "%Y%m%d-%H%M%S")));
     if let Some((old, _)) = STAGED.lock().unwrap().take() {
@@ -257,9 +259,9 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
     std::fs::create_dir_all(dir.join("takes")).map_err(|e| e.to_string())?;
     let rec = data.join("records");
     let mut files: Vec<Value> = Vec::new();
-    let mut add = |name: String, body: &str, what: String| -> Result<(), String> {
+    let mut add = |name: String, body: &str, what: String, kind: &str, params: Value| -> Result<(), String> {
         std::fs::write(dir.join(&name), body).map_err(|e| e.to_string())?;
-        files.push(json!({"name": name, "bytes": body.len(), "what": what}));
+        files.push(json!({"name": name, "bytes": body.len(), "what": what, "what_kind": kind, "what_params": params}));
         Ok(())
     };
     // the log, day by day (lines that may quote lyrics left out)
@@ -276,7 +278,7 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
     let mut all_logs = String::new();
     for p in &logs {
         let Ok(text) = std::fs::read_to_string(p) else { continue };
-        let text = if text.len() > 8 << 20 { text[text.len() - (8 << 20)..].to_string() } else { text };
+        let text = log_tail(&text, 8 << 20).to_string();
         let mut out = String::with_capacity(text.len());
         for line in text.lines() {
             match r.line(line) {
@@ -285,7 +287,7 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
             }
         }
         let name = format!("logs/{}", p.file_name().unwrap_or_default().to_string_lossy());
-        add(name, &out, "OnKey's log for that day".into())?;
+        add(name, &out, "OnKey's log for that day".into(), "log", json!({}))?;
         all_logs.push_str(&out);
     }
     // the plays' summaries: the take asked about, and every play in those days
@@ -303,16 +305,17 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
         if r.quotes_lyrics(&body) {
             continue;       // (a summary never holds lyrics; one that seems to isn't sent)
         }
-        let what = format!("{}a play's summary: {} - {}", if asked { "the take reported: " } else { "" },
-                           v["track"]["artist"].as_str().unwrap_or("?"), v["track"]["name"].as_str().unwrap_or("?"));
-        add(format!("takes/{name}.json"), &body, r.text(&what))?;
+        let (artist, song) = (v["track"]["artist"].as_str().unwrap_or("?"), v["track"]["name"].as_str().unwrap_or("?"));
+        let what = format!("{}a play's summary: {artist} - {song}", if asked { "the take reported: " } else { "" });
+        add(format!("takes/{name}.json"), &body, r.text(&what), if asked { "take_reported" } else { "take" },
+            json!({"artist": r.text(artist), "name": r.text(song)}))?;
     }
     if let Ok(b) = std::fs::read_to_string(rec.join("builds.json")) {
-        add("builds.json".into(), &r.text(&b), format!("the OnKey builds that ran on this {MACHINE}"))?;
+        add("builds.json".into(), &r.text(&b), format!("the OnKey builds that ran on this {MACHINE}"), "builds", json!({}))?;
     }
     // (Windows) summary.txt: the logs' answers to what we'd otherwise ask a tester (digest.rs)
     for (name, text, what) in crate::platform::diag::report_files(&all_logs) {
-        add(name, &text, what)?;
+        add(name, &text, what, "summary", json!({}))?;
     }
     let mut about = json!({"report": 1, "made": crate::store::now_iso(), "build": crate::records::build(), "mac": crate::records::mac(),
         "settings": settings_for_report(&settings), "days": days, "take": take, "log_lines_left_out": left_out,
@@ -322,7 +325,8 @@ pub fn stage(data: &Path, dir: &Path, take: Option<&str>, days: u32, r: &Redact,
     crate::platform::diag::report_about(&mut about);
     let body = serde_json::to_string_pretty(&about).unwrap_or_default();
     std::fs::write(dir.join("about.json"), &body).map_err(|e| e.to_string())?;
-    files.push(json!({"name": "about.json", "bytes": body.len(), "what": format!("OnKey's version, this {MACHINE}, the settings, and what you wrote")}));
+    files.push(json!({"name": "about.json", "bytes": body.len(), "what": format!("OnKey's version, this {MACHINE}, the settings, and what you wrote"),
+                      "what_kind": "about", "what_params": {}}));
     Ok(files)
 }
 
@@ -340,6 +344,32 @@ pub fn finish(dir: &Path, description: &str, to: &Path, r: &Redact) -> Result<()
     v["description"] = json!(said.lines().map(|l| r.line(l).unwrap_or_else(|| "[lyrics left out]".into())).collect::<Vec<_>>().join("\n"));
     std::fs::write(&about, serde_json::to_string_pretty(&v).unwrap_or_default()).map_err(|e| e.to_string())?;
     zip_dir(dir, to).map_err(|e| e.to_string())
+}
+
+/// The biggest report "Send feedback" attaches (the zip's bytes). A heavy three days is about 600 KB (9 Dec 2026:
+/// 114 files, 85 plays), and the feedback Worker takes 3 MB of request (server/feedback/worker.js).
+pub const FEEDBACK_MAX: usize = 2 << 20;
+
+/// The report as "Send feedback" attaches it when its box is ticked: the same files "Report a problem" saves (the
+/// last three days), zipped, in a folder of its own (the dialog's prepared report is left alone). A report over
+/// `FEEDBACK_MAX` is cut to the last day; None if even that is too big.
+pub fn for_feedback(data: &Path, description: &str) -> Result<Option<Vec<u8>>, String> {
+    let r = Redact::for_data(data);
+    let dir = std::env::temp_dir().join(format!("onkey-feedback-report-{}", std::process::id()));
+    let zip = dir.with_extension("zip");
+    let mut out = None;
+    for days in [3, 1] {
+        stage(data, &dir, None, days, &r, crate::settings::all())?;
+        finish(&dir, description, &zip, &r)?;
+        let b = std::fs::read(&zip).map_err(|e| e.to_string())?;
+        if b.len() <= FEEDBACK_MAX {
+            out = Some(b);
+            break;
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_file(&zip);
+    Ok(out)
 }
 
 /// The report's folder (to show it in Finder).
@@ -419,9 +449,48 @@ fn dos_time() -> (u16, u16) {
     ((h << 11) | (mi << 5) | (s / 2), ((y.saturating_sub(1980)) << 9) | (mo << 5) | d)
 }
 
+/// The last `max` bytes of a log or so, from the start of a line. (Cut at the byte itself, a cut inside an
+/// accented or CJK letter of a song's title panicked, and Report a problem never answered.)
+fn log_tail(text: &str, max: usize) -> &str {
+    if text.len() <= max {
+        return text;
+    }
+    let from = text.len() - max;
+    match text.as_bytes()[from..].iter().position(|b| *b == b'\n') {
+        Some(i) => &text[from + i + 1..],
+        None => "",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_report_send_feedback_attaches_is_a_zip_with_what_was_written() {
+        let data = std::env::temp_dir().join(format!("onkey-report-feedback-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data);
+        std::fs::create_dir_all(data.join("records/logs")).unwrap();
+        let today = crate::store::format_time(std::time::SystemTime::now(), "%Y%m%d");
+        std::fs::write(data.join(format!("records/logs/onkey-{today}.log")), "2026-12-09T10:00:00 stopped learning spotify:track:1 (from the Library)\n").unwrap();
+        let zip = for_feedback(&data, "it won't learn again").unwrap().expect("small enough to attach");
+        assert_eq!(&zip[..4], b"PK\x03\x04");
+        assert!(zip.len() < FEEDBACK_MAX);
+        let has = |what: &str| zip.windows(what.len()).any(|w| w == what.as_bytes());
+        assert!(has("about.json") && has(&format!("logs/onkey-{today}.log")));
+        let _ = std::fs::remove_dir_all(&data);
+    }
+
+    #[test]
+    fn a_long_log_is_cut_at_a_line_never_inside_a_letter() {
+        let log = "12:00 Beyoncé: Halo\n12:01 東京事変: 群青日和\n12:02 done\n";
+        assert_eq!(log_tail(log, 1000), log, "short enough: whole");
+        for max in 1..log.len() {
+            let t = log_tail(log, max);     // (any of these cuts inside é or a kanji panicked before)
+            assert!(t.len() <= max && log.ends_with(t) && (t.is_empty() || log[..log.len() - t.len()].ends_with('\n')), "{max}: {t:?}");
+        }
+        assert_eq!(log_tail(log, 12), "12:02 done\n");
+    }
 
     const LYRICS: [&str; 4] = ["Where is the moon tonight my darling", "Under the silver bridge we wander slowly",
                                "Paper lanterns drifting down the river", "Short line"];
@@ -464,14 +533,20 @@ mod tests {
         finish(&staged, "It froze. My lyrics: Paper lanterns drifting down the river", &zip, &r).unwrap();
         let names: Vec<String> = files.iter().map(|f| f["name"].as_str().unwrap().to_string()).collect();
         assert!(names.iter().any(|n| n.starts_with("logs/")) && names.iter().any(|n| n.starts_with("takes/")) && names.contains(&"about.json".to_string()), "{names:?}");
-        // the zip, read back with macOS's unzip: every file, and its whole text
-        let list = std::process::Command::new("unzip").arg("-Z1").arg(&zip).output().unwrap();
+        // the zip, read back with the system's own tool: every file, and its whole text (unzip; on Windows its
+        // tar, which reads a zip and is always there, where unzip came and went with the CI machine's image)
+        let read = |unzip: &str, tar: &str| if cfg!(windows) {
+            std::process::Command::new("tar").arg(tar).arg(&zip).output().unwrap()
+        } else {
+            std::process::Command::new("unzip").arg(unzip).arg(&zip).output().unwrap()
+        };
+        let list = read("-Z1", "-tf");
         assert!(list.status.success(), "{}", String::from_utf8_lossy(&list.stderr));
         let entries = String::from_utf8_lossy(&list.stdout).to_string();
         for ext in [".wav", ".mp3", ".m4a", ".f32", ".bin", ".shsig", ".syl.json", ".words", "lrclib", "meta.json", "result.json"] {
             assert!(!entries.contains(ext), "{ext} in {entries}");
         }
-        let all = std::process::Command::new("unzip").arg("-p").arg(&zip).output().unwrap();
+        let all = read("-p", "-xOf");
         assert!(all.status.success());
         let text = String::from_utf8_lossy(&all.stdout).to_lowercase();
         for l in &LYRICS[..3] {

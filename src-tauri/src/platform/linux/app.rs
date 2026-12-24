@@ -8,13 +8,21 @@ pub fn menu(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     builder
 }
 
+/// (No menu bar to put in another language.)
+pub fn relabel(_app: &tauri::AppHandle) {}
+
 /// The window's buttons are its title bar (decorations): shown or hidden.
 pub fn window_buttons(window: &tauri::WebviewWindow, visible: bool) -> Result<(), String> {
     window.set_decorations(visible).map_err(|e| e.to_string())
 }
 
 /// (The app isn't hidden again.)
-pub fn hide_if_front(_window: &tauri::WebviewWindow, _bundle: &'static str) {}
+pub fn hide_if_front(_window: &tauri::WebviewWindow, _bundle: &'static str, _hide: bool) {}
+
+/// (Nothing comes to the front here to take the focus back from.)
+pub fn browser_bundle() -> Option<&'static str> {
+    None
+}
 
 /// (No Dock.)
 pub fn hide_dock(_app: &tauri::AppHandle) {}

@@ -91,6 +91,33 @@ fn region_of(locale: &str) -> Option<String> {
     (cc.len() == 2 && cc.chars().all(|c| c.is_ascii_alphabetic())).then_some(cc)
 }
 
+/// The preferred languages, most preferred first, as language tags ("en-GB", "pt-BR"): LANGUAGE's list
+/// ("pt_BR:pt:en", gettext's, which outranks the rest unless the locale is C), else the locale (LC_ALL, LC_MESSAGES, LANG:
+/// "en_GB.UTF-8"). Empty when nothing says (or the "C"/"POSIX" locale).
+pub fn preferred_languages() -> Vec<String> {
+    let var = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
+    languages_of(var("LANGUAGE"), ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| var(k)))
+}
+
+fn languages_of(language: Option<String>, locale: Option<String>) -> Vec<String> {
+    let tag = |l: &str| -> Option<String> {
+        let base = l.split(['.', '@']).next()?.trim();
+        (!base.is_empty() && base != "C" && base != "POSIX").then(|| base.replace('_', "-"))
+    };
+    let locale = locale.as_deref().and_then(tag);
+    // (gettext ignores LANGUAGE when the locale is C)
+    let mut out: Vec<String> = match (&language, &locale) {
+        (Some(list), Some(_)) => list.split(':').filter_map(tag).collect(),
+        _ => Vec::new(),
+    };
+    if let Some(l) = locale {
+        if !out.contains(&l) {
+            out.push(l);
+        }
+    }
+    out
+}
+
 /// (Linux has no one "low power mode" to read: the window always draws at full rate.)
 pub fn low_power() -> bool {
     false
@@ -191,6 +218,17 @@ mod tests {
         assert_eq!(super::region_of("de_DE@euro"), Some("de".into()));
         assert_eq!(super::region_of("C.UTF-8"), None);
         assert_eq!(super::region_of("POSIX"), None);
+    }
+
+    #[test]
+    fn the_preferred_languages_are_read_from_language_and_the_locale() {
+        let s = |v: Option<&str>| v.map(str::to_string);
+        assert_eq!(super::languages_of(s(Some("pt_BR:pt:en")), s(Some("pt_BR.UTF-8"))), ["pt-BR", "pt", "en"]);
+        assert_eq!(super::languages_of(None, s(Some("en_GB.UTF-8"))), ["en-GB"]);
+        assert_eq!(super::languages_of(s(Some("es")), s(Some("de_DE@euro"))), ["es", "de-DE"], "the locale last");
+        assert_eq!(super::languages_of(s(Some("es")), s(Some("C.UTF-8"))), Vec::<String>::new(), "LANGUAGE is ignored with C");
+        assert_eq!(super::languages_of(s(Some("es")), None), Vec::<String>::new());
+        assert_eq!(super::languages_of(None, s(Some("POSIX"))), Vec::<String>::new());
     }
 
     #[test]

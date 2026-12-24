@@ -53,7 +53,7 @@ impl Source {
             Source::Demo
         } else if id.starts_with(crate::youtube::ID_PREFIX) {
             Source::YouTube
-        } else if id.starts_with("isrc:") || id.starts_with("shazam:") {
+        } else if id.starts_with("isrc:") || id.starts_with("shazam:") || id.starts_with(crate::trackids::APP_MEDIA) {
             Source::Other
         } else {
             Source::Spotify
@@ -105,14 +105,31 @@ impl Source {
         }
     }
 
-    /// "restart", "next", "previous", "playpause", "pause" or "play".
+    /// "restart", "next", "previous", "playpause", "pause", "play" or "pause_at_start". Restart is from the top and
+    /// playing, also when the song was paused. "pause_at_start" is the end card's (endcard.rs): the song the app just
+    /// moved on to is paused and put back to its start.
     pub fn control(self, action: &str) {
         // logged: a song that pauses or restarts by itself then shows whether OnKey asked for it
         crate::engine::log(&format!("asked {} to {action}", self.name()));
         // listening knows OnKey moved the song itself (it may make no gap to hear)
+        // (a song playing after this is one you started: endcard.rs)
+        if matches!(action, "play" | "playpause" | "restart" | "next_play" | "previous_play") {
+            crate::endcard::play_asked();
+        }
         match action {
-            "restart" => crate::listen::moved(Some(0.0)),
-            "next" | "previous" => crate::listen::moved(None),
+            "restart" => {
+                crate::listen::moved(Some(0.0));
+                // (the take under way ends as restarted wherever the app says the song is just after: engine.rs)
+                crate::engine::restart_asked();
+            }
+            "next" | "previous" | "next_play" | "previous_play" => {
+                crate::listen::moved(None);
+                // (the song changes because you asked: no end card for the one before, endcard.rs)
+                crate::endcard::move_asked();
+            }
+            // (another song now, hardly begun and going back to its start: named afresh when it plays, and what was
+            // heard of it just now is no take's lead-in)
+            "pause_at_start" => crate::listen::moved(None),
             _ => {}
         }
         match self {
@@ -120,7 +137,8 @@ impl Source {
             Source::Music => crate::music::control(action),
             Source::YouTube => crate::youtube::control(action),
             Source::Demo => crate::demo::control(action),
-            Source::Other => {}
+            // an app you chose that says itself what it plays (Windows, Linux); nothing to send on macOS
+            Source::Other => crate::platform::player::control(action),
         }
     }
 
@@ -132,7 +150,7 @@ impl Source {
             Source::Music => crate::music::seek(seconds),
             Source::YouTube => crate::youtube::seek(seconds),
             Source::Demo => crate::demo::seek(seconds),
-            Source::Other => {}
+            Source::Other => crate::platform::player::seek(seconds),
         }
     }
 
@@ -186,7 +204,8 @@ pub fn is_song(id: &str) -> bool {
 /// May OnKey control this app (play, pause, seek, start a song)? Always, outside listening mode. In listening
 /// mode Spotify and Apple Music unless you turned them off (on by default: see settings.rs), and YouTube in
 /// your browser once you've allowed it (the bigger permission: control of the browser). Apps OnKey only listens
-/// to can't be controlled; one macOS won't let it control is listened to (the window says so).
+/// to can't be controlled (on Windows and Linux an app you chose can, through what it tells the system it plays:
+/// platform/*/player.rs); one macOS won't let it control is listened to (the window says so).
 pub fn controllable(s: Source) -> bool {
     if !crate::settings::listening() {
         return true;
@@ -195,7 +214,8 @@ pub fn controllable(s: Source) -> bool {
         Source::Spotify => crate::settings::control("control_spotify") && !refused(s),
         Source::Music => crate::settings::control("control_music") && !refused(s),
         Source::YouTube => crate::youtube::enabled(),
-        Source::Other => false,
+        // (an app you chose whose media session or MPRIS player OnKey reads: Windows, Linux; never on macOS)
+        Source::Other => crate::platform::player::controls(),
         Source::Demo => true,
     }
 }
@@ -299,7 +319,8 @@ pub fn exact_position(app: Source) -> bool {
         Source::Spotify => crate::platform::spotify::exact_position(),
         Source::Music => crate::platform::music::exact_position(),
         Source::YouTube => crate::youtube::exact_position(),
-        _ => true,
+        Source::Other => crate::platform::player::exact_position(),
+        Source::Demo => true,
     }
 }
 
@@ -311,6 +332,8 @@ pub fn play_track(id: &str) -> bool {
     if app != Source::Demo {
         crate::demo::stop();
     }
+    // (the song changes because you asked: no end card for the one before, endcard.rs)
+    crate::endcard::move_asked();
     if app == Source::Other {
         return false;                               // a song only ever heard: nothing to tell to play it
     }
@@ -406,6 +429,24 @@ mod tests {
         assert_eq!(Source::Demo.bundle(), crate::demo::bundle(), "its sound is captured from OnKey's own process");
         assert!(cover_for(&serde_json::json!({"id": "demo:wellerman", "name": "Wellerman", "artist": "Traditional"})).is_none(),
                 "no cover lookup over the network for it");
+    }
+
+    /// A song named by an app you chose (Windows' media session, Linux's MPRIS player: platform/*/player.rs).
+    #[test]
+    fn a_song_an_app_you_chose_names_belongs_to_no_app_onkey_knows() {
+        let id = format!("{}0123456789abcdef", crate::trackids::APP_MEDIA);
+        assert_eq!(Source::of_id(&id), Source::Other, "not Spotify's, whatever else an unknown id is taken for");
+        assert!(is_song(&id), "no podcast or advert check is made on it");
+        // an id made from its names: never given to an app to open or play, never Spotify's own
+        assert!(crate::trackids::is_media_id(&id) && !crate::trackids::is_spotify_track(&id));
+        assert_eq!(crate::trackids::spotify_uri(Some(&id), "A", "Song"), "spotify:search:A%20Song");
+        assert_eq!(control_key(Source::Other), None, "no switch of its own in Settings: choosing the app is the switch");
+        // on the Mac a chosen app says nothing itself: only listened to, as before
+        #[cfg(target_os = "macos")]
+        {
+            assert!(!controllable(Source::Other) && exact_position(Source::Other));
+            assert!(crate::platform::player::state("app.example.player").is_none());
+        }
     }
 
     #[test]

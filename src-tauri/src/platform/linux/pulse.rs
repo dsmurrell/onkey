@@ -287,25 +287,58 @@ pub fn output_latency_ms() -> i32 {
     sinks().into_iter().find(|s| s.name == name).map_or(0, |s| (s.actual_latency.max(s.configured_latency) / 1000) as i32)
 }
 
-/// The app a bundle id stands for, as the server knows its streams: by program name or process id (OnKey's own:
-/// this process).
-fn is_app(i: &pa::SinkInputInfo, bundle: &str, pids: &dyn Fn() -> Vec<u32>) -> bool {
+/// The app a bundle id stands for, as the server knows its streams: by program name (`exes`: procs.rs `programs`) or
+/// process id (OnKey's own: this process).
+fn is_app(i: &pa::SinkInputInfo, bundle: &str, exes: &[String], pids: &dyn Fn() -> Vec<u32>) -> bool {
     let pid = prop(&i.props, pa::Prop::ApplicationProcessId).parse::<u32>().ok();
     if super::procs::own(bundle) {
         return pid == Some(std::process::id());
     }
     let exe = prop(&i.props, pa::Prop::ApplicationProcessBinary).to_lowercase();
-    let exes = super::procs::exes_for(bundle);
-    (!exe.is_empty() && exes.contains(&exe.as_str())) || pid.is_some_and(|p| pids().contains(&p))
+    (!exe.is_empty() && exes.contains(&exe)) || pid.is_some_and(|p| pids().contains(&p))
         || (bundle == "com.spotify.client" && prop(&i.props, pa::Prop::ApplicationName).eq_ignore_ascii_case("spotify"))
+}
+
+/// Which of an app's streams (index, paused, name) to hear: a playing one named after the song (a browser names
+/// each tab's stream after its title, which names the song), else the first (playing ones first, the newest first).
+/// romulka, issue #1 (2 Nov 2026): another tab's stream, open but silent, was heard while YouTube played the song.
+fn choose(streams: &[(u32, bool, String)], song: &str) -> Option<u32> {
+    streams.iter().find(|s| !s.1 && names(s, song)).or(streams.first()).map(|s| s.0)
+}
+
+/// Whether a stream's name names the song (a name of 3 letters or more).
+fn names(stream: &(u32, bool, String), song: &str) -> bool {
+    let song = song.trim().to_lowercase();
+    song.chars().count() >= 3 && stream.2.to_lowercase().contains(&song)
+}
+
+/// Whether to leave the stream heard (`mine`) for the one `choose` picks: when that one plays, and `mine` is paused
+/// or gone, or it's named after the song and `mine` isn't.
+fn switch(streams: &[(u32, bool, String)], song: &str, mine: u32) -> bool {
+    let find = |id: u32| streams.iter().find(|s| s.0 == id);
+    let Some(c) = choose(streams, song).filter(|c| *c != mine).and_then(find).filter(|c| !c.1) else { return false };
+    match find(mine) {
+        None => true,
+        Some(m) => m.1 || (names(c, song) && !names(m, song)),
+    }
+}
+
+/// The song a browser plays, by name, when `bundle` is the browser followed ("" otherwise).
+fn song_for(bundle: &str) -> String {
+    if super::browsers::audio_bundle() == bundle { super::browsers::song() } else { String::new() }
+}
+
+fn streams(inputs: &[pa::SinkInputInfo]) -> Vec<(u32, bool, String)> {
+    inputs.iter().map(|i| (i.index, i.corked, i.name.to_string_lossy().into_owned())).collect()
 }
 
 /// The app's playback streams now: playing ones first, the newest first.
 fn app_inputs(bundle: &str) -> Vec<pa::SinkInputInfo> {
     // (the process list only when a stream doesn't say its program, read once)
     let pids = std::cell::OnceCell::new();
-    let pids = || pids.get_or_init(|| super::procs::pids_for(bundle)).clone();
-    let mut v: Vec<_> = sink_inputs().into_iter().filter(|i| is_app(i, bundle, &pids)).collect();
+    let exes = super::procs::programs(bundle);
+    let pids = || pids.get_or_init(|| super::procs::pids_of(bundle, &exes)).clone();
+    let mut v: Vec<_> = sink_inputs().into_iter().filter(|i| is_app(i, bundle, &exes, &pids)).collect();
     v.sort_by_key(|i| (i.corked, std::cmp::Reverse(i.index)));
     v
 }
@@ -430,7 +463,8 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
     let forced = std::env::var("ONKEY_LINUX_CAPTURE").is_ok_and(|v| v == "system");
     let mut system = forced;
     let mut said_waiting = false;
-    let name = super::procs::exes_for(bundle).first().copied().unwrap_or(if super::procs::own(bundle) { "OnKey itself" } else { "the app" });
+    let mut refused = 0u32;
+    let name = super::procs::programs(bundle).into_iter().next().unwrap_or_else(|| (if super::procs::own(bundle) { "OnKey itself" } else { "the app" }).to_string());
     while !stop.load(Ordering::SeqCst) {
         if system {
             *MODE.lock().unwrap_or_else(|e| e.into_inner()) = "system";
@@ -441,7 +475,10 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
             };
             crate::engine::log(&format!("capture (Linux): hearing everything the default output plays ({monitor}), other apps and OnKey's own sounds too{}",
                                         if forced { " (ONKEY_LINUX_CAPTURE=system)" } else { "" }));
-            match record(&Target::Source(monitor), 2, rate, out, stop, |_| false) {
+            // (a new default output, headphones connected say: the old one's monitor goes on giving silence, so
+            // it's left for the new one's)
+            let now = monitor.clone();
+            match record(&Target::Source(monitor), 2, rate, out, stop, |_| default_monitor().is_some_and(|m| m != now)) {
                 Ended::Stopped => return,
                 Ended::Refused(e) | Ended::Lost(e) => crate::engine::log(&format!("capture (Linux): the output's monitor stopped: {e}")),
                 Ended::Killed => {}
@@ -451,7 +488,8 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
         }
         *MODE.lock().unwrap_or_else(|e| e.into_inner()) = "app";
         let inputs = app_inputs(bundle);
-        let Some((first, monitor)) = inputs.first().and_then(|i| Some((i.clone(), monitor_of(i)?))) else {
+        let chosen = choose(&streams(&inputs), &song_for(bundle));
+        let Some((first, monitor)) = inputs.iter().find(|i| Some(i.index) == chosen).and_then(|i| Some((i.clone(), monitor_of(i)?))) else {
             if !said_waiting {
                 said_waiting = true;
                 crate::engine::log(&format!("capture (Linux): {name} has no sound stream yet; waiting for it (silence meanwhile)"));
@@ -464,19 +502,33 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
                                     first.name.to_string_lossy(), first.sample_spec.sample_rate, first.sample_spec.channels,
                                     if first.corked { ", paused" } else { "" }));
         let target = Target::App { input: first.index, monitor };
-        // follow a newer stream of the app that plays while this one is paused (a new tab, say)
+        // follow another stream of the app that plays while this one is paused (a new tab, say), or the one playing
+        // the song
         let check = |t: &Target| {
             let Target::App { input, .. } = t else { return false };
-            let now = app_inputs(bundle);
-            let mine_paused = now.iter().find(|i| i.index == *input).map_or(true, |i| i.corked);
-            mine_paused && now.iter().any(|i| i.index != *input && !i.corked)
+            switch(&streams(&app_inputs(bundle)), &song_for(bundle), *input)
         };
         match record(&target, 2, rate, out, stop, check) {
             Ended::Stopped => return,
-            Ended::Killed => crate::engine::log(&format!("capture (Linux): {name}'s stream #{} ended; looking for its next", first.index)),
+            Ended::Killed => {
+                crate::engine::log(&format!("capture (Linux): {name}'s stream #{} ended; looking for its next", first.index));
+                // (asked afresh: the list kept for a second still has the stream that just ended)
+                *INPUTS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                refused = 0;
+            }
             Ended::Lost(e) => {
                 crate::engine::log(&format!("capture (Linux): lost {name}'s stream: {e}"));
+                refused = 0;
                 std::thread::sleep(Duration::from_millis(500));
+            }
+            // refused once or twice: most likely a stream that had just ended (a browser between two videos)
+            // and was still in the list. That used to send the capture to the whole output, every app and
+            // OnKey's own sounds, for as long as it ran; now only a third refusal in a row does
+            Ended::Refused(e) if refused < 2 => {
+                refused += 1;
+                *INPUTS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                crate::engine::log(&format!("capture (Linux): {name}'s stream #{} couldn't be recorded ({e}); looking again", first.index));
+                std::thread::sleep(Duration::from_millis(300));
             }
             Ended::Refused(e) => {
                 crate::engine::log(&format!("capture (Linux): the sound server won't record one app's stream ({e}): hearing the whole output instead"));
@@ -489,7 +541,7 @@ fn hear_music(bundle: &str, rate: u32, out: &Mutex<VecDeque<f32>>, stop: &Atomic
 /// Start capturing (see the module's notes): 0 with the rate, else 1 (the app isn't running), 3 (no sound server).
 pub fn start(bundle: &str, cb: Callback, ctx: *mut c_void, out_rate: &mut f64) -> i32 {
     stop();
-    if !bundle.is_empty() && !super::procs::exes_for(bundle).is_empty() && !super::procs::running(bundle) {
+    if !bundle.is_empty() && !super::procs::programs(bundle).is_empty() && !super::procs::running(bundle) {
         return 1;
     }
     let server = match server_info() {
@@ -612,6 +664,26 @@ pub fn capture_mic() -> (String, String) {
 static METER_STOP: Mutex<Option<Arc<AtomicBool>>> = Mutex::new(None);
 static METER_LEVEL: AtomicU32 = AtomicU32::new(0xC2F0_0000);   // -120.0
 static METER_BLOCKS: AtomicI32 = AtomicI32::new(0);
+/// The mic's latest sound (mono, 48 kHz; a second at most), for the tuner (tuner.rs, through `meter_samples`).
+static METER_SOUND: Mutex<VecDeque<f32>> = Mutex::new(VecDeque::new());
+const METER_RATE: f64 = 48_000.0;
+
+fn meter_keep(x: impl Iterator<Item = f32>) {
+    let mut s = METER_SOUND.lock().unwrap_or_else(|e| e.into_inner());
+    s.extend(x);
+    let over = s.len().saturating_sub(METER_RATE as usize);
+    s.drain(..over);
+}
+
+/// The mic's sound since the last call (see `METER_SOUND`): up to `cap` samples into `out`, and its rate.
+pub fn meter_samples(out: &mut [f32]) -> (usize, f64) {
+    let mut s = METER_SOUND.lock().unwrap_or_else(|e| e.into_inner());
+    let n = s.len().min(out.len());
+    for (o, v) in out.iter_mut().zip(s.drain(..n)) {
+        *o = v;
+    }
+    (n, METER_RATE)
+}
 
 /// Start (true) or stop the meter: 0 if it's running afterwards (or stopped when asked), 1 no input device, 2 it
 /// wouldn't open.
@@ -621,6 +693,7 @@ pub fn meter(on: bool) -> i32 {
     }
     METER_LEVEL.store((-120f32).to_bits(), Ordering::SeqCst);
     METER_BLOCKS.store(0, Ordering::SeqCst);
+    METER_SOUND.lock().unwrap_or_else(|e| e.into_inner()).clear();
     if !on {
         return 0;
     }
@@ -669,6 +742,7 @@ fn meter_reader(uid: String) -> i32 {
                     let db = if ms > 0.0 { (10.0 * ms.log10()).max(-120.0) } else { -120.0 };
                     METER_LEVEL.store(db.to_bits(), Ordering::SeqCst);
                     METER_BLOCKS.fetch_add(1, Ordering::SeqCst);
+                    meter_keep(x.into_iter());
                 }
                 Ok(Msg::Command(c)) if matches!(*c, pa::Command::RecordStreamKilled(_)) => break,
                 Err(_) => break,
@@ -696,6 +770,36 @@ pub fn meter_blocks() -> i32 {
 
 #[cfg(test)]
 mod tests {
+    use super::{choose, switch};
+
+    fn st(v: &[(u32, bool, &str)]) -> Vec<(u32, bool, String)> {
+        v.iter().map(|(i, p, n)| (*i, *p, n.to_string())).collect()
+    }
+
+    // romulka, issue #1 (2 Nov 2026): Firefox had a messenger tab's stream open (silent, not paused) and then YouTube's
+    #[test]
+    fn the_tab_playing_the_song_is_heard_not_another_open_one() {
+        let both = st(&[(128, false, "(3463) TOOL - Right In Two (Official Audio) - YouTube"), (80, false, "MAX")]);
+        assert_eq!(choose(&both, "Right In Two"), Some(128));
+        assert!(switch(&both, "Right In Two", 80), "leaves the messenger's stream for the song's");
+        assert!(!switch(&both, "Right In Two", 128), "stays on the song's");
+        // newest first when the order differs, and the song's still wins
+        let other = st(&[(200, false, "MAX"), (128, false, "TOOL - Right In Two - YouTube")]);
+        assert_eq!(choose(&other, "right in two"), Some(128));
+    }
+
+    #[test]
+    fn with_no_song_named_the_old_rules_hold() {
+        let s = st(&[(9, false, "Spotify"), (3, true, "Spotify")]);
+        assert_eq!(choose(&s, ""), Some(9));
+        assert!(!switch(&s, "", 9));
+        assert!(switch(&s, "", 3), "a paused stream is left for one that plays");
+        assert!(!switch(&st(&[(9, false, "a"), (3, false, "b")]), "", 3), "two playing, no song: stays put");
+        assert!(!switch(&st(&[(9, true, "Right In Two")]), "Right In Two", 3), "never to a paused one");
+        assert!(switch(&st(&[(9, false, "x")]), "", 3), "its stream gone: the one that plays");
+        assert_eq!(choose(&st(&[(9, false, "Up")]), "Up"), Some(9), "a name under 3 letters matches nothing, so the first");
+    }
+
     use std::sync::Mutex;
 
     static HEARD: Mutex<Vec<f32>> = Mutex::new(Vec::new());

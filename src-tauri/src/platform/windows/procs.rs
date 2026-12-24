@@ -3,8 +3,9 @@
 use ::windows::Win32::Foundation::CloseHandle;
 use ::windows::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS};
 
-/// The program names a bundle id means (platform/exes.rs).
-pub use crate::platform::exes::exes_for;
+/// The program names a bundle id means, and those of any app OnKey knows one by (an app you chose in Settings is
+/// known by its program): platform/exes.rs.
+pub use crate::platform::exes::{exes_for, programs};
 
 /// Every running process: (process id, program name in lower case).
 pub fn list() -> Vec<(u32, String)> {
@@ -24,9 +25,9 @@ pub fn root_pid_for(bundle: &str) -> Option<u32> {
     if own(bundle) {
         return Some(std::process::id());
     }
-    let exes = exes_for(bundle);
+    let exes = programs(bundle);
     let all = list_with_parents();
-    let mine: Vec<u32> = all.iter().filter(|(_, _, n)| exes.contains(&n.as_str())).map(|(p, _, _)| *p).collect();
+    let mine: Vec<u32> = all.iter().filter(|(_, _, n)| exes.contains(n)).map(|(p, _, _)| *p).collect();
     all.iter().find(|(p, parent, _)| mine.contains(p) && !mine.contains(parent)).map(|(p, _, _)| *p)
 }
 
@@ -60,8 +61,8 @@ pub fn pids_in(all: &[(u32, String)], bundle: &str) -> Vec<u32> {
     if own(bundle) {
         return vec![std::process::id()];
     }
-    let exes = exes_for(bundle);
-    all.iter().filter(|(_, n)| exes.contains(&n.as_str())).map(|(p, _)| *p).collect()
+    let exes = programs(bundle);
+    all.iter().filter(|(_, n)| exes.contains(n)).map(|(p, _)| *p).collect()
 }
 
 pub fn running(bundle: &str) -> bool {

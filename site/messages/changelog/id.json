@@ -1,0 +1,513 @@
+{
+  "page": {
+    "title": "Yang baru",
+    "description": "Setiap fitur dan perbaikan OnKey, yang terbaru di atas, beserta rilis yang membawanya.",
+    "kicker": "Catatan perubahan",
+    "heading": "Yang baru di OnKey",
+    "intro": "Setiap fitur dan perbaikan, yang terbaru di atas, beserta rilis yang membawanya. OnKey memperbarui dirinya sendiri, jadi semua ini sampai ke Anda dengan sendirinya.",
+    "release": "OnKey {version}",
+    "latest": "Terbaru",
+    "kind": {
+      "new": "Baru",
+      "better": "Lebih baik",
+      "fix": "Diperbaiki"
+    },
+    "github": "Setiap perubahan ada di <link>GitHub</link>, tempat OnKey bersumber terbuka."
+  },
+  "releases": {
+    "0-3-8": {
+      "note": "OnKey bisa mengikuti aplikasi musik apa pun dengan mendengarkannya, memilih lirik lagu itu sendiri alih-alih lirik remix, dan tampil dengan nuansa Natal."
+    },
+    "0-3-7": {
+      "note": "OnKey mendengar lebih banyak suara penyanyi, jadi lagu dipelajari dengan lebih sedikit bagian yang kurang, dan lagu yang dipelajari dengan buruk kini memberi tahu."
+    },
+    "0-3-6": {
+      "note": "Baris lirik berikutnya menunggu di deretnya sendiri, lagu yang Anda hentikan pembelajarannya bisa dipelajari lagi, Tantang teman ada di kartu akhir lagu, dan masukan bisa disertai laporan masalah."
+    },
+    "0-3-5": {
+      "note": "“Selesai sekarang” langsung menampilkan skor Anda, take yang mungkin bukan Anda disisihkan, dan banyak perbaikan dari peninjauan menyeluruh atas aplikasi."
+    },
+    "0-3-4": {
+      "note": "Setelah Anda menyanyikan sebuah lagu sampai habis, OnKey menjeda lagu berikutnya dan menampilkan skor Anda serta apa yang bisa dinyanyikan berikutnya. Pustaka menampilkan lagu mana yang sedang dipelajari."
+    },
+    "0-3-3": {
+      "note": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda, memulai ulang lagu di awal kini berfungsi, dan lagu tidak lagi tersangkut setengah dipelajari."
+    },
+    "0-3-2": {
+      "note": "Tuner untuk berlatih not satu per satu, dan garis yang lebih bersih dan stabil untuk suara Anda."
+    },
+    "0-3-1": {
+      "note": "Kirim masukan dari dalam OnKey, dan lirik yang tetap seirama meski pewaktuannya dibuat untuk versi lain lagu itu."
+    },
+    "0-3-0": {
+      "note": "OnKey dalam 19 bahasa, dan lirik yang seirama dengan lagu dalam bahasa Spanyol, Portugis, Italia, Prancis dan Jerman."
+    },
+    "0-2-0": {
+      "note": "Mengunduh dan memasang dirinya sendiri di Mac yang sudah menjalankan OnKey."
+    },
+    "0-1-0": {
+      "note": "Rilis publik pertama.",
+      "link": "Diluncurkan di Hacker News"
+    }
+  },
+  "entries": {
+    "follow-any-music-app": {
+      "title": "Ikuti aplikasi musik apa pun",
+      "summary": "Dulu OnKey hanya bisa mengikuti Spotify, Apple Music dan YouTube. Kini OnKey bisa mengikuti aplikasi apa pun yang memutar musik, dengan mendengarkan suaranya.",
+      "p1": "Saat aplikasi lain sudah memutar musik selama beberapa detik, halaman Nyanyi menanyakan apakah aplikasi itu perlu diikuti. Anda juga bisa mengaktifkan dan mematikan aplikasi di Pengaturan, di bagian “Aplikasi musik lain”",
+      "p2": "OnKey tidak dapat memulai, menjeda atau melompati lagu di aplikasi ini: lakukan di aplikasinya, atau dengan tombol putar dan jeda di keyboard",
+      "p3": "Lagu yang sudah Anda pelajari dikenali dari suaranya. Nama lagu baru dicari lewat Shazam, kecuali jika Shazam Anda matikan"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "Lirik lagu itu sendiri, bukan lirik remix",
+      "summary": "Saat sebuah lagu punya beberapa versi lirik, OnKey kadang mengambil lirik untuk remix atau versi lain, sehingga kata-katanya tidak seirama dengan nyanyiannya.",
+      "p1": "Lirik untuk versi lain kini berada di urutan bawah, setelah lirik lagu itu sendiri",
+      "p2": "“Pelajari lagi” memilih ulang liriknya, jadi lagu yang dipelajari dengan lirik yang salah bisa diperbaiki"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Take yang tertutup suara speaker kini ada keterangannya",
+      "summary": "Jika lagu dari speaker terdengar lebih keras di mikrofon daripada suara Anda, dulu menekan Selesai hanya menampilkan halaman kosong.",
+      "p1": "Kini yang muncul adalah kartu akhir lagu tanpa skor beserta alasannya, jadi Anda tahu perlu mengecilkan musik atau memakai headphone"
+    },
+    "a-little-christmas": {
+      "title": "Sedikit nuansa Natal",
+      "summary": "Sepanjang Desember ada sedikit salju di OnKey, dan logonya memakai topi.",
+      "p1": "Dengan OnKey berbahasa Inggris, sampai 26 Desember, lagu untuk dicoba adalah delapan lagu dan kidung Natal yang mudah dinyanyikan, dari Silent Night sampai O Holy Night",
+      "p2": "Tampilan ini hilang sendiri di bulan Januari. Untuk mematikannya lebih awal, nonaktifkan “Tampilan musiman” di Pengaturan"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Dulu, saat Spotify beralih ke lagu berikutnya di playlist, lagu itu bisa dipelajari tanpa nama dan tanpa lirik",
+      "p2": "Dulu, lagu yang sudah dipelajari lalu diulang dari awal bisa dikira lagu lain dan dipelajari lagi dengan nama yang salah"
+    },
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Lebih sedikit yang kurang di reff dan bagian pelan",
+      "summary": "Saat suara penyanyi tertutup musik atau sangat pelan, OnKey sering tidak mempelajari apa-apa: ada lirik, tetapi tidak ada nada untuk dinyanyikan.",
+      "p1": "Saat mempelajari lagu, OnKey kini mendengarkan ulang baris yang hampir tidak terdengar nyanyiannya, dan mengisi sebagian besarnya",
+      "p2": "Lagu yang sudah Anda punya tetap seperti saat dipelajari. Untuk mendapat versi yang lebih baik, pilih “Pelajari lagi” dan putar lagunya sekali sampai habis",
+      "p3": "Mempelajari lagu bisa sedikit lebih lama daripada sebelumnya: sekitar setengah menit lebih lama pada lagu yang kami ukur"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Lihat lagu mana yang dipelajari tetapi ada yang kurang",
+      "summary": "Sebagian lagu dipelajari dengan buruk, dan tidak ada keterangan di layar. Anda baru tahu saat menyanyikannya.",
+      "p1": "Lagu yang dipelajari dengan buruk kini punya tanda kecil berwarna kuning tua, “Dipelajari, ada yang kurang”, di samping judulnya dan di kartunya di Pustaka",
+      "p2": "Klik tandanya di halaman Nyanyi untuk melihat alasannya, misalnya lirik yang mungkin milik versi lain, dan tombol “Pelajari lagi”",
+      "p3": "Lagu yang sudah Anda punya diperiksa sekali setelah pembaruan, jadi tandanya juga muncul di sana"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "Garis penyanyi tetap bersama bilah",
+      "summary": "Saat beberapa suara bernyanyi bersamaan, garis nada penyanyi bisa berjarak satu oktaf atau satu harmoni dari bilah.",
+      "p1": "Saat lagu dipelajari, garis di bawah bilah kini pindah ke suara yang diikuti bilah itu"
+    },
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "Baris lirik berikutnya menunggu di deretnya sendiri",
+      "summary": "Dulu, baris yang akan dinyanyikan berikutnya tampil kecil, abu-abu dan terpotong di bawah baris yang sedang dinyanyikan, lalu melompat naik begitu kata pertamanya dinyanyikan. Tidak ada waktu untuk membacanya.",
+      "p1": "Lirik di halaman Nyanyi kini berupa dua deret yang diisi baris-baris secara bergantian, seperti pada mesin karaoke",
+      "p2": "Selagi Anda menyanyikan satu deret, baris berikutnya sudah ada di deret lainnya, utuh dan dalam ukuran penuh",
+      "p3": "Saat gilirannya tiba, baris itu tetap di tempat Anda membacanya, dan kata-katanya menyala saat dinyanyikan. Pendar lembut menandai deret yang dinyanyikan",
+      "p4": "Baris yang panjang dikecilkan agar muat di deretnya. Bilah mini tidak berubah"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Lagu yang Anda hentikan pembelajarannya bisa dipelajari lagi",
+      "summary": "Setelah “Berhenti mempelajari dan hapus”, memutar lagu yang sama lagi tidak menghasilkan apa-apa, dan tidak ada keterangan di layar tentang sebabnya atau apa yang harus dilakukan.",
+      "p1": "Selagi lagu itu diputar, halaman Nyanyi menampilkan “Tidak mempelajari” beserta namanya, dan ada tombol “Pelajari”",
+      "p2": "Pelajari memulai lagu dari awal, sehingga satu putaran cukup untuk mempelajari seluruhnya",
+      "p3": "Video YouTube yang Anda hentikan tetap berhenti sampai Anda menekan Pelajari. Lagu Spotify atau Apple Music juga dipelajari lagi setelah lagu lain diputar, seperti sebelumnya"
+    },
+    "attach-a-problem-report": {
+      "title": "Lampirkan laporan masalah",
+      "summary": "Masukan tentang sesuatu yang bermasalah sulit ditindaklanjuti tanpa tahu apa yang dilihat OnKey. Kini Anda bisa ikut mengirimkannya.",
+      "p1": "Kirim masukan punya kotak “Lampirkan laporan masalah”, yang tidak dicentang setiap kali dibuka",
+      "p2": "Jika dicentang, laporan ikut terkirim bersama masukan Anda: log OnKey selama tiga hari terakhir, ringkasan tiap putaran di dalamnya (lagu apa saja, skor Anda, pewaktuan, komputer apa) dan pengaturan Anda",
+      "p3": "Tidak pernah lirik, audio atau file lagu, dan tanpa nama pengguna atau folder pribadi. Kotak itu menyebutkan apa yang akan dikirim sebelum Anda menekan Kirim"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Tantang teman dari kartu akhir lagu",
+      "summary": "“Tantang teman” hanya ada di halaman take itu sendiri, sehingga mudah terlewat.",
+      "p1": "Kartu yang menampilkan skor Anda saat lagu berakhir kini punya tombol itu, di bawah skor",
+      "p2": "Saat Anda mencetak skor terbaik baru, tombolnya berwarna hijau",
+      "p3": "Tautannya sama seperti sebelumnya: hanya berisi nama lagu, artis, skor Anda, dan nama depan Anda jika Anda mengetiknya",
+      "p4": "Tautan tantangan yang ditempel ke obrolan kini menampilkan gambarnya sendiri, “Can you beat my score?”"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube setelah Spotify, dan playlist",
+      "summary": "Tiga keadaan saat video YouTube bisa tidak diikuti atau diikuti secara keliru.",
+      "p1": "Video yang dimulai setelah kartu akhir lagu Spotify kini diikuti: OnKey sekarang berpindah ke aplikasi yang sedang memutar ketika aplikasi yang diikutinya tidak mengirim suara",
+      "p2": "Dengan dua profil Chrome, tab YouTube di profil yang “Izinkan JavaScript dari Apple Events”-nya nonaktif tidak lagi menutupi video yang diputar di profil lain, dan pemberitahuan yang meminta pengaturan itu tidak lagi muncul saat sudah aktif",
+      "p3": "Saat playlist berlanjut, video berikutnya tidak lagi diikuti dengan nama video sebelumnya, dan pembelajarannya tidak lagi tertahan di 0%",
+      "p4": "Pemberitahuan yang meminta agar OnKey diizinkan membaca video bisa ditutup"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "“Berhenti mempelajari dan hapus” kini benar-benar berlaku: sebelumnya lagu bisa langsung dipelajari lagi dan muncul kembali dalam keadaan sebagian dipelajari",
+      "p2": "Kartu Sedang dipelajari punya tombol tong sampah langsung di kartunya, menggantikan menu berisi satu item",
+      "p3": "Lagu yang sedang menyelesaikan pembelajarannya tetap menampilkan sampulnya di Sedang dipelajari",
+      "p4": "Panel ketiga kartu akhir lagu bergeser masuk jika muncul setelah dua panel lainnya",
+      "p5": "Putar pada lagu Spotify atau Apple Music langsung berfungsi setelah aplikasinya lambat terbuka, alih-alih gagal selama semenit",
+      "p6": "Memulai lagu YouTube dari OnKey tidak lagi membuat browser tetap di depan"
+    },
+    "finish-now-shows-your-score-at-once": {
+      "title": "“Selesai sekarang” kini langsung menampilkan skor Anda",
+      "summary": "Dulu, menekan “Selesai sekarang” pada lagu yang sudah dipelajari menampilkan daftar lama “Sesi selesai”, dan kartu “Selanjutnya apa?” baru muncul kalau lagu diputar sampai habis. Kini kartu itu langsung muncul.",
+      "p1": "“Selesai sekarang” pada lagu yang sudah dipelajari dan Anda nyanyikan: kartu “Selanjutnya apa?” langsung terbuka dengan skor Anda, di atas lagu yang terus diputar",
+      "p2": "“Nyanyikan lagi” mengulang lagu dari awal di tempat selama aplikasi musik Anda masih di lagu itu",
+      "p3": "Layar lama “Sesi selesai” sudah tidak ada: kini hanya ada satu layar akhir"
+    },
+    "maybe-not-you": {
+      "title": "Mungkin bukan Anda",
+      "summary": "Lagu yang dibiarkan diputar saat orang-orang mengobrol bisa dinilai seolah-olah Anda menyanyikannya, dan skor itu bisa menjadi skor terbaik Anda. Kini OnKey menyisihkan take seperti itu.",
+      "p1": "Take yang OnKey tidak yakin berasal dari Anda tetap disimpan dan ditandai “Mungkin bukan Anda” di Riwayat, pada take itu dan pada kartu akhir lagu",
+      "p2": "Take itu tidak dihitung untuk skor terbaik, rentang suara atau Pudarkan panduan, dan tidak pernah disebut terbaik baru",
+      "p3": "“Itu saya” membuatnya dihitung sejak saat itu. “Hapus” menghapusnya, setelah bertanya dulu"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "Kartu akhir lagu tidak lagi memindahkan Anda",
+      "summary": "Dulu, saat lagu yang Anda nyanyikan berakhir ketika Anda berada di Pustaka, Riwayat atau Pengaturan, jendela melompat ke halaman Nyanyi untuk kartu “Selanjutnya apa?”.",
+      "p1": "Anda tetap di tempat: bilah kecil di bagian bawah menampilkan skor Anda dan lagunya, dengan tombol “Selanjutnya apa?” yang membuka kartu",
+      "p2": "× pada bilah menutup kartu"
+    },
+    "live-score-then-your-score": {
+      "title": "Skor langsung, lalu skor Anda",
+      "summary": "Angka di kanan atas saat Anda bernyanyi adalah perkiraan, dan skor yang Anda dapat setelahnya bisa berbeda. Kini tertulis skor mana yang sedang Anda lihat.",
+      "p1": "Saat Anda bernyanyi, labelnya “Skor langsung”",
+      "p2": "Setelah putaran itu dinilai, yang tampil adalah skor putaran itu sendiri"
+    },
+    "a-steadier-tuner": {
+      "title": "Tuner yang lebih stabil",
+      "summary": "Nama not di Tuner bisa berkedip di antara dua nama, atau melompat satu oktaf sesaat.",
+      "p1": "Di dekat titik tengah antara dua not, nama bertahan pada not yang sedang ditampilkan",
+      "p2": "Sesaat yang terbaca meleset satu oktaf tidak lagi mengubah oktaf yang ditampilkan"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Periksa Pembaruan di menu",
+      "summary": "Memeriksa versi baru hanya bisa dilakukan di Pengaturan, dan tombol “Periksa sekarang” di sana kadang tidak berbuat apa-apa.",
+      "p1": "Menu OnKey → “Periksa Pembaruan…” menjalankan pemeriksaan dan menampilkan hasilnya di Pengaturan",
+      "p2": "“Periksa sekarang” di Pengaturan berfungsi lagi"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Jendela OnKey terbuka lebih cepat: tidak lagi menunggu seluruh pustaka saat dibuka",
+      "p2": "Pengingat untuk mengistirahatkan suara muncul setelah sekitar 20 menit bernyanyi, dan lagu yang sedang dipelajari tidak lagi dihitung sebagai bernyanyi",
+      "p3": "Headphone yang disambungkan di tengah lagu mematikan peredam gema, sama seperti di awal lagu",
+      "p4": "Membangunkan Mac saat lagu dijeda tidak lagi membuat sisa take bergeser terlambat",
+      "p5": "Baris lirik dengan kurung tutup yang nyasar tidak lagi kehilangan kata-kata setelahnya",
+      "p6": "Garis Anda pada grafik take digambar melewati jeda saat penyanyi beristirahat",
+      "p7": "Kartu Pustaka ikut menghitung take yang tersimpan dengan id lain lagu itu, sehingga jumlah putaran dan skor terbaiknya lengkap",
+      "p8": "Dialog mengambil alih keyboard: Tab tetap di dalam dialog, dan fokus kembali ke tempat semula saat dialog ditutup",
+      "p9": "Teks yang diketik di Kirim masukan atau Laporkan masalah tetap ada jika dialog tertutup karena klik yang tidak disengaja",
+      "p10": "Penyiapan berlanjut dari langkahnya setelah “Tutup & Buka Ulang”, dan menutup sendiri begitu musik diputar",
+      "p11": "Lirik memakai lebih banyak lebar jendela, dan tuts untuk not yang harus dinyanyikan tetap stabil, dengan pendar hijau lembut selama Anda tepat di not itu",
+      "p12": "Baris “naik 4 dari 10 sebelumnya” di Riwayat tampil dalam bahasa Anda",
+      "p13": "Kartu YouTube di halaman Nyanyi ditujukan untuk pengguna baru: kartu itu hilang setelah “Nanti saja” atau setelah tiga lagu dinyanyikan di tempat lain"
+    },
+    "what-to-sing-next": {
+      "title": "Apa yang dinyanyikan berikutnya",
+      "summary": "Selama ini, saat sebuah lagu berakhir, aplikasi musik Anda langsung lanjut ke lagu berikutnya, dan itulah yang Anda nyanyikan berikutnya. Kini, setelah lagu yang sudah dipelajari dan Anda nyanyikan diputar sampai habis, OnKey menjeda lagu berikutnya di awal dan halaman Nyanyi menampilkan skor Anda serta pilihan berikutnya.",
+      "p1": "Di bawah skor Anda: skor terbaik Anda di lagu itu dan skor terakhir kali, misalnya “terbaik 58 · terakhir kali 45”. Skor terbaik baru berwarna hijau dan bertuliskan “terbaik baru”",
+      "p2": "Nyanyikan lagi: sekali lagi dari awal, selagi masih segar (tekan R). Di situ tertulis posisi take ini, misalnya “Kali ini 36 · terbaik Anda 58” atau “Skor terbaik Anda sejauh ini”, disertai garis skor lagu itu begitu ada dua skor",
+      "p3": "Lagu yang dituju aplikasi musik Anda, menunggu di awal: tekan Spasi untuk memutarnya. Lagu yang sudah dipelajari tampil dengan alasan untuk menyanyikannya, seperti lagu-lagu pustaka di bawahnya. Kalau OnKey belum mempelajarinya, ikut bernyanyi selagi OnKey mempelajarinya",
+      "p4": "Dari pustaka Anda: hingga tiga lagu yang sudah dipelajari, masing-masing dengan alasannya, misalnya “Terakhir kali skor Anda 62”, “Belum dinyanyikan selama 2 minggu”, “Sudah dipelajari, belum dinyanyikan” atau “Salah satu favorit Anda” (tekan 1, 2 atau 3)",
+      "p5": "Esc menutup kartu. Dalam mode mini, lagu yang menunggu tampil dalam satu baris dengan tombol putar",
+      "p6": "Kartu ini hanya muncul setelah lagu yang sudah dipelajari, yang Anda nyanyikan dan diputar sampai habis. Putaran pertama tetap berlanjut ke lagu berikutnya, jadi playlist tetap dipelajari tanpa terputus; begitu juga lagu yang tidak Anda nyanyikan, lagu yang Anda lewati, dan lagu yang disetel berulang",
+      "p7": "Lagu berikutnya dijeda di Spotify dan Apple Music saat OnKey mengontrolnya. Di YouTube, video berikutnya seharusnya ikut dijeda. Saat OnKey hanya mendengarkan, lagu berikutnya tidak dijeda: lagu terus diputar, dan kartu biasanya hilang begitu OnKey mengenalinya",
+      "p8": "Selama jendela OnKey disembunyikan, diminimalkan atau tertutup jendela lain, kartu tidak muncul: musik berlanjut ke lagu berikutnya, tanpa dijeda dan tanpa dikecilkan",
+      "p9": "Jika crossfade aktif di Spotify, kartu tidak muncul: lagu berikutnya mulai sebelum lagu ini berakhir, dan OnKey tidak akan memotong lagu yang masih Anda nyanyikan",
+      "p10": "Jika Anda menjeda lagu yang sedang Anda nyanyikan lalu menekan Selesai sekarang, kartu juga muncul dan menawarkan untuk memutar lagu berikutnya dari aplikasi musik Anda",
+      "p11": "Agar musik terus berjalan seperti sebelumnya, pilih Pengaturan → “Di akhir lagu yang Anda nyanyikan” → “Terus putar”"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Lagu berikutnya tak lagi terdengar sekilas",
+      "summary": "Menjeda lagu berikutnya butuh sesaat, sehingga not-not pertamanya bisa terdengar sebelum jeda berlaku. Untuk Spotify dan Apple Music, OnKey kini mengecilkan volume aplikasi musik itu sendiri selama setengah detik terakhir lagu yang Anda nyanyikan.",
+      "p1": "Volume dikembalikan dalam langkah yang sama yang menjeda lagu berikutnya di awal",
+      "p2": "Yang diubah adalah volume aplikasi musik, bukan volume Mac Anda, dan hanya terjadi saat kartu akan muncul",
+      "p3": "Jika lagu berikutnya tidak muncul, atau Anda menjeda, mundur, atau keluar dari OnKey, volume dikembalikan saat itu juga. Jika OnKey ditutup dalam setengah detik itu, volume dikembalikan saat OnKey dibuka lagi, kecuali Anda sudah mengubahnya sejak itu",
+      "p4": "Tidak untuk YouTube: volumenya tidak diubah, jadi awal video berikutnya bisa terdengar"
+    },
+    "learning-now-in-the-library": {
+      "title": "Sedang dipelajari di Pustaka",
+      "summary": "Lagu yang sedang dipelajari selama ini berada di antara kartu Pustaka, di mana pun urutan menempatkannya, sehingga dengan urutan selain Terbaru, dengan filter atau pencarian, Anda tidak bisa melihat apa yang sedang dipelajari. Kini lagu-lagu itu punya baris sendiri, “Sedang dipelajari”, di atas kartu.",
+      "p1": "Baris ini tampil apa pun urutan, filter dan pencariannya. Jika lagunya lebih banyak daripada yang muat dalam satu baris, “+N lainnya” menunjukkan jumlahnya",
+      "p2": "Satu bilah progres untuk tiap lagu: terisi saat lagu diputar untuk pertama kali, terus bertambah selagi OnKey mengolah lagu itu sesudahnya, dan tidak pernah mundur",
+      "p3": "Ikon kecil menunjukkan apa yang sedang terjadi pada lagu: bilah yang bergerak mengikuti musik selagi OnKey mendengarnya diputar, dan roda gigi yang berputar pelan selagi OnKey mengolahnya",
+      "p4": "Menu ⋯ menghentikan pembelajaran. Begitu sebuah lagu selesai dipelajari, lagu itu bergabung dengan kartu di bawah"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Take yang dimulai ulang di awal tidak disimpan",
+      "summary": "Dulu, memulai ulang lagu setelah beberapa baris membuat bagian yang sudah Anda nyanyikan dinilai dan masuk ke Riwayat, sebagai skor rendah untuk lagu yang tidak pernah Anda niatkan untuk diselesaikan.",
+      "p1": "Lagu yang sudah dipelajari dimulai ulang sebelum separuhnya diputar: take itu tidak dinilai dan tidak masuk ke Riwayat",
+      "p2": "Mulai dari separuh lagu, take dinilai dan disimpan, seperti sebelumnya",
+      "p3": "Putaran pertama yang dimulai ulang di awal: OnKey tetap belajar dari yang didengarnya, dan tidak ada take yang disimpan"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "Baris lirik berikutnya lebih besar",
+      "summary": "Di halaman Nyanyi, baris setelah baris yang sedang dinyanyikan kini lebih besar, di tengah-tengah antara ukuran lamanya dan baris yang Anda nyanyikan, sehingga lebih mudah membaca ke depan."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Kata-kata lirik menyala tepat waktu",
+      "summary": "Pada beberapa lagu yang sudah dipelajari, kata-kata dalam satu baris menyala terlambat, di dua tempat sekaligus, atau semuanya bersamaan. Kini setiap kata menyala mengikuti suku katanya sendiri saat dinyanyikan, pada jauh lebih banyak lagu.",
+      "p1": "Sebuah baris tetap tampil sampai kata terakhirnya dinyanyikan, bukan diganti sebelum kata-kata terakhirnya menyala",
+      "p2": "Kata yang menyala berada persis di atas salinan abu-abunya; dulu posisinya sedikit ke kanan, sehingga kata yang sudah menyala penuh tampak ganda",
+      "p3": "Dari 358 lagu yang sudah dipelajari, kata yang menyala dalam 0,3 detik sejak dinyanyikan naik dari 86% menjadi 97%",
+      "p4": "Terima kasih kepada altShiftDev, yang menemukan penyebabnya dan mengirimkan perbaikannya"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Mulai ulang memutar dari awal",
+      "summary": "Menekan mulai ulang di OnKey saat lagu dijeda mengembalikan Spotify ke 0:00 tetapi membiarkannya tetap dijeda, dan OnKey terus menampilkan take yang dijeda itu, lalu menilainya semenit kemudian.",
+      "p1": "Mulai ulang kini kembali ke awal lagu dan memutarnya, baik lagu sedang diputar maupun dijeda, di Spotify, Apple Music dan YouTube",
+      "p2": "Jika Anda kembali ke awal di aplikasi musik dan membiarkannya dijeda, take langsung berakhir, bukan semenit kemudian"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Dua salinan lagu tidak lagi saling bertukar",
+      "summary": "Saat rekaman yang sama ada dua kali di pustaka Anda, misalnya sebuah lagu dan versi editnya, OnKey bisa berpindah dari satu salinan ke salinan lain lalu kembali lagi di tengah lagu, dan setiap kali itu mengakhiri take Anda. Ini bisa terjadi baik saat OnKey mengontrol aplikasi musik Anda maupun hanya mendengarkan.",
+      "p1": "OnKey kini tetap memakai salinan yang dipakainya sejak awal sampai lagunya berganti"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Lagu yang sudah dipelajari lebih cepat selaras setelah jeda",
+      "summary": "Setelah OnKey diam beberapa lama, lagu pertama yang Anda putar bisa mulai satu atau dua detik lebih dulu dari musiknya. OnKey mengoreksinya sesaat kemudian, lalu membatalkan koreksinya sendiri.",
+      "p1": "Kini koreksi itu bertahan, sehingga lirik dan not lebih sering selaras dalam waktu sekitar satu detik",
+      "p2": "Pada beberapa lagu, aplikasi musik awalnya masih melaporkan posisi yang sedikit lebih maju; OnKey lalu menyelaraskan dari musiknya sendiri, beberapa detik setelah lagu berjalan"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Memulai ulang lagu di awal memulainya dari nol",
+      "summary": "Memulai ulang lagu yang sudah dipelajari pada beberapa detik pertamanya tidak terdeteksi: lirik dan not terus berjalan dari posisinya sementara musik mulai lagi, dan setiap tekanan memperburuknya.",
+      "p1": "Memulai ulang beberapa detik setelah lagu berjalan kini memulai lagu dari nol, langsung selaras"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Lagu tidak lagi tersangkut setengah dipelajari",
+      "summary": "Jika putaran pertama sebuah lagu dihentikan atau dimulai ulang lebih awal, OnKey bisa hanya menyimpan potongan pendek itu. Putaran berikutnya yang tidak bisa disejajarkan dengan potongan itu disisihkan demi keamanan, setiap kali, sehingga lagu itu tetap menjadi putaran pertama tanpa not untuk diikuti.",
+      "p1": "Putaran yang lebih lengkap kini menggantikan potongan yang terlalu pendek untuk dinyanyikan, seperti yang dilakukan Pelajari lagi. Lagu yang sudah bisa Anda nyanyikan tidak pernah digantikan dengan cara ini",
+      "p2": "Lagu yang tersangkut kini dipelajari saat berikutnya Anda memutarnya sampai selesai"
+    },
+    "tuner": {
+      "title": "Tuner",
+      "summary": "Halaman Tuner yang baru: nyanyikan atau senandungkan not apa saja, tanpa lagu diputar, lalu lihat not apa itu dan seberapa jauh Anda meleset. Idenya datang dari masukan seorang penyanyi.",
+      "p1": "Menampilkan nama not, berapa sen Anda terlalu tinggi atau terlalu rendah, dan nada Anda selama beberapa detik terakhir",
+      "p2": "Klik sebuah not untuk mendengarnya dan mengincarnya, atau tekan Beri saya satu not",
+      "p3": "Latih pola: lima not naik lalu kembali, arpeggio dan lompatan oktaf, tiap not ditahan bergiliran, dengan berapa yang tercapai dan seberapa jauh tiap not meleset",
+      "p4": "Pilih berapa lama tiap not ditahan, dari 1 sampai 5 detik",
+      "p5": "Tips: coba dengan mata tertutup"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Garis yang lebih bersih untuk suara Anda",
+      "summary": "Garis yang menampilkan nyanyian Anda pada lagu yang sudah dipelajari kini lebih stabil dan bersih, jadi yang tampil adalah suara Anda, bukan kesalahan pelacak nada.",
+      "p1": "Not yang ditahan tidak lagi terpecah-pecah: celahnya tinggal sekitar separuh",
+      "p2": "Bintik-bintik garis nyasar akibat suara latar sudah hilang",
+      "p3": "Not rendah yang kadang digambar satu kuint terlalu tinggi, dan ditandai merah padahal Anda menyanyikannya dengan benar, kini berada tepat di notnya",
+      "p4": "Garis digambar sebagai kurva yang halus, dan bola adalah ujung depannya; saat melompat cepat dari satu not ke not lain, garis memudar lalu muncul lagi di tempat Anda mendarat",
+      "p5": "Di Santai, garis menempel pada not saat Anda sudah dekat. Di Mantap dan Pro, garis digambar persis di posisi suara Anda, jadi tidak pernah tampak tepat saat skor mengatakan Anda sedikit meleset. Tiap tingkat di Pengaturan menyebutkan yang mana",
+      "p6": "Skor Anda untuk sebuah lagu dihitung sama seperti sebelumnya"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Indikator mikrofon saat tidak ada not",
+      "summary": "Selama lagu dipelajari pada putaran pertamanya, dan dalam take tanpa not, tidak ada not untuk diikuti. Garis putih yang dulu mengikuti nada Anda di sana sudah tidak ada, dan sebuah indikator kecil menunjukkan bahwa OnKey mendengar Anda.",
+      "p1": "Bergerak mengikuti seberapa keras suara Anda, baik saat bernyanyi, bersenandung maupun berbicara",
+      "p2": "Pada putaran pertama, letaknya di kartu Mempelajari lagu ini; dalam take tanpa not, tepat di bawah jalur",
+      "p3": "Not yang sedang Anda nyanyikan tetap menyala di papan tuts"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Not jadi merah hanya jika Anda menyanyikannya meleset",
+      "summary": "Bilah sebuah not dulu menjadi merah setiap kali Anda menyanyikan sebagiannya tetapi belum cukup untuk membuatnya hijau, meski semua yang Anda nyanyikan tepat di not. Not yang dinyanyikan dengan baik tetapi Anda akhiri lebih awal, atau yang penyanyinya berhenti lebih dulu, jadi merah.",
+      "p1": "Merah kini berarti Anda meleset dari not itu selama setidaknya seperempatnya",
+      "p2": "Hijau hanya menuntut bagian not yang benar-benar dinyanyikan penyanyinya",
+      "p3": "Skor Anda tidak berubah: ini soal warna bilah"
+    },
+    "music-turned-right-down": {
+      "title": "Musik yang dikecilkan sampai sangat pelan",
+      "summary": "Saat volume aplikasi musik dikecilkan sampai sangat rendah, OnKey tidak bisa memisahkan lagu dari suara Anda dan tidak menilai take itu. Dengan headphone Bluetooth, lagu tidak pernah sampai ke mikrofon, jadi hal itu tidak diperlukan.",
+      "p1": "Dengan headphone Bluetooth, take dengan musik yang dikecilkan sampai sangat pelan dinilai seperti biasa",
+      "p2": "Dengan speaker atau headphone berkabel, pemberitahuannya tetap muncul, dan kini bisa Anda tutup"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "Lirik yang tepat untuk sebuah single",
+      "summary": "Saat single yang baru dirilis belum ada di pustaka lirik, OnKey bisa menampilkan lagu artis lain dengan judul yang sama.",
+      "p1": "Untuk single, liriknya kini harus dari artis yang sama. Jika tidak ditemukan, OnKey mengatakan lagu itu tidak punya lirik, dan Cari lagi akan menemukannya begitu sudah ditambahkan"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Peredam gema selalu aktif, dan sakelarnya sudah tidak ada di halaman Nyanyi. Saat dimatikan, OnKey bisa mengira lagu dari speaker Anda sebagai suara Anda",
+      "p2": "Dalam bahasa Prancis, Thai, Vietnam dan Mandarin, deskripsi tingkat penilaian di Pengaturan menyebut batas yang salah untuk nilai penuh"
+    },
+    "send-feedback": {
+      "title": "Kirim masukan",
+      "summary": "Beri tahu Daniel, pembuat OnKey, bagaimana pengalaman Anda: jempol ke atas atau ke bawah dan beberapa kata, dikirim dari dalam aplikasi.",
+      "p1": "Ikon gelembung percakapan di bilah atas membukanya; ada juga di Pengaturan, dan halaman take sesekali menanyakannya",
+      "p2": "Tambahkan email Anda jika ingin dibalas",
+      "p3": "Dari kotak Kirim masukan, tidak ada yang terkirim sebelum Anda menekan Kirim, dan kotak itu menunjukkan persis apa yang dikirim: jempol Anda, apa yang Anda tulis, email jika diisi, versi OnKey, sistem yang dipakai dan bahasa aplikasi",
+      "p4": "Jempol yang ditekan pada kartu di halaman take langsung terkirim dengan satu ketukan itu, bersama versi OnKey, sistem yang dipakai dan bahasa aplikasi"
+    },
+    "lyrics-timed-for-another-version-of-the-song": {
+      "title": "Lirik dengan pewaktuan dari versi lain lagu",
+      "summary": "Sebagian lirik datang dengan pewaktuan untuk rekaman yang berbeda, misalnya versi live dengan solo yang lebih panjang, lalu setelah solo itu jadi terlambat atau terlalu cepat beberapa detik. Kini OnKey menyelaraskannya dengan penyanyi di setiap bagian lagu.",
+      "p1": "Setelah jeda instrumental yang panjang, baris-baris berikutnya ditempatkan tepat saat dinyanyikan, meski jeda itu lebih panjang atau lebih pendek dari yang diperkirakan liriknya",
+      "p2": "Pewaktuan yang makin meleset seiring lagu berjalan juga diikuti",
+      "p3": "Ini terjadi saat sebuah lagu dipelajari. Untuk lagu yang sudah Anda pelajari, pilih Pelajari lagi di menunya lalu putar lagu itu sekali sampai selesai"
+    },
+    "challenge-links-are-signed": {
+      "title": "Tautan tantangan ditandatangani",
+      "summary": "Tautan tantangan dulu menulis skornya sebagai teks biasa, jadi siapa saja bisa menaikkannya di bilah alamat. Kini OnKey menandatangani tautan itu, dan singonkey.app menampilkan skor sebagai terverifikasi hanya jika tautannya masih persis seperti yang dibuat OnKey.",
+      "p1": "Tautan yang diubah, atau dibuat oleh versi OnKey yang lebih lama, tetap bisa dibuka, dengan skornya ditandai tidak terverifikasi",
+      "p2": "Pemeriksaannya terjadi di browser Anda. Tautan itu tetap hanya berisi lagu, skor dan nama yang Anda ketik, dan tidak satu pun dikirim ke server"
+    },
+    "a-loopback-input-is-never-your-microphone": {
+      "title": "Input loopback tidak pernah dianggap mikrofon Anda",
+      "summary": "Sebagian antarmuka audio punya input yang membawa suara komputer itu sendiri. Saat lagu diputar, input itulah yang paling keras, sehingga OnKey bisa mengira lagu itu suara Anda dan sama sekali tidak mendengar nyanyian Anda.",
+      "p1": "Kini OnKey mengenali input mana yang berisi salinan musik dan tidak pernah memakainya untuk suara Anda",
+      "p2": "Input mikrofon Anda dipilih begitu ada suara yang masuk"
+    },
+    "small-fixes-0-3-1": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "“Selesai dan lihat skor Anda” tidak lagi tertinggal di layar tanpa berfungsi setelah YouTube beralih ke video berikutnya",
+      "p2": "Teks muat di tombol dan panduannya dalam setiap bahasa"
+    },
+    "onkey-in-your-language": {
+      "title": "OnKey dalam bahasa Anda",
+      "summary": "OnKey kini berbicara dalam 19 bahasa. Ia mengikuti bahasa Mac Anda dengan sendirinya, atau pilih satu dari ikon globe di bilah atas, di layar sambutan atau di Pengaturan.",
+      "p1": "Enam punya dukungan penuh, termasuk lirik: Spanyol (Amerika Latin dan Spanyol), Portugis, Italia, Prancis dan Jerman",
+      "p2": "Dua belas lainnya adalah terjemahan tahap awal: Belanda, Jepang, Mandarin (Sederhana dan Tradisional), Korea, Hindi, Rusia, Turki, Polandia, Indonesia, Vietnam dan Thai. Masing-masing memberi tahu hal itu, dengan tautan untuk memperbaikinya",
+      "p3": "Semuanya untuk sementara adalah terjemahan mesin: jika ada yang terbaca janggal, tautan di Pengaturan membukanya untuk diperbaiki",
+      "p4": "Menu OnKey, permintaan izin Mac dan dialog simpan juga dalam bahasa Anda, dan sampul album berasal dari toko negara Anda sendiri",
+      "p5": "Begitu juga situs web ini, panduannya dan catatan perubahan ini: mengikuti bahasa browser Anda, dan ikon globe di header mengubahnya"
+    },
+    "lyrics-keep-time-in-more-languages": {
+      "title": "Lirik seirama dalam lebih banyak bahasa",
+      "summary": "Kata-kata dalam bahasa Spanyol, Portugis, Italia, Prancis dan Jerman kini menyala saat dinyanyikan. Huruf beraksen (corazón, Straße, cœur) dibaca dengan benar, dan suku kata dihitung menurut aturan tiap bahasa, bukan aturan bahasa Inggris.",
+      "p1": "Lagu dalam bahasa Jepang, Mandarin, Korea, Hindi, Rusia, Thai dan aksara lain menampilkan barisnya secara utuh, seirama dengan lagu, untuk sementara tanpa pewaktuan per kata",
+      "p2": "Lirik bahasa Inggris tetap persis seperti sebelumnya"
+    },
+    "songs-to-try-in-your-language": {
+      "title": "Lagu untuk dicoba dalam bahasa Anda",
+      "summary": "Dengan bahasa Spanyol, Portugis, Italia, Prancis atau Jerman dipilih, halaman Nyanyi menyarankan delapan lagu dalam bahasa itu, dari yang mudah sampai sulit, dengan alasan untuk masing-masing.",
+      "p1": "Klik lagu yang disarankan dan lagu itu mulai di Spotify, seperti dari kartu Pustaka",
+      "p2": "Tautan untuk menemukannya di Apple Music masih ada"
+    },
+    "when-a-song-has-no-lyrics": {
+      "title": "Saat sebuah lagu tidak punya lirik",
+      "summary": "Lirik berasal dari LRCLIB, pustaka gratis yang bisa ditambahi siapa saja. Lagu yang belum ada liriknya di sana kini mengatakannya di bawah jalur dan di halaman lagunya, dengan tombol Cari lagi yang langsung menanyakan LRCLIB.",
+      "p1": "Sebelumnya OnKey mengingat jawaban “tidak ada” selama sehari, sehingga lirik yang baru saja ditambahkan seseorang tidak muncul sampai esok",
+      "p2": "Saat LRCLIB sendiri tidak berfungsi, halaman Nyanyi memberi tahu Anda: not tetap berjalan, liriknya menyusul jika layanan pulih, dan lagu yang dipelajari selama itu mendapat liriknya saat Anda menyanyikannya lagi"
+    },
+    "smoother-switching-in-spotify": {
+      "title": "Perpindahan yang lebih mulus di Spotify",
+      "summary": "Meminta lagu lain saat satu lagu sedang diputar kini menjeda lagu pertama sesaat sebelum memulai lagu berikutnya, sehingga perpindahannya lebih bersih."
+    },
+    "a-clearer-settings-page": {
+      "title": "Halaman Pengaturan yang lebih jelas",
+      "summary": "Mikrofon dipilih dari menu OnKey sendiri, dengan perangkat virtual dan mikrofon yang terputus dicantumkan terpisah. Menu terbuka di atas halaman, jadi daftar yang panjang tidak pernah terpotong.",
+      "p1": "Di kartu Pustaka, garis rentang sebuah lagu berwarna hijau jika cocok untuk Anda dan warna persik jika tidak langsung cocok (satu oktaf berbeda, beberapa not di luar, atau lebih lebar)",
+      "p2": "Bilah langkah di Penyiapan tetap sejajar saat nama sebuah langkah memakan dua baris"
+    },
+    "small-fixes-0-3-0": {
+      "title": "Perbaikan kecil",
+      "summary": "Hal-hal yang sedikit melenceng, kini sudah benar.",
+      "p1": "Titik pada Yang baru muncul setelah pembaruan sampai Anda membukanya, dan tidak pernah muncul pada pemasangan baru",
+      "p2": "Laporkan masalah menjaga kotak teksnya setinggi penuh, dan dialognya tidak tembus pandang di atas Pengaturan",
+      "p3": "Jumlah notifikasi tab YouTube, “(3) Artis - Judul”, tidak lagi mengganggu penamaan lagu"
+    },
+    "pause-listening": {
+      "title": "Jeda mendengarkan",
+      "summary": "Sedang menonton siaran atau podcast? Jeda pendengaran OnKey, dan ia berhenti mendengar apa pun sampai Anda melanjutkan. Sementara itu tidak ada yang diikuti, dinamai atau dipelajari.",
+      "p1": "Tekan ⌘⇧P, klik chip Langsung di halaman Nyanyi, atau pilih OnKey → Jeda Mendengarkan",
+      "p2": "Pil kecil “Mendengarkan dijeda · Lanjutkan” tetap ada di atas setiap halaman, supaya Anda tidak lupa",
+      "p3": "Tetap dijeda setelah dimulai ulang, sampai Anda melanjutkan"
+    },
+    "see-when-a-paused-take-will-be-scored": {
+      "title": "Lihat kapan take yang dijeda akan dinilai",
+      "summary": "Jeda di tengah lagu dan OnKey menunggu semenit kalau-kalau Anda lanjut. Kini ia memberi tahu Anda, dan membiarkan Anda melewati tunggu itu.",
+      "p1": "Halaman Nyanyi menghitung mundur: “Dijeda · dinilai dalam 0:45 · Selesai sekarang”",
+      "p2": "Riwayat menampilkan lagu yang sedang Anda nyanyikan sebagai kartu pertamanya, jadi putaran yang baru Anda jeda tidak pernah terlihat hilang",
+      "p3": "Setiap kartu lagu di Riwayat menggambar skor Anda mulai putaran kedua"
+    },
+    "audio-interfaces-and-your-microphone-list": {
+      "title": "Antarmuka audio dan daftar mikrofon Anda",
+      "summary": "OnKey kini mengambil suara Anda dari input yang benar-benar dipakai, jadi mikrofon di input 2 sebuah Focusrite (atau antarmuka apa pun dengan beberapa input) langsung bekerja.",
+      "p1": "Tanpa pengaturan: OnKey mengikuti input tempat suara Anda berada",
+      "p2": "Perangkat virtual dari aplikasi lain (Krisp, Loopback, BlackHole, Zoom) dicantumkan terpisah dari mikrofon asli Anda"
+    },
+    "listening-back-stays-in-step-after-a-skip": {
+      "title": "Mendengar ulang tetap seirama setelah lompatan",
+      "summary": "Jika Anda melompat ke depan sambil bernyanyi, “Bersama lagu” bisa memutar bagian sebelum lompatan tidak seirama. Kini setiap bagian take diputar seirama dengan lagunya."
+    },
+    "reliability-fixes": {
+      "title": "Perbaikan keandalan",
+      "summary": "Hal-hal yang bisa salah di tengah lagu, kini diperbaiki.",
+      "p1": "Selesai tidak lagi membuang take jika ditekan selagi OnKey memeriksa pemutarnya",
+      "p2": "Sebuah lagu tidak lagi bisa tersangkut di “Menunggu dipelajari” atau “Menilai” selamanya setelah kegagalan yang jarang terjadi",
+      "p3": "Hapus semua di Pustaka tidak lagi macet, dan “Berhenti mempelajari dan hapus” hanya menghapus lagu yang Anda pilih",
+      "p4": "Pintasan keyboard tidak lagi sampai ke musik di belakang dialog",
+      "p5": "Skor langsung datang saat lagu berakhir dalam keadaan dijeda",
+      "p6": "Siaran radio atau mix berjam-jam berhenti pada 20 menit, bukan berjalan terus sebagai satu take",
+      "p7": "Keluar jadi seketika: OnKey langsung menghilang dan menyelesaikan penyimpanan hasil pembelajarannya di latar"
+    },
+    "songs-start-cleanly": {
+      "title": "Lagu mulai dengan bersih",
+      "summary": "Menekan Nyanyi pada sebuah kartu bisa memulai musik dua kali, atau memutar sekelebat lagu sebelum mulai ulang. Kini satu tekanan berarti satu awal yang bersih."
+    },
+    "guides-and-help-and-beyond-pitch": {
+      "title": "Panduan dan bantuan, serta Lebih dari sekadar nada",
+      "summary": "Pengaturan kini menautkan ke dokumen ini. Panduan baru, Lebih dari sekadar nada, membahas yang tidak bisa didengar OnKey (warna suara, napas, gaya) dan guru gratis untuk mempelajarinya."
+    },
+    "smoother-setup-and-youtube": {
+      "title": "Penyiapan yang lebih mulus dan YouTube",
+      "summary": "Perbaikan untuk hal-hal pertama yang ditemui para penguji kami.",
+      "p1": "Langkah aplikasi musik di penyiapan langsung lanjut saat tidak ada yang perlu ditanyakan macOS",
+      "p2": "Tab YouTube yang ditidurkan Chrome tidak lagi menahan OnKey",
+      "p3": "Aplikasi musik yang tidak terpasang ditampilkan sebagai mati, bukan aktif"
+    },
+    "learn-a-song-again": {
+      "title": "Pelajari lagu lagi",
+      "summary": "Jika lirik atau not sebuah lagu melenceng, minta OnKey mempelajarinya dari awal: putaran berikutnya mempelajarinya, dan menggantikan salinan lama setelah cukup terdengar.",
+      "p1": "Pilih Pelajari lagi dari menu ⋯ di Pustaka atau dari halaman lagunya",
+      "p2": "OnKey menyarankannya saat lirik sebuah lagu melenceng dengan cara yang sama pada dua putaran"
+    },
+    "a-tidier-app-page-by-page": {
+      "title": "Aplikasi yang lebih rapi, halaman demi halaman",
+      "summary": "Setiap take mendapat laporan yang lebih jelas, dan Nyanyi, Riwayat, Pustaka serta Pengaturan lebih mudah dijelajahi.",
+      "p1": "Nyanyi menawarkan “Lanjutkan dari yang terakhir”: beberapa lagu terakhir Anda, masing-masing dengan skor terakhirnya dan tombol Nyanyi",
+      "p2": "Putar di Pustaka memulai lagunya untuk Anda, dan Nyanyi menunjukkan lagu itu mulai (atau mengatakan kenapa tidak bisa)"
+    },
+    "scoring-levels-relaxed-steady-and-pro": {
+      "title": "Tingkat penilaian: Santai, Mantap dan Pro",
+      "summary": "Pilih seberapa ketat take Anda dinilai di Pengaturan. Santai adalah cara OnKey selalu menilai; Mantap dan Pro menuntut lebih.",
+      "p1": "Vibrato dinilai dari titik tengah not, jadi vibrato yang bagus tidak dikurangi nilainya di tingkat mana pun",
+      "p2": "Setiap take menampilkan tingkat yang dipakai saat dinilai"
+    },
+    "leave-out-what-isn-t-the-melody": {
+      "title": "Sisihkan yang bukan melodi",
+      "summary": "Jika OnKey menangkap vokal latar atau ad-lib, bukan melodinya, tandai bagian itu “Bukan melodi” di halaman take. Bagian itu disisihkan dari setiap skor lagu tersebut, termasuk take yang lalu."
+    },
+    "your-vocal-range": {
+      "title": "Rentang suara Anda",
+      "summary": "OnKey menentukan rentang suara Anda dari lagu yang Anda nyanyikan, dan menunjukkan kecocokan setiap lagu dengannya.",
+      "p1": "Riwayat menampilkan rentang Anda pada deretan tuts, dengan bagian tengah yang nyaman ditandai",
+      "p2": "Pustaka menunjukkan kecocokan setiap lagu, dengan filter untuk lagu dalam rentang Anda",
+      "p3": "Saat sebuah lagu terlalu tinggi atau rendah, ia memberi tahu apakah menyanyikannya satu oktaf berbeda akan lebih cocok untuk Anda"
+    },
+    "challenge-a-friend-and-share-your-best-takes": {
+      "title": "Tantang teman, dan bagikan take terbaik Anda",
+      "summary": "Dari sebuah take, salin tautan yang menyebut skor Anda dan meminta teman mengalahkannya. Tautan itu hanya membawa lagu, artis, skor Anda dan, jika Anda mau, nama depan Anda.",
+      "p1": "Setelah skor terbaik pada sebuah lagu atau lonjakan besar, halaman take menawarkan “Bagikan take ini”",
+      "p2": "Klip yang dibagikan diakhiri dengan kartu OnKey: suara Anda, tanpa musiknya"
+    },
+    "fade-the-guide": {
+      "title": "Pudarkan panduan",
+      "summary": "Aktifkan di Pengaturan, dan pada lagu yang sudah Anda nyanyikan dengan baik, garis nada suara Anda memudar selama Anda tepat nada, jadi Anda bernyanyi dengan telinga, bukan mata. Garis itu kembali begitu Anda melenceng."
+    },
+    "lyrics-line-up-better": {
+      "title": "Lirik lebih selaras",
+      "summary": "Baris dan kata kini menyala lebih dekat dengan saat dinyanyikan, termasuk baris yang dibuka dengan “oh” atau “whoa”."
+    },
+    "onkey-s-first-release": {
+      "title": "Rilis pertama OnKey",
+      "summary": "Gratis, sumber terbuka, dan semuanya di Mac Anda.",
+      "p1": "Mempelajari melodi lagu apa pun yang Anda putar di Spotify, Apple Music atau YouTube, sejak putaran pertama",
+      "p2": "Garis nada suara langsung di atas not penyanyi, dengan lirik tersinkron dan skor untuk setiap take",
+      "p3": "Take untuk didengar ulang, dan video pendek sebuah take untuk dibagikan: suara Anda, tanpa musik",
+      "p4": "Lagu pembuka, pustaka berisi yang sudah Anda pelajari, dan pembaruan yang memasang dirinya sendiri"
+    }
+  }
+}

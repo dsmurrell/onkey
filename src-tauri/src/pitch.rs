@@ -99,7 +99,73 @@ fn coreml_cache(model: &std::path::Path) -> Option<std::path::PathBuf> {
     let dir = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"))
         .join(format!("{}-{}-{modified}", model.file_name()?.to_string_lossy(), meta.len()));
     std::fs::create_dir_all(&dir).ok()?;
+    let _ = std::fs::write(used_mark(&dir), b"");
+    let (n, bytes) = prune_coreml(&base, &dir, std::time::SystemTime::now());
+    if n > 0 {
+        crate::engine::log(&format!("Core ML cache: {n} compiled model{} no build has used for two weeks removed ({:.0} MB)", if n == 1 { "" } else { "s" }, bytes as f64 / 1e6));
+    }
     Some(dir)
+}
+
+/// A compiled model no build has loaded for this long is removed. Every build of the app has its own entries (a
+/// bundled model's date is the build's), and nothing else ever removed them: about 270 MB more for each update
+/// installed, for good (5 GB on the Mac OnKey is developed on, 6 Dec 2026). Not "every entry but this build's":
+/// two copies of OnKey in use on one Mac (a release and a build from source) would compile the models afresh at
+/// every switch.
+const COREML_KEEP: std::time::Duration = std::time::Duration::from_secs(14 * 24 * 3600);
+
+/// The file beside a cache entry whose date is when the entry was last loaded.
+fn used_mark(entry: &std::path::Path) -> std::path::PathBuf {
+    let mut name = entry.file_name().unwrap_or_default().to_os_string();
+    name.push(".used");
+    entry.with_file_name(name)
+}
+
+fn dir_bytes(dir: &std::path::Path) -> u64 {
+    std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| match e.file_type() {
+        Ok(t) if t.is_dir() => dir_bytes(&e.path()),
+        _ => e.metadata().map_or(0, |m| m.len()),
+    }).sum()
+}
+
+/// Removes from the cache under `base` every entry but `keep` not loaded for `COREML_KEEP` (by its mark's date;
+/// an entry with no mark yet is given one now, and so two weeks), and the folders of older cache layouts whole. How many
+/// entries went, and their bytes. Only ever touches folders named as this cache names them.
+fn prune_coreml(base: &std::path::Path, keep: &std::path::Path, now: std::time::SystemTime) -> (usize, u64) {
+    let (mut n, mut bytes) = (0, 0);
+    let mut remove = |dir: &std::path::Path| {
+        let size = dir_bytes(dir);
+        if std::fs::remove_dir_all(dir).is_ok() {
+            let _ = std::fs::remove_file(used_mark(dir));
+            n += 1;
+            bytes += size;
+        }
+    };
+    for e in std::fs::read_dir(base).into_iter().flatten().flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        let old_layout = name.strip_prefix("onkey-coreml-").and_then(|v| v.parse::<u32>().ok()).is_some_and(|v| v < COREML_CACHE_VERSION);
+        if old_layout && e.file_type().is_ok_and(|t| t.is_dir()) {
+            remove(&e.path());
+        }
+    }
+    let current = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"));
+    for e in std::fs::read_dir(&current).into_iter().flatten().flatten() {
+        let dir = e.path();
+        if dir == keep || !e.file_type().is_ok_and(|t| t.is_dir()) || !e.file_name().to_string_lossy().contains(".onnx-") {
+            continue;
+        }
+        // one with no mark yet (made before marks, or by a release that doesn't write them) is marked as used
+        // now: it has the two weeks from here, not from the day it was compiled
+        let mark = used_mark(&dir);
+        let Ok(used) = std::fs::metadata(&mark).and_then(|m| m.modified()) else {
+            let _ = std::fs::write(&mark, b"");
+            continue;
+        };
+        if now.duration_since(used).is_ok_and(|d| d >= COREML_KEEP) {
+            remove(&dir);
+        }
+    }
+    (n, bytes)
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -191,6 +257,40 @@ impl Crepe {
         if k == 0 || x.len() < need {
             return Ok(vec![Frame { midi: f32::NAN, confidence: 0.0, rms: 0.0, tone: f32::NAN }; k]);
         }
+        let (probs, rms, tone) = self.probs_here(x, k)?;
+        Ok((0..k).map(|j| {
+            let (midi, confidence) = decode(&probs[j * 360..(j + 1) * 360], self.hi_bin);
+            Frame { midi, confidence, rms: rms[j], tone: tone[j] }
+        }).collect())
+    }
+
+    /// For `k` frames placed as `frames` places them, the pitch of the voice nearest `near[j]` (MIDI) in each: the
+    /// strongest peak within `within` semitones of it, decoded as `decode` decodes the strongest of all, and that
+    /// peak's probability. NaN and 0 where there's no peak there, or `near[j]` is NaN. (Two voices at once, a lead
+    /// and a backing voice an octave or a harmony away: `decode` takes the louder; this, the one a bar names.)
+    pub fn frames_near(&mut self, x: &[f32], near: &[f32], within: f32) -> ort::Result<Vec<(f32, f32)>> {
+        let k = near.len();
+        let need = (k.max(1) - 1) * HOP + WIN;
+        if k == 0 || x.len() < need {
+            return Ok(vec![(f32::NAN, 0.0); k]);
+        }
+        let r = self.probs_here(x, k);
+        let (probs, _, _) = match r {
+            Err(e) => match self.gpu.take() {
+                Some(f) => {
+                    self.session = f.to_cpu(&e)?;
+                    self.probs_here(x, k)?
+                }
+                None => return Err(e),
+            },
+            Ok(p) => p,
+        };
+        Ok((0..k).map(|j| decode_near(&probs[j * 360..(j + 1) * 360], self.hi_bin, near[j], within)).collect())
+    }
+
+    /// The model's 360 probabilities for each of `k` frames (and each frame's level and pure-tone reading).
+    fn probs_here(&mut self, x: &[f32], k: usize) -> ort::Result<(Vec<f32>, Vec<f32>, Vec<f32>)> {
+        let need = (k.max(1) - 1) * HOP + WIN;
         let seg = &x[x.len() - need..];
         let rows = self.batch.map_or(k, |b| k.div_ceil(b) * b);
         let mut input = Array2::<f32>::zeros((rows, WIN));
@@ -216,11 +316,41 @@ impl Crepe {
             let outputs = self.session.run(ort::inputs!["frames" => ort::value::Tensor::from_array(part)?])?;
             probs.extend_from_slice(outputs["probs"].try_extract_tensor::<f32>()?.1);
         }
-        Ok((0..k).map(|j| {
-            let (midi, confidence) = decode(&probs[j * 360..(j + 1) * 360], self.hi_bin);
-            Frame { midi, confidence, rms: rms[j], tone: tone[j] }
-        }).collect())
+        Ok((probs, rms, tone))
     }
+}
+
+/// The bin of a MIDI note (`decode`'s scale: bin b is 20 b + 1997.38 cents above 10 Hz).
+fn bin_of(midi: f32) -> f32 {
+    let hz = 440.0 * 2f32.powf((midi - 69.0) / 12.0);
+    (1200.0 * (hz / 10.0).log2() - 1997.3794) / 20.0
+}
+
+/// `decode` with the peak sought only within `within` semitones of `near`: (MIDI, the peak's probability), or
+/// (NaN, 0) when nothing there is a peak (a bin at least as likely as both its neighbours, and more than one).
+fn decode_near(p: &[f32], hi: usize, near: f32, within: f32) -> (f32, f32) {
+    const LO: usize = 39;
+    if !near.is_finite() {
+        return (f32::NAN, 0.0);
+    }
+    let c = bin_of(near);
+    let a = ((c - within * 5.0).floor().max(LO as f32) as usize).max(LO + 1);
+    let b = ((c + within * 5.0).ceil() as usize).min(hi - 1);
+    if a >= b {
+        return (f32::NAN, 0.0);
+    }
+    let Some((center, peak)) = (a..=b).filter(|&i| p[i] >= p[i - 1] && p[i] >= p[i + 1] && p[i] > p[i - 1].min(p[i + 1])).map(|i| (i, p[i]))
+        .max_by(|x, y| x.1.total_cmp(&y.1)) else { return (f32::NAN, 0.0) };
+    let lo = center.saturating_sub(4);
+    let top = (center + 5).min(hi);
+    let (mut wsum, mut csum) = (0f32, 0f32);
+    for b in lo..top {
+        let w = 1.0 / (1.0 + (-p[b]).exp());
+        wsum += w;
+        csum += w * (20.0 * b as f32 + 1997.3794);
+    }
+    let hz = 10.0 * 2f32.powf(csum / wsum / 1200.0);
+    (69.0 + 12.0 * (hz / 440.0).log2(), peak)
 }
 
 /// How much of the energy a pure tone's peak holds (ONKEY_PURE overrides it, for tests).
@@ -332,8 +462,65 @@ impl crate::learn::VocalPitch for Crepe {
 mod tests {
     use super::*;
 
+    #[test]
+    fn two_voices_decode_takes_the_louder_and_decode_near_the_one_asked_for() {
+        // a strong voice at MIDI 72 and a fainter one an octave below, at 60
+        let mut p = vec![0f32; 360];
+        for (m, h) in [(72.0f32, 0.9f32), (60.0, 0.3)] {
+            let c = bin_of(m);
+            for (b, v) in p.iter_mut().enumerate() {
+                *v = v.max(h * (-((b as f32 - c) / 2.0).powi(2)).exp());
+            }
+        }
+        assert!((decode(&p, BIN_TOP).0 - 72.0).abs() < 0.2, "{}", decode(&p, BIN_TOP).0);
+        let (m, peak) = decode_near(&p, BIN_TOP, 60.4, 1.5);
+        assert!((m - 60.0).abs() < 0.2 && (peak - 0.3).abs() < 0.01, "{m} {peak}");
+        assert!(decode_near(&p, BIN_TOP, 66.0, 1.5).0.is_nan(), "no voice near 66");
+        assert!(decode_near(&p, BIN_TOP, f32::NAN, 1.5).0.is_nan());
+    }
+
     fn sine(hz: f32, amp: f32) -> Vec<f32> {
         (0..WIN).map(|i| amp * (2.0 * std::f32::consts::PI * hz * i as f32 / SR as f32).sin()).collect()
+    }
+
+    /// Each build's compiled models were kept for good. Now one that no build has loaded for two weeks goes, the
+    /// one in use never does, and nothing that isn't a cache entry is touched.
+    #[test]
+    fn compiled_models_unused_for_two_weeks_are_removed() {
+        use std::time::{Duration, SystemTime};
+        let base = std::env::temp_dir().join(format!("onkey-coremlprune-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let cur = base.join(format!("onkey-coreml-{COREML_CACHE_VERSION}"));
+        let entry = |name: &str, marked: bool| {
+            let d = cur.join(name);
+            std::fs::create_dir_all(d.join("piece")).unwrap();
+            std::fs::write(d.join("piece/model.bin"), [0u8; 1000]).unwrap();
+            if marked {
+                std::fs::write(used_mark(&d), b"").unwrap();
+            }
+            d
+        };
+        let mine = entry("crepe-full-b32.onnx-88991852-1796476196", true);
+        let other = entry("crepe-full-b32.onnx-88991852-1792411922", true);
+        let unmarked = entry("UVR_MDXNET_KARA_2.onnx-52786726-1792411922", false);
+        let stranger = cur.join("notes");
+        std::fs::create_dir_all(&stranger).unwrap();
+        let old_layout = base.join("onkey-coreml-1");
+        std::fs::create_dir_all(old_layout.join("x")).unwrap();
+        let beside = base.join("songs");
+        std::fs::create_dir_all(&beside).unwrap();
+
+        let now = SystemTime::now();
+        // used a day ago: all kept (but an older layout's folder goes at once)
+        assert_eq!(prune_coreml(&base, &mine, now + Duration::from_secs(24 * 3600)).0, 1);
+        assert!(!old_layout.exists() && other.exists() && unmarked.exists());
+        // two weeks on: the two not in use go, with their marks; this build's stays however old
+        let (n, bytes) = prune_coreml(&base, &mine, now + COREML_KEEP + Duration::from_secs(60));
+        assert_eq!((n, bytes), (2, 2000));
+        assert!(mine.exists() && used_mark(&mine).exists());
+        assert!(!other.exists() && !used_mark(&other).exists() && !unmarked.exists());
+        assert!(stranger.exists() && beside.exists(), "only cache entries are ever removed");
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]
@@ -359,11 +546,91 @@ mod tests {
         let mut live = crate::take::LivePitch::default();
         let frame = |tone: f32, rms: f32| Frame { midi: 50.0, confidence: 0.2, rms, tone };
         // 30 s of room noise sets the gate at 3x its level (0.015)
-        live.push(&vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000]);
-        let shown = live.push(&[frame(84.0, 0.008), frame(84.1, 0.008), frame(84.2, 0.008), frame(86.0, 0.008), frame(84.0, 0.001)]);
+        live.push(&vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000], false);
+        let shown = live.push(&[frame(84.0, 0.008), frame(84.1, 0.008), frame(84.2, 0.008), frame(86.0, 0.008), frame(84.0, 0.001)], false);
         assert!(shown[0].is_nan());                     // one frame isn't steady yet
         assert_eq!(&shown[1..3], &[84.1, 84.2]);
         assert!(shown[3].is_nan());                     // a jump: not steady
         assert!(shown[4].is_nan());                     // too quiet to be anything
+    }
+
+    #[test]
+    fn a_held_note_is_kept_going_through_frames_crepe_is_only_fairly_sure_of() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];   // gate: 0.015
+        let f = |midi: f32, confidence: f32, rms: f32| Frame { midi, confidence, rms, tone: f32::NAN };
+        let sure = f(60.0, 0.9, 0.1);
+        let run = |careful: bool, fs: &[Frame]| {
+            let mut live = crate::take::LivePitch::default();
+            live.push(&room, careful);
+            live.push(fs, careful)
+        };
+        // a dip in the middle of a note: shown, on headphones and (loud as it is) over speakers
+        for careful in [false, true] {
+            let shown = run(careful, &[sure, f(60.3, 0.3, 0.1), f(60.2, 0.26, 0.1), sure]);
+            assert_eq!(shown, vec![60.0, 60.3, 60.2, 60.0]);
+        }
+        // not with nothing to carry on from, nor when the model has no idea, nor far from the line
+        assert!(run(false, &[f(60.0, 0.3, 0.1)])[0].is_nan());
+        assert!(run(false, &[sure, f(60.0, 0.2, 0.1)])[1].is_nan());
+        assert!(run(false, &[sure, f(62.5, 0.3, 0.1)])[1].is_nan());
+        // weak frames carry on from each other, but only 5 frames (50 ms) past the line's last frame
+        let gap = |n: usize| { let mut v = vec![sure]; v.extend(vec![f(f32::NAN, 0.0, 0.1); n]); v.push(f(60.0, 0.3, 0.1)); v };
+        assert_eq!(*run(false, &gap(4)).last().unwrap(), 60.0);
+        assert!(run(false, &gap(5)).last().unwrap().is_nan());
+        // a quiet one (over the gate, under 4x it): the note going on with headphones; over speakers it could be
+        // what's left of the song, so no
+        let quiet = [sure, f(60.0, 0.3, 0.03)];
+        assert_eq!(run(false, &quiet)[1], 60.0);
+        assert!(run(true, &quiet)[1].is_nan());
+        // under the gate: never
+        assert!(run(false, &[sure, f(60.0, 0.3, 0.01)])[1].is_nan());
+    }
+
+    #[test]
+    fn an_overtone_of_the_note_being_sung_is_put_back_on_the_note() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];
+        let f = |midi: f32| Frame { midi, confidence: 0.9, rms: 0.1, tone: f32::NAN };
+        let run = |fs: &[Frame]| { let mut live = crate::take::LivePitch::default(); live.push(&room, false); live.push(fs, false) };
+        // E2 (40), then the model hears its 3rd overtone (+19) for three frames, its 5th (+28) for one, and E2 again
+        assert_eq!(run(&[f(40.0), f(59.2), f(58.9), f(59.0), f(68.1), f(40.1)]), vec![40.0, 40.2, 39.9, 40.0, 40.1, 40.1]);
+        // a real leap to somewhere else is left alone: an octave (the lane folds it), a fifth, a ninth
+        assert_eq!(run(&[f(40.0), f(52.0), f(47.0), f(54.0)]), vec![40.0, 52.0, 47.0, 54.0]);
+        // not from nothing: a note that begins on the overtone has no line to be compared with
+        assert_eq!(run(&[f(59.0), f(59.0)]), vec![59.0, 59.0]);
+        // a leap of an octave and a fifth that stays: put back for 15 frames (0.15 s), then it's taken as sung
+        let mut stay = vec![f(40.0)]; stay.extend(vec![f(59.0); 20]);
+        let shown = run(&stay);
+        assert!(shown[1..=15].iter().all(|v| *v == 40.0), "{shown:?}");
+        assert!(shown[16..].iter().all(|v| *v == 59.0), "{shown:?}");
+    }
+
+    #[test]
+    fn a_line_begins_only_on_a_frame_crepe_is_sure_of() {
+        let room = vec![Frame { midi: f32::NAN, confidence: 0.1, rms: 0.005, tone: f32::NAN }; 3000];
+        let f = |confidence: f32| Frame { midi: 60.0, confidence, rms: 0.1, tone: f32::NAN };
+        let none = Frame { midi: f32::NAN, confidence: 0.0, rms: 0.1, tone: f32::NAN };
+        let run = |fs: &[Frame]| { let mut live = crate::take::LivePitch::default(); live.push(&room, false); live.push(fs, false) };
+        // a few frames it is 0.5 sure of, on their own: a stray bit, not shown
+        assert!(run(&[f(0.5), f(0.55), f(0.5)]).iter().all(|v| v.is_nan()));
+        // from a frame it is 0.6 sure of, the same frames are the note going on
+        assert_eq!(run(&[f(0.6), f(0.5), f(0.46)]), vec![60.0, 60.0, 60.0]);
+        // after a gap of more than 50 ms, a line has to begin again
+        let mut gap = vec![f(0.9)]; gap.extend(vec![none; 6]); gap.push(f(0.5));
+        assert!(run(&gap).last().unwrap().is_nan());
+    }
+
+    #[test]
+    fn the_mic_meter_is_loudness_over_the_room_whatever_the_pitch() {
+        let mut live = crate::take::LivePitch::default();
+        assert!(live.loudness_db().is_none());          // nothing heard yet
+        let unpitched = |rms: f32| Frame { midi: f32::NAN, confidence: 0.0, rms, tone: f32::NAN };
+        live.push(&vec![unpitched(0.005); 3000], false);       // the room: the gate is 3x it (0.015)
+        assert!(live.loudness_db().unwrap() < 0.0);     // the room alone is under the gate
+        live.push(&vec![unpitched(0.15); 5], false);           // a shout with no pitch: 20 dB over the gate
+        assert!((live.loudness_db().unwrap() - 20.0).abs() < 0.5);
+        live.push(&vec![unpitched(0.005); 5], false);          // a dip between syllables: the last 0.1 s still holds it
+        assert!((live.loudness_db().unwrap() - 20.0).abs() < 0.5);
+        live.push(&vec![unpitched(0.005); 10], false);         // quiet for 0.1 s: back down
+        assert!(live.loudness_db().unwrap() < 0.0);
     }
 }

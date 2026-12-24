@@ -5,6 +5,7 @@
 // macOS permissions, the window's own title bar, reports saved to the Desktop): `useWindows` is true there too, and
 // `usePc` gives the words that differ (Windows Settings or the sound settings, File Explorer or the file manager).
 import { useSyncExternalStore } from "react";
+import { t } from "./i18n";
 
 /** Is this user agent Windows'? */
 export function isWindowsAgent(ua: string | undefined | null): boolean {
@@ -34,15 +35,12 @@ export function useWindows(): boolean {
   return useSyncExternalStore(never, onWindows, () => false);
 }
 
-/** The words a PC's window says that differ between Windows and Linux. */
+/** The words a PC's window says that differ between Windows and Linux (in the window's language, read when called). */
 export function pcWords(linux: boolean) {
-  return linux
-    ? { os: "Linux", settings: "Sound Settings", sound: "your system’s Sound settings", soundInput: "your system’s Sound settings → Input",
-        defaultInput: "the system’s default input", files: "your file manager",
-        apps: "Spotify or YouTube in your browser" }
-    : { os: "Windows", settings: "Windows Settings", sound: "Windows Settings → System → Sound", soundInput: "Windows Settings → System → Sound → Input",
-        defaultInput: "Windows’ default input", files: "File Explorer",
-        apps: "Spotify, Apple Music or YouTube in your browser" };
+  const k = linux ? "linux" : "windows";
+  return { os: t(`platform.${k}.os`), settings: t(`platform.${k}.settings`), sound: t(`platform.${k}.sound`),
+           soundInput: t(`platform.${k}.soundInput`), defaultInput: t(`platform.${k}.defaultInput`),
+           files: t(`platform.${k}.files`), filesThe: t(`platform.${k}.filesThe`), apps: t(`platform.${k}.apps`) };
 }
 
 /** `pcWords` for this PC (Windows' while the page is put together). */
@@ -57,15 +55,20 @@ export function setupSteps(windows: boolean) {
     : ["Welcome", "Permissions", "Music apps", "Mic check", "Ready"] as const;
 }
 export type SetupStep = ReturnType<typeof setupSteps>[number];
+const STEP_KEY = { "Welcome": "welcome", "Permissions": "permissions", "Music apps": "musicApps", "Mic check": "micCheck", "Ready": "ready" } as const;
+/** A setup step's name as shown (the step itself, SetupStep, is an id and stays English). */
+export const setupStepLabel = (step: SetupStep) => t(`platform.setupStep.${STEP_KEY[step]}`);
 
 /** Where a saved file went, in words, from the path the app gives: "your Desktop" (Windows always; Linux when there
- *  is one), "your home folder" (Linux with no Desktop folder: "~/…"), else the folder's name. */
+ *  is one), "your home folder" (Linux with no Desktop folder: "~/…"), else "the folder <name>" (Linux names the
+ *  Desktop in its own language: "Рабочий стол", "Bureau"). Always a fragment from the catalog, so every language's
+ *  "Saved to {folder} as …" reads right with a bare name too. */
 export function savedFolder(path: string): string {
   const parts = path.split(/[\\/]/).filter(Boolean);
   const dir = parts.length > 1 ? parts[parts.length - 2] : "";
-  if (dir === "Desktop") return "your Desktop";
-  if (dir === "~" || dir === "") return "your home folder";
-  return dir;
+  if (dir === "Desktop") return t("platform.savedFolder.desktop");
+  if (dir === "~" || dir === "") return t("platform.savedFolder.home");
+  return t("platform.savedFolder.named", { folder: dir });
 }
 
 /** A saved file's name from the path the app gives ("~\\Desktop\\OnKey-report-….zip" or "~/Desktop/…"). */

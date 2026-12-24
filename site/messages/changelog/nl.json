@@ -1,0 +1,513 @@
+{
+  "page": {
+    "title": "Wat is er nieuw",
+    "description": "Elke functie en oplossing in OnKey, nieuwste eerst, met de versie die hem bracht.",
+    "kicker": "Changelog",
+    "heading": "Wat is er nieuw in OnKey",
+    "intro": "Elke functie en oplossing, nieuwste eerst, en de versie die hem bracht. OnKey werkt zichzelf bij, dus dit komt vanzelf bij je terecht.",
+    "release": "OnKey {version}",
+    "latest": "Nieuwste",
+    "kind": {
+      "new": "Nieuw",
+      "better": "Beter",
+      "fix": "Opgelost"
+    },
+    "github": "Elke wijziging staat op <link>GitHub</link>, waar OnKey open source is."
+  },
+  "releases": {
+    "0-3-8": {
+      "note": "OnKey kan elke muziekapp volgen door ernaar te luisteren, kiest de eigen songtekst van een nummer boven die van een remix, en is in kerstsfeer."
+    },
+    "0-3-7": {
+      "note": "OnKey hoort meer van de zang, dus nummers worden met minder gaten geleerd, en een slecht geleerd nummer zegt dat nu."
+    },
+    "0-3-6": {
+      "note": "De volgende tekstregel wacht in zijn eigen rij, OnKey kan een nummer waarvan je het leren stopte opnieuw leren, ‘Daag iemand uit’ staat op de eindkaart, en met feedback kun je een probleemrapport meesturen."
+    },
+    "0-3-5": {
+      "note": "‘Rond nu af’ toont meteen je score, takes die misschien niet van jou zijn worden apart gezet, en veel fixes uit een volledige controle van de app."
+    },
+    "0-3-4": {
+      "note": "Als je een nummer tot het einde hebt gezongen, pauzeert OnKey het volgende en toont je score en wat je hierna kunt zingen. De Bibliotheek toont welke nummers OnKey aan het leren is."
+    },
+    "0-3-3": {
+      "note": "Geleerde nummers lopen na een pauze sneller gelijk, een nummer vroeg opnieuw starten werkt, en nummers blijven niet meer half geleerd hangen."
+    },
+    "0-3-2": {
+      "note": "Een Tuner om losse noten te oefenen, en een schonere, rustigere lijn voor je stem."
+    },
+    "0-3-1": {
+      "note": "Stuur feedback vanuit OnKey, en songteksten die meelopen met de zang, ook als hun timing voor een andere versie van het nummer is gemaakt."
+    },
+    "0-3-0": {
+      "note": "OnKey in 19 talen, en songteksten die meelopen met de zang in het Spaans, Portugees, Italiaans, Frans en Duits."
+    },
+    "0-2-0": {
+      "note": "Downloadt en installeert zichzelf op Macs waar OnKey al op draait."
+    },
+    "0-1-0": {
+      "note": "De eerste openbare versie.",
+      "link": "Gelanceerd op Hacker News"
+    }
+  },
+  "entries": {
+    "follow-any-music-app": {
+      "title": "Volg elke muziekapp",
+      "summary": "OnKey kon alleen Spotify, Apple Music en YouTube volgen. Nu kan het elke app volgen die muziek afspeelt, door naar het geluid te luisteren.",
+      "p1": "Als een andere app een paar seconden speelt, vraagt de pagina Zingen of OnKey die moet volgen. Je kunt apps ook aan- en uitzetten in Instellingen, onder ‘Andere muziekapps’",
+      "p2": "OnKey kan in deze apps geen nummers starten, pauzeren of overslaan: doe dat in de app, of met de afspeel- en pauzetoetsen op je toetsenbord",
+      "p3": "Nummers die al geleerd zijn, herkent OnKey aan hun geluid. De naam van een nieuw nummer komt van Shazam, tenzij je Shazam hebt uitgezet"
+    },
+    "a-songs-own-lyrics-not-a-remixs": {
+      "title": "De eigen songtekst, niet die van een remix",
+      "summary": "Als er van een nummer meerdere songteksten waren, nam OnKey soms die van een remix of een andere versie, waardoor de woorden niet gelijk liepen met de zang.",
+      "p1": "Songteksten van een andere versie van het nummer staan nu lager dan die van het nummer zelf",
+      "p2": "‘Leer opnieuw’ kiest de songtekst opnieuw, zodat je een nummer dat met de verkeerde woorden is geleerd kunt herstellen"
+    },
+    "a-take-the-speakers-drowned-out-says-so": {
+      "title": "Een take die door de speakers werd overstemd, zegt dat nu",
+      "summary": "Als het nummer uit je speakers in de microfoon harder klonk dan je stem, kreeg je een lege pagina als je op ‘Rond nu af’ drukte.",
+      "p1": "Nu zie je de eindkaart zonder score en met de reden, zodat je weet dat je de muziek zachter moet zetten of een koptelefoon moet gebruiken"
+    },
+    "a-little-christmas": {
+      "title": "Een beetje Kerstmis",
+      "summary": "De hele maand december sneeuwt het een beetje in OnKey, en het logo draagt een muts.",
+      "p1": "Met OnKey in het Engels zijn tot en met 26 december de nummers om te proberen acht kerstnummers en kerstliedjes die makkelijk te zingen zijn, van Silent Night tot O Holy Night",
+      "p2": "In januari verdwijnt het vanzelf. Wil je het eerder uitzetten, zet dan ‘Seizoenslook’ uit in Instellingen"
+    },
+    "small-fixes-0-3-8": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Als Spotify naar het volgende nummer in een playlist ging, kon dat nummer zonder naam en zonder songtekst worden geleerd",
+      "p2": "Een geleerd nummer dat je opnieuw startte, kon voor een ander nummer worden aangezien en onder de verkeerde naam opnieuw worden geleerd"
+    },
+    "fewer-gaps-in-choruses-and-quiet-parts": {
+      "title": "Minder gaten in refreinen en zachte stukken",
+      "summary": "Waar de zang wegviel in de mix of heel zacht was, leerde OnKey vaak niets: er was wel tekst, maar er waren geen noten om te zingen.",
+      "p1": "Als OnKey een nummer leert, luistert het nu opnieuw naar de gezongen regels waarin het bijna geen zang hoorde, en vult het de meeste aan",
+      "p2": "Nummers die je al hebt, blijven zoals ze geleerd zijn. Wil je de betere versie, kies dan ‘Leer opnieuw’ en speel het nummer één keer helemaal af",
+      "p3": "Leren kan iets langer duren dan eerst: ongeveer een halve minuut langer bij de nummers die we hebben gemeten"
+    },
+    "see-which-songs-learned-with-gaps": {
+      "title": "Zie welke nummers met gaten geleerd zijn",
+      "summary": "Sommige nummers worden slecht geleerd, en niets op het scherm zei dat. Je merkte het pas als je ze zong.",
+      "p1": "Een slecht geleerd nummer heeft nu een klein amberkleurig merkje, ‘Geleerd met gaten’, naast de titel en op de kaart in de Bibliotheek",
+      "p2": "Klik erop op de pagina Zingen voor de reden, bijvoorbeeld een songtekst die misschien van een andere versie is, en een knop ‘Leer opnieuw’",
+      "p3": "Nummers die je al hebt, worden na de update één keer gecontroleerd, dus het merkje staat daar ook bij"
+    },
+    "the-singers-line-stays-with-the-note-bars": {
+      "title": "De lijn van de zang blijft bij de balkjes",
+      "summary": "Waar meerdere stemmen tegelijk zingen, kon de toonhoogtelijn van de zang een octaaf of een tweede stem naast de balkjes liggen.",
+      "p1": "Als een nummer wordt geleerd, gaat de lijn onder een balkje nu naar de stem die het balkje volgt"
+    },
+    "the-next-lyric-line-waits-in-its-own-row": {
+      "title": "De volgende tekstregel wacht in zijn eigen rij",
+      "summary": "De regel die je daarna moest zingen stond klein, grijs en afgekapt onder de huidige, en sprong omhoog zodra het eerste woord werd gezongen. Je had geen tijd om hem te lezen.",
+      "p1": "De songtekst op de pagina Zingen bestaat nu uit twee rijen die de regels om de beurt innemen, zoals karaokemachines ze tonen",
+      "p2": "Terwijl je de ene rij zingt, staat de volgende regel al in de andere, volledig en op volle grootte",
+      "p3": "Is hij aan de beurt, dan blijft hij staan waar je hem las, en zijn woorden lichten op terwijl ze gezongen worden. Een zachte gloed markeert de rij die je moet zingen",
+      "p4": "Een lange regel wordt kleiner gezet zodat hij in zijn rij past. De balk van de minimodus is niet veranderd"
+    },
+    "a-song-you-stopped-learning-can-be-learned-again": {
+      "title": "Een nummer waarvan je het leren stopte, kan OnKey opnieuw leren",
+      "summary": "Na ‘Stop met leren en verwijder’ gebeurde er niets als je hetzelfde nummer opnieuw afspeelde, en niets op het scherm zei waarom of wat je kon doen.",
+      "p1": "Terwijl dat nummer speelt, staat op de pagina Zingen de naam ervan met ‘wordt niet geleerd’, en een knop ‘Leren’",
+      "p2": "‘Leren’ start het nummer opnieuw, zodat OnKey het in één keer afspelen helemaal leert",
+      "p3": "Een YouTube-video die je hebt gestopt, blijft gestopt tot je op ‘Leren’ drukt. Een nummer van Spotify of Apple Music leert OnKey ook opnieuw zodra er een ander nummer heeft gespeeld, net als voorheen"
+    },
+    "attach-a-problem-report": {
+      "title": "Voeg een probleemrapport toe",
+      "summary": "Feedback over iets wat misgaat is lastig op te lossen zonder te weten wat OnKey zag. Dat kun je nu meesturen.",
+      "p1": "Stuur feedback heeft een vakje, ‘Voeg een probleemrapport toe’, dat elke keer uitgevinkt is",
+      "p2": "Vink je het aan, dan gaat het rapport mee met je feedback: het logboek van OnKey van de laatste drie dagen, een samenvatting van elke keer afspelen daarin (welke nummers, je scores, timings, welke computer) en je instellingen",
+      "p3": "Nooit songteksten, audio of muziekbestanden, en geen gebruikersnaam of thuismap. Bij het vakje staat wat er wordt verstuurd voordat je op Verstuur drukt"
+    },
+    "challenge-a-friend-from-the-end-card": {
+      "title": "Daag iemand uit vanaf de eindkaart",
+      "summary": "‘Daag iemand uit’ stond alleen op de pagina van een take, waar je er makkelijk overheen kijkt.",
+      "p1": "De kaart die je score toont als een nummer eindigt, heeft nu de knop, onder de score",
+      "p2": "Bij een nieuw record is hij groen",
+      "p3": "De link is dezelfde als voorheen: hij bevat alleen de naam van het nummer, de artiest, je score, en je voornaam als je die typt",
+      "p4": "Een uitdagingslink die je in een chat plakt, toont nu een eigen afbeelding, ‘Can you beat my score?’"
+    },
+    "youtube-after-spotify-and-playlists": {
+      "title": "YouTube na Spotify, en playlists",
+      "summary": "Drie manieren waarop OnKey een YouTube-video niet of verkeerd kon volgen.",
+      "p1": "OnKey volgt een video die je start na de eindkaart van een Spotify-nummer: het stapt nu over naar een app die speelt als de app die het volgde geen geluid geeft",
+      "p2": "Met twee Chrome-profielen verbergt een YouTube-tab in een profiel waar ‘Sta JavaScript van Apple Events toe’ uitstaat niet langer de video die in het andere speelt, en de melding die om die instelling vraagt verschijnt niet meer als ze aanstaat",
+      "p3": "Gaat een playlist verder, dan volgt OnKey de volgende video niet meer onder de naam van de vorige, en blijft het leren ervan niet meer op 0% staan",
+      "p4": "De melding die vraagt of OnKey de video mag lezen, kun je sluiten"
+    },
+    "small-fixes-0-3-6": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "‘Stop met leren en verwijder’ blijft gelden: OnKey kon het nummer meteen opnieuw gaan leren, waarna het deels geleerd terugkwam",
+      "p2": "Een kaart in ‘Nu aan het leren’ heeft zijn prullenmandknop op de kaart zelf, in plaats van een menu met één item",
+      "p3": "Een nummer dat klaar is met leren, houdt zijn hoes in ‘Nu aan het leren’",
+      "p4": "Het derde paneel van de eindkaart schuift in beeld als het na de andere twee komt",
+      "p5": "Afspelen van een nummer van Spotify of Apple Music werkt meteen nadat de app traag opende, in plaats van een minuut lang te mislukken",
+      "p6": "Een YouTube-nummer starten vanuit OnKey laat de browser niet meer vooraan staan"
+    },
+    "finish-now-shows-your-score-at-once": {
+      "title": "‘Rond nu af’ toont nu meteen je score",
+      "summary": "Als je bij een geleerd nummer op ‘Rond nu af’ drukte, kreeg je een oude lijst ‘Sessie afgerond’, en de kaart ‘Wat nu?’ kwam alleen als het nummer tot het einde speelde. Nu komt de kaart meteen.",
+      "p1": "‘Rond nu af’ bij een geleerd nummer dat je hebt gezongen: de kaart ‘Wat nu?’ opent meteen met je score, over het nummer heen terwijl het doorspeelt",
+      "p2": "Zing het opnieuw start het nummer ter plekke opnieuw als je muziekapp er nog op staat",
+      "p3": "Het oude scherm ‘Sessie afgerond’ is weg: er is nu één eindscherm"
+    },
+    "maybe-not-you": {
+      "title": "Misschien niet jij",
+      "summary": "Een nummer dat bleef spelen terwijl mensen praatten, kon een score krijgen alsof jij het had gezongen, en die score kon je beste worden. OnKey zet zulke takes nu apart.",
+      "p1": "Een take waarvan OnKey niet zeker weet of jij het was, blijft bewaard en krijgt het label ‘Misschien niet jij’ in Geschiedenis, bij de take en op de eindkaart",
+      "p2": "Hij telt niet mee voor je beste score, je stembereik of Notenhulp afbouwen, en wordt nooit een nieuw record genoemd",
+      "p3": "Met ‘Dat was ik’ telt hij vanaf dan mee. ‘Verwijder’ wist hem, na een vraag om bevestiging"
+    },
+    "the-end-card-no-longer-moves-you": {
+      "title": "De eindkaart verplaatst je niet meer",
+      "summary": "Als een nummer dat je had gezongen eindigde terwijl je in de Bibliotheek, Geschiedenis of Instellingen was, sprong het venster naar de pagina Zingen voor de kaart ‘Wat nu?’.",
+      "p1": "Je blijft waar je bent: een kleine balk onderaan toont je score en het nummer, met een knop ‘Wat nu?’ die de kaart opent",
+      "p2": "× op de balk sluit de kaart"
+    },
+    "live-score-then-your-score": {
+      "title": "Live score, daarna je score",
+      "summary": "Het getal rechtsboven terwijl je zingt is een schatting, en de score die je daarna krijgt kan anders zijn. Er staat nu bij welke van de twee je ziet.",
+      "p1": "Terwijl je zingt staat er ‘Live score’ bij",
+      "p2": "Heeft de beurt een score gekregen, dan staat er de score van die beurt"
+    },
+    "a-steadier-tuner": {
+      "title": "Een rustigere Tuner",
+      "summary": "De nootnaam in de Tuner kon tussen twee namen flikkeren, of even een octaaf verspringen.",
+      "p1": "Dicht bij het midden tussen twee noten blijft de naam op de noot die hij toonde",
+      "p2": "Een moment dat een octaaf ernaast wordt gelezen, verandert het getoonde octaaf niet meer"
+    },
+    "check-for-updates-in-the-menu": {
+      "title": "Zoek naar updates in het menu",
+      "summary": "Zoeken naar een nieuwe versie kon alleen in Instellingen, en de knop ‘Controleer nu’ daar deed soms niets.",
+      "p1": "OnKey-menu → ‘Zoek naar updates…’ voert de controle uit en toont het resultaat in Instellingen",
+      "p2": "‘Controleer nu’ in Instellingen werkt weer"
+    },
+    "small-fixes-0-3-5": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Het venster van OnKey opent sneller: het wacht bij het starten niet meer op de hele bibliotheek",
+      "p2": "De herinnering om je stem rust te geven komt na ongeveer 20 minuten zingen, en telt nummers die geleerd worden niet meer mee als zingen",
+      "p3": "Een koptelefoon die je midden in een nummer aansluit, zet echo-onderdrukking uit, net als aan het begin",
+      "p4": "Als je de Mac wekt terwijl een nummer gepauzeerd is, schuift de rest van de take niet meer naar achteren",
+      "p5": "Een tekstregel met een verdwaald sluithaakje raakt de woorden erna niet meer kwijt",
+      "p6": "Je lijn in de grafiek van een take loopt door in de stiltes waar de zanger rust",
+      "p7": "Een kaart in de Bibliotheek telt takes mee die onder de andere id van het nummer zijn bewaard, zodat het aantal keer gespeeld en je beste score compleet zijn",
+      "p8": "Dialoogvensters nemen het toetsenbord over: Tab blijft erbinnen, en de focus gaat bij het sluiten terug naar waar hij was",
+      "p9": "Tekst die je in Stuur feedback of Meld een probleem hebt getypt, blijft staan als het venster door een verdwaalde klik sluit",
+      "p10": "De configuratie gaat na ‘Stop en open opnieuw’ verder bij haar stap, en sluit vanzelf zodra er muziek speelt",
+      "p11": "De songtekst gebruikt meer van de vensterbreedte, en de toets voor de noot die je moet zingen blijft rustig, met een zachte groene gloed zolang je erop zit",
+      "p12": "De regel ‘4 hoger dan de 10 daarvoor’ in Geschiedenis wordt in je taal getoond",
+      "p13": "De YouTube-kaart op de pagina Zingen is voor nieuwkomers: hij verdwijnt na ‘Niet nu’ of na drie nummers die je ergens anders hebt gezongen"
+    },
+    "what-to-sing-next": {
+      "title": "Wat je hierna kunt zingen",
+      "summary": "Tot nu toe ging je muziekapp aan het einde van een nummer meteen door naar het volgende, en dat zong je dan daarna. Nu pauzeert OnKey het volgende nummer aan het begin zodra een geleerd nummer dat je hebt gezongen tot het einde is gespeeld, en de pagina Zingen toont je score en wat er hierna kan.",
+      "p1": "Onder je score: je beste score op het nummer en je score van de vorige keer, zoals ‘beste 58 · vorige keer 45’. Een nieuw record is groen en er staat ‘nieuw record’ bij",
+      "p2": "Zing het opnieuw: nog een keer vanaf het begin, nu het vers is (druk op R). Er staat bij hoe deze take ervoor staat, zoals ‘Deze keer 36 · je beste 58’ of ‘Je beste tot nu toe’, met de scorelijn van het nummer zodra het twee scores heeft",
+      "p3": "Het nummer waar je muziekapp naartoe ging, wachtend aan het begin: druk op Spatie om het af te spelen. Bij een geleerd nummer staat een reden om het te zingen, net als bij de nummers uit je bibliotheek eronder. Heeft OnKey het nog niet geleerd, zing dan mee terwijl OnKey het leert",
+      "p4": "Uit je bibliotheek: maximaal drie geleerde nummers, elk met een reden, zoals ‘Vorige keer scoorde je 62’, ‘Al 2 weken niet gezongen’, ‘Geleerd, nog niet gezongen’ of ‘Een van je favorieten’ (druk op 1, 2 of 3)",
+      "p5": "Esc sluit de kaart. In de minimodus staat het wachtende nummer op één regel met een afspeelknop",
+      "p6": "De kaart verschijnt alleen na een geleerd nummer dat je hebt gezongen en dat tot het einde is gespeeld. Bij een eerste keer afspelen gaat de muziek door naar het volgende nummer, zodat een playlist nog steeds in één keer wordt geleerd, en dat geldt ook voor nummers waarbij je niet meezong, nummers die je oversloeg en een nummer dat op herhalen staat",
+      "p7": "Het volgende nummer wordt gepauzeerd in Spotify en Apple Music als OnKey ze bedient. In YouTube zou de volgende video ook gepauzeerd moeten worden. Als OnKey alleen luistert, wordt het volgende nummer niet gepauzeerd: het speelt door, en de kaart verdwijnt meestal zodra OnKey het herkent",
+      "p8": "Zolang het venster van OnKey verborgen, geminimaliseerd of bedekt is, is er geen kaart: de muziek speelt door naar het volgende nummer, niet gepauzeerd en niet zachter gezet",
+      "p9": "Met crossfade aan in Spotify is er geen kaart: het volgende nummer begint voordat dit is afgelopen, en OnKey kapt geen nummer af dat je nog zingt",
+      "p10": "Als je een nummer dat je aan het zingen was pauzeert en op ‘Rond nu af’ drukt, verschijnt de kaart ook, met het aanbod om het volgende nummer van je muziekapp af te spelen",
+      "p11": "Wil je dat de muziek doorspeelt zoals voorheen, kies dan Instellingen → ‘Aan het einde van een nummer dat je hebt gezongen’ → ‘Speel door’"
+    },
+    "no-blip-of-the-next-song": {
+      "title": "Geen flard van het volgende nummer",
+      "summary": "Het volgende nummer pauzeren duurt even, waardoor de eerste noten te horen konden zijn voordat de pauze inging. Voor Spotify en Apple Music zet OnKey nu het volume van de muziekapp zelf omlaag tijdens de laatste halve seconde van het nummer dat je hebt gezongen.",
+      "p1": "Het volume wordt teruggezet in dezelfde stap die het volgende nummer aan het begin pauzeert",
+      "p2": "Het gaat om het volume van de muziekapp, niet dat van je Mac, en het gebeurt alleen als de kaart op het punt staat te verschijnen",
+      "p3": "Als het volgende nummer niet verschijnt, je pauzeert, terugspoelt of OnKey afsluit, wordt het volume op dat moment teruggezet. Is OnKey in die halve seconde gesloten, dan wordt het teruggezet zodra OnKey weer opent, tenzij je het intussen hebt veranderd",
+      "p4": "Niet voor YouTube: daar verandert het volume niet, dus het begin van de volgende video kan te horen zijn"
+    },
+    "learning-now-in-the-library": {
+      "title": "Nu aan het leren in de Bibliotheek",
+      "summary": "Nummers die OnKey aan het leren was, stonden tussen de kaarten van de Bibliotheek op de plek waar de sortering ze neerzette. Met elke sortering behalve Recent, met een filter of met een zoekopdracht zag je dus niet wat er werd geleerd. Nu hebben ze een eigen rij, ‘Nu aan het leren’, boven de kaarten.",
+      "p1": "De rij is er altijd, wat de sortering, de filters en de zoekopdracht ook zijn. Passen niet alle nummers in één rij, dan zegt ‘+N meer’ hoeveel er nog zijn",
+      "p2": "Eén voortgangsbalk per nummer: hij loopt vol terwijl het nummer voor het eerst speelt, gaat verder terwijl OnKey daarna aan het nummer werkt, en loopt nooit terug",
+      "p3": "Een klein pictogram laat zien wat er met het nummer gebeurt: balkjes die meebewegen met de muziek terwijl OnKey het hoort spelen, en een langzaam draaiend tandwiel terwijl OnKey eraan werkt",
+      "p4": "Met het menu ⋯ stop je het leren. Is een nummer geleerd, dan komt het bij de kaarten eronder"
+    },
+    "a-take-restarted-early-is-not-kept": {
+      "title": "Een vroeg opnieuw gestarte take wordt niet bewaard",
+      "summary": "Als je een nummer na een paar regels opnieuw startte, kreeg het stukje dat je had gezongen een score en kwam het in Geschiedenis, als lage score voor een nummer dat je nooit wilde afmaken.",
+      "p1": "Een geleerd nummer dat opnieuw wordt gestart voordat de helft is gespeeld: die take krijgt geen score en komt niet in Geschiedenis",
+      "p2": "Vanaf de helft krijgt de take een score en wordt hij bewaard, zoals voorheen",
+      "p3": "Een eerste keer afspelen die vroeg opnieuw wordt gestart: OnKey leert nog steeds van wat het hoorde, en er wordt geen take bewaard"
+    },
+    "the-next-lyric-line-is-larger": {
+      "title": "De volgende tekstregel is groter",
+      "summary": "Op de pagina Zingen is de regel na de regel die wordt gezongen nu groter: halverwege tussen de oude grootte en de regel die je zingt. Zo lees je makkelijker vooruit."
+    },
+    "lyric-words-light-up-on-time": {
+      "title": "Woorden in de songtekst lichten op tijd op",
+      "summary": "Bij sommige geleerde nummers lichtten de woorden van een regel te laat op, op twee plekken tegelijk, of allemaal in één keer. Elk woord licht nu op vanuit zijn eigen lettergrepen terwijl ze worden gezongen, bij veel meer nummers.",
+      "p1": "Een regel blijft staan tot het laatste woord is gezongen, in plaats van te worden vervangen voordat de laatste woorden oplichtten",
+      "p2": "Een opgelicht woord staat precies op zijn grijze kopie; eerst stond het iets naar rechts, waardoor volledig opgelichte woorden dubbel leken",
+      "p3": "Over 358 geleerde nummers ging het aandeel woorden dat binnen 0,3 seconde van het zingen oplicht van 86% naar 97%",
+      "p4": "Met dank aan altShiftDev, die de oorzaak vond en de oplossing instuurde"
+    },
+    "restart-plays-from-the-top": {
+      "title": "Opnieuw beginnen speelt vanaf het begin",
+      "summary": "Als je in OnKey op opnieuw beginnen drukte terwijl het nummer gepauzeerd was, ging Spotify terug naar 0:00 maar bleef het gepauzeerd, en OnKey bleef de gepauzeerde take tonen en gaf die een minuut later een score.",
+      "p1": "Opnieuw beginnen gaat nu naar het begin van het nummer en speelt af, of het nu speelde of gepauzeerd was, in Spotify, Apple Music en YouTube",
+      "p2": "Als je in je muziekapp teruggaat naar het begin en die gepauzeerd laat, eindigt de take meteen in plaats van een minuut later"
+    },
+    "two-copies-of-a-song-no-longer-swap": {
+      "title": "Twee exemplaren van een nummer wisselen elkaar niet meer af",
+      "summary": "Als dezelfde opname twee keer in je bibliotheek staat, bijvoorbeeld een nummer en een edit ervan, kon OnKey midden in het nummer van het ene exemplaar naar het andere wisselen en weer terug, en elke keer eindigde je take. Dat kon gebeuren of OnKey je muziekapp nu bedient of alleen luistert.",
+      "p1": "OnKey blijft nu bij het exemplaar waarmee het begon tot het nummer verandert"
+    },
+    "learned-songs-line-up-sooner-after-a-break": {
+      "title": "Geleerde nummers lopen sneller gelijk na een pauze",
+      "summary": "Als OnKey een tijdje stil was geweest, kon het eerste nummer dat je afspeelde een seconde of twee voor de muziek uit beginnen. OnKey corrigeerde dat even later en draaide zijn eigen correctie daarna weer terug.",
+      "p1": "De correctie blijft nu staan, zodat de songtekst en noten vaker binnen ongeveer een seconde gelijklopen",
+      "p2": "Bij sommige nummers meldt de muziekapp eerst nog een plek die iets vooruitloopt; OnKey loopt dan na een paar seconden gelijk op basis van de muziek zelf"
+    },
+    "restarting-a-song-early-starts-it-afresh": {
+      "title": "Een nummer vroeg opnieuw starten begint het helemaal opnieuw",
+      "summary": "Als je een geleerd nummer in de eerste seconden opnieuw startte, merkte OnKey dat niet: de songtekst en noten liepen door vanaf waar ze waren terwijl de muziek opnieuw begon, en elke druk maakte het erger.",
+      "p1": "Start je na een paar seconden opnieuw, dan begint het nummer nu helemaal opnieuw en loopt alles meteen gelijk"
+    },
+    "a-song-no-longer-gets-stuck-half-learned": {
+      "title": "Een nummer blijft niet meer half geleerd hangen",
+      "summary": "Als een nummer de eerste keer vroeg werd gestopt of opnieuw gestart, kon OnKey alleen dat korte stukje ervan bewaren. Een latere keer die niet met dat stukje uit te lijnen was, werd elke keer voor de zekerheid opzijgezet. Zo bleef het nummer een eerste keer afspelen, zonder noten om tegen te zingen.",
+      "p1": "Speel je het nummer een keer verder af, dan vervangt dat nu een stukje dat te kort is om te zingen, zoals Leer opnieuw zou doen. Een nummer dat je al kunt zingen, wordt zo nooit vervangen",
+      "p2": "Een nummer dat is blijven hangen, wordt nu geleerd de volgende keer dat je het helemaal afspeelt"
+    },
+    "tuner": {
+      "title": "Tuner",
+      "summary": "Een nieuwe pagina Tuner: zing of neurie een noot, zonder dat er een nummer speelt, en zie welke noot het is en hoe ver je ernaast zit. Het idee kwam uit de feedback van een zanger.",
+      "p1": "Je ziet de naam van de noot, hoeveel cent je te hoog of te laag zit, en je toonhoogte over de laatste paar seconden",
+      "p2": "Klik op een noot om hem te horen en erop te mikken, of druk op ‘Geef me een noot’",
+      "p3": "Doe oefeningen: vijf noten omhoog en terug, een arpeggio en een octaafsprong, waarbij je elke noot om de beurt aanhoudt, met hoeveel je er raakte en hoe ver je er bij elke naast zat",
+      "p4": "Kies hoe lang je elke noot aanhoudt, van 1 tot 5 seconden",
+      "p5": "Tip: probeer het met je ogen dicht"
+    },
+    "a-cleaner-line-for-your-voice": {
+      "title": "Een schonere lijn voor je stem",
+      "summary": "De lijn die je zang toont bij een geleerd nummer is rustiger en schoner, zodat hij je stem laat zien en niet de fouten van de toonhoogtemeting.",
+      "p1": "Een aangehouden noot valt niet meer in stukjes uiteen: er zijn ongeveer half zoveel gaten",
+      "p2": "Losse spikkels lijn door achtergrondgeluid zijn weg",
+      "p3": "Lage noten die soms een kwint te hoog werden getekend, en rood werden terwijl je ze goed zong, liggen nu op de noot",
+      "p4": "De lijn wordt als een vloeiende kromme getekend, met het bolletje als voorste punt; bij een snelle sprong tussen noten vervaagt hij en verschijnt hij weer waar je uitkomt",
+      "p5": "Op Ontspannen blijft de lijn op de noot liggen als je er dichtbij zit. Op Stabiel en Pro wordt hij precies getekend waar je stem is, zodat hij er nooit goed uitziet terwijl de score zegt dat je er net naast zit. Bij elk niveau in Instellingen staat welke van de twee",
+      "p6": "Je score voor een nummer wordt net zo berekend als voorheen"
+    },
+    "a-mic-meter-when-there-are-no-notes": {
+      "title": "Een microfoonmeter als er geen noten zijn",
+      "summary": "Terwijl OnKey een nummer leert bij de eerste keer afspelen, en in een blinde take, zijn er geen noten om tegen te zingen. De witte lijn die daar je toonhoogte volgde is weg, en een kleine meter laat zien dat OnKey je hoort.",
+      "p1": "Hij beweegt mee met hoe hard je klinkt, of je nu zingt, neuriet of praat",
+      "p2": "Bij een eerste keer afspelen staat hij op de kaart Dit nummer wordt geleerd; in een blinde take net onder de notenbaan",
+      "p3": "De noot die je zingt licht nog steeds op het klavier op"
+    },
+    "notes-go-red-only-when-you-sing-them-off": {
+      "title": "Noten worden alleen rood als je ernaast zingt",
+      "summary": "Het balkje van een noot werd rood zodra je er een stuk van zong, maar niet genoeg om het groen te maken, ook als alles wat je zong op de noot zat. Een goed gezongen noot die je vroeg afbrak, of waar de zanger eerder stopte, werd rood.",
+      "p1": "Rood betekent nu dat je minstens een kwart van de noot ernaast zat",
+      "p2": "Groen vraagt alleen het deel van de noot dat de zanger echt zingt",
+      "p3": "Je scores blijven gelijk: het gaat om de kleur van de balkjes"
+    },
+    "music-turned-right-down": {
+      "title": "Muziek heel zacht gezet",
+      "summary": "Als de muziekapp heel zacht stond, kon OnKey het nummer niet van je stem scheiden en kreeg de take geen score. Met een Bluetooth-koptelefoon bereikt het nummer de microfoon nooit, dus dat was niet nodig.",
+      "p1": "Met een Bluetooth-koptelefoon wordt een take met de muziek heel zacht gewoon gescoord",
+      "p2": "Via speakers of een koptelefoon met snoer verschijnt de melding nog steeds, en die kun je nu sluiten"
+    },
+    "the-right-lyrics-for-a-single": {
+      "title": "De juiste songtekst voor een single",
+      "summary": "Als een pas uitgebrachte single nog niet in de songtekstbibliotheek stond, kon OnKey een nummer van een andere artiest met dezelfde titel tonen.",
+      "p1": "Bij een single moet de songtekst nu van dezelfde artiest zijn. Wordt er geen gevonden, dan zegt OnKey dat het nummer geen songtekst heeft, en ‘Zoek opnieuw’ vindt hem zodra hij is toegevoegd"
+    },
+    "small-fixes-0-3-2": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "Echo-onderdrukking staat altijd aan, en de schakelaar is weg van de pagina Zingen. Stond die uit, dan kon OnKey het nummer uit je speakers voor je stem aanzien",
+      "p2": "In het Frans, Thai, Vietnamees en Chinees gaven de beschrijvingen van de scoreniveaus in Instellingen de verkeerde marge voor volle punten"
+    },
+    "send-feedback": {
+      "title": "Stuur feedback",
+      "summary": "Laat Daniel, die OnKey maakt, weten hoe het gaat: een duim omhoog of omlaag en een paar woorden, verstuurd vanuit de app.",
+      "p1": "Je opent het met de spreekballon in de bovenbalk; het staat ook in Instellingen, en de pagina van een take vraagt er af en toe om",
+      "p2": "Voeg je e-mailadres toe als je een antwoord wilt",
+      "p3": "In het venster Stuur feedback wordt niets verstuurd tot je op Verstuur drukt, en het laat precies zien wat er meegaat: je duim, wat je schreef, je e-mailadres als je dat gaf, de versie van OnKey, je systeem en de taal van de app",
+      "p4": "Een duim die je aantikt op de kaart op de pagina van een take, wordt met die ene tik verstuurd, samen met de versie van OnKey, je systeem en de taal van de app"
+    },
+    "lyrics-timed-for-another-version-of-the-song": {
+      "title": "Songteksten met de timing van een andere versie van het nummer",
+      "summary": "Sommige songteksten hebben de timing van een andere opname, bijvoorbeeld een liveversie met een langere solo, en liepen daarna seconden voor of achter. OnKey legt ze nu in elk deel van het nummer gelijk met de zang.",
+      "p1": "Na een lang instrumentaal tussenstuk komen de regels die volgen op de plek waar ze gezongen worden, ook als het tussenstuk langer of korter is dan de songtekst verwacht",
+      "p2": "OnKey volgt ook timing die in de loop van het nummer steeds verder afdrijft",
+      "p3": "Dit gebeurt als een nummer geleerd wordt. Is een nummer al geleerd, kies dan Leer opnieuw in het menu ervan en speel het één keer helemaal af"
+    },
+    "challenge-links-are-signed": {
+      "title": "Uitdagingslinks zijn ondertekend",
+      "summary": "Een uitdagingslink zette de score er als gewone tekst in, dus iedereen kon die in de adresbalk verhogen. OnKey ondertekent de link nu, en singonkey.app toont een score alleen als gecontroleerd wanneer de link is zoals OnKey hem maakte.",
+      "p1": "Een link die is aangepast, of gemaakt door een oudere versie van OnKey, opent nog steeds, met de score gemarkeerd als niet gecontroleerd",
+      "p2": "De controle gebeurt in je browser. De link bevat nog steeds alleen het nummer, de score en de naam die je typte, en niets daarvan wordt naar een server gestuurd"
+    },
+    "a-loopback-input-is-never-your-microphone": {
+      "title": "Een loopback-ingang is nooit je microfoon",
+      "summary": "Sommige audio-interfaces hebben ingangen die het eigen geluid van de computer doorgeven. Als er een nummer speelde, waren dat de luidste ingangen, dus kon OnKey het nummer voor je stem aanzien en niets van je zang horen.",
+      "p1": "OnKey herkent nu welke ingangen een kopie van de muziek zijn en gebruikt die nooit voor je stem",
+      "p2": "De ingang van je microfoon wordt gekozen zodra er geluid op zit"
+    },
+    "small-fixes-0-3-1": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "‘Rond af en bekijk je score’ blijft niet meer werkloos op het scherm staan nadat YouTube naar de volgende video is gegaan",
+      "p2": "Woorden passen in elke taal in hun knoppen en handleidingen"
+    },
+    "onkey-in-your-language": {
+      "title": "OnKey in jouw taal",
+      "summary": "OnKey spreekt nu 19 talen. Het volgt vanzelf de taal van je Mac, of kies er een via de wereldbol in de bovenbalk, op het welkomstscherm of in Instellingen.",
+      "p1": "Zes hebben volledige ondersteuning, songteksten inbegrepen: Spaans (Latijns-Amerika en Spanje), Portugees, Italiaans, Frans en Duits",
+      "p2": "Twaalf andere zijn voorlopige vertalingen: Nederlands, Japans, Chinees (vereenvoudigd en traditioneel), Koreaans, Hindi, Russisch, Turks, Pools, Indonesisch, Vietnamees en Thai. Elke taal zegt dat zelf, met een link om hem te verbeteren",
+      "p3": "Alle vertalingen zijn voorlopig machinevertalingen: leest iets raar, dan opent de link in Instellingen de tekst om hem te verbeteren",
+      "p4": "Het OnKey-menu, de toestemmingsvragen van de Mac en het bewaarvenster zijn ook in je taal, en albumhoezen komen uit de winkel van je eigen land",
+      "p5": "Net als deze website, de handleidingen en dit changelog: die volgen de taal van je browser, en een wereldbol in de koptekst schakelt om"
+    },
+    "lyrics-keep-time-in-more-languages": {
+      "title": "Songteksten lopen mee in meer talen",
+      "summary": "Woorden in het Spaans, Portugees, Italiaans, Frans en Duits lichten nu op terwijl ze gezongen worden. Letters met accenten (corazón, Straße, cœur) worden goed gelezen, en lettergrepen worden geteld volgens de regels van elke taal in plaats van die van het Engels.",
+      "p1": "Nummers in het Japans, Chinees, Koreaans, Hindi, Russisch, Thai en andere schriften tonen hun regels in één geheel, gelijk met het nummer, voorlopig zonder timing per woord",
+      "p2": "Engelse songteksten zijn precies zoals voorheen"
+    },
+    "songs-to-try-in-your-language": {
+      "title": "Nummers om te proberen in jouw taal",
+      "summary": "Met Spaans, Portugees, Italiaans, Frans of Duits gekozen, stelt de pagina Zingen acht nummers in die taal voor, van makkelijk tot moeilijk, elk met een reden.",
+      "p1": "Klik op een voorgesteld nummer en het start in Spotify, net als een kaart in de Bibliotheek",
+      "p2": "De links om het in Apple Music te vinden zijn er nog steeds"
+    },
+    "when-a-song-has-no-lyrics": {
+      "title": "Als een nummer geen songtekst heeft",
+      "summary": "Songteksten komen van LRCLIB, een gratis bibliotheek waar iedereen aan kan bijdragen. Heeft het niets voor een nummer, dan staat dat nu onder de notenbaan en op de pagina van het nummer, met een knop Zoek opnieuw die LRCLIB meteen opnieuw vraagt.",
+      "p1": "Eerder onthield OnKey een ‘niets’-antwoord een dag lang, zodat een songtekst die iemand net had toegevoegd pas morgen verscheen",
+      "p2": "Als LRCLIB zelf niet werkt, zegt de pagina Zingen dat: de noten gaan gewoon door, de woorden komen erbij als de dienst terugkomt, en een nummer dat intussen geleerd wordt, krijgt zijn woorden de volgende keer dat je het zingt"
+    },
+    "smoother-switching-in-spotify": {
+      "title": "Soepeler wisselen in Spotify",
+      "summary": "Vraag je om een ander nummer terwijl er een speelt, dan pauzeert OnKey het eerste nu even voordat het volgende start, zodat de wissel schoner is."
+    },
+    "a-clearer-settings-page": {
+      "title": "Een duidelijkere pagina Instellingen",
+      "summary": "De microfoon kies je uit het eigen menu van OnKey, met virtuele apparaten en een losgekoppelde microfoon apart vermeld. Menu’s openen over de pagina heen, zodat een lange lijst nooit afgesneden wordt.",
+      "p1": "Op kaarten in de Bibliotheek is de bereiklijn van een nummer groen als het bij je past en perzikkleurig als het niet zomaar past (een octaaf verderop, een paar noten erbuiten, of breder)",
+      "p2": "De stappenbalkjes van de configuratie blijven op één lijn als de naam van een stap twee regels nodig heeft"
+    },
+    "small-fixes-0-3-0": {
+      "title": "Kleine fixes",
+      "summary": "Dingen die net niet klopten, nu wel.",
+      "p1": "De stip bij Wat is er nieuw verschijnt na een update tot je het opent, en nooit bij een verse installatie",
+      "p2": "Meld een probleem houdt zijn tekstvak op volle hoogte, en het venster is ondoorzichtig boven Instellingen",
+      "p3": "Het meldingenaantal van een YouTube-tab, ‘(3) Artiest - Titel’, zit het benoemen van het nummer niet meer in de weg"
+    },
+    "pause-listening": {
+      "title": "Luisteren pauzeren",
+      "summary": "Kijk je een stream of luister je een podcast? Pauzeer het luisteren van OnKey, en het hoort niets meer tot je verdergaat. Ondertussen wordt er niets gevolgd, herkend of geleerd.",
+      "p1": "Druk op ⌘⇧P, klik op de Live-chip op de pagina Zingen, of kies OnKey → Pauzeer luisteren",
+      "p2": "Een kleine pil ‘Luisteren gepauzeerd · Ga verder’ blijft bovenaan elke pagina staan, zodat je het niet vergeet",
+      "p3": "Het blijft gepauzeerd na een herstart, tot je verdergaat"
+    },
+    "see-when-a-paused-take-will-be-scored": {
+      "title": "Zie wanneer een gepauzeerde take gescoord wordt",
+      "summary": "Pauzeer je halverwege een nummer, dan wacht OnKey een minuut voor het geval je verdergaat. Dat zegt het nu, en je kunt het wachten overslaan.",
+      "p1": "De pagina Zingen telt af: ‘Gepauzeerd · gescoord over 0:45 · Rond nu af’",
+      "p2": "Geschiedenis toont het nummer dat je zingt als eerste kaart, zodat een beurt die je net pauzeerde nooit verloren lijkt",
+      "p3": "Elke nummerkaart in Geschiedenis tekent je scores vanaf de tweede keer"
+    },
+    "audio-interfaces-and-your-microphone-list": {
+      "title": "Audio-interfaces en je microfoonlijst",
+      "summary": "OnKey neemt je stem nu van de ingang waar hij echt op zit, dus een microfoon op ingang 2 van een Focusrite (of elke interface met meerdere ingangen) werkt gewoon.",
+      "p1": "Geen instelling nodig: OnKey volgt de ingang waar je stem op zit",
+      "p2": "Virtuele apparaten die andere apps toevoegen (Krisp, Loopback, BlackHole, Zoom) staan apart van je echte microfoons"
+    },
+    "listening-back-stays-in-step-after-a-skip": {
+      "title": "Terugluisteren blijft gelijk lopen na een sprong",
+      "summary": "Sprong je vooruit tijdens het zingen, dan kon ‘Met het nummer’ het deel vóór de sprong uit de maat afspelen. Elk deel van de take loopt nu gelijk met het nummer."
+    },
+    "reliability-fixes": {
+      "title": "Betrouwbaarheidsfixes",
+      "summary": "Dingen die halverwege een nummer mis konden gaan, nu opgelost.",
+      "p1": "Afronden gooit een take niet meer weg als je drukt terwijl OnKey de speler controleert",
+      "p2": "Een nummer kan niet meer voorgoed op ‘Wachten’ of ‘Scoren’ blijven staan na een zeldzame fout",
+      "p3": "‘Verwijder alles’ in Bibliotheek blijft niet meer hangen, en ‘Stop met leren en verwijder’ verwijdert alleen het nummer dat je koos",
+      "p4": "Sneltoetsen bereiken de muziek achter dialoogvensters niet meer",
+      "p5": "De score komt meteen als een nummer gepauzeerd afloopt",
+      "p6": "Een radiostream of urenlange mix stopt na 20 minuten in plaats van door te lopen als één take",
+      "p7": "Stoppen is direct: OnKey verdwijnt meteen en bewaart wat het leerde buiten beeld"
+    },
+    "songs-start-cleanly": {
+      "title": "Nummers starten schoon",
+      "summary": "Op Zing drukken op een kaart kon de muziek twee keer starten, of een flits van het nummer afspelen voor het opnieuw begon. Eén druk betekent nu één schone start."
+    },
+    "guides-and-help-and-beyond-pitch": {
+      "title": "Handleidingen en hulp, en Meer dan zuiverheid",
+      "summary": "Instellingen linkt nu naar deze documentatie. Een nieuwe handleiding, Meer dan zuiverheid, gaat over wat OnKey niet kan horen (klank, adem, stijl) en gratis docenten om het van te leren."
+    },
+    "smoother-setup-and-youtube": {
+      "title": "Soepeler instellen en YouTube",
+      "summary": "Oplossingen voor de eerste dingen waar onze testers tegenaan liepen.",
+      "p1": "De stap muziekapps bij het instellen gaat meteen door als macOS niets te vragen heeft",
+      "p2": "Een YouTube-tab die Chrome in slaap heeft gezet, houdt OnKey niet meer op",
+      "p3": "Een muziekapp die je niet geïnstalleerd hebt, staat op uit in plaats van aan"
+    },
+    "learn-a-song-again": {
+      "title": "Een nummer opnieuw leren",
+      "summary": "Verschuiven de songtekst of noten van een nummer, laat OnKey het dan opnieuw leren: bij de volgende keer leert het het nummer, en vervangt het de oude kopie zodra het genoeg gehoord heeft.",
+      "p1": "Kies Leer opnieuw in het ⋯-menu van de Bibliotheek of op de pagina van het nummer",
+      "p2": "OnKey stelt het voor als de woorden van een nummer twee keer op dezelfde manier afdrijven"
+    },
+    "a-tidier-app-page-by-page": {
+      "title": "Een opgeruimdere app, pagina voor pagina",
+      "summary": "Elke take krijgt een duidelijker rapport, en in Zingen, Geschiedenis, Bibliotheek en Instellingen vind je makkelijker je weg.",
+      "p1": "Zingen biedt ‘Ga verder waar je was’: je laatste paar nummers, elk met zijn laatste score en een Zing-knop",
+      "p2": "Speel af in Bibliotheek start het nummer voor je, en Zingen toont dat het start (of zegt waarom het niet kan)"
+    },
+    "scoring-levels-relaxed-steady-and-pro": {
+      "title": "Scoreniveaus: Ontspannen, Stabiel en Pro",
+      "summary": "Kies in Instellingen hoe streng je takes gescoord worden. Ontspannen is hoe OnKey altijd al scoorde; Stabiel en Pro vragen meer.",
+      "p1": "Vibrato wordt beoordeeld op het midden van de noot, dus een goed vibrato wordt op geen enkel niveau afgestraft",
+      "p2": "Elke take toont het niveau waarop hij gescoord is"
+    },
+    "leave-out-what-isn-t-the-melody": {
+      "title": "Laat weg wat niet de melodie is",
+      "summary": "Heeft OnKey een achtergrondzang of ad-lib opgepikt in plaats van de melodie, markeer dat stuk dan als ‘Niet de melodie’ op de pagina van de take. Het wordt buiten elke score voor dat nummer gelaten, eerdere takes inbegrepen."
+    },
+    "your-vocal-range": {
+      "title": "Je stembereik",
+      "summary": "OnKey bepaalt je bereik uit de nummers die je zingt, en laat zien hoe elk nummer erin past.",
+      "p1": "Geschiedenis toont je bereik op een strook toetsen, met je prettige midden gemarkeerd",
+      "p2": "De Bibliotheek toont hoe elk nummer past, met een filter voor nummers in je bereik",
+      "p3": "Ligt een nummer hoog of laag, dan zegt het of een octaaf hoger of lager beter bij je past"
+    },
+    "challenge-a-friend-and-share-your-best-takes": {
+      "title": "Daag iemand uit, en deel je beste takes",
+      "summary": "Kopieer vanuit een take een link die zegt wat je scoorde en iemand vraagt dat te verbeteren. Hij bevat alleen het nummer, de artiest, je score en, als je wilt, je voornaam.",
+      "p1": "Na een beste score op een nummer of een grote sprong vooruit biedt de pagina van de take ‘Deel deze take’",
+      "p2": "Een gedeelde clip eindigt op een OnKey-kaart: je stem, nooit de muziek"
+    },
+    "fade-the-guide": {
+      "title": "Notenhulp afbouwen",
+      "summary": "Zet het aan in Instellingen, en bij nummers die je al goed zingt vervaagt je stemlijn zolang je op de noot zit, zodat je op je gehoor zingt en niet op het oog. Ze komt terug zodra je afdrijft."
+    },
+    "lyrics-line-up-better": {
+      "title": "Songteksten lopen beter gelijk",
+      "summary": "Regels en woorden lichten nu dichter bij het moment op waarop ze gezongen worden, ook regels die beginnen met een ‘oh’ of ‘whoa’."
+    },
+    "onkey-s-first-release": {
+      "title": "De eerste versie van OnKey",
+      "summary": "Gratis, open source, en alles op je Mac.",
+      "p1": "Leert de melodie van elk nummer dat je afspeelt in Spotify, Apple Music of YouTube, de eerste keer dat je het speelt",
+      "p2": "Een live stemlijn over de noten van de zanger, met gesynchroniseerde songtekst en een score voor elke take",
+      "p3": "Takes om terug te luisteren, en een korte video van een take om te delen: je stem, geen muziek",
+      "p4": "Startnummers, een bibliotheek van wat je geleerd hebt, en updates die zichzelf installeren"
+    }
+  }
+}

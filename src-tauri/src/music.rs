@@ -72,14 +72,22 @@ pub struct Cover {
 
 /// An album cover from the iTunes Search API (no login): the best match for this artist and title.
 pub fn cover_lookup(artist: &str, name: &str) -> Option<Cover> {
-    let url = format!("https://itunes.apple.com/search?media=music&entity=song&limit=10&term={}",
-                      urlencoding::encode(&format!("{artist} {name}")));
+    let url = search_url(artist, name, 10, crate::platform::sys::region().as_deref());
     let v: serde_json::Value = ureq::get(&url).timeout(std::time::Duration::from_secs(6)).call().ok()?.into_json().ok()?;
     let hits = v["results"].as_array()?;
     let same = |a: &serde_json::Value, b: &str| a.as_str().is_some_and(|a| a.eq_ignore_ascii_case(b));
     let hit = hits.iter().find(|h| same(&h["trackName"], name) && same(&h["artistName"], artist))
         .or_else(|| hits.iter().find(|h| same(&h["artistName"], artist)))?;
     cover_of(hit)
+}
+
+/// An iTunes Search for a song, in the store of `region` (two letters, e.g. "jp": Mandarin or Japanese songs may be in
+/// no other store, so get no cover or link from the US one); no region, or not a store code: the US store, as before.
+fn search_url(artist: &str, title: &str, limit: u32, region: Option<&str>) -> String {
+    let country = region.filter(|c| c.len() == 2 && c.chars().all(|c| c.is_ascii_alphabetic()))
+        .map(|c| format!("&country={}", c.to_ascii_lowercase())).unwrap_or_default();
+    format!("https://itunes.apple.com/search?media=music&entity=song&limit={limit}{country}&term={}",
+            urlencoding::encode(&format!("{artist} {title}")))
 }
 
 /// The cover and Apple Music page in an iTunes Search result.
@@ -168,7 +176,7 @@ fn starter_cover_with(dir: &std::path::Path, artist: &str, title: &str, now: u64
     let _ = std::fs::create_dir_all(dir);
     let tmp = path.with_extension("json.tmp");
     if std::fs::write(&tmp, serde_json::to_vec(&cache).unwrap_or_default()).is_ok() {
-        let _ = std::fs::rename(&tmp, &path);
+        let _ = crate::store::rename_over(&tmp, &path);
     }
     let art = entry["image"].as_str().or(entry["art"].as_str())?;
     Some(Cover { art: art.to_string(), link: entry["link"].as_str().map(String::from) })
@@ -176,8 +184,7 @@ fn starter_cover_with(dir: &std::path::Path, artist: &str, title: &str, now: u64
 
 /// iTunes Search for exactly this song: Err if the request failed, Ok(None) if no result matches.
 fn starter_lookup(artist: &str, title: &str) -> Result<Option<Cover>, ()> {
-    let url = format!("https://itunes.apple.com/search?media=music&entity=song&limit=25&term={}",
-                      urlencoding::encode(&format!("{artist} {title}")));
+    let url = search_url(artist, title, 25, crate::platform::sys::region().as_deref());
     let v: serde_json::Value = ureq::get(&url).timeout(std::time::Duration::from_secs(8)).call().map_err(|_| ())?
         .into_json().map_err(|_| ())?;
     Ok(starter_match(v["results"].as_array().map(Vec::as_slice).unwrap_or_default(), artist, title).and_then(cover_of))
@@ -263,6 +270,17 @@ mod tests {
         assert_eq!(in_store("https://music.apple.com/album/x/1", Some("gb")), "https://music.apple.com/album/x/1", "no store in the path");
         assert_eq!(apple_music_opens(us, Some("de")),
                    ["music://music.apple.com/de/album/wonderwall/1?i=2".to_string(), "https://music.apple.com/de/album/wonderwall/1?i=2".to_string()]);
+    }
+
+    #[test]
+    fn itunes_is_searched_in_your_own_store() {
+        assert_eq!(search_url("周杰伦", "晴天", 10, Some("CN")),
+                   "https://itunes.apple.com/search?media=music&entity=song&limit=10&country=cn&term=%E5%91%A8%E6%9D%B0%E4%BC%A6%20%E6%99%B4%E5%A4%A9");
+        assert_eq!(search_url("Coldplay", "Yellow", 25, None),
+                   "https://itunes.apple.com/search?media=music&entity=song&limit=25&term=Coldplay%20Yellow", "no region: the US store");
+        for bad in ["001", "g", "g&b", ""] {
+            assert!(!search_url("a", "b", 10, Some(bad)).contains("country"), "{bad}");
+        }
     }
 
     #[test]

@@ -278,18 +278,30 @@ enum Row {
     Voice(Voice),
     Nothing,
     Pending,
+    /// a take that may not be you (talking over the song, the speakers heard by the mic: `store::doubt_of`): no
+    /// part of your range until you say it was you (`forget`, then it's read again)
+    Doubt,
 }
+
+/// The cache's version: 2 has the takes in doubt marked (a version 1 file is gone through once for them).
+const VERSION: u64 = 2;
 
 type Rows = BTreeMap<String, Row>;
 
 fn load(data: &Path) -> Rows {
+    load_versioned(data).0
+}
+
+fn load_versioned(data: &Path) -> (Rows, u64) {
     let v: Value = std::fs::read(data.join(CACHE)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
     let row = |r: &Value| match Voice::from_json(r) {
         Some(v) => Row::Voice(v),
         None if r["pending"] == true => Row::Pending,
+        None if r["doubt"] == true => Row::Doubt,
         None => Row::Nothing,
     };
-    v["takes"].as_object().map(|m| m.iter().map(|(k, r)| (k.clone(), row(r))).collect()).unwrap_or_default()
+    (v["takes"].as_object().map(|m| m.iter().map(|(k, r)| (k.clone(), row(r))).collect()).unwrap_or_default(),
+     v["version"].as_u64().unwrap_or(0))
 }
 
 fn save(data: &Path, rows: &Rows) {
@@ -297,8 +309,9 @@ fn save(data: &Path, rows: &Rows) {
         Row::Voice(v) => v.to_json(),
         Row::Nothing => Value::Null,
         Row::Pending => json!({"pending": true}),
+        Row::Doubt => json!({"doubt": true}),
     })).collect();
-    let _ = crate::store::write_atomic(&data.join(CACHE), json!({"version": 1, "takes": takes}).to_string().as_bytes());
+    let _ = crate::store::write_atomic(&data.join(CACHE), json!({"version": VERSION, "takes": takes}).to_string().as_bytes());
 }
 
 fn take_dirs(data: &Path) -> Vec<PathBuf> {
@@ -316,16 +329,22 @@ fn name_of(d: &Path) -> String {
 /// and the takes still to be measured, oldest first.
 fn refresh(data: &Path) -> (Rows, Vec<PathBuf>) {
     let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-    let mut rows = load(data);
+    let (mut rows, version) = load_versioned(data);
     let dirs = take_dirs(data);
     let before = rows.clone();
     for d in &dirs {
         let name = name_of(d);
-        if rows.contains_key(&name) {
+        // (rows kept before takes in doubt were marked: each with a voice is looked at once more for it)
+        let recheck = version < VERSION && matches!(rows.get(&name), Some(Row::Voice(_) | Row::Pending));
+        if rows.contains_key(&name) && !recheck {
             continue;
         }
         let r: Value = std::fs::read(d.join("result.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
+        if recheck && crate::store::doubt_of(&r).is_none() {
+            continue;
+        }
         let row = match Voice::from_json(&r["voice"]) {
+            _ if crate::store::doubt_of(&r).is_some() => Row::Doubt,
             Some(v) => Row::Voice(v),
             None if crate::takeaudio::recording(d).is_some() => Row::Pending,
             None => Row::Nothing,
@@ -335,11 +354,20 @@ fn refresh(data: &Path) -> (Rows, Vec<PathBuf>) {
     // deleted takes leave the range too
     let live: std::collections::HashSet<String> = dirs.iter().map(|d| name_of(d)).collect();
     rows.retain(|k, _| live.contains(k));
-    if rows != before {
+    if rows != before || version < VERSION {
         save(data, &rows);
     }
     let pending = dirs.iter().filter(|d| rows.get(&name_of(d)) == Some(&Row::Pending)).cloned().collect();
     (rows, pending)
+}
+
+/// A take's row is read again from its result at the next look: you've said a take in doubt was you.
+pub fn forget(data: &Path, take_dir: &Path) {
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut rows = load(data);
+    if rows.remove(&name_of(take_dir)).is_some() {
+        save(data, &rows);
+    }
 }
 
 fn keep(data: &Path, name: String, v: Option<Voice>) {
@@ -469,6 +497,41 @@ pub fn start(data: PathBuf) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_take_that_may_not_be_you_is_no_part_of_your_range_until_you_say_it_was() {
+        let data = std::env::temp_dir().join(format!("onkey-range-doubt-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data);
+        let take = |name: &str, note: i32, extra: Value| {
+            let d = data.join("takes").join(name);
+            std::fs::create_dir_all(&d).unwrap();
+            let mut r = json!({"voice": sung(&[(note, 30)]).to_json()});
+            for (k, v) in extra.as_object().unwrap() { r[k] = v.clone(); }
+            std::fs::write(d.join("result.json"), r.to_string()).unwrap();
+            d
+        };
+        take("20261201-100000-a", 60, json!({}));
+        let talk = take("20261202-100000-b", 40, json!({"doubt": "talk"}));
+        take("20261203-100000-c", 62, json!({"doubt": "speaker", "mine": true}));
+        let (all, takes, _) = yours(&data);
+        assert_eq!(takes, 2, "yours, and the one you said was you");
+        assert_eq!(all.frames(), sung(&[(60, 30), (62, 30)]).frames());
+        // a cache from before takes in doubt were marked has the talk as a voice: found on the first look
+        let mut old = load(&data);
+        old.insert("20261202-100000-b".into(), Row::Voice(sung(&[(40, 30)])));
+        save(&data, &old);
+        let text = std::fs::read_to_string(data.join(CACHE)).unwrap().replace("\"version\":2", "\"version\":1");
+        std::fs::write(data.join(CACHE), text).unwrap();
+        assert_eq!(yours(&data).1, 2);
+        assert_eq!(load(&data)["20261202-100000-b"], Row::Doubt);
+        // "It was me": its voice counts from the next look
+        let mut r: Value = serde_json::from_slice(&std::fs::read(talk.join("result.json")).unwrap()).unwrap();
+        r["mine"] = json!(true);
+        std::fs::write(talk.join("result.json"), r.to_string()).unwrap();
+        forget(&data, &talk);
+        assert_eq!(yours(&data).1, 3);
+        let _ = std::fs::remove_dir_all(&data);
+    }
 
     /// `secs` seconds on each of `notes` (MIDI), as a voice.
     fn sung(notes: &[(i32, u64)]) -> Voice {

@@ -179,12 +179,59 @@ pub fn note_mic_channel() {
     if LAST.swap(now, std::sync::atomic::Ordering::Relaxed) != now {
         crate::engine::log(&format!("mic: using input {} of {count}", ch + 1));
     }
+    #[cfg(target_os = "macos")]
+    note_music_inputs();
+}
+
+/// Inputs of the mic's device that carry the music instead of a voice (an interface's loopback inputs) are found and
+/// told to the capture, which then never takes the voice from them (miccopy.rs). Judged on each of the first few
+/// snapshots with music, then twice a minute.
+#[cfg(target_os = "macos")]
+fn note_music_inputs() {
+    use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+    static JUDGED: AtomicU32 = AtomicU32::new(0);
+    static CALLS: AtomicU32 = AtomicU32::new(0);
+    if JUDGED.load(Relaxed) >= 5 && CALLS.fetch_add(1, Relaxed) % 30 != 0 {
+        return;
+    }
+    const ROWS: usize = 10;
+    let mut buf = vec![0f32; ROWS * 3072];
+    let (mut n, mut inputs, mut before) = (0i32, 0i32, 0u32);
+    if unsafe { onkey_mic_snapshot(buf.as_mut_ptr(), buf.len() as i32, &mut n, &mut inputs, &mut before) } != 1 {
+        return;
+    }
+    let (n, inputs) = (n as usize, inputs as usize);
+    if n == 0 || (2 + inputs) * n > buf.len() {
+        return;
+    }
+    let rows: Vec<&[f32]> = buf.chunks(n).take(2 + inputs).collect();
+    let Some(mask) = crate::miccopy::copies(rows[0], rows[1], &rows[2..], before) else { return };
+    JUDGED.fetch_add(1, Relaxed);
+    if mask != before {
+        unsafe { onkey_mic_set_copies(mask) };
+        let list = |m: u32| (0..inputs).filter(|k| m >> k & 1 == 1).map(|k| (k + 1).to_string()).collect::<Vec<_>>().join(", ");
+        crate::engine::log(&if mask == 0 { "mic: no input carries the music any more: any may be used".to_string() } else {
+            format!("mic: input {} of {inputs} carries the music, not a voice (a loopback): not used for the voice", list(mask))
+        });
+        crate::records::note("mic_inputs", serde_json::json!({"inputs": inputs, "music_on": mask}));
+    }
 }
 
 /// Whether an app (bundle id prefix) is playing any sound right now.
 pub fn app_sounding(bundle: &str) -> bool {
     let b = CString::new(bundle).unwrap();
     unsafe { onkey_app_sounding(b.as_ptr()) == 1 }
+}
+
+/// The apps playing sound right now, other than OnKey: (the bundle id prefix `app_sounding` and `Capture::start`
+/// know each by, its name). Apps with a Dock icon only (native/capture.swift `onkey_sounding_apps`). On Windows and
+/// Linux: the apps that say they're playing (a media session, an MPRIS player) and whose sound is found, but for the
+/// ones OnKey knows by itself (platform/*/player.rs `playing`).
+pub fn sounding_apps() -> Vec<(String, String)> {
+    let mut buf = vec![0 as c_char; 16 * 1024];
+    unsafe { onkey_sounding_apps(buf.as_mut_ptr(), buf.len() as i32) };
+    let list: Vec<serde_json::Value> = serde_json::from_str(&c_str(&buf)).unwrap_or_default();
+    list.iter().filter_map(|a| Some((a["bundle"].as_str()?.to_string(), a["name"].as_str()?.to_string()))).collect()
 }
 
 /// Whether WebKit's shared sound process (Safari's, Mail's and OnKey's own window's) is told apart by the app it
@@ -243,6 +290,7 @@ impl Watchdog {
     pub const QUIET_S: u64 = 5;
     /// Seconds of nothing at all from the tap while Core Audio says the app sounds (nothing recognised yet).
     pub const DEAD_S: u64 = 10;
+    const SILENT_S: u64 = 3;
     const MIN_GAP_S: u64 = 10;
     const MAX_GAP_S: u64 = 300;
     /// restarts for a silent tap before it's judged by whether the app sends sound here at all
@@ -351,6 +399,12 @@ impl Watchdog {
         }
     }
 
+    /// Core Audio says the app is sending sound, nothing says it's playing, and not one non-zero sample has come
+    /// from it for SILENT_S: it isn't really playing (listen::pick lets another app that sounds be followed).
+    pub fn silent(&self) -> bool {
+        self.sounding && self.dead_since.is_some_and(|t| t.elapsed() >= std::time::Duration::from_secs(Self::SILENT_S))
+    }
+
     /// The app says it plays, but sends no sound on this Mac (see `Watchdog`).
     pub fn elsewhere(&self) -> bool {
         !self.here
@@ -385,11 +439,13 @@ pub struct MusicLevel {
     /// mean square of the music, smoothed over ~TAU_S of sound
     ms: f64,
     heard_s: f64,
+    /// mean square of the music just now: each block's, falling away over NOW_TAU_S (silence included)
+    now_ms: f64,
 }
 
 impl Default for MusicLevel {
     fn default() -> Self {
-        MusicLevel { ms: 0.0, heard_s: 0.0 }
+        MusicLevel { ms: 0.0, heard_s: 0.0, now_ms: 0.0 }
     }
 }
 
@@ -397,6 +453,10 @@ impl MusicLevel {
     /// Below this (smoothed) the music is too quiet to trust.
     pub const QUIET_DB: f32 = -55.0;
     const TAU_S: f64 = 4.0;
+    /// How fast the level "now" falls after a loud block (a beat is seen, the gap after it isn't a flicker).
+    const NOW_TAU_S: f64 = 0.12;
+    /// Under this (mean square: -90 dBFS) there is no music now.
+    const NOW_SILENT_MS: f64 = 1e-9;
 
     /// Measure a block of interleaved [L, R, mic] frames at `rate`.
     pub fn measure(&mut self, block: &[f32], rate: f64) {
@@ -405,8 +465,9 @@ impl MusicLevel {
             return;
         }
         let ms: f64 = block.chunks_exact(CHANNELS).map(|f| 0.5 * ((f[0] * f[0] + f[1] * f[1]) as f64)).sum::<f64>() / frames as f64;
+        let dt = frames as f64 / rate;
+        self.now_ms = ms.max(self.now_ms * (-dt / Self::NOW_TAU_S).exp());
         if ms > 0.0 {
-            let dt = frames as f64 / rate;
             let a = if self.heard_s == 0.0 { 1.0 } else { 1.0 - (-dt / Self::TAU_S).exp() };
             self.ms += a * (ms - self.ms);
             self.heard_s += dt;
@@ -418,16 +479,51 @@ impl MusicLevel {
         if self.heard_s == 0.0 { -120.0 } else { (10.0 * (self.ms + 1e-15).log10()) as f32 }
     }
 
+    /// How loud the music is right now, in dB over its own level of the last few seconds (0: as loud as the song
+    /// has been; a beat a few dB over, a gap between phrases under): the window's music meter, as `mic` is the
+    /// mic's. Over the song's own level, not full scale, so it moves the same with the music app turned down.
+    /// None while there's no music (paused, nothing heard yet).
+    pub fn now_db(&self) -> Option<f32> {
+        (self.heard_s > 0.0 && self.now_ms > Self::NOW_SILENT_MS).then(|| (10.0 * (self.now_ms / (self.ms + 1e-15)).log10()) as f32)
+    }
+
     /// The music has been too quiet to trust (after a couple of seconds of it, so a song's first notes don't
     /// count).
     pub fn quiet(&self) -> bool {
         self.heard_s > 2.0 && self.level_db() < Self::QUIET_DB
+    }
+
+    /// Whether the music is too quiet for the voice at the mic to be trusted (the take isn't scored and the window
+    /// says so): only when the mic could be hearing the song at all. `speakers`: the output is wired or the
+    /// computer's speakers (Take::speakers; over Bluetooth headphones nothing of the song reaches the mic, so a
+    /// music app turned right down is no reason to stop). `own_voice`: the voice at the mic is one OnKey plays
+    /// itself (the development singer, played with the music app turned down on purpose).
+    pub fn untrusted(&self, speakers: bool, own_voice: bool) -> bool {
+        self.quiet() && speakers && !own_voice
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn quiet_music_stops_scoring_only_where_the_mic_could_hear_the_song() {
+        let mut m = MusicLevel::default();
+        // three seconds of music at about -70 dBFS (the music app turned right down)
+        for _ in 0..300 {
+            m.measure(&[0.0003, -0.0003, 0.0].repeat(480), 48_000.0);
+        }
+        assert!(m.quiet());
+        assert!(m.untrusted(true, false), "speakers: the mic hears the song, and it can't be taken out");
+        assert!(!m.untrusted(false, false), "Bluetooth headphones: nothing of the song at the mic");
+        assert!(!m.untrusted(true, true), "the development singer: turned down on purpose");
+        let mut loud = MusicLevel::default();
+        for _ in 0..300 {
+            loud.measure(&[0.1, -0.1, 0.0].repeat(480), 48_000.0);
+        }
+        assert!(!loud.quiet() && !loud.untrusted(true, false));
+    }
 
     /// Feed the watchdog `secs` of blocks; the times (s) it said to restart.
     fn run(w: &mut Watchdog, secs: f64, block: &[f32], playing: bool) -> Vec<f64> {
@@ -508,6 +604,24 @@ mod tests {
         let gaps: Vec<f64> = r.windows(2).map(|p| p[1] - p[0]).collect();
         assert!(r.len() >= 5 && r.len() <= 7, "{r:?}");
         assert!(gaps.windows(2).skip(1).all(|g| g[1] > g[0] * 1.5), "{gaps:?}");
+    }
+
+    #[test]
+    fn the_music_meter_follows_the_song_at_any_volume_and_stops_with_it() {
+        let block = |amp: f32| [amp, -amp, 0.3].repeat(480);       // 10 ms; the mic channel (loud here) isn't counted
+        for vol in [1.0f32, 0.05] {                                 // the music app at full, and turned well down
+            let mut m = MusicLevel::default();
+            assert!(m.now_db().is_none(), "nothing heard yet");
+            for _ in 0..800 { m.measure(&block(0.1 * vol), 48_000.0); }
+            assert!(m.now_db().unwrap().abs() < 0.5, "steady music sits at its own level: {:?}", m.now_db());
+            m.measure(&block(0.2 * vol), 48_000.0);                // a beat, 6 dB up: there at once
+            assert!((m.now_db().unwrap() - 6.0).abs() < 0.5, "{:?}", m.now_db());
+            for _ in 0..30 { m.measure(&block(0.01 * vol), 48_000.0); }   // a gap between phrases: falls, within 0.3 s
+            let gap = m.now_db().unwrap();
+            assert!(gap < -1.0 && gap > -20.0, "{gap}");
+            for _ in 0..200 { m.measure(&block(0.0), 48_000.0); }  // paused: digital silence
+            assert!(m.now_db().is_none());
+        }
     }
 
     #[test]

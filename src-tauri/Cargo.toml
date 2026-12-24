@@ -1,6 +1,6 @@
 [package]
 name = "onkey"
-version = "0.2.0"
+version = "0.3.8"
 description = "Sing along and see how in tune you are"
 authors = ["OnKey contributors"]
 license = "MIT"
@@ -16,13 +16,18 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2.2.0", features = [] }
+# (already in the tree via tauri-build) reads messages/*.json for the native strings and InfoPlist.strings
+serde_json = "1.0"
 
 [dependencies]
 serde_json = "1.0"
+semver = "1"            # the app's version (tauri's PackageInfo), to tell a preview build (updater.rs)
 serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 tauri = { version = "2.5.0", features = ["protocol-asset", "macos-private-api"] }
 rtrb = "0.3"
+# a challenge link's signature (challenge.rs): ECDSA P-256, which every browser's WebCrypto can check on the site
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 # (Core ML on macOS and DirectML on Windows, below: elsewhere the models run on the CPU)
 ort = "=2.0.0-rc.10"
 ndarray = "0.16"
@@ -58,8 +63,12 @@ windows = { version = "0.62", features = [
     "Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Threading",
     "Win32_Security", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Registry",
     "Win32_Graphics_Dxgi", "Win32_System_LibraryLoader",
+    # (platform/windows/audio.rs: the performance counter WASAPI stamps its packets with)
+    "Win32_System_Performance",
     # (report.rs, platform/windows/diag.rs: the display name a report leaves out, and a crash's exception for the log)
     "Win32_Security_Authentication_Identity", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel",
+    # (platform/windows/sys.rs: the region and the preferred languages)
+    "Win32_Globalization",
 ] }
 # the share video's frames (share_draw.rs; macOS draws them in native/share.swift): shapes, and text in the system's font
 tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd", "png-format"] }

@@ -94,7 +94,7 @@ fn read_moov(path: &Path) -> Option<(Vec<u8>, u64)> {
 /// The movie's time scale (units a second) from its 'mvhd'.
 fn movie_scale(b: &[u8], moov: Bx) -> Option<u32> {
     let h = child(b, moov, b"mvhd")?;
-    be32(b, h.body + if b[h.body] == 1 { 20 } else { 12 }).filter(|s| *s > 0)
+    be32(b, h.body + if *b.get(h.body)? == 1 { 20 } else { 12 }).filter(|s| *s > 0)
 }
 
 /// The first sound track's 'trak' and its media's time scale (from 'mdhd').
@@ -106,7 +106,7 @@ fn sound_track(b: &[u8], moov: Bx) -> Option<(Bx, u32)> {
             return None;
         }
         let mdhd = child(b, mdia, b"mdhd")?;
-        let scale = be32(b, mdhd.body + if b[mdhd.body] == 1 { 20 } else { 12 })?;
+        let scale = be32(b, mdhd.body + if *b.get(mdhd.body)? == 1 { 20 } else { 12 })?;
         (scale > 0).then_some((t, scale))
     })
 }
@@ -119,7 +119,7 @@ pub fn read(path: &Path) -> Option<Edit> {
     let movie = movie_scale(&b, moov)? as f64;
     let (trak, media) = sound_track(&b, moov)?;
     let elst = child(&b, child(&b, trak, b"edts")?, b"elst")?;
-    let v1 = b[elst.body] == 1;
+    let v1 = *b.get(elst.body)? == 1;
     let n = be32(&b, elst.body + 4)? as usize;
     let size = if v1 { 20 } else { 12 };
     (0..n).find_map(|i| {
@@ -221,6 +221,19 @@ pub fn write(path: &Path, edit: Edit) -> std::io::Result<()> {
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_box_cut_off_before_its_first_byte_is_no_edit_list_not_a_panic() {
+        // a 'moov' whose 'mvhd' ends the file with no body (a cut-off copy of a take): reading its version
+        // byte indexed past the end
+        let b: Vec<u8> = [&[0, 0, 0, 16][..], b"moov", &[0, 0, 0, 8], b"mvhd"].concat();
+        let moov = children(&b, 0, b.len()).into_iter().next().unwrap();
+        assert_eq!(movie_scale(&b, moov), None);
+        let b: Vec<u8> = [&[0, 0, 0, 44][..], b"moov", &[0, 0, 0, 36], b"trak", &[0, 0, 0, 28], b"mdia",
+                          &[0, 0, 0, 20], b"hdlr", &[0; 8], b"soun"].concat();
+        let moov = children(&b, 0, b.len()).into_iter().next().unwrap();
+        assert!(sound_track(&b, moov).is_none(), "a sound track with no 'mdhd'");
+    }
 
     /// A take written by macOS's encoder (Core Audio keeps its priming in iTunes's metadata, not an edit list).
     fn take(dir: &Path, seconds: f64) -> std::path::PathBuf {

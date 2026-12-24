@@ -62,7 +62,8 @@ impl<F: Fill> Stream<F> {
                     run(&s, &client, &render, &clock, rate as f64, channels as usize);
                     let _ = unsafe { client.Stop() };
                 }
-                Err(_) => {
+                Err(e) => {
+                    crate::engine::log(&format!("playback (Windows): the default output wouldn't open ({rate} Hz, {channels} ch): {e:?}"));
                     let _ = tx.send(false);
                 }
             }
@@ -152,7 +153,8 @@ fn run<F: Fill>(s: &Shared<F>, client: &IAudioClient, render: &IAudioRenderClien
             Ok(())
         }
     })();
-    if result.is_err() {
+    if let Err(e) = result {
+        crate::engine::log(&format!("playback (Windows): the output went away ({e:?})"));
         s.dead.store(true, Ordering::SeqCst);
     }
 }

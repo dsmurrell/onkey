@@ -3,39 +3,23 @@
 //! onkey:// links), starting a fresh copy, and the save panel for a report.
 use std::path::PathBuf;
 
-/// The standard menus, with "Report a Problem…" in Help (the window opens it: components/ReportProblem.tsx),
-/// "Pause Listening" (⌘⇧P) and OnKey's own Quit (⌘Q) in the app's menu.
+/// The standard menus (as Tauri's `Menu::default`), with "Report a Problem…" in Help (the window opens it:
+/// components/ReportProblem.tsx), "Pause Listening" (⌘⇧P) and OnKey's own Quit (⌘Q) in the app's menu, every item
+/// in OnKey's language (messages.rs: the standard items too, which Tauri would leave in English).
 pub fn menu(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     builder
-        .menu(|handle| {
-            let menu = tauri::menu::Menu::default(handle)?;
-            if let Some(help) = menu.get(tauri::menu::HELP_SUBMENU_ID).and_then(|h| h.as_submenu().cloned()) {
-                help.append(&tauri::menu::MenuItem::with_id(handle, "report", "Report a Problem…", true, None::<&str>)?)?;
-            }
-            // "Pause Listening" (⌘⇧P) under About: the shortcut works from every page (named as the setting is
-            // once it's read, in setup)
-            if let Some(app_menu) = menu.items()?.first().and_then(|m| m.as_submenu().cloned()) {
-                let item = tauri::menu::MenuItem::with_id(handle, "listening", "Pause Listening", true, Some("CmdOrCtrl+Shift+P"))?;
-                let at = app_menu.items()?.len().min(2);
-                app_menu.insert_items(&[&item, &tauri::menu::PredefinedMenuItem::separator(handle)?], at)?;
-                let _ = crate::LISTENING_ITEM.set(item);
-                // Quit (⌘Q) is OnKey's own: the standard one went straight to the app's exit, which finished the
-                // song being learned with the window still up and frozen (a spinning beachball for up to 25 s)
-                for it in app_menu.items()? {
-                    if let tauri::menu::MenuItemKind::Predefined(p) = &it {
-                        if p.text().is_ok_and(|t| t.starts_with("Quit")) {
-                            app_menu.remove(p)?;
-                        }
-                    }
-                }
-                app_menu.append(&tauri::menu::MenuItem::with_id(handle, "quit", "Quit OnKey", true, Some("CmdOrCtrl+Q"))?)?;
-            }
-            Ok(menu)
-        })
+        .menu(|handle| build(handle))
         .on_menu_event(|app, ev| {
             if ev.id() == "report" {
                 use tauri::Emitter;
                 let _ = app.emit("onkey-menu", "report");
+            }
+            // "Check for Updates…": Settings' "Check now", shown where Settings shows it
+            if ev.id() == "update" {
+                use tauri::Emitter;
+                let _ = app.emit("onkey-menu", "update");
+                let a = app.clone();
+                std::thread::spawn(move || crate::updater::check_now(&a));
             }
             if ev.id() == "listening" {
                 let _ = crate::set_listening_paused(!crate::settings::listening_paused());
@@ -44,6 +28,70 @@ pub fn menu(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
                 crate::quit_out_of_sight(app);
             }
         })
+}
+
+/// The menu bar again in the language now chosen (Settings' language changed).
+pub fn relabel(app: &tauri::AppHandle) {
+    match build(app) {
+        Ok(m) => {
+            let _ = app.set_menu(m);
+        }
+        Err(e) => crate::engine::log(&format!("menu: couldn't be rebuilt: {e}")),
+    }
+}
+
+fn build(handle: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    use tauri::menu::{AboutMetadata, Menu, MenuItem, PredefinedMenuItem as P, Submenu, HELP_SUBMENU_ID, WINDOW_SUBMENU_ID};
+    let lang = crate::messages::current();
+    let t = |key: &str| crate::messages::in_lang(&lang, key);
+    let pkg = handle.package_info();
+    let config = handle.config();
+    let about = AboutMetadata {
+        name: Some(pkg.name.clone()),
+        version: Some(pkg.version.to_string()),
+        copyright: config.bundle.copyright.clone(),
+        authors: config.bundle.publisher.clone().map(|p| vec![p]),
+        ..Default::default()
+    };
+    // "Pause Listening" (⌘⇧P) under About: the shortcut works from every page (named as the setting is)
+    let listening = MenuItem::with_id(handle, "listening", t(crate::listening_menu_key()), true, Some("CmdOrCtrl+Shift+P"))?;
+    *crate::LISTENING_ITEM.lock().unwrap() = Some(listening.clone());
+    let app_menu = Submenu::with_items(handle, pkg.name.clone(), true, &[
+        &P::about(handle, Some(&t("menu.app.about")), Some(about))?,
+        &MenuItem::with_id(handle, "update", t("menu.app.checkForUpdates"), true, None::<&str>)?,
+        &P::separator(handle)?,
+        &listening,
+        &P::separator(handle)?,
+        &P::services(handle, Some(&t("menu.app.services")))?,
+        &P::separator(handle)?,
+        &P::hide(handle, Some(&t("menu.app.hide")))?,
+        &P::hide_others(handle, Some(&t("menu.app.hideOthers")))?,
+        &P::separator(handle)?,
+        // Quit (⌘Q) is OnKey's own: the standard one went straight to the app's exit, which finished the song being
+        // learned with the window still up and frozen (a spinning beachball for up to 25 s)
+        &MenuItem::with_id(handle, "quit", t("menu.app.quit"), true, Some("CmdOrCtrl+Q"))?,
+    ])?;
+    let file = Submenu::with_items(handle, t("menu.file.title"), true, &[&P::close_window(handle, Some(&t("menu.file.closeWindow")))?])?;
+    let edit = Submenu::with_items(handle, t("menu.edit.title"), true, &[
+        &P::undo(handle, Some(&t("menu.edit.undo")))?,
+        &P::redo(handle, Some(&t("menu.edit.redo")))?,
+        &P::separator(handle)?,
+        &P::cut(handle, Some(&t("menu.edit.cut")))?,
+        &P::copy(handle, Some(&t("menu.edit.copy")))?,
+        &P::paste(handle, Some(&t("menu.edit.paste")))?,
+        &P::select_all(handle, Some(&t("menu.edit.selectAll")))?,
+    ])?;
+    let view = Submenu::with_items(handle, t("menu.view.title"), true, &[&P::fullscreen(handle, Some(&t("menu.view.fullScreen")))?])?;
+    let window = Submenu::with_id_and_items(handle, WINDOW_SUBMENU_ID, t("menu.window.title"), true, &[
+        &P::minimize(handle, Some(&t("menu.window.minimize")))?,
+        &P::maximize(handle, Some(&t("menu.window.zoom")))?,
+        &P::separator(handle)?,
+        &P::close_window(handle, Some(&t("menu.window.closeWindow")))?,
+    ])?;
+    let help = Submenu::with_id_and_items(handle, HELP_SUBMENU_ID, t("menu.help.title"), true, &[
+        &MenuItem::with_id(handle, "report", t("menu.help.reportProblem"), true, None::<&str>)?,
+    ])?;
+    Menu::with_items(handle, &[&app_menu, &file, &edit, &view, &window, &help])
 }
 
 /// The window's close, minimise and zoom buttons shown or hidden (the title bar itself stays see-through).
@@ -58,13 +106,20 @@ pub fn window_buttons(window: &tauri::WebviewWindow, visible: bool) -> Result<()
     }).map_err(|e| e.to_string())
 }
 
-/// If the app with this bundle id is in front, hide it (it keeps playing) and give OnKey's window the focus.
-pub fn hide_if_front(window: &tauri::WebviewWindow, bundle: &'static str) {
+/// The browser a YouTube video was last opened or followed in, by its bundle id.
+pub fn browser_bundle() -> Option<&'static str> {
+    super::youtube::browser().map(|b| b.app_bundle())
+}
+
+/// If the app with this bundle id is in front, hide it (`hide`; it keeps playing) and give OnKey's window the focus.
+pub fn hide_if_front(window: &tauri::WebviewWindow, bundle: &'static str, hide: bool) {
     let w = window.clone();
     let _ = window.run_on_main_thread(move || {
         let front = objc2_app_kit::NSWorkspace::sharedWorkspace().frontmostApplication();
         if let Some(a) = front.filter(|a| a.bundleIdentifier().is_some_and(|b| b.to_string() == bundle)) {
-            a.hide();
+            if hide {
+                a.hide();
+            }
             let _ = w.set_focus();
         }
     });
@@ -106,6 +161,7 @@ pub fn report_destination(app: &tauri::AppHandle) -> Option<PathBuf> {
     let (tx, rx) = std::sync::mpsc::channel();
     let name = format!("OnKey-report-{}.zip", crate::store::format_time(std::time::SystemTime::now(), "%Y-%m-%d"));
     let desktop = std::env::var("HOME").map(|h| format!("{h}/Desktop")).unwrap_or_default();
+    let message = crate::messages::t("report.savePanelMessage");
     let _ = app.run_on_main_thread(move || {
         use objc2_app_kit::{NSModalResponseOK, NSSavePanel};
         use objc2_foundation::{MainThreadMarker, NSString, NSURL};
@@ -114,7 +170,7 @@ pub fn report_destination(app: &tauri::AppHandle) -> Option<PathBuf> {
         panel.setNameFieldStringValue(&NSString::from_str(&name));
         panel.setDirectoryURL(Some(&NSURL::fileURLWithPath(&NSString::from_str(&desktop))));
         panel.setCanCreateDirectories(true);
-        panel.setMessage(Some(&NSString::from_str("OnKey's records for a bug report: logs and numbers, no lyrics or audio.")));
+        panel.setMessage(Some(&NSString::from_str(&message)));
         let chosen = (panel.runModal() == NSModalResponseOK).then(|| panel.URL()).flatten().and_then(|u| u.path()).map(|p| PathBuf::from(p.to_string()));
         let _ = tx.send(chosen);
     });

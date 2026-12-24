@@ -50,11 +50,20 @@ impl Browser {
         }
     }
 
-    /// Where the setting OnKey needs lives, for the message that asks you to turn it on.
+    /// Where the setting OnKey needs lives, for the message that asks you to turn it on (English; the window says it
+    /// in its language by `js_setting_kind`: src-tauri/messages/KINDS.md).
     pub fn js_setting(self) -> &'static str {
         match self {
             Browser::Safari => "Safari ▸ Settings ▸ Advanced: tick \"Show features for web developers\", then Develop ▸ Allow JavaScript from Apple Events",
             _ => "View ▸ Developer ▸ Allow JavaScript from Apple Events",
+        }
+    }
+
+    /// Which of the two settings texts applies: "safari", or "chromium" (Chrome, Brave, Edge: the same menu).
+    pub fn js_setting_kind(self) -> &'static str {
+        match self {
+            Browser::Safari => "safari",
+            _ => "chromium",
         }
     }
 
@@ -111,8 +120,8 @@ static JS_BLOCKED: Mutex<Option<Browser>> = Mutex::new(None);
 
 /// The browser to tell the user about when YouTube is playing but its page can't be read, with where the
 /// setting is.
-pub fn js_blocked() -> Option<(&'static str, &'static str)> {
-    JS_BLOCKED.lock().unwrap().map(|b| (b.name(), b.js_setting()))
+pub fn js_blocked() -> Option<(&'static str, &'static str, &'static str)> {
+    JS_BLOCKED.lock().unwrap().map(|b| (b.name(), b.js_setting(), b.js_setting_kind()))
 }
 
 fn osa(script: &str) -> Option<String> {
@@ -156,11 +165,14 @@ struct Page {
 /// Each tab gets `TAB_WAIT` to answer: a tab the browser has put to sleep can leave JavaScript unanswered for good
 /// (live, 29 Oct: one of three YouTube tabs in Chrome never answered, so the whole ask took 10 s and Chrome was
 /// called "not answering" every minute). Such a tab is left out for `TAB_REST`, and the others are still read.
+// (the browser's setting is per profile: a YouTube tab in a profile where it's off doesn't hide one that answers
+// in another, nor raise the notice, which it did, the video playing going unread; only when no tab answers)
 fn read_tabs(b: Browser) -> Result<Vec<Page>, ()> {
     let skip = asleep_now();
     let script = format!(r#"tell application id "{bundle}"
         set skip to {{{skip}}}
         set out to ""
+        set nojs to false
         repeat with w in windows
             repeat with t in tabs of w
                 set u to URL of t
@@ -173,12 +185,13 @@ fn read_tabs(b: Browser) -> Result<Vec<Page>, ()> {
                         if n is -1712 then
                             set out to out & "ASLEEP " & u & linefeed
                         else if e contains "JavaScript" then
-                            return "NOJS"
+                            set nojs to true
                         end if
                     end try
                 end if
             end repeat
         end repeat
+        if out is "" and nojs then return "NOJS"
         return out
     end tell"#, bundle = b.app_bundle(), js = b.run_js(PAGE_JS), wait = TAB_WAIT, watch = WATCH_TAB,
         skip = skip.iter().map(|u| format!("\"{}\"", u.replace('\\', "").replace('"', ""))).collect::<Vec<_>>().join(", "));
@@ -287,8 +300,46 @@ pub fn state() -> Option<State> {
     paused
 }
 
+/// The video and title last believed from a tab, and the video in doubt since then with when the doubt began.
+#[derive(Default)]
+struct Shown {
+    video: String,
+    title: String,
+    doubted: Option<(String, std::time::Instant)>,
+}
+
+static SHOWN: Mutex<Option<Shown>> = Mutex::new(None);
+/// How long a video's page is taken for one mid-change.
+const PAGE_LAG_S: f64 = 5.0;
+
+/// Whether a tab's page is its video's yet. When YouTube moves on to the next video (a playlist, autoplay), the
+/// address is the new video's a moment before the rest is: read then, the new video was named as the last one,
+/// and so linked for good to the song learned from that one (live, 9 Dec: Someone You Loved followed, and learned,
+/// as Memories), or had no length yet, and its take kept none (its learning stayed at 0% in the Library). A new
+/// video under the very title of the last, or with no length (`has_length`), isn't believed for `PAGE_LAG_S`.
+fn page_settled(shown: &mut Option<Shown>, vid: &str, title: &str, has_length: bool, now: std::time::Instant) -> bool {
+    let sh = shown.get_or_insert_with(Shown::default);
+    if sh.video != vid && (!has_length || (sh.title == title && !title.is_empty())) {
+        let since = match &sh.doubted {
+            Some((v, t)) if v == vid => *t,
+            _ => now,
+        };
+        sh.doubted = Some((vid.to_string(), since));
+        if now.saturating_duration_since(since).as_secs_f64() < PAGE_LAG_S {
+            return false;
+        }
+    }
+    *sh = Shown { video: vid.to_string(), title: title.to_string(), doubted: None };
+    true
+}
+
 fn to_state(_b: Browser, p: &Page) -> Option<State> {
     let vid = video_id(&p.u)?;
+    // (an advert's title and length are its own: not judged, as its category isn't)
+    if !p.ad && !page_settled(&mut SHOWN.lock().unwrap(), &vid, if p.mt.is_empty() { &p.dt } else { &p.mt },
+                              p.d.is_some_and(|d| d.is_finite() && d > 0.0), std::time::Instant::now()) {
+        return None;
+    }
     let music = p.u.contains("music.youtube.com");
     let (artist, name) = if music && !p.mt.is_empty() {
         (crate::youtube::strip_feat(&p.ma), crate::youtube::strip_feat(&p.mt))
@@ -350,13 +401,16 @@ fn current_video() -> Option<String> {
 pub fn control(action: &str) {
     let Some(v) = current_video() else { return };
     let js = match action {
-        "restart" => "document.querySelector('video').currentTime=0",
+        // (from the top and playing, as in the music apps: a paused video stayed paused at 0:00)
+        "restart" => "var v=document.querySelector('video');v.currentTime=0;v.play()",
         "playpause" => "var v=document.querySelector('video');v.paused?v.play():v.pause()",
         "pause" => "document.querySelector('video').pause()",
+        // the video it just moved on to, held at its start for the end card (endcard.rs)
+        "pause_at_start" => "var v=document.querySelector('video');v.pause();v.currentTime=0",
         "play" => "document.querySelector('video').play()",
         // YouTube Music's own buttons, else youtube.com's
-        "next" => "var b=document.querySelector('.next-button,.ytp-next-button');if(b)b.click()",
-        "previous" => "var b=document.querySelector('.previous-button');if(b)b.click();else document.querySelector('video').currentTime=0",
+        "next" | "next_play" => "var b=document.querySelector('.next-button,.ytp-next-button');if(b)b.click()",
+        "previous" | "previous_play" => "var b=document.querySelector('.previous-button');if(b)b.click();else document.querySelector('video').currentTime=0",
         _ => return,
     };
     let _ = in_tab(&v, js);
@@ -414,6 +468,34 @@ pub fn play_track(id: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_new_videos_page_is_believed_once_its_title_and_length_are_its_own() {
+        let t0 = std::time::Instant::now();
+        let at = |s: f64| t0 + std::time::Duration::from_secs_f64(s);
+        let mut shown = None;
+        assert!(page_settled(&mut shown, "aaa", "Memories", true, at(0.0)));
+        assert!(page_settled(&mut shown, "aaa", "Memories", true, at(1.0)));
+        // the next video, the page still titled as the last: not believed
+        assert!(!page_settled(&mut shown, "bbb", "Memories", true, at(2.0)));
+        assert!(!page_settled(&mut shown, "bbb", "Memories", true, at(3.0)));
+        // its own title, but no length yet: not believed either
+        assert!(!page_settled(&mut shown, "bbb", "Someone You Loved", false, at(3.2)));
+        // both its own: believed, and from then on (whatever its length says later)
+        assert!(page_settled(&mut shown, "bbb", "Someone You Loved", true, at(3.4)));
+        assert!(page_settled(&mut shown, "bbb", "Someone You Loved", false, at(3.6)));
+        // two videos that really share a title, or one that never has a length (a live stream): believed once the
+        // page has had time to change
+        assert!(!page_settled(&mut shown, "ccc", "Someone You Loved", true, at(4.0)));
+        assert!(!page_settled(&mut shown, "ccc", "Someone You Loved", true, at(8.9)));
+        assert!(page_settled(&mut shown, "ccc", "Someone You Loved", true, at(9.1)));
+        assert!(!page_settled(&mut shown, "live", "Radio", false, at(10.0)));
+        assert!(page_settled(&mut shown, "live", "Radio", false, at(15.1)));
+        // the first video seen, its length not there yet: waits for it too
+        let mut shown = None;
+        assert!(!page_settled(&mut shown, "aaa", "Memories", false, at(0.0)));
+        assert!(page_settled(&mut shown, "aaa", "Memories", true, at(0.3)));
+    }
 
     #[test]
     fn a_tab_that_didnt_answer_is_named_and_the_others_still_read() {

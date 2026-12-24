@@ -182,11 +182,18 @@ pub fn open_settings(which: &str) {
     if which != "mic" {
         return;
     }
-    for (prog, args) in [("gnome-control-center", &["sound"][..]), ("systemsettings", &["kcm_pulseaudio"][..]), ("pavucontrol", &["--tab=4"][..])] {
-        if command(prog).args(args).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().is_ok() {
+    // KDE's first on KDE (GNOME's, installed there too, starts and shows nothing), then as before, then other
+    // desktops' own
+    let kde: &[(&str, &[&str])] = &[("systemsettings", &["kcm_pulseaudio"]), ("kcmshell6", &["kcm_pulseaudio"]), ("kcmshell5", &["kcm_pulseaudio"])];
+    let rest: &[(&str, &[&str])] = &[("gnome-control-center", &["sound"]), ("systemsettings", &["kcm_pulseaudio"]), ("pavucontrol", &["--tab=4"]),
+                                     ("cinnamon-settings", &["sound"]), ("mate-volume-control", &[]), ("pavucontrol-qt", &[])];
+    let on_kde = std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|d| d.to_uppercase().contains("KDE"));
+    for (prog, args) in kde.iter().filter(|_| on_kde).chain(rest) {
+        if command(prog).args(*args).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().is_ok() {
             return;
         }
     }
+    crate::engine::log("sound settings: no settings program found (GNOME's, KDE's, pavucontrol, Cinnamon's, MATE's)");
 }
 
 #[cfg(test)]

@@ -16,6 +16,17 @@ pub fn is_denial(stderr: &str) -> bool {
 /// mode with their control off in Settings), whoever asks: an Apple event to them is what makes macOS ask
 /// for control, which listening alone must never do.
 pub fn osa(app: &'static str, script: &str) -> Option<String> {
+    osa_with(app, script, true)
+}
+
+/// The same, sent even while `app` is being left alone after not answering (source.rs `resting`): for what must
+/// not wait a minute, putting back a volume OnKey turned down (endmute.rs). Still never sent to an app whose
+/// control is off.
+pub fn osa_now(app: &'static str, script: &str) -> Option<String> {
+    osa_with(app, script, false)
+}
+
+fn osa_with(app: &'static str, script: &str, rests: bool) -> Option<String> {
     // refusals in a row: (how many, since when). One alone can be macOS hiccupping (live: a single -1743 two
     // minutes into a song, Automation allowed all along, split the take in three); refused 3 times over 5 s is real
     static STREAK: Mutex<(u32, Option<std::time::Instant>)> = Mutex::new((0, None));
@@ -28,7 +39,7 @@ pub fn osa(app: &'static str, script: &str) -> Option<String> {
     }
     // an app that didn't answer in time is left alone for a while: one browser stuck (live, 20 Oct: Chrome waiting on
     // its Automation prompt for 4 minutes) mustn't stop OnKey asking Spotify or Music
-    if crate::source::resting(app) {
+    if rests && crate::source::resting(app) {
         return None;
     }
     let sent = std::time::Instant::now();

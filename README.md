@@ -10,8 +10,8 @@
   <br><sub>Me singing along to a song OnKey learned from one play. <a href="https://singonkey.app">The full demo, with sound</a>.</sub>
 </p>
 
-OnKey is a free, open-source singing trainer for the Mac. Play a song in Spotify, Apple Music, or YouTube in a
-browser, and sing along. The first time, you get the lyrics, and OnKey learns the singer's melody when the song
+OnKey is a free, open-source singing trainer for the Mac. Play a song in Spotify, Apple Music, YouTube in a
+browser, or another music app you choose in Settings, and sing along. The first time, you get the lyrics, and OnKey learns the singer's melody when the song
 ends. After that, the notes scroll towards you, your pitch is drawn over them, and you get a score with a report on
 every line.
 
@@ -50,6 +50,10 @@ These requests do go out:
 - iTunes Search and Lookup (Apple): an artist and title, or the ID Shazam returned, for covers and the song's
   length. The cover images come from Spotify's, Apple's or YouTube's image hosts.
 - GitHub: a check for a new version a minute after launch and once a day, and its download.
+- Feedback (feedback.singonkey.app, mine): only when you press Send in "Send feedback", or tap a thumb on a take's card: your thumb, what you
+  wrote, your email if you gave one, OnKey's version, your system and the app's language. It's emailed to me. Tick
+  "Attach a problem report" there and the report goes too: OnKey's log for the last three days, a summary of each
+  play in them (which songs, your scores, timings, which computer) and your settings, never lyrics, audio or song files.
 
 Settings has a switch for Shazam, for lyrics and for the update check. [Privacy](https://singonkey.app/docs/privacy/)
 lists everything OnKey keeps and sends, and [scripts/release-hosts.txt](scripts/release-hosts.txt) lists every web
@@ -95,6 +99,21 @@ Your build runs on your own Mac. The one thing it can't do is ask Shazam to name
 signature. Spotify and Apple Music say what's playing themselves, so that only affects YouTube and Listen only. [CONTRIBUTING.md](CONTRIBUTING.md) has the details, the tests, and how to check a release's checksums. My
 releases are signed with my Apple Developer ID and notarised by Apple (`spctl -a -vv /Applications/OnKey.app`
 shows who signed it).
+
+## Code signing policy
+
+Windows releases of OnKey are code-signed. Free code signing is provided by
+[SignPath.io](https://signpath.io), with a certificate from the [SignPath Foundation](https://signpath.org).
+
+Only builds made by this repository's GitHub Actions workflow from a tagged commit are signed, and each
+release is approved by hand before it is signed.
+
+- Committers and reviewers: [Daniel Murrell](https://github.com/dsmurrell)
+- Approver: [Daniel Murrell](https://github.com/dsmurrell)
+
+What OnKey sends over the network, and when, is listed under [Privacy](#privacy).
+
+The first signed release is on its way. The Windows test builds published so far are not signed.
 
 ## Licence and credits
 

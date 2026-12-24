@@ -6,9 +6,12 @@
 //! - `spotify`, `music`, `youtube`: the music apps and YouTube in a browser: `state`, `control`, `seek`,
 //!   `play_track`, `exact_position`, plus each one's extras (Spotify's volume, YouTube's browser and position). What OnKey does with
 //!   them whatever the OS stays in spotify.rs, music.rs and youtube.rs (ids, covers, names, song rules).
+//! - `player`: an app you chose in Settings ("Other music apps") that says itself what it plays: `state`, `control`,
+//!   `seek`, `controls`, `exact_position` (Windows' media session, Linux's MPRIS; nothing on macOS, where such an app
+//!   is followed by its sound alone).
 //! - `shell`: open a link or file, an app's own link, a song's link, show a file in Finder / File Explorer, the
 //!   clipboard, the home folder, the privacy settings.
-//! - `sys`: this computer and process: memory, CPU time, model and OS version, region, power, thread priority, the
+//! - `sys`: this computer and process: memory, CPU time, model and OS version, region, preferred languages, power, thread priority, the
 //!   user's names, whether an app is running, UI fonts.
 //! - `app`: the menu bar, the window's buttons, the Dock, events only one OS sends, a report's save location.
 //! - `diag`: what a tester's report and log need beyond the shared ones.
@@ -28,6 +31,9 @@ pub mod interleave;
 // where a song is from a Windows media session's timeline; tested on macOS too
 #[cfg(any(windows, test))]
 pub mod timeline;
+// "Other music apps" on Windows and Linux: which apps can be chosen, and what each is known by; tested on macOS too
+#[cfg(any(windows, target_os = "linux", test))]
+pub mod players;
 #[cfg(target_os = "macos")]
 pub mod mac;
 #[cfg(target_os = "macos")]
@@ -41,4 +47,4 @@ pub mod linux;
 #[cfg(target_os = "linux")]
 use self::linux as os;
 
-pub use os::{app, diag, gpu, music, native, shell, signature, spotify, sys, youtube};
+pub use os::{app, diag, gpu, music, native, player, shell, signature, spotify, sys, youtube};
