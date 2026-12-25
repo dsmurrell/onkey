@@ -182,6 +182,10 @@
         "title": "Giữ sẵn mô hình học",
         "sub": "Bài mới học nhanh hơn, nhưng OnKey dùng nhiều bộ nhớ hơn.",
         "more": "Thêm khoảng 1,5 GB, kể cả khi bạn hát bài OnKey đã biết. Khi tắt, mô hình được nạp khi học bài mới và giải phóng sau đó. Bật mặc định trên {os, select, mac {máy Mac} other {máy PC}} có 32 GB trở lên."
+      },
+      "cpuModels": {
+        "title": "Chạy mô hình trên CPU",
+        "sub": "Chậm hơn. Hãy bật nếu bài hát không bao giờ học xong trên card đồ họa của bạn, rồi khởi động lại OnKey."
       }
     },
     "about": {

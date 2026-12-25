@@ -182,6 +182,10 @@
         "title": "Garder les modèles d’apprentissage prêts",
         "sub": "Les nouvelles chansons sont apprises plus vite, mais OnKey utilise plus de mémoire.",
         "more": "Environ 1,5 Go de plus, aussi pendant que vous chantez des chansons qu’OnKey connaît déjà. Désactivé, les modèles sont chargés quand une nouvelle chanson est apprise et libérés ensuite. Activé par défaut sur les {os, select, mac {Mac} other {PC}} avec 32 Go ou plus."
+      },
+      "cpuModels": {
+        "title": "Faire tourner les modèles sur le processeur",
+        "sub": "Plus lent. Activez-le si l’apprentissage des chansons ne se termine jamais avec votre carte graphique, puis redémarrez OnKey."
       }
     },
     "about": {

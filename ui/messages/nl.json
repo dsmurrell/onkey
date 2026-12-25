@@ -182,6 +182,10 @@
         "title": "Houd de leermodellen klaar",
         "sub": "Nieuwe nummers worden sneller geleerd, maar OnKey gebruikt meer geheugen.",
         "more": "Ongeveer 1,5 GB extra, ook terwijl je nummers zingt die OnKey al kent. Staat het uit, dan worden de modellen geladen als een nieuw nummer geleerd wordt en daarna weer vrijgegeven. Standaard aan op {os, select, mac {Macs} other {pc’s}} met 32 GB of meer."
+      },
+      "cpuModels": {
+        "title": "Draai de modellen op de CPU",
+        "sub": "Langzamer. Zet dit aan als nummers op je grafische kaart nooit klaar zijn met leren, en start OnKey daarna opnieuw."
       }
     },
     "about": {

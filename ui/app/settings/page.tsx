@@ -15,7 +15,7 @@ import { updateLine } from "@/lib/updateLine";
 import { allowControl, getMics, getOtherApps, getOutputTiming, getSettings, openLink, setOtherApp, setMic, setLanguage, setScoringLevel, setSetting, setupControl, setupStatus, setYouTube, type Mics, type OutputTiming, type Settings } from "@/lib/session";
 import { LEVELS, levelAbout, levelName, levelOf, type Level } from "@/lib/music";
 import { otherAppRows, type OtherApp } from "@/lib/otherApps";
-import { usePc, useWindows } from "@/lib/platform";
+import { useLinux, usePc, useWindows } from "@/lib/platform";
 import { engineErrorText } from "@/lib/engineText";
 import { useT } from "@/lib/i18n";
 import Dropdown from "@/components/Dropdown";
@@ -306,6 +306,7 @@ export default function SettingsPage() {
   const t = useT();
   const [s, setS] = useState<Settings | null>(null);
   const win = useWindows();
+  const linux = useLinux();
   const pc = usePc();
   // the seasonal look's switch (lib/season.ts): there only while it's the season; kept in the window's storage
   const season = useSeason();
@@ -334,7 +335,7 @@ export default function SettingsPage() {
   };
   const changeSetting = async (key: Exclude<keyof Settings, "small_mac" | "listen_only" | "scoring_level" | "language">, on: boolean) => {
     if (key === "youtube") await setYouTube(on);
-    else if (key === "keep_models" || key === "battery_30fps" || key === "voice_breaks" || key === "shazam" || key === "show_lyrics" || key === "fade_guide" || key === "end_card") await setSetting(key, on);
+    else if (key === "keep_models" || key === "cpu_models" || key === "battery_30fps" || key === "voice_breaks" || key === "shazam" || key === "show_lyrics" || key === "fade_guide" || key === "end_card") await setSetting(key, on);
     else if ((key === "control_spotify" || key === "control_music") && !on && s && !s.listening) {
       // the older way (following the apps by asking them, which controls both): turning one off moves to listening,
       // with the other app still allowed, as the old "Listen only" switch's way out did
@@ -429,9 +430,9 @@ export default function SettingsPage() {
                    more={t("settings.voice.fadeGuide.more")}
                    extra={<SeeHow><FadeGuideDemo /></SeeHow>} />
             </section>
-            {/* (neither row on a Windows or Linux PC with little memory: no empty section) */}
-            {!(win && s.small_mac) && <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.performance.title")}</h2>}
-            <section className={win && s.small_mac ? "hidden" : "glass overflow-hidden rounded-3xl"}>
+            {/* (no row on a Linux PC with little memory: no empty section) */}
+            {!(linux && s.small_mac) && <h2 className="mt-8 mb-2 px-1 text-sm font-medium text-ink-200">{t("settings.performance.title")}</h2>}
+            <section className={linux && s.small_mac ? "hidden" : "glass overflow-hidden rounded-3xl"}>
               {/* (not on Windows: the engine doesn't see the battery there yet) */}
               {!win && <Row id="set-battery-30" title={t("settings.performance.battery.title")} on={s.battery_30fps !== false} onChange={on => change("battery_30fps", on)}
                    sub={t("settings.performance.battery.sub")}
@@ -439,6 +440,9 @@ export default function SettingsPage() {
               {!s.small_mac && <Row id="set-keep-models" title={t("settings.performance.keepModels.title")} on={!!s.keep_models} onChange={on => change("keep_models", on)}
                    sub={t("settings.performance.keepModels.sub")}
                    more={t("settings.performance.keepModels.more", { os: win ? "pc" : "mac" })} />}
+              {/* (Windows alone: only there do the models run on the graphics card by a driver that can hang) */}
+              {win && !linux && <Row id="set-cpu-models" title={t("settings.performance.cpuModels.title")} on={!!s.cpu_models} onChange={on => change("cpu_models", on)}
+                   sub={t("settings.performance.cpuModels.sub")} />}
             </section>
           </>
         )}

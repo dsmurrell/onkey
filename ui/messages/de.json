@@ -182,6 +182,10 @@
         "title": "Lernmodelle bereithalten",
         "sub": "Neue Songs werden schneller gelernt, aber OnKey braucht mehr Speicher.",
         "more": "Etwa 1,5 GB mehr, auch während du Songs singst, die OnKey schon kennt. Ist es aus, werden die Modelle geladen, wenn ein neuer Song gelernt wird, und danach wieder freigegeben. Standardmäßig an auf {os, select, mac {Macs} other {PCs}} mit 32 GB oder mehr."
+      },
+      "cpuModels": {
+        "title": "Modelle auf der CPU ausführen",
+        "sub": "Langsamer. Schalte es ein, wenn Songs auf deiner Grafikkarte nie fertig gelernt werden, und starte OnKey dann neu."
       }
     },
     "about": {

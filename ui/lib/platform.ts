@@ -35,6 +35,11 @@ export function useWindows(): boolean {
   return useSyncExternalStore(never, onWindows, () => false);
 }
 
+/** `onLinux()` for components, as `useWindows`. */
+export function useLinux(): boolean {
+  return useSyncExternalStore(never, onLinux, () => false);
+}
+
 /** The words a PC's window says that differ between Windows and Linux (in the window's language, read when called). */
 export function pcWords(linux: boolean) {
   const k = linux ? "linux" : "windows";

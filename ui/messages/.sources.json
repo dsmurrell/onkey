@@ -3300,6 +3300,16 @@
       "out": "6392a522117d28da",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "c5c0425722fe0435",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "e3edf20a0aaed012",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "ccecbf2e71f7fa99",
@@ -9410,6 +9420,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "2799f136b788e311",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "de6be533da33ff42",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "db2b27c10e6588c0",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -15524,6 +15544,16 @@
       "out": "2799f136b788e311",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "de6be533da33ff42",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "db2b27c10e6588c0",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "7411718b22ed44b9",
@@ -21634,6 +21664,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "d9774b1985afac02",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "1b9addfebae9749a",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "ca680d0332c206a6",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -27748,6 +27788,16 @@
       "out": "d18976013f9dc260",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "6ff2c607cd25e13c",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "40327a5a66f41651",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "032aa59968a35f68",
@@ -33858,6 +33908,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "78d41a1d1d9d6307",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "85fef12c5301254a",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "a2a9e18180c8392a",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -39972,6 +40032,16 @@
       "out": "8540422b04d33f32",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "ae6ed0dca1d14b57",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "334af10343061c5c",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "b3e6b54f48221f32",
@@ -46082,6 +46152,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "33eb7e98ac5e6936",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "a97af38b7dabbcd3",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "d17c2b65b7d09a04",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -52196,6 +52276,16 @@
       "out": "bdb44441049f3077",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "c684f85868b67ce9",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "fbe95387358667b9",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "d28df65ca03f2438",
@@ -58306,6 +58396,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "017371ddd5244761",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "519d9dd0ae81c1a2",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "6cf4b110ad1ff1ed",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -64420,6 +64520,16 @@
       "out": "3031c1ad99f8d075",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "8e5bbecdb9ee679a",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "e80449fea316607b",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "731192e0b4ef2b7b",
@@ -70530,6 +70640,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "70fa4424d3abcfcd",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "fdb1fd1cda5efbae",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "946e6649ba9ad49c",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -76644,6 +76764,16 @@
       "out": "26faff5ef52277e1",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "6d142f68cd2f3e35",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "7dedc489a4e052ae",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "30b0e8456a7a36a4",
@@ -82754,6 +82884,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "1f1cffac51208d13",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "00ea0a6a8a24c346",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "066449a931ac9fcc",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -88868,6 +89008,16 @@
       "out": "8a47352f87dbb3a6",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "ad2239220b33e813",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "d4d2dc7bd132a5eb",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "6bed465ddd0a4bae",
@@ -94978,6 +95128,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "2b305d52804705f5",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "260a249cab52b60c",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "eb4db183e62464c4",
       "human": false
     },
     "settings.performance.keepModels.more": {
@@ -101092,6 +101252,16 @@
       "out": "cca632f17282e51d",
       "human": false
     },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "edb90f61028785c8",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "4758d527877122c8",
+      "human": false
+    },
     "settings.performance.keepModels.more": {
       "en": "528ae8be3316e6a8",
       "out": "10047e43ef03478a",
@@ -107202,6 +107372,16 @@
     "settings.performance.battery.title": {
       "en": "d5edb057e52a62e5",
       "out": "71e8a41e76bcfb49",
+      "human": false
+    },
+    "settings.performance.cpuModels.sub": {
+      "en": "915e6c6316184cea",
+      "out": "533ca80898ba151d",
+      "human": false
+    },
+    "settings.performance.cpuModels.title": {
+      "en": "b65c55a795bc4817",
+      "out": "b7fee3da606fedda",
       "human": false
     },
     "settings.performance.keepModels.more": {

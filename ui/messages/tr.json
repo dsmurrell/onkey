@@ -182,6 +182,10 @@
         "title": "Öğrenme modellerini hazır tut",
         "sub": "Yeni şarkılar daha hızlı öğrenilir ama OnKey daha fazla bellek kullanır.",
         "more": "Yaklaşık 1,5 GB daha fazla; OnKey’in zaten bildiği şarkıları söylerken de. Kapalıyken modeller yeni bir şarkı öğrenilirken yüklenir ve sonra bırakılır. 32 GB veya daha fazla belleği olan {os, select, mac {Mac’lerde} other {PC’lerde}} varsayılan olarak açık."
+      },
+      "cpuModels": {
+        "title": "Modelleri işlemcide çalıştır",
+        "sub": "Daha yavaş. Ekran kartınızda şarkıların öğrenilmesi hiç bitmiyorsa açın, sonra OnKey’i yeniden başlatın."
       }
     },
     "about": {

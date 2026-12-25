@@ -182,6 +182,10 @@
         "title": "Mantener listos los modelos de aprendizaje",
         "sub": "Las canciones nuevas se aprenden más rápido, pero OnKey usa más memoria.",
         "more": "Unos 1,5 GB más, también mientras cantas canciones que OnKey ya conoce. Desactivado, los modelos se cargan al aprender una canción nueva y se liberan después. Activado por defecto en {os, select, mac {Macs} other {PCs}} con 32 GB o más."
+      },
+      "cpuModels": {
+        "title": "Ejecutar los modelos en la CPU",
+        "sub": "Más lento. Actívalo si las canciones nunca terminan de aprenderse con tu tarjeta gráfica y luego reinicia OnKey."
       }
     },
     "about": {

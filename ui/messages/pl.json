@@ -182,6 +182,10 @@
         "title": "Trzymaj modele nauki w pamięci",
         "sub": "Nowe piosenki są uczone szybciej, ale OnKey zużywa więcej pamięci.",
         "more": "Około 1,5 GB więcej, także gdy śpiewasz piosenki, które OnKey już zna. Gdy wyłączone, modele są ładowane przy nauce nowej piosenki i zwalniane po niej. Domyślnie włączone na {os, select, mac {komputerach Mac} other {komputerach PC}} z 32 GB lub więcej."
+      },
+      "cpuModels": {
+        "title": "Uruchamiaj modele na procesorze",
+        "sub": "Wolniej. Włącz, jeśli na twojej karcie graficznej nauka piosenek nigdy się nie kończy, a potem uruchom OnKey ponownie."
       }
     },
     "about": {

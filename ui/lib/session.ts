@@ -702,6 +702,8 @@ export async function openApp(trackId: string): Promise<string | null> {
 export type Settings = { listening: boolean; control_spotify: boolean; control_music: boolean; youtube: boolean; listen_only?: boolean; hide_starters?: boolean; hide_youtube_offer?: boolean;
   /** the learning models stay loaded between songs (on by default with 32 GB or more; never on an 8 GB Mac) */
   keep_models?: boolean; small_mac?: boolean;
+  /** Windows: the models run on the CPU, not the graphics card (off by default) */
+  cpu_models?: boolean;
   /** on battery, the lane draws at most 30 times a second (on by default) */
   battery_30fps?: boolean;
   /** a reminder to rest your voice after a long stretch of singing (on by default) */
@@ -739,7 +741,7 @@ export async function getSettings(): Promise<Settings | null> {
  *  setting_unsaved, the engine's English kept (KINDS.md). */
 const unsaved = (e: unknown): never => { throw new EngineError("setting_unsaved", typeof e === "string" ? e : String((e as Error)?.message ?? e)); };
 
-export async function setSetting(key: "listening" | "control_spotify" | "control_music" | "hide_starters" | "hide_youtube_offer" | "keep_models" | "battery_30fps" | "voice_breaks" | "shazam" | "show_lyrics" | "fade_guide" | "end_card", on: boolean) {
+export async function setSetting(key: "listening" | "control_spotify" | "control_music" | "hide_starters" | "hide_youtube_offer" | "keep_models" | "cpu_models" | "battery_30fps" | "voice_breaks" | "shazam" | "show_lyrics" | "fade_guide" | "end_card", on: boolean) {
   if (inApp()) await invoke("set_setting", { key, on }).catch(unsaved);
   if (key === "show_lyrics") live.showLyrics(on);
 }

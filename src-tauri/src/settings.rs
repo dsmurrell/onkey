@@ -25,6 +25,8 @@
 //!   listening_paused "Pause listening": OnKey follows nothing (no capture, nothing named, recognised or learned,
 //!                    no take) until you resume it (engine.rs); off unless turned on, and it stays paused across
 //!                    restarts
+//!   cpu_models       Windows: run every model on the CPU, never the graphics card (platform/windows/gpu.rs); off
+//!                    unless turned on. For a card or driver on which learning never finishes
 //!   auto_update      check GitHub Releases for a new OnKey on launch and daily (updater.rs); on unless turned off
 //!   scoring_level    how strictly takes are scored: "steady" or "pro" (dsp::LEVELS); none: Relaxed, the default
 //!   language         the window's language: a language code ("en", "zh", "pt-BR"…) chosen in Settings; none:

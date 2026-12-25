@@ -182,6 +182,10 @@
         "title": "Jaga model pembelajaran tetap siap",
         "sub": "Lagu baru dipelajari lebih cepat, tetapi OnKey memakai lebih banyak memori.",
         "more": "Sekitar 1,5 GB lebih banyak, juga saat Anda menyanyikan lagu yang sudah dikenal OnKey. Jika dimatikan, model dimuat saat lagu baru dipelajari dan dilepas setelahnya. Aktif secara bawaan di {os, select, mac {Mac} other {PC}} dengan memori 32 GB atau lebih."
+      },
+      "cpuModels": {
+        "title": "Jalankan model di CPU",
+        "sub": "Lebih lambat. Nyalakan jika lagu tidak pernah selesai dipelajari dengan kartu grafis Anda, lalu mulai ulang OnKey."
       }
     },
     "about": {

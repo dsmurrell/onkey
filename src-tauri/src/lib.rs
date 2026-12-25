@@ -626,7 +626,7 @@ fn set_setting(key: String, on: bool) -> Result<(), String> {
     if matches!(key.as_str(), "listening" | "control_spotify" | "control_music" | "hide_starters" | "hide_youtube_offer" | "shazam" | "show_lyrics" | "fade_guide" | "end_card") {
         settings::try_set(&key, on)?;
     }
-    if key == "battery_30fps" || key == "voice_breaks" {
+    if key == "battery_30fps" || key == "voice_breaks" || key == "cpu_models" {
         settings::try_set(&key, on)?;
     }
     // keep the learning models ready between songs (lowmem::keep_learning_models); off: let go of them now
@@ -782,7 +782,7 @@ fn settings_now() -> Value {
         "hide_starters": settings::get("hide_starters"), "hide_youtube_offer": settings::get("hide_youtube_offer"), "shazam": settings::shazam(), "show_lyrics": settings::show_lyrics(),
         "fade_guide": settings::fade_guide(), "end_card": settings::end_card(),
         "keep_models": lowmem::keep_learning_models(), "keep_models_default": lowmem::keep_by_default(), "small_mac": lowmem::low_memory(),
-        "battery_30fps": settings::get_opt("battery_30fps").unwrap_or(true),
+        "battery_30fps": settings::get_opt("battery_30fps").unwrap_or(true), "cpu_models": settings::get("cpu_models"),
         "voice_breaks": settings::get_opt("voice_breaks").unwrap_or(true), "scoring_level": dsp::Level::current().name(),
         "language": settings::language()})
 }

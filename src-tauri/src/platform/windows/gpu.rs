@@ -23,6 +23,12 @@ pub fn adapters() -> Vec<Adapter> {
 
 /// The GPU DirectML runs on, found once; Err: why the models run on the CPU instead.
 pub fn directml() -> Result<&'static Adapter, &'static str> {
+    // your own choice (Settings → Performance), for a graphics card or driver that hangs in a model without ever
+    // reporting a failure, so nothing falls back: asked each time, since the launch log asks before the settings
+    // are read. Models already loaded stay where they are until OnKey restarts (the window says so)
+    if crate::settings::get("cpu_models") {
+        return Err("\"Run the models on the CPU\" is on in Settings");
+    }
     static PICKED: OnceLock<Result<Adapter, String>> = OnceLock::new();
     PICKED.get_or_init(|| {
         if crate::devtest::knob!("ONKEY_CPU").is_some() {

@@ -182,6 +182,10 @@
         "title": "Keep learning models ready",
         "sub": "New songs are learned faster, but OnKey uses more memory.",
         "more": "About 1.5 GB more, also while you sing songs OnKey already knows. Off, the models are loaded when a new song is learned and let go after. On by default on {os, select, mac {Macs} other {PCs}} with 32 GB or more."
+      },
+      "cpuModels": {
+        "title": "Run the models on the CPU",
+        "sub": "Slower. Turn it on if songs never finish learning on your graphics card, then restart OnKey."
       }
     },
     "about": {
